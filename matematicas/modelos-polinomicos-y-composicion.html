@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Modelos polinómicos y composición · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="matematicas">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Matemáticas</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Tercer período · Funciones y modelos</p>
+            <h1>Modelos polinómicos y composición</h1>
+            <p class="n9-deck">Reconoce términos dominantes, evalúa cúbicas y compón funciones cuidando el orden y el dominio.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Composición de funciones</p>
+            <strong class="n9-hero-formula">(g ∘ f)(x) = g(f(x))</strong>
+            <figcaption>La salida de f se convierte en la entrada de g.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Sale igual duplicar un precio y añadir $500 que añadir $500 antes de duplicarlo?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. Con x = 2000, duplicar y después sumar da 4500. Al sumar primero y duplicar después se obtiene 5000.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Grado y coeficiente principal</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Comportamiento en los extremos</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Cúbicas y raíces</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Composición y dominio</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Grado y coeficiente principal</h3><p>El grado es el exponente más alto con coeficiente distinto de cero. Una función cúbica tiene grado 3; y = −x³ + 2x tiene coeficiente principal −1.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Comportamiento en los extremos</h3><p>Para valores de x muy alejados de cero, el término de mayor grado domina. Grado par y coeficiente positivo: ambos extremos suben. Grado impar positivo: el izquierdo baja y el derecho sube. Cambiar el signo invierte esas direcciones.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Cúbicas y raíces</h3><p>Una cúbica puede cruzar el eje x una o tres veces, o tener una raíz repetida. En x³ − x = x(x − 1)(x + 1), los ceros son −1, 0 y 1.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Composición y dominio</h3><p>Para g(f(x)), x debe servir como entrada de f y f(x) debe pertenecer al dominio de g. Si g es raíz cuadrada, la salida de f debe ser no negativa.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Compón f(x) = 2x + 1 y g(x) = x²</h2><p>g(f(x)) = (2x + 1)², mientras f(g(x)) = 2x² + 1. Para x = 2 dan 25 y 9. El orden importa.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>¿Qué cambia al invertir el orden?</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Sumar y duplicar</option>
+            <option value="1">Duplicar y sumar</option>
+            <option value="2">Restringir una entrada</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Sumar y duplicar</h3>
+              <p>Empieza en x = 3. Primero suma 1 y después duplica.</p>
+              <details><summary>Comprobar mi predicción</summary><p>(3 + 1) × 2 = 8.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Duplicar y sumar</h3>
+              <p>Con x = 3, duplica primero y suma 1 después.</p>
+              <details><summary>Comprobar mi predicción</summary><p>3 × 2 + 1 = 7. Las dos composiciones dan reglas distintas.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Restringir una entrada</h3>
+              <p>Si f(x) = x − 4 y g(u) = √u, decide si g(f(3)) existe en los reales.</p>
+              <details><summary>Comprobar mi predicción</summary><p>f(3) = −1. Su raíz cuadrada no es real. Se requiere x ≥ 4.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="m01">
+              <form class="n9-question" data-written-answer aria-labelledby="m01-titulo">
+                <span class="n9-bank-code">M01</span>
+                <h3 id="m01-titulo">¿Qué grado tiene p(x) = 2x⁴ − x² + 8?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="4"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Identifica la potencia mayor con coeficiente distinto de cero.</p></details>
+                <details><summary>Solución razonada</summary><p>El término de mayor grado es 2x⁴.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="m02">
+              <form class="n9-question" data-written-answer aria-labelledby="m02-titulo">
+                <span class="n9-bank-code">M02</span>
+                <h3 id="m02-titulo">Si p(x) = x³ − x, ¿cuánto vale p(2)?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="6"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Calcula primero la potencia.</p></details>
+                <details><summary>Solución razonada</summary><p>8 − 2 = 6.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="m03">
+              <form class="n9-question" data-choice aria-labelledby="m03-titulo">
+                <span class="n9-bank-code">M03</span>
+                <h3 id="m03-titulo">¿Cuáles son los ceros de x³ − 4x?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Saca factor común x y factoriza x² − 4."> 0 y 4</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> −2, 0 y 2</label>
+                <label><input type="radio" name="opcion" data-reason="Saca factor común x y factoriza x² − 4."> Solo −2 y 2</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Saca factor común x y factoriza x² − 4.</p></details>
+                <details><summary>Solución razonada</summary><p>x(x − 2)(x + 2) vale cero si x es 0, 2 o −2.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="m04">
+              <form class="n9-question" data-written-answer aria-labelledby="m04-titulo">
+                <span class="n9-bank-code">M04</span>
+                <h3 id="m04-titulo">Si f(x) = x + 2 y g(x) = 3x, calcula g(f(4)).</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="18"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>La función interior se aplica primero.</p></details>
+                <details><summary>Solución razonada</summary><p>f(4) = 6 y g(6) = 18.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="m05">
+              <form class="n9-question" data-written-answer aria-labelledby="m05-titulo">
+                <span class="n9-bank-code">M05</span>
+                <h3 id="m05-titulo">Con f(x) = 2x y g(x) = x², calcula f(g(3)).</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="18"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Aquí se eleva al cuadrado antes de multiplicar por 2.</p></details>
+                <details><summary>Solución razonada</summary><p>g(3) = 9, y f(9) = 18.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="m06">
+              <form class="n9-question" data-choice aria-labelledby="m06-titulo">
+                <span class="n9-bank-code">M06</span>
+                <h3 id="m06-titulo">¿Qué entradas admiten g(f(x)) si f(x) = x − 5 y g(u) = √u?</h3>
+                <label><input type="radio" name="opcion" required data-reason="El radicando puede ser cero pero nunca negativo."> Todos los reales</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> x ≥ 5</label>
+                <label><input type="radio" name="opcion" data-reason="El radicando puede ser cero pero nunca negativo."> x &gt; 0</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>El radicando puede ser cero pero nunca negativo.</p></details>
+                <details><summary>Solución razonada</summary><p>x − 5 ≥ 0 equivale a x ≥ 5.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../matematicas/ecuaciones-y-funciones-cuadraticas.html">← Ecuaciones y funciones cuadráticas</a>
+          <a href="../matematicas/funciones-exponenciales-y-logaritmos.html">Funciones exponenciales y logaritmos →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

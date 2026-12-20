@@ -1,0 +1,2002 @@
+{
+  "biologia": {
+    "title": "Biología",
+    "intro": "Estudia la vida desde la célula hasta los organismos y sus relaciones con el ambiente.",
+    "tone": "geometria",
+    "question": "¿Qué tienen en común una cebolla y un árbol?",
+    "prompt": "Piensa qué podrías observar en una lámina con un microscopio y explica por qué ambas plantas son seres vivos.",
+    "answer": "Ambas están formadas por células. En una lámina delgada de cebolla se pueden distinguir células vegetales. En un árbol, las células también se organizan en tejidos.",
+    "groups": [
+      {
+        "id": "sexto",
+        "title": "Sexto",
+        "topics": [
+          {
+            "id": "celula",
+            "title": "Los seres vivos están formados por células",
+            "description": "Microscopio, teoría celular, partes y tipos de células.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/los-seres-vivos-estan-formados-por-celulas.html",
+              "label": "Abrir la lección de células"
+            },
+            "lesson": {
+              "template": "leccion-celula",
+              "period": "Período 1",
+              "intro": "Mira de cerca una hoja y una célula animal. Compara sus estructuras y aprende a calcular el aumento del microscopio.",
+              "cover": {
+                "path": "assets/ciencias/microscopio.webp",
+                "alt": "Microscopio óptico con un portaobjetos, junto a una hoja verde."
+              },
+              "video": {
+                "id": "EBjcb2C6RW0",
+                "titulo": "Introducción a la célula",
+                "credito": "Khan Academy en Español",
+                "descripcion": "Repasa la idea de célula antes de comparar los modelos.",
+                "pregunta": "Anota qué evidencia usarías para decir que una muestra está formada por células."
+              },
+              "quiz": [
+                {
+                  "prompt": "La lámina vegetal tiene una capa rígida externa. ¿Qué estructura estás describiendo?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Núcleo",
+                      "El núcleo está dentro de la célula y contiene la mayor parte del ADN."
+                    ],
+                    [
+                      "Pared celular",
+                      "La pared está por fuera de la membrana y ayuda a sostener la célula vegetal."
+                    ],
+                    [
+                      "Vacuola",
+                      "La vacuola almacena sustancias dentro de la célula."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "Una célula tiene ADN y ribosomas, pero carece de núcleo delimitado. ¿Qué tipo de célula describe el caso?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Procariota",
+                      "Su material genético está en una región sin envoltura nuclear."
+                    ],
+                    [
+                      "Animal típica",
+                      "Las células animales del modelo son eucariotas y tienen núcleo."
+                    ],
+                    [
+                      "Vegetal típica",
+                      "Las células vegetales del modelo son eucariotas y tienen núcleo."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "Si el ocular dice 15× y el objetivo 10×, ¿cuál es el aumento total?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "25×",
+                      "La suma de los aumentos no da el aumento total."
+                    ],
+                    [
+                      "10×",
+                      "Ese valor corresponde solo al objetivo."
+                    ],
+                    [
+                      "150×",
+                      "El aumento total es 15 × 10 = 150×."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "En una célula de raíz no observas cloroplastos. ¿Qué explicación encaja con lo estudiado?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Es necesariamente una célula animal.",
+                      "Una célula de raíz puede ser vegetal aunque no tenga cloroplastos."
+                    ],
+                    [
+                      "Muchas células de raíz carecen de cloroplastos.",
+                      "La función del tejido y la exposición a la luz ayudan a explicar esta diferencia con la hoja."
+                    ],
+                    [
+                      "Una planta está formada solo por células de hoja.",
+                      "Raíces y tallos también están formados por células."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué afirmación forma parte de la teoría celular?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Una célula proviene de otra célula.",
+                      "Las células aparecen por división de células preexistentes."
+                    ],
+                    [
+                      "Todo ser vivo tiene muchas células.",
+                      "También hay organismos unicelulares."
+                    ],
+                    [
+                      "Todas las células tienen núcleo.",
+                      "Las procariotas carecen de núcleo delimitado."
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "caracteristicas-seres-vivos",
+            "title": "Características de los seres vivos",
+            "description": "Funciones celulares y organización en tejidos, órganos y sistemas.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/caracteristicas-seres-vivos.html",
+              "label": "Abrir la lección"
+            },
+            "lesson": {
+              "template": "leccion-ciencias-unidad",
+              "period": "Período 2",
+              "intro": "Sigue una semilla desde la primera raíz hasta la planta. Descubre qué hacen sus células para sostener la vida.",
+              "cover": {
+                "path": "assets/ciencias/sexto-vida.webp",
+                "alt": "Germinación de una semilla de fríjol en un recipiente transparente."
+              },
+              "video": {
+                "titulo": "Ósmosis",
+                "credito": "Khan Academy en Español",
+                "descripcion": "Fíjate en qué sustancia atraviesa la membrana.",
+                "pregunta": "Explica hacia qué lado tendería a moverse el agua si una solución tiene más soluto que la otra.",
+                "id": "QIeWF60yb5Y"
+              },
+              "quiz": [
+                {
+                  "prompt": "¿Qué se desplaza en la ósmosis?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "El agua a través de una membrana selectiva.",
+                      "La ósmosis describe el movimiento neto del agua."
+                    ],
+                    [
+                      "Los cromosomas entre células.",
+                      "Los cromosomas se reparten durante la división celular."
+                    ],
+                    [
+                      "Solo las sales.",
+                      "El desplazamiento de solutos es otro proceso."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué proceso contribuye al crecimiento de una raíz?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "La meiosis.",
+                      "La meiosis reduce el número de cromosomas en un ciclo reproductivo."
+                    ],
+                    [
+                      "La mitosis.",
+                      "Produce nuevas células que pueden crecer y diferenciarse."
+                    ],
+                    [
+                      "La condensación.",
+                      "Es un cambio de estado de la materia."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Cuál es el orden de menor a mayor nivel de organización?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Órgano → célula → tejido → sistema.",
+                      "Un órgano se organiza a partir de tejidos."
+                    ],
+                    [
+                      "Sistema → tejido → órgano → célula.",
+                      "El sistema reúne órganos, y los tejidos se componen de células."
+                    ],
+                    [
+                      "Célula → tejido → órgano → sistema.",
+                      "Varios tejidos pueden formar un órgano."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué molécula usan las células para transferir energía en muchos de sus procesos?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "ATP.",
+                      "La célula obtiene ATP a partir de nutrientes en rutas metabólicas."
+                    ],
+                    [
+                      "Solo agua.",
+                      "El agua es necesaria, pero no sustituye la función energética del ATP."
+                    ],
+                    [
+                      "ADN.",
+                      "El ADN almacena información hereditaria."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué distingue un transporte activo?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Siempre mueve solo agua.",
+                      "El agua puede pasar mediante ósmosis."
+                    ],
+                    [
+                      "Puede mover sustancias contra su gradiente utilizando energía.",
+                      "Mover sustancias hacia una mayor concentración requiere un aporte energético."
+                    ],
+                    [
+                      "Siempre ocurre sin proteínas.",
+                      "Muchos transportes activos dependen de proteínas de membrana."
+                    ]
+                  ]
+                }
+              ],
+              "unit": {
+                "question": "¿Qué está haciendo una planta que parece quieta?",
+                "prediction": "Imagina que observas una semilla de fríjol húmeda y una piedrita durante varios días. Anota dos indicios que buscarías para decidir si la semilla está creciendo.",
+                "answer": "La semilla puede absorber agua, activar su metabolismo y formar una raíz nueva. La aparición de estructuras organizadas, junto con los procesos internos, aporta mejor evidencia que un cambio de tamaño aislado.",
+                "goal": "Relacionar el transporte, la respiración, el movimiento y la reproducción celular con el funcionamiento de un organismo.",
+                "concept_title": "Lo que ocurre dentro de un ser vivo",
+                "concepts": [
+                  [
+                    "Intercambio por la membrana",
+                    "En la difusión, ciertas partículas se desplazan en conjunto desde donde hay mayor concentración hacia donde hay menor. La ósmosis es el movimiento neto de agua a través de una membrana selectiva. Ambos son transportes pasivos."
+                  ],
+                  [
+                    "Transporte activo",
+                    "Algunos transportadores pueden mover sustancias hacia donde están más concentradas. Para mantener esa diferencia, la célula usa energía. Las raíces emplean este tipo de transporte para incorporar ciertos iones minerales."
+                  ],
+                  [
+                    "Respiración celular",
+                    "Las células obtienen ATP, que pueden usar en sus procesos. La respiración aeróbica usa oxígeno. Algunos microorganismos realizan respiración anaeróbica con otros aceptores. La fermentación es otra vía que permite seguir obteniendo ATP sin respiración aeróbica."
+                  ],
+                  [
+                    "Movimiento y respuesta",
+                    "Una raíz puede crecer hacia una zona más húmeda. Otros seres vivos se desplazan como organismo completo. Algunas células se mueven con cilios o flagelos, o cambiando de forma."
+                  ],
+                  [
+                    "División celular",
+                    "La fisión binaria es común en bacterias. En células eucariotas, la mitosis conserva el número de cromosomas y contribuye al crecimiento y la reparación. La meiosis lo reduce a la mitad y, en animales, produce las células sexuales."
+                  ],
+                  [
+                    "Niveles de organización",
+                    "En un organismo multicelular, células especializadas forman tejidos. Los tejidos forman órganos, y varios órganos coordinados integran un sistema. Un organismo unicelular realiza sus funciones con una sola célula."
+                  ]
+                ],
+                "example_title": "De una célula a una raíz",
+                "example": "Células de la punta de la raíz se dividen y otras se alargan. Un tejido las protege y otros conducen sustancias. La raíz es un órgano que absorbe agua, fija la planta y forma parte del sistema radical.",
+                "key_idea": "Un ser vivo mantiene procesos coordinados. Estar inmóvil a simple vista no indica que esté inactivo.",
+                "lab": {
+                  "title": "Sigue tres procesos de una semilla",
+                  "intro": "Elige un proceso y anticipa qué paso ocurre primero. Usa la secuencia para contrastar tu explicación.",
+                  "cases": [
+                    [
+                      "Entrada de agua",
+                      [
+                        [
+                          "Fuera",
+                          "La semilla se encuentra en un ambiente húmedo."
+                        ],
+                        [
+                          "Membrana",
+                          "El agua puede atravesar las membranas de sus células."
+                        ],
+                        [
+                          "Dentro",
+                          "Al hidratarse, la semilla reanuda muchos de sus procesos."
+                        ]
+                      ],
+                      "La hidratación ayuda a iniciar la germinación cuando las demás condiciones también son adecuadas."
+                    ],
+                    [
+                      "Obtención de energía",
+                      [
+                        [
+                          "Reservas",
+                          "La semilla usa compuestos almacenados."
+                        ],
+                        [
+                          "Respiración",
+                          "Sus células obtienen ATP a partir de esas reservas."
+                        ],
+                        [
+                          "Trabajo celular",
+                          "El ATP permite sostener procesos como el transporte y el crecimiento."
+                        ]
+                      ],
+                      "El ATP transfiere energía utilizable de unos procesos a otros dentro de la célula."
+                    ],
+                    [
+                      "Crecimiento de la raíz",
+                      [
+                        [
+                          "División",
+                          "Se forman células nuevas mediante mitosis."
+                        ],
+                        [
+                          "Alargamiento",
+                          "Células jóvenes cambian de tamaño y de forma."
+                        ],
+                        [
+                          "Organización",
+                          "Distintos tejidos colaboran en la raíz."
+                        ]
+                      ],
+                      "El crecimiento de un órgano combina cambios en el número, tamaño y organización de sus células."
+                    ]
+                  ],
+                  "transfer": "En tu cuaderno, relaciona uno de los procesos con algo que podrías observar y otro con algo que inferirías a partir de lo observado."
+                },
+                "challenge_title": "¿Qué cambia con el tiempo?",
+                "challenge": "Propón un registro de siete días para comparar una semilla y una piedra en recipientes separados. Incluye fecha, una observación, una medición y la explicación que pondrías a prueba.",
+                "criteria": "Distingue resultados observables de explicaciones. Indica dos condiciones que conservarías, un cambio que puedas medir y por qué una sola observación no basta.",
+                "project_title": "Semillas que despiertan",
+                "project_href": "../ciencias/aplicaciones/frijoles-y-luz.html",
+                "references": [
+                  [
+                    "¿Qué es la vida? · Khan Academy",
+                    "https://es.khanacademy.org/science/high-school-biology/hs-biology-foundations/hs-biology-foundations/hs-biology-and-the-scientific-method/a/what-is-life"
+                  ],
+                  [
+                    "Ósmosis · Khan Academy",
+                    "https://es.khanacademy.org/science/biology/membranes-and-transport/diffusion-and-osmosis/a/osmosis"
+                  ],
+                  [
+                    "Conceptos de biología · OpenStax",
+                    "https://openstax.org/books/biology-2e/pages/1-2-themes-and-concepts-of-biology"
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "clasificacion-seres-vivos",
+            "title": "Clasificación de los seres vivos",
+            "description": "Criterios para reconocer y agrupar organismos del entorno.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/clasificacion-seres-vivos.html",
+              "label": "Abrir la lección"
+            },
+            "lesson": {
+              "template": "leccion-ciencias-unidad",
+              "period": "Período 3",
+              "intro": "Identifica semejanzas, encuentra diferencias y aprende qué información hace falta para ubicar un organismo en el árbol de la vida.",
+              "cover": {
+                "path": "assets/ciencias/sexto-clasificacion.webp",
+                "alt": "Mesa de observación con hojas de distintas formas, un hongo y una lupa."
+              },
+              "video": {
+                "titulo": "Los tres dominios de la naturaleza",
+                "credito": "Homo No Sapiens",
+                "descripcion": "Compara Bacteria, Archaea y Eukarya. Identifica un rasgo que sirva para distinguir cada grupo.",
+                "pregunta": "Explica por qué Bacteria y Archaea se separan aunque ambos grupos carezcan de núcleo delimitado.",
+                "id": "QkWft2SOwY0"
+              },
+              "quiz": [
+                {
+                  "prompt": "¿Cuáles son los tres dominios del esquema estudiado?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Animalia, Plantae y Fungi.",
+                      "Son grupos de organismos eucariotas."
+                    ],
+                    [
+                      "Género, familia y especie.",
+                      "Son categorías taxonómicas, no dominios."
+                    ],
+                    [
+                      "Bacteria, Archaea y Eukarya.",
+                      "Esos son los tres dominios de la clasificación escolar."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Por qué es insuficiente decir que los hongos son plantas porque no caminan?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "El movimiento no basta y su forma de obtener nutrientes es diferente.",
+                      "Los hongos obtienen nutrientes por absorción."
+                    ],
+                    [
+                      "Todos los organismos inmóviles son bacterias.",
+                      "Hay numerosos organismos inmóviles con células eucariotas."
+                    ],
+                    [
+                      "Los hongos no están formados por células.",
+                      "Los hongos sí tienen células eucariotas."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué evidencia ayuda a separar Bacteria de Archaea?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Ver si los dos tienen núcleo.",
+                      "Ninguno tiene núcleo delimitado."
+                    ],
+                    [
+                      "Comparar características celulares y secuencias.",
+                      "Ambos grupos carecen de núcleo; se necesitan datos adicionales."
+                    ],
+                    [
+                      "Preguntar si viven cerca de plantas.",
+                      "El lugar donde se encuentran no decide por sí solo."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "En Homo sapiens, ¿qué indica Homo?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "El filo.",
+                      "El filo es una categoría más amplia."
+                    ],
+                    [
+                      "La familia.",
+                      "La familia agrupa uno o varios géneros emparentados."
+                    ],
+                    [
+                      "El género.",
+                      "El primer término del nombre científico corresponde al género."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Por qué puede cambiar una clasificación científica?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Porque nuevas evidencias permiten revisar los parentescos.",
+                      "Las clasificaciones científicas se ajustan a la evidencia."
+                    ],
+                    [
+                      "Porque cambia el nombre común en otro país.",
+                      "Los nombres comunes no determinan los parentescos."
+                    ],
+                    [
+                      "Porque todos los organismos cambian de dominio con la edad.",
+                      "El dominio no depende de la edad del organismo."
+                    ]
+                  ]
+                }
+              ],
+              "unit": {
+                "question": "¿Un hongo se puede clasificar como una planta porque no camina?",
+                "prediction": "Imagina que comparas un helecho y un hongo del patio. Describe qué rasgos ves y qué dato adicional buscarías para decidir a qué grupo pertenece cada uno.",
+                "answer": "El helecho es una planta y realiza fotosíntesis. El hongo obtiene nutrientes por absorción. Sus células, su nutrición y la evidencia genética permiten distinguir los dos grupos.",
+                "goal": "Clasificar con criterios explícitos, distinguir dominio y reino y justificar por qué un rasgo aislado puede engañar.",
+                "concept_title": "Clasificar es comparar evidencias",
+                "concepts": [
+                  [
+                    "Criterios visibles",
+                    "La forma, la presencia de hojas o alas y la organización del cuerpo ayudan a describir muestras. Esas semejanzas se contrastan con otros rasgos porque pueden aparecer en grupos poco emparentados."
+                  ],
+                  [
+                    "Dominios",
+                    "El esquema escolar de tres dominios distingue Bacteria, Archaea y Eukarya. Los dos primeros contienen organismos con células sin núcleo membranoso. En Eukarya se agrupan organismos con células eucariotas."
+                  ],
+                  [
+                    "Reinos eucariotas",
+                    "Animales, plantas y hongos son grupos eucariotas reconocibles. El nombre protistas reúne, en clasificaciones escolares, varios linajes eucariotas muy diversos."
+                  ],
+                  [
+                    "Parentesco evolutivo",
+                    "Los científicos comparan estructuras y secuencias de ADN o ARN. Al aparecer evidencia nueva, pueden cambiar la forma de agrupar los organismos."
+                  ],
+                  [
+                    "Categorías taxonómicas",
+                    "De lo amplio a lo específico: dominio, reino, filo, clase, orden, familia, género y especie. Se usa división como término equivalente a filo en algunos grupos."
+                  ],
+                  [
+                    "Nombre científico",
+                    "El nombre de una especie consta de género y epíteto específico. En Homo sapiens, Homo se escribe con mayúscula inicial y sapiens con minúscula. Ambos van en cursiva en textos impresos."
+                  ]
+                ],
+                "example_title": "Una ballena y un pez",
+                "example": "Ambos tienen forma adaptada al agua. Una ballena respira aire con pulmones y amamanta a sus crías, rasgos que apoyan su clasificación entre los mamíferos. El ambiente por sí solo no decide el parentesco.",
+                "key_idea": "Usa varios rasgos y compara evidencias. Una clave de identificación busca distinguir muestras; un árbol evolutivo representa hipótesis de parentesco.",
+                "lab": {
+                  "title": "Clasifica las muestras con pistas",
+                  "intro": "Elige una muestra. Lee la primera pista, propón un grupo y sigue las otras pistas para contrastarlo.",
+                  "cases": [
+                    [
+                      "Helecho",
+                      [
+                        [
+                          "Células",
+                          "Tiene células con núcleo."
+                        ],
+                        [
+                          "Nutrición",
+                          "Sus frondes verdes realizan fotosíntesis."
+                        ],
+                        [
+                          "Pistas en conjunto",
+                          "Tiene tejidos y frondes; puede formar esporas."
+                        ]
+                      ],
+                      "Ubicación: Eukarya, plantas. Formar esporas por sí solo no lo convierte en hongo."
+                    ],
+                    [
+                      "Champiñón",
+                      [
+                        [
+                          "Células",
+                          "Tiene células con núcleo."
+                        ],
+                        [
+                          "Nutrición",
+                          "Absorbe nutrientes del medio."
+                        ],
+                        [
+                          "Organización",
+                          "El cuerpo fructífero pertenece a un organismo formado por hifas."
+                        ]
+                      ],
+                      "Ubicación: Eukarya, hongos. Un parecido exterior con una planta no basta para asignarle el mismo reino."
+                    ],
+                    [
+                      "Bacteria de yogur",
+                      [
+                        [
+                          "Células",
+                          "No tiene núcleo delimitado."
+                        ],
+                        [
+                          "Función",
+                          "Algunas bacterias transforman azúcares durante la fermentación del yogur."
+                        ],
+                        [
+                          "Evidencia adicional",
+                          "La secuencia genética permite distinguir Bacteria de Archaea."
+                        ]
+                      ],
+                      "Ubicación: Bacteria. El rasgo sin núcleo no basta para distinguir los dos dominios procariotas."
+                    ]
+                  ],
+                  "transfer": "Construye una clave de dos pasos para las tres muestras. Usa preguntas que se puedan responder con la información disponible."
+                },
+                "challenge_title": "Haz una guía del patio",
+                "challenge": "Escoge tres organismos que se puedan observar sin tocarlos. Dibújalos o descríbelos, registra dos rasgos por muestra y propón una agrupación con una pregunta que permita distinguirlos.",
+                "criteria": "Incluye un criterio observable, un grupo propuesto y una duda. Si faltan datos para identificar la especie, escribe cuál información buscarías.",
+                "project_href": "../ciencias/aplicaciones/biodiversidad-escolar.html",
+                "project_title": "Exploradores del patio",
+                "references": [
+                  [
+                    "Dominios y reinos · CCH-UNAM",
+                    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/bio/guia-biologia2/caractersticas_generales_de_los_dominios_y_los_reinos.html"
+                  ],
+                  [
+                    "Bacterias y arqueas · OpenStax",
+                    "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "nutricion",
+            "title": "Nutrición en los seres vivos",
+            "description": "Obtención de nutrientes en plantas y animales, alimentos y nutrición humana.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/nutricion.html",
+              "label": "Abrir la lección"
+            },
+            "lesson": {
+              "template": "leccion-ciencias-unidad",
+              "period": "Período 4",
+              "intro": "Sigue el recorrido de la materia y la energía desde una hoja que capta luz hasta los nutrientes que llegan a las células.",
+              "cover": {
+                "path": "assets/ciencias/sexto-nutricion.webp",
+                "alt": "Hojas de una planta de fríjol y una merienda de arepa, guayaba y agua."
+              },
+              "video": {
+                "titulo": "Fotosíntesis",
+                "credito": "Educatina",
+                "descripcion": "Sigue el papel de la luz, el agua y el dióxido de carbono.",
+                "pregunta": "Describe de dónde proviene el carbono que usa la planta para formar azúcares.",
+                "id": "jtzgLIXW0Ro"
+              },
+              "quiz": [
+                {
+                  "prompt": "¿Qué aporta la luz a la hoja durante la fotosíntesis?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Átomos de carbono.",
+                      "Una fuente de carbono es el dióxido de carbono del aire."
+                    ],
+                    [
+                      "Energía.",
+                      "La planta usa la energía lumínica para formar compuestos orgánicos."
+                    ],
+                    [
+                      "Iones minerales.",
+                      "Los minerales se incorporan principalmente desde el suelo."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Dónde se absorbe gran parte de los nutrientes?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Boca.",
+                      "Allí comienzan la ingestión y parte de la digestión."
+                    ],
+                    [
+                      "Esófago.",
+                      "Principalmente transporta el alimento hacia el estómago."
+                    ],
+                    [
+                      "Intestino delgado.",
+                      "Su superficie permite que los nutrientes pasen a la sangre o la linfa."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué es un ejemplo de digestión mecánica?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Masticar una arepa.",
+                      "Fragmenta físicamente el alimento."
+                    ],
+                    [
+                      "Una enzima descompone el almidón.",
+                      "Ese es un proceso de digestión química."
+                    ],
+                    [
+                      "La glucosa pasa a la sangre.",
+                      "Eso ocurre durante la absorción."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Cuál es la diferencia entre alimento y nutriente?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Son palabras equivalentes en todos los casos.",
+                      "Un alimento puede contener varios nutrientes."
+                    ],
+                    [
+                      "El alimento contiene nutrientes que el organismo puede utilizar.",
+                      "La guayaba es alimento y aporta, entre otros, vitamina C."
+                    ],
+                    [
+                      "Solo son nutrientes los alimentos líquidos.",
+                      "Alimentos de distintos estados pueden aportar nutrientes."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué describe la homeostasis?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Obtener energía directamente de la luz en los animales.",
+                      "La nutrición humana no consiste en fotosintetizar."
+                    ],
+                    [
+                      "Que solo se digieran proteínas.",
+                      "La digestión también actúa sobre otros componentes de los alimentos."
+                    ],
+                    [
+                      "Mantener condiciones internas dentro de ciertos rangos.",
+                      "El organismo regula variables como la temperatura y el equilibrio de agua."
+                    ]
+                  ]
+                }
+              ],
+              "unit": {
+                "question": "¿De dónde proviene la materia con la que crece un fríjol?",
+                "prediction": "Imagina que en una huerta el fríjol aumenta de tamaño. Escribe qué toma del aire, del suelo y de la luz y explica cómo los distingues.",
+                "answer": "La planta incorpora dióxido de carbono del aire, agua e iones minerales. La luz aporta energía para formar compuestos orgánicos. Esa materia se usa para formar tejidos y sostener el metabolismo.",
+                "goal": "Comparar la nutrición autótrofa y heterótrofa y explicar cómo lo ingerido se transforma, se absorbe y llega a las células.",
+                "concept_title": "Formar compuestos, obtener nutrientes y usarlos",
+                "concepts": [
+                  [
+                    "Nutrición autótrofa",
+                    "Las plantas usan energía de la luz para formar compuestos orgánicos a partir de agua y dióxido de carbono. Liberan oxígeno durante la fotosíntesis. Las plantas también respiran."
+                  ],
+                  [
+                    "Nutrición heterótrofa",
+                    "Los animales y los hongos obtienen compuestos orgánicos de otros seres vivos o de su materia. Los animales ingieren, mientras los hongos absorben nutrientes después de descomponer materia en su entorno."
+                  ],
+                  [
+                    "Ingestión y digestión",
+                    "Ingerir es incorporar el alimento. La digestión lo fragmenta y transforma en moléculas que pueden absorberse: la masticación es mecánica y las enzimas participan en la parte química."
+                  ],
+                  [
+                    "Absorción y transporte",
+                    "Gran parte de los nutrientes se absorbe en el intestino delgado. Algunos entran en la sangre y otros pasan primero por la linfa. Después se distribuyen a las células."
+                  ],
+                  [
+                    "Alimentos y nutrientes",
+                    "Un alimento aporta varios nutrientes. Carbohidratos y grasas pueden aportar energía; las proteínas aportan aminoácidos. Agua, vitaminas y minerales cumplen funciones de regulación y estructura."
+                  ],
+                  [
+                    "Metabolismo y equilibrio interno",
+                    "El metabolismo reúne las reacciones que construyen moléculas y liberan energía. La homeostasis mantiene variables internas dentro de rangos compatibles con el funcionamiento del organismo."
+                  ],
+                  [
+                    "Decisiones cotidianas",
+                    "Una alimentación variada aporta distintos nutrientes. El alcohol, el tabaco y el uso de drogas pueden afectar procesos del cuerpo. Las bebidas con cafeína pueden interferir con el sueño; el agua es una opción de hidratación."
+                  ]
+                ],
+                "example_title": "De un bocado de arepa a una célula",
+                "example": "Al masticar se reduce el tamaño del bocado. En el aparato digestivo, enzimas descomponen parte del almidón hasta azúcares simples. Entre ellos, la glucosa puede pasar a la sangre y ser utilizada en la respiración celular.",
+                "key_idea": "La energía cambia de forma y la materia pasa de un lugar a otro. La digestión prepara nutrientes; las células los usan después.",
+                "lab": {
+                  "title": "Sigue el viaje de la materia",
+                  "intro": "Selecciona un recorrido. Identifica qué entra, qué transformación ocurre y qué sale o se transporta.",
+                  "cases": [
+                    [
+                      "Una hoja a la luz",
+                      [
+                        [
+                          "Entran",
+                          "Agua y dióxido de carbono."
+                        ],
+                        [
+                          "Se transforma",
+                          "La fotosíntesis usa energía de la luz para formar compuestos orgánicos."
+                        ],
+                        [
+                          "Se distribuye",
+                          "La planta usa o transporta los azúcares; libera oxígeno."
+                        ]
+                      ],
+                      "La iluminación es una fuente de energía. El carbono de los azúcares proviene del dióxido de carbono."
+                    ],
+                    [
+                      "Un bocado de arepa",
+                      [
+                        [
+                          "Ingestión",
+                          "El alimento entra por la boca."
+                        ],
+                        [
+                          "Digestión",
+                          "Se fragmenta y algunas moléculas grandes se descomponen."
+                        ],
+                        [
+                          "Absorción",
+                          "Azúcares simples y otros nutrientes pasan desde el intestino hacia el organismo."
+                        ]
+                      ],
+                      "El almidón de la arepa primero se transforma. La absorción ocurre después de la digestión de esas moléculas."
+                    ],
+                    [
+                      "Nutrientes en una célula",
+                      [
+                        [
+                          "Transporte",
+                          "La sangre distribuye nutrientes por el organismo."
+                        ],
+                        [
+                          "Entrada",
+                          "Determinadas sustancias pasan por la membrana."
+                        ],
+                        [
+                          "Uso",
+                          "La célula obtiene ATP o emplea los materiales para construir otras moléculas."
+                        ]
+                      ],
+                      "La obtención de energía y la construcción de estructuras son partes del metabolismo."
+                    ]
+                  ],
+                  "transfer": "Compara la hoja y el bocado. En cada recorrido señala un material de entrada, un producto y el lugar donde ocurre la transformación."
+                },
+                "challenge_title": "Explica una merienda con un diagrama",
+                "challenge": "Escoge una merienda disponible en tu entorno. Distingue dos alimentos y un nutriente que aporta cada uno. Traza el recorrido de uno de esos nutrientes hasta las células.",
+                "criteria": "El diagrama distingue ingestión, digestión y absorción; ubica el intestino delgado y explica un uso del nutriente una vez que llega a la célula.",
+                "project_href": "../ciencias/aplicaciones/frijoles-y-luz.html",
+                "project_title": "Semillas que despiertan",
+                "references": [
+                  [
+                    "Fotosíntesis · CCH-UNAM",
+                    "https://e1.portalacademico.cch.unam.mx/alumno/biologia1/unidad2/fotosintesis/aspectosGenerales"
+                  ],
+                  [
+                    "El aparato digestivo · NIDDK",
+                    "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-digestivas/aparato-digestivo-funcionamiento"
+                  ],
+                  [
+                    "Cafeína · MedlinePlus",
+                    "https://medlineplus.gov/spanish/caffeine.html"
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "septimo",
+        "title": "Séptimo",
+        "topics": [
+          {
+            "id": "circulacion",
+            "title": "Circulación en los seres vivos",
+            "description": "Transporte de sustancias en plantas y animales y sistema circulatorio humano."
+          },
+          {
+            "id": "excrecion",
+            "title": "Excreción en los seres vivos",
+            "description": "Eliminación de desechos y función del sistema urinario."
+          },
+          {
+            "id": "locomocion",
+            "title": "Locomoción en los seres vivos",
+            "description": "Soporte y movimiento, con énfasis en huesos, músculos y articulaciones."
+          },
+          {
+            "id": "ecosistemas",
+            "title": "Ecosistemas",
+            "description": "Factores vivos y no vivos, relaciones entre organismos y flujo de energía."
+          }
+        ]
+      },
+      {
+        "id": "octavo",
+        "title": "Octavo",
+        "note": "La programación consultada registra dos unidades para octavo. La secuencia de los períodos tercero y cuarto está pendiente de confirmar.",
+        "topics": [
+          {
+            "id": "reproduccion",
+            "title": "Reproducción en los seres vivos",
+            "description": "Formas de reproducción y características de la reproducción humana."
+          },
+          {
+            "id": "sistema-nervioso",
+            "title": "Sistema nervioso",
+            "description": "Neuronas, respuesta a estímulos y coordinación del organismo."
+          }
+        ]
+      },
+      {
+        "id": "noveno",
+        "title": "Noveno",
+        "topics": [
+          {
+            "id": "herencia",
+            "title": "Transmisión de la herencia",
+            "description": "Genes, cromosomas y patrones de herencia a partir de ejemplos sencillos.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/transmision-de-la-herencia.html",
+              "label": "Abrir la lección"
+            }
+          },
+          {
+            "id": "origen-evolucion",
+            "title": "Origen y evolución de la vida",
+            "description": "Explicaciones del origen de la vida y evidencias de la evolución.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/origen-y-evolucion-de-la-vida.html",
+              "label": "Abrir la lección"
+            }
+          },
+          {
+            "id": "taxonomia-clasificacion",
+            "title": "Taxonomía y clasificación",
+            "description": "Categorías taxonómicas y criterios para reconocer parentescos entre organismos.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/taxonomia-y-clasificacion.html",
+              "label": "Abrir la lección"
+            }
+          },
+          {
+            "id": "distribucion-especies",
+            "title": "Distribución de los seres vivos",
+            "description": "Relación entre el ambiente, la historia de una región y la presencia de especies.",
+            "resource": {
+              "type": "leccion",
+              "href": "biologia/distribucion-de-los-seres-vivos.html",
+              "label": "Abrir la lección"
+            }
+          }
+        ]
+      },
+      {
+        "id": "decimo",
+        "title": "Décimo",
+        "topics": [
+          {
+            "id": "funcionamiento-celular",
+            "title": "Funcionamiento celular",
+            "description": "Relación entre las estructuras de la célula y sus funciones."
+          },
+          {
+            "id": "taxonomia-diversidad",
+            "title": "Taxonomía y diversidad",
+            "description": "Clasificación de organismos y reconocimiento de la diversidad biológica."
+          },
+          {
+            "id": "fotosintesis-ciclos",
+            "title": "Fotosíntesis y ciclos biogeoquímicos",
+            "description": "Producción de materia orgánica y circulación de sustancias en los ecosistemas."
+          },
+          {
+            "id": "funciones-vitales",
+            "title": "Funciones vitales",
+            "description": "Nutrición, relación y reproducción en distintos grupos de seres vivos."
+          }
+        ]
+      },
+      {
+        "id": "undecimo",
+        "title": "Undécimo",
+        "topics": [
+          {
+            "id": "genetica-biotecnologia",
+            "title": "Genética y biotecnología",
+            "description": "Información genética e implicaciones de la biotecnología en la sociedad."
+          },
+          {
+            "id": "problemas-ambientales",
+            "title": "Problemas ambientales y biodiversidad",
+            "description": "Cambios en los ecosistemas, pérdida de biodiversidad y acciones de conservación."
+          },
+          {
+            "id": "seleccion-natural",
+            "title": "Selección natural",
+            "description": "Relación entre variación, ambiente y cambios en las poblaciones a través de generaciones."
+          },
+          {
+            "id": "habitos-saludables",
+            "title": "Hábitos saludables",
+            "description": "Decisiones cotidianas sobre alimentación, actividad física y cuidado del cuerpo."
+          }
+        ]
+      }
+    ],
+    "units_heading": "Unidades por grado"
+  },
+  "quimica": {
+    "title": "Química",
+    "intro": "Explora de qué está hecha la materia y cómo cambian sus propiedades en situaciones cotidianas.",
+    "tone": "matematicas",
+    "question": "¿Qué pasa con la sal cuando la mezclas con agua?",
+    "prompt": "Imagina que agregas un poco de sal a un vaso de agua y revuelves hasta que dejan de verse los granos. ¿La sal desapareció?",
+    "answer": "La sal se disolvió y sigue formando parte del agua salada. Como la mezcla se ve uniforme en toda la muestra, se clasifica como homogénea.",
+    "groups": [
+      {
+        "id": "sexto",
+        "title": "Sexto",
+        "topics": [
+          {
+            "id": "quimica-como-ciencia",
+            "title": "La química como ciencia",
+            "description": "Qué estudia la química y cómo se usa en situaciones cotidianas.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/la-quimica-como-ciencia.html",
+              "label": "Abrir la primera lección"
+            },
+            "lesson": {
+              "template": "leccion-quimica-como-ciencia",
+              "period": "Período 1",
+              "intro": "Sigue las pistas que dejan los cambios de la materia. Aprende a distinguir lo que observas, lo que explicas y lo que puedes comprobar.",
+              "cover": {
+                "path": "assets/ciencias/laboratorio-quimica.webp",
+                "alt": "Probeta y vaso de precipitados en una mesa de laboratorio, junto a cubos de hielo."
+              },
+              "video": {
+                "id": "MBxYkh9gcKk",
+                "titulo": "Reacciones químicas",
+                "credito": "Portal Académico del CCH-UNAM",
+                "descripcion": "Fíjate en las evidencias que ayudan a reconocer cuándo se forman sustancias nuevas.",
+                "pregunta": "Compara una reacción del video con un cambio de estado que hayas observado."
+              },
+              "quiz": [
+                {
+                  "prompt": "Un cubo de hielo se funde. ¿Cómo se clasifica el cambio?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Físico",
+                      "El agua cambia de estado y conserva su composición."
+                    ],
+                    [
+                      "Químico",
+                      "Para hablar de reacción debe formarse alguna sustancia diferente."
+                    ],
+                    [
+                      "No existe un cambio",
+                      "El paso de sólido a líquido es un cambio físico."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué anotación es una observación directa?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "El oxígeno produjo una reacción.",
+                      "Es una explicación del fenómeno y requiere respaldo."
+                    ],
+                    [
+                      "Apareció una zona marrón en el corte.",
+                      "Describe algo que puede registrarse directamente."
+                    ],
+                    [
+                      "La muestra ya no contiene agua.",
+                      "La observación del color por sí sola no permite saberlo."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué instrumento permite medir un volumen de agua de 25 mL?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Gradilla",
+                      "Sostiene tubos de ensayo."
+                    ],
+                    [
+                      "Balanza",
+                      "La balanza indica masa."
+                    ],
+                    [
+                      "Probeta graduada",
+                      "La graduación permite leer el volumen."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué harías si encuentras un derrame desconocido?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Acercarme a olerlo para identificarlo.",
+                      "Evita la exposición a sustancias desconocidas."
+                    ],
+                    [
+                      "Avisar al docente y mantener despejada la zona.",
+                      "El protocolo depende del contenido del derrame y lo dirige el docente."
+                    ],
+                    [
+                      "Trasladarlo a otro lugar.",
+                      "Mover un líquido desconocido puede extender el derrame."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué pregunta pertenece a la química analítica?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "¿Cuánta sal contiene esta muestra de agua?",
+                      "La química analítica identifica y cuantifica sustancias."
+                    ],
+                    [
+                      "¿En qué año se fundó el colegio?",
+                      "La fecha se investiga con registros históricos."
+                    ],
+                    [
+                      "¿Cuánto mide el patio?",
+                      "Se responde con una medida de longitud."
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "propiedades-materia",
+            "title": "Propiedades de la materia",
+            "description": "Propiedades generales y específicas, como densidad y solubilidad.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/propiedades-materia.html",
+              "label": "Abrir la lección"
+            },
+            "lesson": {
+              "template": "leccion-ciencias-unidad",
+              "period": "Período 2",
+              "intro": "Compara materiales por lo que puedes observar y medir. Usa la masa y el volumen para explicar por qué dos muestras iguales de tamaño se comportan distinto.",
+              "cover": {
+                "path": "assets/ciencias/sexto-propiedades.webp",
+                "alt": "Balanza con una pieza metálica y probeta con agua, junto a una pieza de corcho."
+              },
+              "video": {
+                "titulo": "Cómo calcular la densidad",
+                "credito": "Jorge Cogollo",
+                "descripcion": "Sigue cómo se divide la masa entre el volumen y qué unidad se obtiene en cada ejemplo.",
+                "pregunta": "Plantea cómo medirías el volumen de una pieza irregular.",
+                "id": "83TZdXEAIM4"
+              },
+              "quiz": [
+                {
+                  "prompt": "Una muestra de 30 g ocupa 10 cm³. ¿Cuál es su densidad?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "300 g/cm³.",
+                      "Multiplicar las dos magnitudes no da densidad."
+                    ],
+                    [
+                      "3 g/cm³.",
+                      "Divide 30 g entre 10 cm³."
+                    ],
+                    [
+                      "20 g/cm³.",
+                      "Restar masa y volumen mezclaría magnitudes diferentes."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Cuál depende de la cantidad de muestra?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "La densidad de un material homogéneo.",
+                      "Se mantiene al aumentar la muestra en las mismas condiciones."
+                    ],
+                    [
+                      "El punto de fusión de una sustancia pura.",
+                      "La masa total no determina el punto de fusión a la misma presión."
+                    ],
+                    [
+                      "La masa.",
+                      "Dos porciones iguales del mismo material suman el doble de masa."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Cuál es una propiedad química?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "La tendencia del hierro a oxidarse.",
+                      "La oxidación produce sustancias distintas."
+                    ],
+                    [
+                      "El volumen de una barra.",
+                      "Se puede medir sin cambiar la composición."
+                    ],
+                    [
+                      "El brillo de una superficie.",
+                      "El brillo se puede observar sin provocar una reacción."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué mide una probeta graduada?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Masa.",
+                      "La masa se mide con una balanza."
+                    ],
+                    [
+                      "Volumen.",
+                      "Lee la escala y registra la unidad."
+                    ],
+                    [
+                      "Temperatura.",
+                      "La temperatura se mide con un termómetro."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "Una misma pieza se corta en dos mitades iguales. ¿Qué pasa con la densidad de cada mitad?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Se duplica.",
+                      "La reducción del volumen viene acompañada de la misma reducción de masa."
+                    ],
+                    [
+                      "Siempre queda por debajo de la del agua.",
+                      "Cortar la pieza no determina su composición ni su densidad."
+                    ],
+                    [
+                      "Se conserva si el material es homogéneo.",
+                      "Tanto su masa como su volumen se reducen en la misma proporción."
+                    ]
+                  ]
+                }
+              ],
+              "unit": {
+                "question": "¿Por qué una pieza de acero se hunde y un barco puede flotar?",
+                "prediction": "Imagina un bloque de metal y un casco del mismo metal. Dibuja cómo se acomodaría cada uno en el agua y piensa qué efecto tiene el aire dentro del casco.",
+                "answer": "La densidad del acero es mayor que la del agua. Un casco con aire tiene menor densidad media que un bloque macizo. Cuando desplaza suficiente agua para equilibrar su peso, flota.",
+                "goal": "Distinguir propiedades generales y específicas, elegir cómo observarlas y calcular densidad con unidades.",
+                "concept_title": "Lo que cambia con la cantidad y lo que caracteriza al material",
+                "concepts": [
+                  [
+                    "Masa y volumen",
+                    "La masa se mide con balanza y se expresa, por ejemplo, en g. El volumen indica el espacio ocupado y se mide en mL o cm³. Para la misma porción, 1 mL equivale a 1 cm³."
+                  ],
+                  [
+                    "Propiedades generales",
+                    "Todas las muestras de materia tienen masa y ocupan volumen. Ambas dependen de la cantidad de muestra, por lo que se llaman extensivas."
+                  ],
+                  [
+                    "Propiedades físicas específicas",
+                    "Densidad, solubilidad, dureza y puntos de fusión o ebullición pueden ayudar a distinguir materiales. Anota la temperatura y, cuando corresponda, la presión: las condiciones pueden influir en la comparación."
+                  ],
+                  [
+                    "Propiedades químicas",
+                    "Describen la capacidad de transformarse en otras sustancias. Por ejemplo, la tendencia de cierto metal a oxidarse en determinadas condiciones."
+                  ],
+                  [
+                    "Propiedades sensoriales",
+                    "Color y brillo pueden orientar la observación. La textura se describe solo cuando el docente autoriza tocar la muestra. Para una muestra desconocida, usa observación visual y mediciones autorizadas."
+                  ],
+                  [
+                    "Densidad",
+                    "La densidad indica cuánta masa corresponde a un volumen. Se calcula con ρ = m ÷ V. Usa unidades coherentes, como g/cm³ o g/mL."
+                  ]
+                ],
+                "example_title": "Un cubo de 24 g que ocupa 8 cm³",
+                "example": "Divide la masa entre el volumen: ρ = 24 g ÷ 8 cm³ = 3 g/cm³. Si cortas el mismo material en dos porciones iguales, cada una tendrá 12 g y 4 cm³. El cociente sigue siendo 3 g/cm³.",
+                "key_idea": "En un material homogéneo y bajo las mismas condiciones, duplicar el tamaño de la muestra duplica su masa y su volumen. La densidad se conserva.",
+                "lab": {
+                  "title": "Compara tres muestras por densidad",
+                  "intro": "Elige una muestra. Predice si su densidad será mayor o menor que la del agua antes de seguir la cuenta. Los datos son ilustrativos.",
+                  "cases": [
+                    [
+                      "Bloque liviano",
+                      [
+                        [
+                          "Masa",
+                          "6 g"
+                        ],
+                        [
+                          "Volumen",
+                          "10 cm³"
+                        ],
+                        [
+                          "Masa ÷ volumen",
+                          "0,6 g/cm³"
+                        ]
+                      ],
+                      "La densidad media es menor que la del agua, cercana a 1 g/cm³. Si el bloque no absorbe agua ni cambia de forma, se espera que flote."
+                    ],
+                    [
+                      "Pieza metálica",
+                      [
+                        [
+                          "Masa",
+                          "78 g"
+                        ],
+                        [
+                          "Volumen",
+                          "10 cm³"
+                        ],
+                        [
+                          "Masa ÷ volumen",
+                          "7,8 g/cm³"
+                        ]
+                      ],
+                      "La densidad supera la del agua. Una pieza maciza sin aire atrapado tenderá a hundirse."
+                    ],
+                    [
+                      "Dos piezas iguales",
+                      [
+                        [
+                          "Masa conjunta",
+                          "156 g"
+                        ],
+                        [
+                          "Volumen conjunto",
+                          "20 cm³"
+                        ],
+                        [
+                          "Masa ÷ volumen",
+                          "7,8 g/cm³"
+                        ]
+                      ],
+                      "Al combinar las dos piezas del mismo material, masa y volumen se duplican. La densidad calculada se mantiene."
+                    ]
+                  ],
+                  "transfer": "Explica por qué sería poco útil comparar solo la masa de una pieza pequeña con la masa de otra más voluminosa.",
+                  "density": [
+                    0.6,
+                    7.8,
+                    7.8
+                  ]
+                },
+                "challenge_title": "Identifica una muestra con tus medidas",
+                "challenge": "Si una pieza tiene 45 g y eleva el nivel de la probeta de 30 a 45 mL, calcula el volumen desplazado y su densidad. Compárala con la del agua y justifica tu predicción.",
+                "criteria": "El volumen desplazado es 15 mL y la densidad 3 g/mL. Da una predicción razonada y aclara que para aplicarla la pieza debe estar completamente sumergida al medir el volumen.",
+                "project_href": "../ciencias/aplicaciones/torre-de-densidades.html",
+                "project_title": "La torre de los líquidos",
+                "references": [
+                  [
+                    "Propiedades físicas y químicas · OpenStax",
+                    "https://openstax.org/books/chemistry-2e/pages/1-3-physical-and-chemical-properties"
+                  ],
+                  [
+                    "Materia, volumen y densidad · VirtualLab",
+                    "../fisica/materia-volumen-y-densidad.html"
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "estados-cambios",
+            "title": "Estados y cambios de la materia",
+            "description": "Estados, cambios de fase y diferencias entre cambios físicos y químicos.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/estados-cambios.html",
+              "label": "Abrir la lección"
+            },
+            "lesson": {
+              "template": "leccion-ciencias-unidad",
+              "period": "Período 3",
+              "intro": "Mira el hielo, las gotas y el vapor desde el modelo de partículas. Sigue lo que cambia al ganar o perder energía.",
+              "cover": {
+                "path": "assets/ciencias/sexto-estados.webp",
+                "alt": "Vaso con agua y cubos de hielo cubierto de gotas de condensación."
+              },
+              "video": {
+                "titulo": "Los estados de la materia y sus cambios",
+                "credito": "Happy Learning",
+                "descripcion": "Busca un ejemplo de sólido, líquido y gas.",
+                "pregunta": "Dibuja un cambio que necesite recibir energía y otro que la libere.",
+                "id": "huVPSc9X61E"
+              },
+              "quiz": [
+                {
+                  "prompt": "¿Cómo se llama el paso de vapor de agua a agua líquida?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Condensación.",
+                      "Es el cambio de gas a líquido."
+                    ],
+                    [
+                      "Fusión.",
+                      "La fusión es el paso de sólido a líquido."
+                    ],
+                    [
+                      "Sublimación.",
+                      "La sublimación es el paso directo de sólido a gas."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Cuál característica distingue al gas en el modelo de partículas?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Las partículas permanecen ordenadas en posiciones fijas.",
+                      "Ese modelo se aproxima al de un sólido cristalino."
+                    ],
+                    [
+                      "Las partículas están muy separadas y ocupan el espacio disponible.",
+                      "Esto ayuda a explicar la expansión y compresión de los gases."
+                    ],
+                    [
+                      "El gas conserva siempre su forma propia.",
+                      "Su forma depende del espacio que ocupa."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué intercambio ocurre durante la fusión?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "El sólido siempre pierde energía.",
+                      "Para que el hielo se funda, recibe energía."
+                    ],
+                    [
+                      "No hay intercambio con el entorno.",
+                      "Puede haber intercambio aunque la temperatura se mantenga durante el cambio."
+                    ],
+                    [
+                      "La sustancia absorbe energía.",
+                      "A presión normal, el hielo recibe energía mientras se funde."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué diferencia la ebullición de la evaporación?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "En la ebullición pueden formarse burbujas de vapor dentro del líquido.",
+                      "La evaporación ocurre principalmente en la superficie."
+                    ],
+                    [
+                      "Solo la evaporación produce vapor.",
+                      "Ambos procesos producen vapor."
+                    ],
+                    [
+                      "La evaporación requiere una reacción química.",
+                      "La evaporación es un cambio físico."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Cuál es un cambio químico?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "Agua que se congela.",
+                      "Se conserva la composición del agua."
+                    ],
+                    [
+                      "Formación de herrumbre en hierro.",
+                      "Se forman compuestos distintos del hierro inicial."
+                    ],
+                    [
+                      "Hielo que se funde.",
+                      "Solo cambia el estado."
+                    ]
+                  ]
+                }
+              ],
+              "unit": {
+                "question": "¿De dónde salen las gotas en el exterior del vaso frío?",
+                "prediction": "Mira un vaso con hielo y un vaso con agua a temperatura ambiente. Antes de compararlos, predice en cuál aparecerán gotas por fuera y explica de dónde vendría esa agua.",
+                "answer": "El aire cercano al vaso frío se enfría y parte de su vapor de agua se condensa en el exterior. Esas gotas pueden aparecer incluso cuando el vaso está seco por fuera al inicio.",
+                "goal": "Explicar los estados con el modelo de partículas, leer los cambios de estado y distinguir una transformación física de una reacción.",
+                "concept_title": "Una misma sustancia puede adoptar estados distintos",
+                "concepts": [
+                  [
+                    "Sólido",
+                    "Las partículas permanecen próximas y vibran alrededor de posiciones relativamente fijas. Un sólido suele conservar forma y volumen."
+                  ],
+                  [
+                    "Líquido",
+                    "Las partículas siguen próximas y pueden cambiar de posición entre sí. El líquido toma la forma del recipiente y conserva aproximadamente su volumen."
+                  ],
+                  [
+                    "Gas",
+                    "Las partículas están mucho más separadas. Un gas se expande y ocupa el espacio disponible."
+                  ],
+                  [
+                    "Plasma",
+                    "Contiene partículas con carga libre, como iones y electrones. El Sol y otras estrellas contienen materia en estado de plasma."
+                  ],
+                  [
+                    "Cambios de estado",
+                    "Sólido a líquido: fusión; líquido a sólido: solidificación; líquido a gas: vaporización; gas a líquido: condensación; sólido a gas: sublimación; gas a sólido: deposición."
+                  ],
+                  [
+                    "Evaporar y hervir",
+                    "La evaporación ocurre desde la superficie. Durante la ebullición se forman burbujas de vapor en el líquido. La temperatura de ebullición cambia si cambia la presión."
+                  ],
+                  [
+                    "Cambios físicos y químicos",
+                    "En una fusión o condensación se conserva la composición de la sustancia. En una reacción se forman sustancias distintas, como ocurre cuando un clavo produce herrumbre."
+                  ]
+                ],
+                "example_title": "Leer una gráfica de calentamiento",
+                "example": "En un esquema ideal, el hielo más frío que 0 °C sube de temperatura. Cerca de 0 °C, a presión atmosférica normal, coexisten hielo y agua. Mientras se funde hielo puro, la energía que entra se emplea en el cambio de estado y la temperatura se mantiene aproximadamente constante.",
+                "key_idea": "Si un sólido se funde o un líquido se vaporiza, absorbe energía. Los cambios inversos liberan energía al entorno.",
+                "lab": {
+                  "title": "Recorre tres cambios de estado",
+                  "intro": "Elige una situación. Predice el estado final y luego sigue la secuencia de estados y energía.",
+                  "cases": [
+                    [
+                      "Hielo que se derrite",
+                      [
+                        [
+                          "Al inicio",
+                          "Hielo sólido."
+                        ],
+                        [
+                          "Intercambio",
+                          "Absorbe energía del entorno."
+                        ],
+                        [
+                          "Al final",
+                          "Agua líquida."
+                        ]
+                      ],
+                      "El cambio se llama fusión. Las moléculas continúan siendo de agua."
+                    ],
+                    [
+                      "Gotas en un vaso frío",
+                      [
+                        [
+                          "Al inicio",
+                          "Vapor de agua en el aire."
+                        ],
+                        [
+                          "Intercambio",
+                          "Parte del vapor pierde energía al enfriarse."
+                        ],
+                        [
+                          "Al final",
+                          "Agua líquida en gotitas."
+                        ]
+                      ],
+                      "El cambio se llama condensación. La presencia de gotas no prueba que el vaso tenga una fuga."
+                    ],
+                    [
+                      "Escarcha en el congelador",
+                      [
+                        [
+                          "Al inicio",
+                          "Vapor de agua en el aire."
+                        ],
+                        [
+                          "Intercambio",
+                          "Cede energía al entorno frío."
+                        ],
+                        [
+                          "Al final",
+                          "Pequeños cristales de hielo."
+                        ]
+                      ],
+                      "Si el vapor pasa directamente a sólido, el cambio se llama deposición."
+                    ]
+                  ],
+                  "transfer": "Dibuja los tres estados con puntos. Usa la misma cantidad de puntos y cambia la separación o la organización en cada dibujo.",
+                  "particles": [
+                    [
+                      [
+                        "solido",
+                        "Sólido"
+                      ],
+                      [
+                        "liquido",
+                        "Líquido"
+                      ]
+                    ],
+                    [
+                      [
+                        "gas",
+                        "Gas"
+                      ],
+                      [
+                        "liquido",
+                        "Líquido"
+                      ]
+                    ],
+                    [
+                      [
+                        "gas",
+                        "Gas"
+                      ],
+                      [
+                        "solido",
+                        "Sólido"
+                      ]
+                    ]
+                  ]
+                },
+                "challenge_title": "Compara dos recipientes fríos",
+                "challenge": "Con el docente, compara un vaso con hielo y otro a temperatura ambiente. Antes de tocar los vasos, describe dónde aparecen gotas. Escribe un resultado que apoyaría la explicación de la condensación.",
+                "criteria": "Compara vasos al mismo tiempo y en el mismo sitio. Registra por separado lo observado y explica el cambio de vapor a líquido.",
+                "project_href": "../ciencias/aplicaciones/evaporacion-y-superficie.html",
+                "project_title": "Agua que se va del plato",
+                "references": [
+                  [
+                    "Estados y clasificación de la materia · OpenStax",
+                    "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter"
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "clasificacion-materia",
+            "title": "Clasificación de la materia",
+            "description": "Elementos, compuestos y mezclas homogéneas y heterogéneas.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/clasificacion-materia.html",
+              "label": "Abrir la lección"
+            },
+            "lesson": {
+              "template": "leccion-ciencias-unidad",
+              "period": "Período 4",
+              "intro": "Aprende a identificar sustancias y mezclas. Escoge cómo separar componentes según el tamaño, la solubilidad o el cambio de estado.",
+              "cover": {
+                "path": "assets/ciencias/sexto-mezclas.webp",
+                "alt": "Tres vasos de laboratorio con agua, una capa de aceite y arena sedimentada."
+              },
+              "video": {
+                "titulo": "Mezclas y separaciones",
+                "credito": "EnFoco",
+                "descripcion": "Fíjate en qué propiedad aprovechan la filtración, la decantación y la evaporación.",
+                "pregunta": "Explica por qué el método elegido para arena y agua no serviría para recuperar sal disuelta.",
+                "id": "PRA9lQ3Vmfw"
+              },
+              "quiz": [
+                {
+                  "prompt": "¿Cómo se clasifica el agua pura?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Elemento.",
+                      "En el agua hay dos tipos de átomos."
+                    ],
+                    [
+                      "Mezcla homogénea.",
+                      "El agua pura es una sustancia de composición definida."
+                    ],
+                    [
+                      "Compuesto.",
+                      "Sus moléculas contienen hidrógeno y oxígeno unidos químicamente en una proporción definida."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué muestra es homogénea en las condiciones descritas?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Agua con una cantidad pequeña de sal completamente disuelta.",
+                      "La composición es uniforme a escala de la muestra."
+                    ],
+                    [
+                      "Agua con aceite en dos capas.",
+                      "Las dos capas corresponden a fases distintas."
+                    ],
+                    [
+                      "Agua con arena sedimentada.",
+                      "Se distingue la arena del líquido."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Qué separa el papel de filtro de una mezcla de arena, agua y sal disuelta?",
+                  "correct": 1,
+                  "options": [
+                    [
+                      "La sal disuelta.",
+                      "Al estar disuelta, la sal pasa con el agua."
+                    ],
+                    [
+                      "La arena.",
+                      "Los granos se retienen, mientras el agua salada atraviesa el papel."
+                    ],
+                    [
+                      "El agua líquida.",
+                      "El líquido atraviesa el filtro."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "Si solo quieres recuperar sal de agua salada, ¿qué método usarías?",
+                  "correct": 2,
+                  "options": [
+                    [
+                      "Decantación de dos capas.",
+                      "La solución de sal no tiene dos capas en estas condiciones."
+                    ],
+                    [
+                      "Tamizado.",
+                      "En esta solución no hay granos de sal para retener con un tamiz."
+                    ],
+                    [
+                      "Evaporación del agua.",
+                      "Cuando el agua se evapora, la sal permanece y puede cristalizar."
+                    ]
+                  ]
+                },
+                {
+                  "prompt": "¿Cómo recuperarías también el agua de una solución salina?",
+                  "correct": 0,
+                  "options": [
+                    [
+                      "Destilación, recuperando el vapor al condensarlo.",
+                      "El agua se vaporiza y se recoge separadamente como líquido."
+                    ],
+                    [
+                      "Filtración con un papel grueso.",
+                      "El papel no separa el agua de la sal ya disuelta."
+                    ],
+                    [
+                      "Evaporación sin recoger el vapor.",
+                      "Así se recupera la sal, pero el agua se dispersa en el aire."
+                    ]
+                  ]
+                }
+              ],
+              "unit": {
+                "question": "¿Cómo recuperamos la arena de un vaso y la sal de otro?",
+                "prediction": "Imagina un vaso con arena y agua y otro con sal completamente disuelta. Predice qué quedaría en el filtro y qué pasaría con el agua en los dos casos.",
+                "answer": "Un filtro retiene granos de arena de tamaño adecuado al papel. La sal disuelta pasa junto con el agua. Si se evapora el agua, la sal puede quedar en forma de cristales.",
+                "goal": "Distinguir elementos, compuestos y mezclas, identificar fases y elegir procedimientos de separación según la evidencia.",
+                "concept_title": "De qué está hecha una muestra",
+                "concepts": [
+                  [
+                    "Elementos",
+                    "Un elemento está definido por un solo tipo de átomo. En el cobre metálico puro todos son átomos de cobre. O₂ también corresponde a un elemento, porque sus dos átomos son del mismo tipo."
+                  ],
+                  [
+                    "Compuestos",
+                    "Un compuesto tiene elementos unidos químicamente en proporciones definidas. En el agua pura, H₂O, por cada átomo de oxígeno hay dos de hidrógeno."
+                  ],
+                  [
+                    "Mezclas homogéneas",
+                    "Tienen composición uniforme en la escala que se considera. Cuando una porción pequeña de sal se disuelve por completo en agua, se obtiene una solución."
+                  ],
+                  [
+                    "Mezclas heterogéneas",
+                    "Presentan regiones de composición diferente. Agua y aceite pueden formar dos capas; arena en agua puede sedimentar, dejando granos en el fondo."
+                  ],
+                  [
+                    "Coloides",
+                    "Contienen partículas dispersas que pueden permanecer suspendidas y dispersar la luz. La leche es un ejemplo de emulsión, un tipo de coloide que puede verse uniforme a simple vista."
+                  ],
+                  [
+                    "Métodos de separación",
+                    "La filtración y el tamizado aprovechan tamaños distintos. La decantación usa la separación en capas o el sedimento. Evaporación y destilación aprovechan diferencias de volatilidad; la destilación recupera un líquido al condensar su vapor."
+                  ],
+                  [
+                    "Sustancias de uso cotidiano",
+                    "La composición ayuda a decidir qué se puede hacer con una muestra. Conserva el rótulo de productos domésticos, sigue las instrucciones de uso y evita mezclar productos de limpieza."
+                  ]
+                ],
+                "example_title": "Agua con arena y sal disuelta",
+                "example": "Primero la filtración retiene la arena y deja pasar el agua salada. Después, si se busca recuperar la sal, se puede evaporar el agua. Para recuperar también el agua habría que recoger el vapor y condensarlo en una separación por destilación.",
+                "key_idea": "Antes de elegir un método, decide qué componente quieres recuperar y qué diferencia física permite separarlo.",
+                "lab": {
+                  "title": "Elige cómo separar cada mezcla",
+                  "intro": "Selecciona una mezcla. Intenta elegir el método antes de abrir el caso y explica qué propiedad permite recuperar un componente.",
+                  "cases": [
+                    [
+                      "Agua con arena",
+                      [
+                        [
+                          "Observación",
+                          "Granos visibles, más grandes que los poros del papel."
+                        ],
+                        [
+                          "Método",
+                          "Filtración."
+                        ],
+                        [
+                          "Resultado",
+                          "Los granos se retienen; el líquido atraviesa el filtro."
+                        ]
+                      ],
+                      "El filtrado puede contener sustancias disueltas. La filtración de arena no convierte el agua en potable."
+                    ],
+                    [
+                      "Agua con aceite",
+                      [
+                        [
+                          "Observación",
+                          "Dos capas visibles en reposo."
+                        ],
+                        [
+                          "Método",
+                          "Decantación."
+                        ],
+                        [
+                          "Resultado",
+                          "Se retira una capa con cuidado para recuperar las dos fracciones."
+                        ]
+                      ],
+                      "Dejar reposar ayuda a distinguir la frontera entre las capas."
+                    ],
+                    [
+                      "Sal disuelta en agua",
+                      [
+                        [
+                          "Observación",
+                          "Una sola fase; no se ven granos."
+                        ],
+                        [
+                          "Método",
+                          "Evaporación si quieres la sal; destilación si también quieres recuperar el agua."
+                        ],
+                        [
+                          "Resultado",
+                          "La sal queda y el agua pasa a vapor; puede recuperarse por condensación."
+                        ]
+                      ],
+                      "La sal disuelta no se retiene con papel de filtro común."
+                    ]
+                  ],
+                  "transfer": "Compara los casos. Para cada uno escribe qué observación permite elegir el método y qué componente se recupera."
+                },
+                "challenge_title": "Diseña una separación en dos pasos",
+                "challenge": "Tienes agua con arena y sal disuelta. Dibuja recipientes separados para recuperar la arena y la sal; nombra el primer método y el segundo método y señala qué pasa con el agua.",
+                "criteria": "El filtro separa primero la arena. Evaporar el agua permite recuperar la sal; para recuperar ambos, explica el papel de la condensación.",
+                "project_href": "../ciencias/aplicaciones/sal-y-temperatura.html",
+                "project_title": "La sal que desaparece a la vista",
+                "references": [
+                  [
+                    "Características de las mezclas · CCH-UNAM",
+                    "https://e1.portalacademico.cch.unam.mx/alumno/quimica1/unidad1/mezclas/caracteristicas"
+                  ],
+                  [
+                    "Clasificación de la materia · OpenStax",
+                    "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter"
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "septimo",
+        "title": "Séptimo",
+        "topics": [
+          {
+            "id": "estructura-atomica",
+            "title": "Estructura atómica",
+            "description": "Modelos del átomo, protones, neutrones y electrones."
+          },
+          {
+            "id": "tabla-periodica",
+            "title": "Tabla periódica",
+            "description": "Organización de los elementos en grupos y períodos."
+          },
+          {
+            "id": "leyes-periodicas",
+            "title": "Leyes periódicas",
+            "description": "Cambios de propiedades como radio atómico y electronegatividad."
+          },
+          {
+            "id": "configuracion-electronica",
+            "title": "Configuración electrónica",
+            "description": "Distribución de electrones y relación con la posición de un elemento en la tabla."
+          }
+        ]
+      },
+      {
+        "id": "octavo",
+        "title": "Octavo",
+        "topics": [
+          {
+            "id": "enlaces-quimicos",
+            "title": "Enlaces químicos",
+            "description": "Cómo se unen los átomos y qué propiedades se relacionan con el tipo de enlace."
+          },
+          {
+            "id": "gases-propiedades",
+            "title": "Los gases y sus propiedades",
+            "description": "Movimiento de partículas, difusión y compresibilidad."
+          },
+          {
+            "id": "leyes-gases",
+            "title": "Leyes de los gases",
+            "description": "Relaciones entre presión, temperatura y volumen."
+          },
+          {
+            "id": "liquidos-solidos",
+            "title": "Líquidos y sólidos",
+            "description": "Comportamiento de líquidos y sólidos a partir de sus partículas."
+          }
+        ]
+      },
+      {
+        "id": "noveno",
+        "title": "Noveno",
+        "topics": [
+          {
+            "id": "soluciones",
+            "title": "Soluciones",
+            "description": "Soluto, disolvente y factores que afectan la solubilidad.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/soluciones.html",
+              "label": "Abrir la lección"
+            }
+          },
+          {
+            "id": "concentracion",
+            "title": "Concentración de soluciones",
+            "description": "Formas de expresar la cantidad de soluto en una solución.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/concentracion-de-soluciones.html",
+              "label": "Abrir la lección"
+            }
+          },
+          {
+            "id": "acidos-bases",
+            "title": "Ácidos y bases",
+            "description": "Propiedades, indicadores y escala de pH en ejemplos cotidianos.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/acidos-y-bases.html",
+              "label": "Abrir la lección"
+            }
+          },
+          {
+            "id": "introduccion-inorganica",
+            "title": "Introducción a la química inorgánica",
+            "description": "Familias de compuestos inorgánicos y ejemplos de sus usos.",
+            "resource": {
+              "type": "leccion",
+              "href": "quimica/introduccion-a-la-quimica-inorganica.html",
+              "label": "Abrir la lección"
+            }
+          }
+        ]
+      },
+      {
+        "id": "decimo",
+        "title": "Décimo",
+        "topics": [
+          {
+            "id": "formulacion-inorganica",
+            "title": "Formulación y nomenclatura inorgánica",
+            "description": "Fórmulas y nombres de óxidos, hidróxidos, ácidos y sales."
+          },
+          {
+            "id": "reacciones-ecuaciones",
+            "title": "Reacciones y ecuaciones químicas",
+            "description": "Reactivos, productos, conservación de la masa y balance de ecuaciones."
+          },
+          {
+            "id": "estequiometria",
+            "title": "Estequiometría",
+            "description": "Proporciones entre reactivos y productos usando masa y cantidad de sustancia."
+          },
+          {
+            "id": "cinetica",
+            "title": "Cinética química",
+            "description": "Velocidad de reacción y factores que influyen en ella."
+          }
+        ]
+      },
+      {
+        "id": "undecimo",
+        "title": "Undécimo",
+        "topics": [
+          {
+            "id": "historia-quimica-organica",
+            "title": "Historia de la química orgánica",
+            "description": "Evolución de la química orgánica y papel del carbono en sus compuestos."
+          },
+          {
+            "id": "hidrocarburos",
+            "title": "Hidrocarburos",
+            "description": "Estructura y clasificación de alcanos, alquenos, alquinos y aromáticos."
+          },
+          {
+            "id": "funciones-oxigenadas",
+            "title": "Funciones orgánicas oxigenadas",
+            "description": "Reconocimiento de grupos funcionales con oxígeno en ejemplos comunes."
+          },
+          {
+            "id": "bioquimica",
+            "title": "Bioquímica",
+            "description": "Introducción a carbohidratos, lípidos, proteínas y ácidos nucleicos."
+          }
+        ]
+      }
+    ],
+    "units_heading": "Unidades por grado"
+  },
+  "aplicaciones": {
+    "title": "Aplicaciones de las ciencias",
+    "intro": "Encuentra proyectos por materia y tema, o empieza con una aplicación de sexto a noveno. Cada guía muestra cómo investigar, qué observar y qué entregar.",
+    "tone": "estadistica",
+    "units_heading": "Proyectos por materia y tema"
+  }
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Funciones exponenciales y logaritmos · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="matematicas">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Matemáticas</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Tercer período · Funciones y modelos</p>
+            <h1>Funciones exponenciales y logaritmos</h1>
+            <p class="n9-deck">Distingue variaciones por factor, interpreta la función inversa y resuelve ecuaciones con dominio válido.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Crecer por factor</p>
+            <strong class="n9-hero-formula">y = A · bˣ</strong>
+            <figcaption>La salida se multiplica por b cuando x aumenta una unidad.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Un saldo que se duplica cada paso siempre aumenta en la misma cantidad?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. Si empieza en 5 pasa por 5, 10, 20, 40. El factor es 2 y los aumentos son 5, 10 y 20.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Crecimiento y decrecimiento</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Inversa logarítmica</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Ecuaciones</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Comparar ajustes</button>
+            <button type="button" class="v2-tab" data-tab="idea-5">Cómo armar y comparar un ajuste</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Crecimiento y decrecimiento</h3><p>En A·bˣ con A &gt; 0, b &gt; 0 y b distinto de 1, hay crecimiento si b &gt; 1 y decrecimiento si 0 &lt; b &lt; 1. A es el valor inicial.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Inversa logarítmica</h3><p>log_b(u) = v equivale a bᵛ = u. La base es positiva y distinta de 1. El argumento u debe ser positivo; log_b(1) = 0.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Ecuaciones</h3><p>Si ambas partes pueden escribirse con la misma base, iguala exponentes. Por ejemplo 2ˣ = 32 da x = 5. En log₂(x − 1) = 3, exige x &gt; 1 y después despeja x = 9.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Comparar ajustes</h3><p>Ante datos positivos, un patrón de razones cercanas a un valor fijo sugiere un ajuste exponencial. Un modelo logarítmico puede representar aumentos cada vez menores con entradas positivas; compara residuos y contexto.</p></section>
+            <section class="n9-card" id="idea-5"><h3>Cómo armar y comparar un ajuste</h3><p>Para y = A·bˣ con y positiva, lleva los pares (x, ln y) a una recta: su intercepto es ln A y su pendiente es ln b. Para y = a + b ln x con x positiva, ajusta una recta a (ln x, y). En ambos casos vuelve a calcular las predicciones de y y compara residuos en las unidades originales.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Cantidad de material después de tres etapas</h2><p>Si se conserva la mitad en cada etapa y el valor inicial es 80, C(n) = 80·(1/2)ⁿ. C(3) = 10. El 80 es la cantidad inicial y 1/2 es el factor por etapa.</p>
+          <p><a href="../estadistica/correlacion-e-interpretacion-critica.html">Continuar con Correlación e interpretación crítica →</a></p>
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>¿Cuándo conviene usar un factor?</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Aumento fijo</option>
+            <option value="1">Aumento proporcional</option>
+            <option value="2">Tiempo desconocido</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Aumento fijo</h3>
+              <p>Observa los datos 4, 7, 10, 13. ¿Diferencia o razón constante?</p>
+              <details><summary>Comprobar mi predicción</summary><p>La diferencia se mantiene en 3. Describe una regla afín.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Aumento proporcional</h3>
+              <p>Observa 4, 8, 16, 32. Predice el siguiente dato.</p>
+              <details><summary>Comprobar mi predicción</summary><p>La razón es 2. El siguiente valor es 64.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Tiempo desconocido</h3>
+              <p>Con C(n) = 80·(1/2)ⁿ, ¿cuándo se obtienen 20 unidades?</p>
+              <details><summary>Comprobar mi predicción</summary><p>20/80 = 1/4 = (1/2)². Esto ocurre después de dos etapas.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="e01">
+              <form class="n9-question" data-written-answer aria-labelledby="e01-titulo">
+                <span class="n9-bank-code">E01</span>
+                <h3 id="e01-titulo">Si P(n) = 5·3ⁿ, calcula P(2).</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="45"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Primero evalúa 3².</p></details>
+                <details><summary>Solución razonada</summary><p>3² = 9 y 5 × 9 = 45.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="e02">
+              <form class="n9-question" data-choice aria-labelledby="e02-titulo">
+                <span class="n9-bank-code">E02</span>
+                <h3 id="e02-titulo">¿Cuál función decrece para x real?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Busca una base entre cero y uno."> y = 10·2ˣ</label>
+                <label><input type="radio" name="opcion" data-reason="Busca una base entre cero y uno."> y = 2·10ˣ</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> y = 10·(1/2)ˣ</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Busca una base entre cero y uno.</p></details>
+                <details><summary>Solución razonada</summary><p>Multiplicar repetidamente por 1/2 reduce la magnitud.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="e03">
+              <form class="n9-question" data-written-answer aria-labelledby="e03-titulo">
+                <span class="n9-bank-code">E03</span>
+                <h3 id="e03-titulo">Resuelve 3ˣ = 81.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="4"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Escribe 81 como potencia de 3.</p></details>
+                <details><summary>Solución razonada</summary><p>81 = 3⁴, así que x = 4.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="e04">
+              <form class="n9-question" data-written-answer aria-labelledby="e04-titulo">
+                <span class="n9-bank-code">E04</span>
+                <h3 id="e04-titulo">Calcula log₂(32).</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="5"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Busca el exponente que transforma 2 en 32.</p></details>
+                <details><summary>Solución razonada</summary><p>2⁵ = 32.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="e05">
+              <form class="n9-question" data-written-answer aria-labelledby="e05-titulo">
+                <span class="n9-bank-code">E05</span>
+                <h3 id="e05-titulo">Resuelve log₃(x − 2) = 2.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="11"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>El argumento x − 2 debe ser positivo.</p></details>
+                <details><summary>Solución razonada</summary><p>x − 2 = 3² = 9, así que x = 11.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="e06">
+              <form class="n9-question" data-written-answer aria-labelledby="e06-titulo">
+                <span class="n9-bank-code">E06</span>
+                <h3 id="e06-titulo">En A(t) = 120·(0,5)ᵗ, ¿cuánto queda al cabo de 2 etapas?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="30"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Queda la mitad cada vez.</p></details>
+                <details><summary>Solución razonada</summary><p>120 → 60 → 30.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="e07">
+              <form class="n9-question" data-written-answer aria-labelledby="e07-titulo">
+                <span class="n9-bank-code">E07</span>
+                <h3 id="e07-titulo">Las mediciones (2; 12) y (3; 24) están separadas por un paso en x. Si ajustas y = A·bˣ a esos dos puntos, ¿cuánto vale b?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="2"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Al dividir las dos reglas se cancela A.</p></details>
+                <details><summary>Solución razonada</summary><p>b = 24/12 = 2. Al comprobar, A = 12/2² = 3.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../matematicas/modelos-polinomicos-y-composicion.html">← Modelos polinómicos y composición</a>
+          <a href="../matematicas/sucesiones-y-patrones.html">Sucesiones y patrones →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

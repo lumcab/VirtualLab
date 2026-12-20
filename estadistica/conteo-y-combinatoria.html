@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Conteo y combinatoria · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="estadistica">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Estadística</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Probabilidad y conteo</p>
+            <h1>Conteo y combinatoria</h1>
+            <p class="n9-deck">Decide si importa el orden, si se permiten repeticiones y cómo usar el conteo para calcular probabilidades.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Elecciones sucesivas</p>
+            <strong class="n9-hero-formula">m · n</strong>
+            <figcaption>Si cada primera opción permite las mismas n segundas opciones, multiplica.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Elegir dos representantes equivale a elegir presidencia y secretaría?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. Dos representantes forman un grupo sin cargos. En presidencia y secretaría intercambiar los cargos cambia el resultado.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Principio multiplicativo</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Orden y repetición</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Combinaciones</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Probabilidad por conteo</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Principio multiplicativo</h3><p>Si hay m formas de realizar un paso y, para cada primera elección, n formas de realizar el siguiente, hay m·n resultados. Un diagrama de árbol ayuda a enumerarlos.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Orden y repetición</h3><p>Para una clave de dos dígitos con repetición permitida hay 10·10. Sin repetición hay 10·9. Una clave puede permitir 0 inicial; un número de dos cifras no lo permite.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Combinaciones</h3><p>Al elegir k elementos de n distintos sin importar el orden, C(n,k) = n!/(k!(n − k)!). Para parejas, cuenta primero las ordenadas y divide entre 2.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Probabilidad por conteo</h3><p>Si los resultados elementales son equiprobables, divide los favorables por el total. Si no lo son, usa las probabilidades dadas o justificadas para cada caso.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Selecciona un equipo de 2 entre 5 personas</h2><p>Hay 5·4 = 20 parejas ordenadas. Como intercambiar integrantes no crea otro equipo, se divide entre 2 y quedan 10.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>El orden cambia el conteo</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Elección de atuendo</option>
+            <option value="1">Dos cargos</option>
+            <option value="2">Dos integrantes</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Elección de atuendo</h3>
+              <p>Hay 3 camisetas y 2 pantalones. ¿Cuántos conjuntos distintos puedes formar?</p>
+              <details><summary>Comprobar mi predicción</summary><p>Hay 3 × 2 = 6 resultados.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Dos cargos</h3>
+              <p>Hay 5 candidatos y se asignan dos cargos distintos sin repetir persona.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Hay 5 × 4 = 20 asignaciones posibles.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Dos integrantes</h3>
+              <p>Con los mismos 5 candidatos se eligen dos integrantes sin cargos.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Hay 20/2 = 10 parejas.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="n01">
+              <form class="n9-question" data-written-answer aria-labelledby="n01-titulo">
+                <span class="n9-bank-code">N01</span>
+                <h3 id="n01-titulo">¿Cuántas claves de dos dígitos hay si se permiten repeticiones y cero inicial?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="100"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Cada posición admite 10 dígitos.</p></details>
+                <details><summary>Solución razonada</summary><p>10 × 10 = 100.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="n02">
+              <form class="n9-question" data-written-answer aria-labelledby="n02-titulo">
+                <span class="n9-bank-code">N02</span>
+                <h3 id="n02-titulo">¿Cuántas claves anteriores quedan si no se repite ningún dígito?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="90"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>La segunda posición pierde una opción.</p></details>
+                <details><summary>Solución razonada</summary><p>10 × 9 = 90.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="n03">
+              <form class="n9-question" data-written-answer aria-labelledby="n03-titulo">
+                <span class="n9-bank-code">N03</span>
+                <h3 id="n03-titulo">¿Cuántas parejas sin orden se pueden elegir entre 6 personas?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="15"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Cuenta 6 × 5 y elimina el doble conteo.</p></details>
+                <details><summary>Solución razonada</summary><p>30/2 = 15.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="n04">
+              <form class="n9-question" data-written-answer aria-labelledby="n04-titulo">
+                <span class="n9-bank-code">N04</span>
+                <h3 id="n04-titulo">Con 4 bebidas y 3 refrigerios, ¿cuántas opciones de uno de cada hay?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="12"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Multiplica opciones de los dos pasos.</p></details>
+                <details><summary>Solución razonada</summary><p>4 × 3 = 12.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="n05">
+              <form class="n9-question" data-written-answer aria-labelledby="n05-titulo">
+                <span class="n9-bank-code">N05</span>
+                <h3 id="n05-titulo">¿Cuántas formas hay de sentar 3 personas distintas en una fila de tres sillas?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="6"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Cuenta cuántas personas pueden ocupar cada silla.</p></details>
+                <details><summary>Solución razonada</summary><p>3 × 2 × 1 = 6.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="n06">
+              <form class="n9-question" data-written-answer aria-labelledby="n06-titulo">
+                <span class="n9-bank-code">N06</span>
+                <h3 id="n06-titulo">Se lanza un dado justo. ¿Cuál es la probabilidad de obtener un múltiplo de 3?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="1/3"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Enumera entre 1 y 6 los múltiplos de 3.</p></details>
+                <details><summary>Solución razonada</summary><p>Los favorables son 3 y 6. La probabilidad es 2/6 = 1/3.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../estadistica/probabilidad-y-conjuntos.html">← Probabilidad y Conjuntos</a>
+          <a href="../estadistica/correlacion-e-interpretacion-critica.html">Correlación e interpretación crítica →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="fisica10">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinámica y Equilibrio | Física · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #4361ee;
+      --accent-b: #3a0ca3;
+      --accent-c: #4cc9f0;
+      --accent-grad: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+      --hero-c1: #4cc9f0;
+      --hero-c2: #4361ee;
+    }
+    .v2-badge      { background: rgba(67,97,238,.12); border-color: rgba(67,97,238,.35); color: #4cc9f0; }
+    .badge-dot     { background: #4cc9f0; }
+    .o-core        { background: var(--accent-grad); box-shadow: 0 0 40px rgba(67,97,238,.6); }
+    .o-ring-1      { width: 110px; height: 110px; border-color: rgba(67,97,238,.45); animation-duration: 4s; }
+    .o-ring-1::after { background: #4361ee; box-shadow: 0 0 14px #4361ee; }
+    .o-ring-2      { width: 190px; height: 190px; border-color: rgba(76,201,240,.35); animation-duration: 7s; animation-direction: reverse; }
+    .o-ring-2::after { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; }
+    .o-ring-3      { width: 290px; height: 290px; border-color: rgba(58,12,163,.3); animation-duration: 13s; }
+    .o-ring-3::after { background: #3a0ca3; box-shadow: 0 0 14px #3a0ca3; width: 8px; height: 8px; top:-4px; left: calc(50% - 4px); }
+    .v2-tab.active { background: var(--accent-a); }
+    .f-eq          { color: #4cc9f0; }
+    .f-sym         { color: #ffd166; }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring    { background: var(--accent-grad); }
+
+    #labCanvas { border-radius: 10px; background: rgba(0,0,0,.4); }
+    #dclCanvas  { border-radius: 10px; background: rgba(0,0,0,.3); }
+
+    .quiz-opt {
+      color: #ffffff !important;
+      font-size: 1rem;
+      min-height: 54px;
+      background: rgba(255,255,255,.05) !important;
+      border-color: rgba(255,255,255,.12) !important;
+    }
+    .quiz-opt:hover:not(.answered) {
+      background: rgba(67,97,238,.18) !important;
+      border-color: #4361ee !important;
+    }
+    .opt-ltr {
+      background: linear-gradient(135deg,#4361ee,#3a0ca3) !important;
+      border: none !important; color: #fff !important; font-weight: 900 !important;
+      width: 36px !important; height: 36px !important; font-size: .88rem !important;
+      box-shadow: 0 0 10px rgba(67,97,238,.4);
+    }
+    .quiz-opt.correct            { background: rgba(6,214,160,.15) !important; border-color: #06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background: linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong              { background: rgba(230,57,70,.15) !important; border-color: #e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background: linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    .yt-player-wrap { border-radius: var(--r-md); overflow: hidden; }
+    .yt-thumb-card {
+      position: relative; aspect-ratio: 16/9; cursor: pointer;
+      background: #000; border-radius: var(--r-md); overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .yt-thumb-img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease, filter .4s ease; filter: brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform: scale(1.04); filter: brightness(.6); }
+    .yt-thumb-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .yt-big-play {
+      width: 72px; height: 72px; border-radius: 50%; background: rgba(255,0,0,.9);
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #fff; box-shadow: 0 4px 30px rgba(0,0,0,.5);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .yt-thumb-card:hover .yt-big-play { transform: scale(1.12); background: #ff0000; }
+    .yt-info-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.85), transparent);
+      padding: 1.5rem 1rem .8rem;
+      display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    }
+    .yt-title-bar { font-size: .88rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-ext-btn {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff;
+      padding: .35rem .8rem; border-radius: 6px; font-size: .75rem; font-weight: 600;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0; backdrop-filter: blur(6px); transition: background .2s;
+    }
+    .yt-ext-btn:hover { background: rgba(255,255,255,.3); }
+    .yt-embed-frame { display: none; position: relative; aspect-ratio: 16/9; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .yt-embed-frame.visible { display: block; }
+
+    .phet-wrap {
+      position: relative; width: 100%; padding-bottom: 62%;
+      border-radius: var(--r-md); overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow-md);
+    }
+    .phet-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .phet-mobile-note { display: none; background: rgba(255,209,102,.08); border: 1px solid rgba(255,209,102,.25); border-radius: var(--r-sm); padding: .7rem 1rem; margin-top: .8rem; font-size: .82rem; color: #ffd166; }
+
+    .v2-footer { background: rgba(0,0,0,.4); border-top: 1px solid var(--border); padding: 1.8rem 0 2.2rem; margin-top: 2rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: .9rem; }
+    .footer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 900; color: #fff; box-shadow: 0 0 18px rgba(67,97,238,.5); flex-shrink: 0; }
+    .footer-name  { font-weight: 800; font-size: .96rem; color: var(--text); }
+    .footer-role  { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .footer-right { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .footer-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border-radius: 100px; background: rgba(67,97,238,.12); border: 1px solid rgba(67,97,238,.28); font-size: .73rem; font-weight: 700; color: #4cc9f0; }
+    .footer-tag   { font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+
+    .sim-results { margin-top: .8rem; padding: .8rem 1rem; background: rgba(76,201,240,.07); border: 1px solid rgba(76,201,240,.14); border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .8rem; }
+    .sim-results .r-row { display: flex; justify-content: space-between; align-items: center; }
+    .sim-results .r-lbl { font-size: .76rem; color: var(--text-muted); }
+    .sim-results .r-val { font-size: .82rem; font-weight: 700; color: #fff; }
+
+    @media(max-width:600px) {
+      .phet-mobile-note { display: block; }
+      .phet-wrap { padding-bottom: 80%; }
+      .yt-big-play { width: 60px; height: 60px; font-size: 1.3rem; }
+      .yt-title-bar { font-size: .8rem; }
+      .footer-role { display: none; }
+      .sim-results { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+<link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
+<script defer src="../js/fisica-retos.js"></script><script src="../js/fisica-modelos.js"></script>
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/fisica-practica.js"></script></head>
+<body class="vl-migrated ph-legacy">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+
+<div id="page-progress" aria-hidden="true"></div>
+
+<header class="vl-header">
+  <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+  <nav aria-label="Áreas de aprendizaje">
+    <a href="../areas/matematicas/index.html">Matemáticas</a>
+    <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+  </nav>
+</header>
+<a class="vl-route-return" href="index.html#etapa-2">← Física · Movimiento e interacciones</a>
+
+<main id="contenido">
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit; text-decoration:none;">Física</a> &nbsp;·&nbsp; <a href="index.html#etapa-2" style="color:inherit; text-decoration:none;">Movimiento e interacciones</a> &nbsp;·&nbsp; Tema 1
+      </div>
+      <h1>Dinámica y Equilibrio</h1>
+      <p class="hero-sub">
+        Descubre por qué los cuerpos se mueven o permanecen quietos, domina las tres Leyes de Newton y aprende a construir diagramas de cuerpo libre paso a paso.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🍎 1ª Ley</span>
+        <span class="h-tag">⚡ 2ª Ley: F=ma</span>
+        <span class="h-tag">↔️ 3ª Ley</span>
+        <span class="h-tag">📐 DCL</span>
+        <span class="h-tag">⚖️ Equilibrio</span>
+        <span class="h-tag">🔬 Lab Newton</span>
+      </div>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+<!-- PHYSICS-COVER --><div class="ph-hero-visual" data-ph-family="fuerzas"><svg class="ph-cover-svg" viewBox="0 0 480 360" role="img" aria-label="Bloque sobre una superficie con cuatro fuerzas: normal, peso, fuerza aplicada y rozamiento" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="478" height="358" rx="22" fill="#0b1526"/><line x1="40" y1="16" x2="40" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="120" y1="16" x2="120" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="160" y1="16" x2="160" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="200" y1="16" x2="200" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="240" y1="16" x2="240" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="280" y1="16" x2="280" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="320" y1="16" x2="320" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="400" y1="16" x2="400" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="440" y1="16" x2="440" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="40" x2="464" y2="40" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="80" x2="464" y2="80" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="120" x2="464" y2="120" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="160" x2="464" y2="160" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="200" x2="464" y2="200" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="240" x2="464" y2="240" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="280" x2="464" y2="280" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="320" x2="464" y2="320" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><rect x="1" y="1" width="478" height="358" rx="22" fill="none" stroke="#9ec8ff" stroke-opacity=".28" stroke-width="1.5"/><line x1="42" y1="262" x2="438" y2="262" stroke="#9fb8d4" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="262" x2="44" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="88" y1="262" x2="72" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="116" y1="262" x2="100" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="144" y1="262" x2="128" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="172" y1="262" x2="156" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="200" y1="262" x2="184" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="228" y1="262" x2="212" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="256" y1="262" x2="240" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="284" y1="262" x2="268" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><line x1="312" y1="262" x2="296" y2="274" stroke="#9fb8d4" stroke-opacity=".35" stroke-width="2"/><rect x="172" y="190" width="112" height="72" rx="10" fill="#70c9ff" fill-opacity=".22" stroke="#70c9ff" stroke-width="3"/><text x="228" y="234" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#eaf6ff" text-anchor="middle" letter-spacing="0">m</text><line x1="228.0" y1="190.0" x2="228.0" y2="111.9" stroke="#72e3c5" stroke-width="4" stroke-linecap="round"/><polygon points="228.0,100.0 233.9,111.9 222.1,111.9" fill="#72e3c5"/><text x="242" y="112" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#72e3c5" text-anchor="start" letter-spacing="0">N</text><line x1="228.0" y1="262.0" x2="228.0" y2="320.1" stroke="#ff8c7f" stroke-width="4" stroke-linecap="round"/><polygon points="228.0,332.0 222.1,320.1 233.9,320.1" fill="#ff8c7f"/><text x="242" y="324" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ff8c7f" text-anchor="start" letter-spacing="0">P = m·g</text><line x1="284.0" y1="226.0" x2="390.1" y2="226.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><polygon points="402.0,226.0 390.1,231.9 390.1,220.1" fill="#ffd166"/><text x="344" y="212" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ffd166" text-anchor="middle" letter-spacing="0">F aplicada</text><line x1="172.0" y1="226.0" x2="89.9" y2="226.0" stroke="#b79bff" stroke-width="4" stroke-linecap="round"/><polygon points="78.0,226.0 89.9,220.1 89.9,231.9" fill="#b79bff"/><text x="124" y="212" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#b79bff" text-anchor="middle" letter-spacing="0">f rozamiento</text><text x="34" y="56" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#eaf6ff" text-anchor="start" letter-spacing="0">ΣF = m·a</text><text x="444" y="348" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="end" letter-spacing="0">diagrama de cuerpo libre</text></svg></div><!-- /PHYSICS-COVER -->
+</section>
+
+<hr class="v2-hr">
+
+<!-- ═══ TEORÍA ═══ -->
+<!-- PHYSICS-ENTRY -->
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<section class="ph-entry" id="mision">
+  <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
+  <h2>¿Hace falta empujar siempre para que algo siga moviéndose?</h2>
+  <p>Dibuja fuerzas, calcula su resultante y explica cambios de velocidad.</p>
+  <p><strong>Antes de seguir:</strong> Un libro está quieto sobre una mesa. ¿No actúa ninguna fuerza?</p>
+  <details>
+    <summary>Piensa tu respuesta y abre la explicación</summary>
+    <p>Actúan, entre otras, el peso hacia abajo y la fuerza normal de la mesa hacia arriba. Si se equilibran, la aceleración vertical es cero. No forman un par de acción y reacción: ambas actúan sobre el libro.</p>
+  </details>
+  <p class="ph-go">Tu misión: Distingue fuerza neta cero de ausencia de fuerzas y compáralo con el movimiento.</p>
+</section>
+<!-- /PHYSICS-ENTRY -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Haz clic en cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-fuerzas">💪 Fuerzas</button>
+    <button class="v2-tab" data-tab="t-ley1">🍎 1ª Ley</button>
+    <button class="v2-tab" data-tab="t-ley2">⚡ 2ª Ley</button>
+    <button class="v2-tab" data-tab="t-ley3">↔️ 3ª Ley</button>
+    <button class="v2-tab" data-tab="t-dcl">📐 DCL</button>
+  </div>
+
+  <div class="v2-card">
+
+    <div id="t-fuerzas" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-fuerzas">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-fuerzas">
+        <h3>¿Qué es una fuerza?</h3>
+        <p>Una fuerza es una interacción capaz de cambiar el <strong>estado de movimiento</strong> o la <strong>forma</strong> de un objeto. Se mide en <strong>Newtons (N)</strong> y es una magnitud vectorial: tiene magnitud, dirección y sentido.</p>
+        <div class="key-box">💡 Idea clave: las fuerzas son <strong>interacciones entre dos cuerpos</strong>. Siempre hay un agente que ejerce y un objeto que recibe. No existen fuerzas aisladas.</div>
+        <h3>Fuerzas comunes</h3>
+        <ul>
+          <li><strong>Peso (P):</strong> fuerza con que la Tierra atrae al objeto hacia su centro. P = m·g. Siempre apunta hacia abajo.</li>
+          <li><strong>Normal (N):</strong> fuerza perpendicular a la superficie de contacto, que impide que el objeto la atraviese.</li>
+          <li><strong>Tensión (T):</strong> fuerza transmitida por una cuerda o cable. Actúa a lo largo de la cuerda, alejándose del objeto.</li>
+          <li><strong>Fricción (f):</strong> se opone al deslizamiento relativo o a su tendencia. Si las superficies deslizan, fₖ = μₖ·N. La fricción estática se ajusta hasta el máximo μₛ·N.</li>
+          <li><strong>Fuerza aplicada (F):</strong> fuerza ejercida directamente por un agente externo (una persona, un motor).</li>
+        </ul>
+        <h3>Ejemplo del contexto colombiano</h3>
+        <p>Un campesino huilense empuja un bulto de café de 40 kg sobre el suelo. El peso del bulto es P = 40 × 9.8 = 392 N ↓. La superficie ejerce la normal N = 392 N ↑. Si el campesino empuja con F = 80 N y la fricción es f = 50 N, la <strong>fuerza neta es 30 N hacia adelante</strong>, produciendo aceleración.</p>
+      </div>
+    </div>
+
+    <div id="t-ley1" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-ley1">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-ley1">
+        <h3>Primera Ley de Newton — Ley de la Inercia</h3>
+        <p>Un cuerpo permanece en <strong>reposo</strong> o en <strong>movimiento rectilíneo uniforme</strong> a menos que una fuerza neta no nula actúe sobre él.</p>
+        <div class="key-box">💡 La <strong>inercia</strong> es la resistencia de un cuerpo a cambiar su estado de movimiento. A mayor masa, mayor inercia.</div>
+        <h3>¿Qué implica la 1ª Ley?</h3>
+        <ul>
+          <li>Si la fuerza neta es <strong>cero</strong>, la velocidad no cambia (el objeto sigue en reposo o en MRU).</li>
+          <li>Para <strong>cambiar la velocidad</strong> (arrancar, frenar, girar) se necesita una fuerza neta distinta de cero.</li>
+          <li>El reposo y el MRU son equivalentes bajo la 1ª Ley: ambos requieren ΣF = 0.</li>
+        </ul>
+        <h3>Ejemplo cotidiano</h3>
+        <p>En un bus que frena bruscamente, los pasajeros se inclinan hacia adelante. Sus cuerpos "quieren" seguir moviéndose (inercia). El bus les aplica la fuerza de frenado a través del asiento, pero el cuerpo tarda en reaccionar. Por eso son obligatorios los <strong>cinturones de seguridad</strong>.</p>
+      </div>
+    </div>
+
+    <div id="t-ley2" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-ley2">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-ley2">
+        <h3>Segunda Ley de Newton — Ley Fundamental de la Dinámica</h3>
+        <p>La aceleración de un cuerpo es <strong>directamente proporcional</strong> a la fuerza neta aplicada e <strong>inversamente proporcional</strong> a su masa.</p>
+        <div class="key-box">💡 Fórmula clave: <strong>ΣF = m · a</strong> — La aceleración tiene la misma dirección y sentido que la fuerza neta.</div>
+        <h3>Puntos esenciales</h3>
+        <ul>
+          <li>Doble fuerza sobre la misma masa → doble aceleración.</li>
+          <li>Doble masa con la misma fuerza → la mitad de aceleración.</li>
+          <li>Si ΣF = 0, entonces a = 0 (equilibrio o MRU, nunca aceleración).</li>
+          <li>La unidad del Newton: <strong>1 N = 1 kg · m/s²</strong>.</li>
+        </ul>
+        <h3>Ejemplo del contexto colombiano</h3>
+        <p>Un carro de 1 200 kg sube la vía al Macizo Colombiano con una fuerza neta de 2 400 N. Su aceleración es: <strong>a = F/m = 2 400 / 1 200 = 2 m/s²</strong>. Si la misma fuerza actúa sobre un carro de 800 kg, la aceleración sería 3 m/s².</p>
+      </div>
+    </div>
+
+    <div id="t-ley3" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-ley3">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-ley3">
+        <h3>Tercera Ley de Newton — Ley de Acción y Reacción</h3>
+        <p>Cuando un cuerpo A ejerce una fuerza sobre un cuerpo B, el cuerpo B ejerce sobre A una fuerza de <strong>igual magnitud, misma línea de acción, pero sentido opuesto</strong>.</p>
+        <div class="key-box">💡 Clave: las fuerzas de acción y reacción actúan sobre <strong>cuerpos distintos</strong>. Por eso no se cancelan en el mismo diagrama.</div>
+        <h3>Propiedades del par acción-reacción</h3>
+        <ul>
+          <li>Tienen la <strong>misma magnitud</strong> (si A empuja con 80 N, B devuelve 80 N).</li>
+          <li>Actúan en <strong>sentidos opuestos</strong>.</li>
+          <li>Son del <strong>mismo tipo</strong> de fuerza.</li>
+          <li>Ocurren <strong>simultáneamente</strong>: no hay primero una acción y luego una reacción.</li>
+        </ul>
+        <h3>Ejemplos cotidianos</h3>
+        <ul>
+          <li>🚀 Un cohete expulsa gases ↓ (acción) → los gases empujan el cohete ↑ (reacción).</li>
+          <li>👣 Al caminar, el pie empuja el suelo ← → el suelo empuja el pie → (hacia adelante).</li>
+          <li>🏊 El nadador empuja el agua ← → el agua lo impulsa → hacia adelante.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="t-dcl" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-dcl">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-dcl">
+        <h3>Diagrama de Cuerpo Libre (DCL)</h3>
+        <p>El DCL es la representación gráfica de <strong>todas las fuerzas que actúan sobre un objeto</strong>. Es la herramienta más importante para resolver problemas de dinámica.</p>
+        <h3>Pasos para construir un DCL</h3>
+        <ul>
+          <li><strong>1.</strong> Identifica el objeto de interés y <em>aíslalo</em> del entorno.</li>
+          <li><strong>2.</strong> Dibuja el objeto como un punto o rectángulo simple.</li>
+          <li><strong>3.</strong> Identifica <em>todas</em> las fuerzas que actúan <strong>sobre</strong> el objeto (no las que él ejerce).</li>
+          <li><strong>4.</strong> Dibuja cada fuerza como un vector desde el centro de masa.</li>
+          <li><strong>5.</strong> Etiqueta cada vector con su nombre y magnitud conocida.</li>
+        </ul>
+        <h3>Condición de equilibrio</h3>
+        <p>Un cuerpo está en equilibrio cuando la fuerza neta es cero en <strong>cada eje</strong>:</p>
+        <ul>
+          <li><strong>ΣFₓ = 0</strong> (fuerzas horizontales se cancelan)</li>
+          <li><strong>ΣFᵧ = 0</strong> (fuerzas verticales se cancelan)</li>
+        </ul>
+        <p>Ejemplo: un cuadro colgado de dos cuerdas verticales iguales — la tensión total T₁ + T₂ = mg.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FÓRMULAS ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-formulas">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📐 Fórmulas</div>
+    <h2 class="v2-sec-title">Ecuaciones de la dinámica</h2>
+    <p class="v2-sec-desc">Consulta en cada tarjeta el significado de las variables y sus unidades.</p>
+  </div>
+
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <div class="f-name">Segunda Ley de Newton</div>
+      <div class="f-eq">ΣF = m · a</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">ΣF</span><span class="f-desc">fuerza neta (suma vectorial)</span><span class="f-unit">N</span></div>
+        <div class="f-var"><span class="f-sym">m</span><span class="f-desc">masa del objeto</span><span class="f-unit">kg</span></div>
+        <div class="f-var"><span class="f-sym">a</span><span class="f-desc">aceleración resultante</span><span class="f-unit">m/s²</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Peso</div>
+      <div class="f-eq">P = m · g</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">P</span><span class="f-desc">peso del objeto</span><span class="f-unit">N</span></div>
+        <div class="f-var"><span class="f-sym">m</span><span class="f-desc">masa</span><span class="f-unit">kg</span></div>
+        <div class="f-var"><span class="f-sym">g</span><span class="f-desc">aceleración gravitacional</span><span class="f-unit">9.8 m/s²</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Fricción cinética</div>
+      <div class="f-eq">fₖ = μₖ · N</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">f</span><span class="f-desc">fuerza de fricción</span><span class="f-unit">N</span></div>
+        <div class="f-var"><span class="f-sym">μₖ</span><span class="f-desc">coeficiente de fricción cinética</span><span class="f-unit">adimensional</span></div>
+        <div class="f-var"><span class="f-sym">N</span><span class="f-desc">fuerza normal</span><span class="f-unit">N</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Equilibrio de traslación</div>
+      <div class="f-eq" style="font-size:1.15rem;">ΣFₓ = 0 &nbsp;·&nbsp; ΣFᵧ = 0</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">ΣFₓ</span><span class="f-desc">suma fuerzas horizontales</span><span class="f-unit">= 0</span></div>
+        <div class="f-var"><span class="f-sym">ΣFᵧ</span><span class="f-desc">suma fuerzas verticales</span><span class="f-unit">= 0</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Normal en plano inclinado</div>
+      <div class="f-eq">N = m · g · cos θ</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">N</span><span class="f-desc">fuerza normal</span><span class="f-unit">N</span></div>
+        <div class="f-var"><span class="f-sym">m·g</span><span class="f-desc">peso del objeto</span><span class="f-unit">N</span></div>
+        <div class="f-var"><span class="f-sym">θ</span><span class="f-desc">ángulo de inclinación</span><span class="f-unit">°</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Tensión — objeto colgante</div>
+      <div class="f-eq">T = m · (g + a)</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">T</span><span class="f-desc">tensión en la cuerda</span><span class="f-unit">N</span></div>
+        <div class="f-var"><span class="f-sym">m</span><span class="f-desc">masa colgante</span><span class="f-unit">kg</span></div>
+        <div class="f-var"><span class="f-sym">a</span><span class="f-desc">aceleración (0 si equilibrio)</span><span class="f-unit">m/s²</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SIMULADOR ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🔬 Laboratorio Newton</div>
+    <h2 class="v2-sec-title">Experimenta con fuerzas</h2>
+    <p class="v2-sec-desc">Ajusta la masa, la fuerza y el rozamiento. El modelo usa el mismo coeficiente para el umbral estático y para el deslizamiento. Compara el diagrama con la fuerza neta y la aceleración.</p>
+  </div>
+
+  <div class="v2-sim">
+    <div class="sim-topbar">
+      <div class="sim-tag"><div class="sim-dot"></div> Laboratorio Newton — F = m·a</div>
+      <div class="sim-ctrl-row">
+        <button class="s-btn on" id="btnPlay" title="Reproducir / Pausar">▶</button>
+        <button class="s-btn" id="btnReset" title="Reiniciar">↺</button>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-sidebar">
+
+        <div class="s-label">Masa (kg)</div>
+        <input type="range" class="s-range" id="slMass" aria-label="Masa del objeto en kilogramos" min="1" max="20" value="5" step="1">
+        <div class="s-val" id="valMass">m = 5 kg</div>
+
+        <div class="s-label">Fuerza aplicada (N)</div>
+        <input type="range" class="s-range" id="slForce" aria-label="Fuerza aplicada en newtons" min="0" max="100" value="30" step="1">
+        <div class="s-val" id="valForce">F = 30 N</div>
+
+        <div class="s-label">Coef. de rozamiento (μ)</div>
+        <input type="range" class="s-range" id="slMu" aria-label="Coeficiente de rozamiento" min="0" max="0.8" value="0.2" step="0.05">
+        <div class="s-val" id="valMu">μ = 0.20</div>
+
+        <div class="sim-results">
+          <div class="r-row"><span class="r-lbl">F neta</span><span class="r-val" id="liveFnet" style="color:#ffd166">0.0 N</span></div>
+          <div class="r-row"><span class="r-lbl">Aceleración</span><span class="r-val" id="liveAcc" style="color:#4cc9f0">0.0 m/s²</span></div>
+          <div class="r-row"><span class="r-lbl">Velocidad</span><span class="r-val" id="liveVel" style="color:#06d6a0">0.0 m/s</span></div>
+          <div class="r-row"><span class="r-lbl">Estado</span><span class="r-val" id="liveState">—</span></div>
+        </div>
+      </div>
+
+      <div class="sim-main">
+        <canvas id="labCanvas" height="130" style="width:100%; margin-bottom:.8rem;"></canvas>
+        <canvas id="dclCanvas"  height="170" style="width:100%;"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO ═══ -->
+<section class="ph-section ph-video-section" id="sec-video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Deconstruyendo la Dinámica</h2>
+  <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
+  <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
+  <div class="ph-video-wrap" data-video-id="iqqI9oluBIw">
+    <button type="button" class="ph-video-card" aria-label="Reproducir: Deconstruyendo la Dinámica" hidden>
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/iqqI9oluBIw/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ph-video-overlay">
+        <span class="ph-video-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="ph-video-bar">
+        <strong>Deconstruyendo la Dinámica</strong>
+        <small>Pulsa para reproducir</small>
+      </span>
+    </button>
+    <div class="ph-video-frame" hidden>
+      <iframe title="Deconstruyendo la Dinámica" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=iqqI9oluBIw" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+  <div class="ph-video-closing">
+    <p><strong>Después del video:</strong> Dibuja las fuerzas que actúan sobre un cuerpo y predice si cambia su velocidad.</p>
+  </div></section>
+
+<!-- ═══ PhET ═══ -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-phet">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🧪 Laboratorio PhET</div>
+    <h2 class="v2-sec-title">Fuerzas y Movimiento</h2>
+    <p class="v2-sec-desc">Aplica fuerzas a objetos de distinta masa y activa o desactiva la fricción. Observa la aceleración directamente.</p>
+  </div>
+  <div class="phet-wrap">
+    <iframe
+      src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html"
+      title="Fuerzas y Movimiento - PhET"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <p class="text-muted" style="margin-top:.8rem; font-size:.84rem;">
+    💡 <strong>Actividad sugerida:</strong> Aplica 50 N a un objeto de 10 kg sin fricción. ¿Cuánto acelera? Activa la fricción y repite. ¿Qué cambia? Verifica con F = m·a.
+  </p>
+  <p class="phet-mobile-note">📱 Esta simulación funciona mejor en pantallas grandes. Si no carga, usa el botón de PhET de arriba.</p>
+</section>
+
+<!-- ═══ TIPS ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">📐</div>
+      <h4>Dibuja el DCL antes de calcular</h4>
+      <p>Antes de plantear cualquier ecuación, dibuja todas las fuerzas sobre el objeto. Un DCL claro elimina el 80% de los errores de signo y de dirección.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">↔️</div>
+      <h4>Acción y reacción: cuerpos distintos</h4>
+      <p>Las fuerzas del par acción-reacción actúan sobre cuerpos <em>diferentes</em>. Si aparecen en el mismo DCL, algo está mal: no pueden cancelarse entre sí.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">⚖️</div>
+      <h4>La masa NO es el peso</h4>
+      <p>La masa (kg) es la cantidad de materia. El peso (N) es la fuerza gravitacional sobre esa masa: P = m × g. En la Luna tendrías la misma masa pero menor peso.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🎯</div>
+      <h4>ΣF = 0 no significa sin fuerzas</h4>
+      <p>En equilibrio hay fuerzas reales que se cancelan. Un libro sobre una mesa siente su peso Y la normal. La suma da cero, pero ambas fuerzas existen.</p>
+    </div>
+  </div>
+
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes en el ICFES</div>
+  <div class="error-table-card">
+    <div class="err-row">
+      <div class="err-cell err-head err-bad">❌ Error frecuente</div>
+      <div class="err-cell err-head err-good">✅ Lo correcto</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Afirmar que la fuerza normal siempre es igual al peso.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>N = mg solo en plano horizontal sin aceleración vertical. En planos inclinados o con aceleración, N ≠ mg.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que la fricción siempre detiene el movimiento.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Si F aplicada > f, el objeto acelera a pesar de la fricción. La fricción reduce pero no necesariamente elimina la aceleración.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Incluir en el DCL fuerzas que el objeto ejerce sobre otros.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>En el DCL solo van las fuerzas que actúan <em>sobre</em> el objeto analizado. Las fuerzas que él ejerce van en el DCL del otro cuerpo.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir "sin aceleración" con "sin fuerzas".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Un objeto puede tener muchas fuerzas y no acelerar si su suma vectorial es cero. Eso es el equilibrio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ ICFES ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas estilo ICFES. Léelas con calma, no hay tiempo límite. Al final verás tu puntaje.</p>
+  </div>
+
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q" id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-big" id="scoreBig">0/5</div>
+        <div class="score-sub">respuestas correctas</div>
+      </div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NAVEGACIÓN ═══ -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
+  <h2>Empujar una caja</h2>
+  <p>Una caja de 2 kg acelera a 3 m/s². ¿Cuál es la magnitud de la fuerza neta sobre ella?</p>
+  <form data-ph-answer="6" data-ph-tolerance="0.001">
+    <label for="ph-respuesta">Tu respuesta en N</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>Usa la fuerza neta, no necesariamente una única fuerza aplicada.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>Segunda ley: F neta = ma.</li>
+      <li>F neta = (2 kg)(3 m/s²) = 6 N.</li>
+      <li>Si existe rozamiento, la fuerza que aplicas puede ser mayor que esa resultante.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <p class="ph-kicker">PRACTICA A TU RITMO</p>
+  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
+  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q1" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">Si la fuerza neta que actúa sobre un bloque de piedra es igual a cero, ¿cuál enunciado describe correctamente el estado del bloque?</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q1-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">El bloque se encuentra necesariamente en reposo absoluto.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q1-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">El bloque tiene una aceleración constante diferente de cero.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q1-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">El bloque está en reposo o se desplaza en línea recta a velocidad constante.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q1-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">La fuerza de fricción cinética sobre el bloque es máxima.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) El bloque está en reposo o se desplaza en línea recta a velocidad constante.</p>
+        <p>Por la primera ley de Newton, si ΣF = 0 la aceleración es nula: el cuerpo está en reposo o en movimiento rectilíneo uniforme. No se exige reposo.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q2" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 2</p>
+      <p class="ph-ej-enunciado">Un jeep viaja por una carretera recta y empieza a subir una pendiente inclinada. La fuerza normal que ejerce la carretera sobre el vehículo:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q2-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Es siempre igual al peso total del jeep.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q2-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Es perpendicular a la carretera y su magnitud disminuye a medida que la pendiente es más empinada.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q2-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Es paralela a la carretera y apunta hacia arriba.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q2-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Aumenta proporcionalmente con la aceleración del motor.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) Es perpendicular a la carretera y su magnitud disminuye a medida que la pendiente es más empinada.</p>
+        <p>La normal es perpendicular a la superficie y en un plano inclinado vale N = mg·cos θ. Al aumentar la inclinación, cos θ disminuye y con ello N.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q3" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 3</p>
+      <p class="ph-ej-enunciado">Un bloque de madera está sobre una mesa horizontal. Lo empujas y permanece inmóvil. ¿Por qué ocurre esto?</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q3-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">La fuerza normal anula por completo tu empuje horizontal.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q3-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">La fuerza de fricción cinética es mayor que la fuerza aplicada.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q3-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">La fuerza de fricción estática se opone a tu empuje y tiene exactamente el mismo valor de la fuerza que aplicas.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q3-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">La gravedad de la Tierra impide el desplazamiento horizontal del cuerpo.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) La fuerza de fricción estática se opone a tu empuje y tiene exactamente el mismo valor de la fuerza que aplicas.</p>
+        <p>Mientras el bloque no se mueve, la fricción es estática y autoajustable: equilibra exactamente la fuerza horizontal aplicada, hasta su valor máximo. No es fricción cinética.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q4" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 4</p>
+      <p class="ph-ej-enunciado">Se aplica una fuerza neta de 100 N sobre una caja de masa m, produciendo una aceleración a. Si se aplica la misma fuerza neta sobre otra caja de masa 2m, la aceleración resultante será:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q4-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">La misma aceleración a.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q4-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">El doble de la aceleración (2a).</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q4-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">La mitad de la aceleración (a/2).</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P2-C1-Q4-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Cuatro veces la aceleración (4a).</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) La mitad de la aceleración (a/2).</p>
+        <p>Según a = F/m, la aceleración es inversamente proporcional a la masa para una fuerza neta constante. Al duplicar la masa, la aceleración se reduce a la mitad.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q5" data-ph-ejercicio data-tipo="numerica" data-respuesta="735" data-unidad="N" data-tolerancia="0.5">
+      <p class="ph-ej-num">Ejercicio 5</p>
+      <p class="ph-ej-enunciado">Un andamio uniforme de 150 kg se sostiene en reposo mediante dos cuerdas verticales simétricas fijadas en sus extremos. Calcula la fuerza de tensión en cada cuerda. (g = 9,8 m/s²)</p>
+      <figure class="ph-ej-figura"><svg class="ph-figura" viewBox="0 0 720 360" role="img" aria-label="Andamio uniforme sostenido por dos cuerdas verticales simétricas; se indican T1, T2 y el peso" xmlns="http://www.w3.org/2000/svg"><rect class="ph-figura-bg" x="0" y="0" width="100%" height="100%" rx="14"/><line x1="120" y1="42" x2="600" y2="42" stroke="#536d74" stroke-width="6"/><line x1="225" y1="42" x2="225" y2="170" stroke="#146b70" stroke-width="4"/><line x1="495" y1="42" x2="495" y2="170" stroke="#146b70" stroke-width="4"/><rect x="170" y="170" width="380" height="36" rx="6" fill="#d9e6e4" stroke="#36506f" stroke-width="3"/><text x="225" y="112" text-anchor="middle" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#146b70">T₁</text><text x="495" y="112" text-anchor="middle" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#146b70">T₂</text><line x1="360.0" y1="206.0" x2="360.0" y2="275.8" stroke="#b13a48" stroke-width="4" stroke-linecap="round"/><polygon points="360.0,286.0 355.0,275.8 365.0,275.8" fill="#b13a48"/><text x="372" y="248" text-anchor="start" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#b13a48">P = m·g</text><text x="360" y="320" text-anchor="middle" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#536d74">Andamio uniforme de 150 kg · cuerdas verticales simétricas</text></svg></figure>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P2-C1-Q5-respuesta">Tu respuesta en N</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P2-C1-Q5-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P2-C1-Q5-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P2-C1-Q5-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Las dos cuerdas simétricas comparten el peso por igual.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 735 N</p>
+        <p>El peso total es P = 150 × 9,8 = 1470 N. Por simetría y equilibrio, cada cuerda soporta la mitad: T = 735 N.</p>
+        <ol class="ph-ej-pasos">
+          <li>Peso: P = m·g = 150 kg × 9,8 m/s² = 1470 N.</li>
+          <li>Equilibrio vertical: 2T = P → T = 1470 / 2 = 735 N.</li>
+          <li>El DCL muestra el peso hacia abajo en el centro y dos tensiones iguales hacia arriba en los extremos.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q6" data-ph-ejercicio data-tipo="numerica" data-respuesta="58.8" data-unidad="N" data-tolerancia="0.05">
+      <p class="ph-ej-num">Ejercicio 6</p>
+      <p class="ph-ej-enunciado">Un bloque de 6 kg es jalado sobre una superficie horizontal lisa con una fuerza horizontal constante de 24 N. Calcula la magnitud de la fuerza normal ejercida por el suelo. (g = 9,8 m/s²)</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P2-C1-Q6-respuesta">Tu respuesta en N</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P2-C1-Q6-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P2-C1-Q6-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P2-C1-Q6-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>La superficie es horizontal, así que la normal equilibra al peso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 58,8 N</p>
+        <p>En la vertical no hay aceleración: N = mg = 6 × 9,8 = 58,8 N. La aceleración horizontal es a = F/m = 24/6 = 4 m/s².</p>
+        <ol class="ph-ej-pasos">
+          <li>Eje vertical: N − mg = 0 → N = m·g = 6 kg × 9,8 m/s² = 58,8 N.</li>
+          <li>Eje horizontal: F = m·a → a = 24 N / 6 kg = 4 m/s².</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q7" data-ph-ejercicio data-tipo="numerica" data-respuesta="42" data-unidad="N·m" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 7</p>
+      <p class="ph-ej-enunciado">Para ajustar una válvula, un técnico ejerce una fuerza perpendicular de 120 N en el extremo de una llave con brazo de palanca de 0,35 m. Calcula la magnitud del torque (τ) en la tuerca.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P2-C1-Q7-respuesta">Tu respuesta en N·m</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P2-C1-Q7-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P2-C1-Q7-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P2-C1-Q7-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Cuando la fuerza es perpendicular al brazo, τ = r·F.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 42 N·m</p>
+        <p>El torque es τ = r⊥·F = 0,35 m × 120 N = 42 N·m.</p>
+        <ol class="ph-ej-pasos">
+          <li>τ = r · F · sen(90°) = 0,35 m × 120 N × 1 = 42 N·m.</li>
+          <li>Como la fuerza es perpendicular al brazo, el ángulo entre r y F es 90°.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P2-C1-Q8" data-ph-ejercicio data-tipo="numerica" data-respuesta="3.92" data-unidad="m/s²" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 8</p>
+      <p class="ph-ej-enunciado">Dos masas m₁ = 3 kg y m₂ = 7 kg están conectadas por una cuerda ligera que pasa por una polea sin fricción (máquina de Atwood). Calcula la aceleración del sistema al soltarse desde el reposo. (g = 9,8 m/s²)</p>
+      <figure class="ph-ej-figura"><svg class="ph-figura" viewBox="0 0 720 360" role="img" aria-label="Máquina de Atwood con m1 de 3 kg y m2 de 7 kg" xmlns="http://www.w3.org/2000/svg"><rect class="ph-figura-bg" x="0" y="0" width="100%" height="100%" rx="14"/><circle cx="360" cy="70" r="40" fill="#eef5f4" stroke="#36506f" stroke-width="4"/><circle cx="360" cy="70" r="7" fill="#36506f"/><line x1="318" y1="70" x2="318" y2="145" stroke="#69549c" stroke-width="3"/><line x1="402" y1="70" x2="402" y2="175" stroke="#b0662d" stroke-width="3"/><rect x="276" y="145" width="84" height="66" rx="8" fill="#a995cc" stroke="#69549c" stroke-width="3"/><rect x="360" y="175" width="84" height="76" rx="8" fill="#e0b689" stroke="#b0662d" stroke-width="3"/><text x="318" y="128" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#69549c">m₁ = 3 kg</text><text x="402" y="158" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#b0662d">m₂ = 7 kg</text><line x1="240.0" y1="205.0" x2="240.0" y2="164.3" stroke="#146b70" stroke-width="3" stroke-linecap="round"/><polygon points="240.0,155.0 244.6,164.3 235.4,164.3" fill="#146b70"/><text x="224" y="186" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#146b70">a</text><line x1="480.0" y1="225.0" x2="480.0" y2="265.6" stroke="#146b70" stroke-width="3" stroke-linecap="round"/><polygon points="480.0,275.0 475.4,265.6 484.6,265.6" fill="#146b70"/><text x="496" y="256" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#146b70">a</text><text x="360" y="330" text-anchor="middle" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#536d74">Polea sin fricción y cuerda ligera · g = 9,8 m/s²</text></svg></figure>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P2-C1-Q8-respuesta">Tu respuesta en m/s²</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P2-C1-Q8-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P2-C1-Q8-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P2-C1-Q8-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Resta los pesos y divide entre la masa total del sistema.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 3,92 m/s²</p>
+        <p>La aceleración es a = (m₂ − m₁)g / (m₁ + m₂) = (4 × 9,8)/10 = 3,92 m/s². La tensión es T = 41,16 N.</p>
+        <ol class="ph-ej-pasos">
+          <li>a = (m₂ − m₁)·g / (m₁ + m₂) = (7 − 3)(9,8) / (3 + 7) = 39,2 / 10 = 3,92 m/s².</li>
+          <li>Tensión: T = m₁(g + a) = 3(9,8 + 3,92) = 41,16 N.</li>
+          <li>Cada masa tiene su propio DCL: el peso hacia abajo y la tensión hacia arriba; la masa 2 baja y la masa 1 sube.</li>
+        </ol>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="cinematica.html"><small>← Tema anterior</small>Cinemática</a><a href="trabajo-y-energia.html"><small>Siguiente tema →</small>Trabajo y Energía</a></nav>
+</main>
+<footer class="vl-footer">
+  <div>
+    <strong>VirtualLab</strong>
+    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+  </div>
+  <a href="../index.html">Explorar las dos áreas ↑</a>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* VIDEO CLICK-TO-PLAY */
+
+/* BARRA DE PROGRESO */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / h * 100) + '%';
+  }, { passive: true });
+})();
+
+/* PARTÍCULAS */
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const colors = ['#4361ee', '#4cc9f0', '#3a0ca3', 'rgba(76,201,240,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div');
+    d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${colors[Math.floor(Math.random() * colors.length)]};left:${Math.random() * 100}%;bottom:-20px;animation-duration:${7 + Math.random() * 10}s;animation-delay:${Math.random() * 8}s;opacity:${.3 + Math.random() * .5};`;
+    layer.appendChild(d);
+  }
+})();
+
+/* SCROLL ANIMATIONS */
+(function () {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* TABS */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const g = btn.closest('section') || btn.parentElement.parentElement;
+      g.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      g.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = g.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* COPIAR TEORÍA */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = document.getElementById(btn.dataset.target);
+    if (!t) return;
+    navigator.clipboard.writeText(t.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ==========================================
+   LABORATORIO NEWTON
+========================================== */
+(function () {
+  const labC = document.getElementById('labCanvas');
+  const dclC = document.getElementById('dclCanvas');
+  const lc   = labC.getContext('2d');
+  const dc   = dclC.getContext('2d');
+
+  const btnPlay  = document.getElementById('btnPlay');
+  const btnReset = document.getElementById('btnReset');
+  const slMass   = document.getElementById('slMass');
+  const slForce  = document.getElementById('slForce');
+  const slMu     = document.getElementById('slMu');
+  const valMass  = document.getElementById('valMass');
+  const valForce = document.getElementById('valForce');
+  const valMu    = document.getElementById('valMu');
+  const liveFnet = document.getElementById('liveFnet');
+  const liveAcc  = document.getElementById('liveAcc');
+  const liveVel  = document.getElementById('liveVel');
+  const liveState = document.getElementById('liveState');
+
+  const G = 9.8, DT = 0.033;
+  let running = true, raf;
+  let mass = 5, appliedF = 30, mu = 0.2, vel = 0, bx = 0;
+
+  function readParams() {
+    mass     = +slMass.value;
+    appliedF = +slForce.value;
+    mu       = +slMu.value;
+    valMass.textContent  = `m = ${mass} kg`;
+    valForce.textContent = `F = ${appliedF} N`;
+    valMu.textContent    = `μ = ${mu.toFixed(2)}`;
+  }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    labC.width  = labC.offsetWidth * dpr; labC.height = 130 * dpr;
+    dclC.width  = dclC.offsetWidth * dpr; dclC.height = 170 * dpr;
+    lc.setTransform(1, 0, 0, 1, 0, 0); lc.scale(dpr, dpr);
+    dc.setTransform(1, 0, 0, 1, 0, 0); dc.scale(dpr, dpr);
+    bx = labC.offsetWidth / 2;
+    if (!running && typeof mass !== 'undefined') { drawLab(); drawDCL(); }
+  }
+
+  function reset() {
+    readParams(); vel = 0; bx = labC.offsetWidth / 2;
+    if (!running) { running = true; btnPlay.textContent = '⏸'; btnPlay.classList.add('on'); }
+  }
+
+  /* ── Dibuja flecha con punta ── */
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    const dx = x2 - x1, dy = y2 - y1;
+    if (Math.sqrt(dx * dx + dy * dy) < 4) return;
+    const ang = Math.atan2(dy, dx);
+    ctx.strokeStyle = color; ctx.fillStyle = color;
+    ctx.lineWidth = lw || 2;
+    ctx.shadowColor = color; ctx.shadowBlur = 7;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 9 * Math.cos(ang - 0.42), y2 - 9 * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - 9 * Math.cos(ang + 0.42), y2 - 9 * Math.sin(ang + 0.42));
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  function fuerzasHorizontales() {
+    return window.FisicaModelos.rozamientoHorizontal(appliedF, mass, mu, vel, G);
+  }
+
+  function mostrarResultados() {
+    const { neta, aceleracion } = fuerzasHorizontales();
+    liveFnet.textContent = neta.toFixed(1) + ' N';
+    liveAcc.textContent = aceleracion.toFixed(2) + ' m/s²';
+    liveVel.textContent = vel.toFixed(2) + ' m/s';
+    liveState.textContent = Math.abs(neta) < 1e-8
+      ? (vel === 0 ? 'En reposo' : 'Velocidad constante')
+      : 'Fuerza neta distinta de cero';
+  }
+
+  function dibujarRozamiento(ctx, cx, cy, borde, fuerza, longitud) {
+    if (Math.abs(fuerza) < 0.1) return;
+    const sentido = Math.sign(fuerza);
+    const origen = cx + borde * sentido;
+    const fin = origen + longitud * sentido;
+    arrow(ctx, origen, cy, fin, cy, '#ff8c9c', 2);
+    ctx.fillStyle = '#ff8c9c';
+    ctx.font = 'bold 10px Segoe UI';
+    ctx.textAlign = sentido < 0 ? 'right' : 'left';
+    ctx.fillText('f = ' + Math.abs(fuerza).toFixed(0) + ' N', fin + 4 * sentido, cy - 4);
+  }
+
+  function drawLab() {
+    const W = labC.offsetWidth, H = 130;
+    lc.clearRect(0, 0, W, H);
+    lc.fillStyle = 'rgba(0,0,0,.35)';
+    lc.beginPath(); lc.roundRect(0, 0, W, H, 10); lc.fill();
+
+    const floorY = H * .72;
+    lc.strokeStyle = 'rgba(255,255,255,.12)'; lc.lineWidth = 2;
+    lc.beginPath(); lc.moveTo(0, floorY); lc.lineTo(W, floorY); lc.stroke();
+
+    /* textura piso */
+    lc.fillStyle = 'rgba(255,255,255,.03)';
+    for (let sx = 0; sx < W; sx += 18) lc.fillRect(sx, floorY + 1, 9, H - floorY);
+
+    /* bloque */
+    const bw = 44 + mass * 1.8, bh = 30 + mass * 0.6;
+    const cx = Math.max(bw / 2 + 8, Math.min(W - bw / 2 - 8, bx));
+    const by = floorY - bh;
+
+    const gr = lc.createLinearGradient(cx - bw / 2, by, cx + bw / 2, by + bh);
+    gr.addColorStop(0, '#4361ee'); gr.addColorStop(1, '#3a0ca3');
+    lc.fillStyle = gr;
+    lc.beginPath(); lc.roundRect(cx - bw / 2, by, bw, bh, 5); lc.fill();
+    lc.strokeStyle = 'rgba(76,201,240,.4)'; lc.lineWidth = 1.5; lc.stroke();
+
+    lc.fillStyle = '#fff'; lc.font = `bold ${Math.min(13, bw / 4)}px Segoe UI`;
+    lc.textAlign = 'center'; lc.fillText(`${mass} kg`, cx, by + bh / 2 + 5);
+
+    const { rozamiento, neta: fnet2 } = fuerzasHorizontales();
+    const mid   = by + bh / 2;
+
+    /* flecha F aplicada */
+    if (appliedF > 0) {
+      arrow(lc, cx + bw / 2, mid, cx + bw / 2 + Math.min(52, appliedF * 0.55), mid, '#ffd166', 2.5);
+      lc.fillStyle = '#ffd166'; lc.font = '9px Segoe UI'; lc.textAlign = 'left';
+      lc.fillText(`F=${appliedF}N`, cx + bw / 2 + Math.min(52, appliedF * 0.55) + 4, mid - 4);
+    }
+    dibujarRozamiento(lc, cx, mid, bw / 2, rozamiento, Math.min(44, Math.abs(rozamiento) * 0.5));
+
+    /* etiqueta estado */
+    lc.fillStyle = Math.abs(fnet2) < 1e-8 ? '#06d6a0' : '#ffd166';
+    lc.font = 'bold 10px Segoe UI'; lc.textAlign = 'center';
+    const label = Math.abs(fnet2) < 1e-8 ? '⚖ EQUILIBRIO' : `a = ${(fnet2 / mass).toFixed(1)} m/s²`;
+    lc.fillText(label, cx, by - 7);
+  }
+
+  function drawDCL() {
+    const W = dclC.offsetWidth, H = 170;
+    dc.clearRect(0, 0, W, H);
+    dc.fillStyle = 'rgba(0,0,0,.3)';
+    dc.beginPath(); dc.roundRect(0, 0, W, H, 10); dc.fill();
+
+    const cx = W / 2, cy = H / 2 - 4;
+    const N2    = mass * G;
+    const { rozamiento, neta: fnet2 } = fuerzasHorizontales();
+
+    /* título */
+    dc.fillStyle = 'rgba(255,255,255,.38)'; dc.font = 'bold 10px Segoe UI'; dc.textAlign = 'center';
+    dc.fillText('DIAGRAMA DE CUERPO LIBRE', cx, 14);
+
+    /* cuerpo central */
+    dc.fillStyle = 'rgba(67,97,238,.35)'; dc.strokeStyle = 'rgba(76,201,240,.5)'; dc.lineWidth = 1.5;
+    dc.beginPath(); dc.roundRect(cx - 18, cy - 18, 36, 36, 4); dc.fill(); dc.stroke();
+
+    const scale = (v) => Math.max(18, Math.min(60, v * 0.13));
+
+    /* Peso ↓ verde */
+    const Plen = scale(N2);
+    arrow(dc, cx, cy + 18, cx, cy + 18 + Plen, '#06d6a0', 2);
+    dc.fillStyle = '#06d6a0'; dc.font = 'bold 10px Segoe UI'; dc.textAlign = 'center';
+    dc.fillText(`P = ${N2.toFixed(0)} N`, cx, cy + 18 + Plen + 13);
+
+    /* Normal ↑ azul */
+    arrow(dc, cx, cy - 18, cx, cy - 18 - Plen, '#4cc9f0', 2);
+    dc.fillStyle = '#4cc9f0'; dc.textAlign = 'center';
+    dc.fillText(`N = ${N2.toFixed(0)} N`, cx, cy - 18 - Plen - 6);
+
+    /* F aplicada → naranja */
+    if (appliedF > 0) {
+      const Flen = scale(appliedF);
+      arrow(dc, cx + 18, cy, cx + 18 + Flen, cy, '#ffd166', 2);
+      dc.fillStyle = '#ffd166'; dc.textAlign = 'left';
+      dc.fillText(`F = ${appliedF} N`, cx + 18 + Flen + 5, cy - 4);
+    }
+
+    dibujarRozamiento(dc, cx, cy, 18, rozamiento, scale(Math.abs(rozamiento)));
+
+    /* ΣF en la base */
+    dc.fillStyle = Math.abs(fnet2) < 1e-8 ? '#06d6a0' : '#ffd166';
+    dc.font = 'bold 10px Segoe UI'; dc.textAlign = 'center';
+    dc.fillText(`ΣF = ${fnet2.toFixed(1)} N`, cx, H - 8);
+  }
+
+  function step() {
+    if (!running) return;
+    const { aceleracion } = fuerzasHorizontales();
+    const siguiente = vel + aceleracion * DT;
+    vel = vel !== 0 && Math.sign(siguiente) !== Math.sign(vel) ? 0 : siguiente;
+    bx += vel * DT * 14;
+
+    /* rebotar en bordes */
+    const bw = 44 + mass * 1.8;
+    if (bx < bw / 2 + 8)           { bx = bw / 2 + 8; vel = Math.abs(vel) * 0.25; }
+    if (bx > labC.offsetWidth - bw / 2 - 8) { bx = labC.offsetWidth - bw / 2 - 8; vel = -Math.abs(vel) * 0.25; }
+
+    mostrarResultados();
+    drawLab(); drawDCL();
+    raf = requestAnimationFrame(step);
+  }
+
+  btnPlay.addEventListener('click', () => {
+    running = !running;
+    if (running) { btnPlay.textContent = '⏸'; btnPlay.classList.add('on'); raf = requestAnimationFrame(step); }
+    else         { btnPlay.textContent = '▶'; btnPlay.classList.remove('on'); cancelAnimationFrame(raf); }
+  });
+  btnReset.addEventListener('click', () => { cancelAnimationFrame(raf); reset(); drawLab(); drawDCL(); raf = requestAnimationFrame(step); });
+  [slMass, slForce, slMu].forEach(s => s.addEventListener('input', () => {
+    cancelAnimationFrame(raf); readParams(); vel = 0; mostrarResultados();
+    if (running) raf = requestAnimationFrame(step); else { drawLab(); drawDCL(); }
+  }));
+  window.addEventListener('resize', () => { resize(); drawLab(); drawDCL(); });
+  resize(); reset(); mostrarResultados(); drawLab(); drawDCL(); raf = requestAnimationFrame(step);
+})();
+
+/* ==========================================
+   QUIZ ICFES
+========================================== */
+(function () {
+  const Qs = [
+    {
+      q: 'Un bloque de 8 kg se empuja sobre una superficie horizontal sin fricción con una fuerza de 24 N. ¿Cuál es la aceleración del bloque?',
+      opts: ['A) 0.33 m/s²', 'B) 3 m/s²', 'C) 192 m/s²', 'D) 16 m/s²'],
+      ans: 1,
+      fb: '✓ Correcto. Por la 2ª Ley de Newton: a = ΣF / m = 24 / 8 = 3 m/s². Sin fricción, toda la fuerza aplicada produce aceleración.'
+    },
+    {
+      q: 'Una mochila tiene una masa de 15 kg. ¿Cuál es su peso en Newtons? (g = 9.8 m/s²)',
+      opts: ['A) 15 N', 'B) 1.53 N', 'C) 147 N', 'D) 980 N'],
+      ans: 2,
+      fb: '✓ Correcto. P = m × g = 15 × 9.8 = 147 N. Recuerda: la masa (kg) y el peso (N) no son lo mismo.'
+    },
+    {
+      q: 'Un pasajero en un bus que frena bruscamente se inclina hacia adelante. Esta situación ilustra principalmente:',
+      opts: ['A) La 2ª Ley: la fuerza es igual a masa por aceleración', 'B) La 1ª Ley: el cuerpo tiende a mantener su estado de movimiento (inercia)', 'C) La 3ª Ley: acción y reacción entre pasajero y bus', 'D) La Ley de Gravitación Universal'],
+      ans: 1,
+      fb: '✓ Correcto. Ilustra la inercia (1ª Ley). El cuerpo del pasajero "quiere" seguir en movimiento cuando el bus frena. Para cambiar su velocidad se necesita una fuerza neta, que en este caso actúa demasiado tarde.'
+    },
+    {
+      q: 'Un nadador empuja el agua hacia atrás con 80 N. Según la 3ª Ley de Newton, ¿qué fuerza ejerce el agua sobre el nadador?',
+      opts: ['A) 0 N — el agua no puede hacer fuerza sobre personas', 'B) 40 N hacia atrás', 'C) 80 N hacia adelante', 'D) 160 N hacia adelante'],
+      ans: 2,
+      fb: '✓ Correcto. Por la 3ª Ley: si el nadador empuja el agua con 80 N hacia atrás, el agua empuja al nadador con 80 N hacia adelante. Igual magnitud, sentido contrario, cuerpos distintos.'
+    },
+    {
+      q: 'Un bloque de 10 kg está sobre una mesa horizontal. La fricción estática máxima es de 30 N. Si se aplica una fuerza horizontal de 20 N, ¿cuál es la aceleración del bloque?',
+      opts: ['A) 2 m/s²', 'B) 5 m/s²', 'C) 0 m/s² — permanece en reposo', 'D) 1 m/s²'],
+      ans: 2,
+      fb: '✓ Correcto. La fricción estática puede oponerse hasta 30 N. Como la fuerza aplicada (20 N) es menor que la fricción máxima (30 N), la fricción se iguala a 20 N y la fuerza neta es cero: el bloque no se mueve, a = 0.'
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+  const qText = document.getElementById('qText'), qOpts = document.getElementById('qOpts');
+  const qFb = document.getElementById('qFb'), qNext = document.getElementById('qNext');
+  const quizFill = document.getElementById('quizFill'), quizCnt = document.getElementById('quizCnt');
+  const quizBody = document.getElementById('quizBody'), quizResult = document.getElementById('quizResult');
+  const scoreBig = document.getElementById('scoreBig'), scoreMsg = document.getElementById('scoreMsg');
+  const scoreHint = document.getElementById('scoreHint'), qRestart = document.getElementById('qRestart');
+  const L = ['A', 'B', 'C', 'D'];
+
+  function render() {
+    answered = false;
+    const p = Qs[current];
+    qText.textContent = p.q;
+    quizCnt.textContent = `Pregunta ${current + 1} de ${Qs.length}`;
+    quizFill.style.width = (current / Qs.length * 100) + '%';
+    qFb.className = 'quiz-fb'; qFb.textContent = ''; qNext.style.display = 'none';
+    qOpts.innerHTML = '';
+    p.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.style.cssText = 'display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;color:#ffffff;text-align:left;min-height:54px;transition:all .2s;';
+      const ltr = document.createElement('span'); ltr.className = 'opt-ltr'; ltr.textContent = L[i];
+      ltr.style.cssText = 'display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#4361ee,#3a0ca3);color:#fff;font-weight:900;font-size:.9rem;box-shadow:0 0 12px rgba(67,97,238,.5);';
+      btn.appendChild(ltr); btn.appendChild(document.createTextNode(opt.replace(/^[ABCD]\) /, '')));
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        qOpts.querySelectorAll('.quiz-opt').forEach(b => b.classList.add('answered'));
+        if (i === p.ans) {
+          btn.style.background = 'rgba(6,214,160,.18)'; btn.style.borderColor = '#06d6a0';
+          ltr.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)'; score++;
+          qFb.textContent = p.fb; qFb.className = 'quiz-fb ok-fb show';
+        } else {
+          btn.style.background = 'rgba(230,57,70,.18)'; btn.style.borderColor = '#e63946';
+          ltr.style.background = 'linear-gradient(135deg,#e63946,#9b2226)';
+          const cb = qOpts.querySelectorAll('.quiz-opt')[p.ans];
+          cb.style.background = 'rgba(6,214,160,.18)'; cb.style.borderColor = '#06d6a0';
+          const cl = cb.querySelector('.opt-ltr'); if (cl) cl.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          qFb.textContent = '✗ Incorrecto. ' + p.fb; qFb.className = 'quiz-fb err-fb show';
+        }
+        qNext.style.display = 'inline-flex';
+      });
+      qOpts.appendChild(btn);
+    });
+  }
+
+  qNext.addEventListener('click', () => { current++; if (current >= Qs.length) showResult(); else render(); });
+
+  function showResult() {
+    quizFill.style.width = '100%';
+    quizBody.style.display = 'none'; document.querySelector('.quiz-foot').style.display = 'none';
+    quizResult.classList.add('show'); scoreBig.textContent = score + '/' + Qs.length;
+    const pct = score / Qs.length;
+    if (pct === 1)       { scoreMsg.textContent = '🏆 ¡Perfecto! Dominaste las Leyes de Newton.'; scoreHint.textContent = 'Comprensión excelente. Estás listo para el ICFES.'; }
+    else if (pct >= 0.6) { scoreMsg.textContent = '👍 ¡Bien! Vas por buen camino.'; scoreHint.textContent = 'Repasa los ítems en que fallaste y vuelve a intentarlo.'; }
+    else                 { scoreMsg.textContent = '📖 Necesitas repasar más.'; scoreHint.textContent = 'Vuelve a leer la teoría y los DCL. ¡Tú puedes mejorar!'; }
+  }
+
+  qRestart.addEventListener('click', () => {
+    current = 0; score = 0;
+    quizBody.style.display = ''; document.querySelector('.quiz-foot').style.display = '';
+    quizResult.classList.remove('show'); render();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

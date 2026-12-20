@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Números Decimales | Matemáticas · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-badge      { background:rgba(247,127,0,.12); border-color:rgba(247,127,0,.35); color:#fcbf49; }
+    .badge-dot     { background:#fcbf49; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(247,127,0,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(247,127,0,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#f77f00;box-shadow:0 0 14px #f77f00; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(252,191,73,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#fcbf49;box-shadow:0 0 14px #fcbf49; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(214,40,40,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#d62828;box-shadow:0 0 14px #d62828;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#f77f00;box-shadow:0 0 8px #f77f00;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    .sn-label { font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px; }
+    .sn-slider { width:100%;accent-color:#f77f00;cursor:pointer; }
+    .sn-hint   { display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-dim);margin-top:2px; }
+    
+    /* Recta numérica interactiva */
+    .nl-container { position:relative; width:100%; height:80px; margin-top:20px; }
+    .nl-line { position:absolute; top:40px; left:0; right:0; height:4px; background:rgba(255,255,255,.2); border-radius:2px; }
+    .nl-tick { position:absolute; top:35px; width:2px; height:14px; background:rgba(255,255,255,.4); }
+    .nl-tick.major { top:30px; height:24px; background:#fcbf49; }
+    .nl-tick-label { position:absolute; top:58px; font-size:.75rem; color:var(--text-muted); transform:translateX(-50%); }
+    .nl-point { position:absolute; top:33px; width:18px; height:18px; background:#f77f00; border-radius:50%; transform:translateX(-50%); box-shadow:0 0 12px rgba(247,127,0,.8); transition:left 0.1s; }
+    .nl-point-label { position:absolute; top:0; background:var(--accent-grad); color:#fff; font-size:.85rem; font-weight:800; padding:4px 8px; border-radius:6px; transform:translateX(-50%); transition:left 0.1s; white-space:nowrap; }
+    .nl-point-label::after { content:''; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%); border-width:5px 5px 0; border-style:solid; border-color:#d62828 transparent transparent; }
+    
+    /* Calculadora de Redondeo */
+    .round-display { text-align:center;font-size:3.5rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;padding:10px 0; }
+    .round-opts { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+    .round-btn { padding:10px 20px; border-radius:50px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:var(--text); font-size:.85rem; font-weight:700; cursor:pointer; font-family:inherit; transition:all .18s; }
+    .round-btn.active { background:var(--accent-grad); border-color:transparent; color:#fff; box-shadow:0 4px 14px rgba(247,127,0,.35); }
+    .round-expl { background:rgba(247,127,0,.09); border:1px solid rgba(247,127,0,.22); border-radius:12px; padding:15px; font-size:.9rem; color:#fcbf49; text-align:center; line-height:1.5; min-height:60px; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#fcbf49;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.78rem;color:var(--text-muted);text-align:center;margin-bottom:4px; }
+    .game-number { font-size:3.5rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;text-align:center; }
+    .game-base-lbl { font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:3px; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:'Consolas','Courier New',monospace;font-size:1.2rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15);border-color:rgba(247,127,0,.4);color:#fcbf49;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(247,127,0,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(247,127,0,.12);border:1px solid rgba(247,127,0,.28);font-size:.73rem;font-weight:700;color:#fcbf49; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .game-number { font-size:2.8rem; }
+      .yt-big-play { width:60px;height:60px;font-size:1.3rem; }
+      .footer-role { display:none; }
+      .round-display { font-size:2.8rem; }
+    }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Matemáticas · Números y operaciones</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Matemáticas</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Números y operaciones</a>
+        &nbsp;·&nbsp; Tema 1
+      </div>
+      <h1>Números decimales</h1>
+      <p class="hero-sub">
+        Domina los números que tienen partes más pequeñas que la unidad. Aprende a leerlos, ubicarlos en la recta, sumarlos, multiplicarlos y a redondearlos correctamente.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🔢 Decimales</span>
+        <span class="h-tag">➗ Operaciones</span>
+        <span class="h-tag">📐 Redondeo</span>
+        <span class="h-tag">📏 Recta numérica</span>
+        <span class="h-tag">🎮 2 Minijuegos</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-lectura">📖 Lectura y escritura</button>
+    <button class="v2-tab"        data-tab="t-operaciones">➗ Operaciones básicas</button>
+    <button class="v2-tab"        data-tab="t-redondeo">📐 Redondeo</button>
+    <button class="v2-tab"        data-tab="t-recta">📏 Recta numérica</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- ── Lectura y escritura ── -->
+    <div id="t-lectura" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-lectura">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-lectura">
+        <h3>¿Qué es un número decimal?</h3>
+        <p>Un número decimal es una forma de expresar cantidades que no son enteras. Se compone de una <strong>parte entera</strong> (a la izquierda de la coma) y una <strong>parte decimal</strong> (a la derecha de la coma).</p>
+        <div class="key-box">💡 <strong>Partes:</strong> <strong>3,14</strong> → 3 es la parte entera, la coma separa, y 14 es la parte decimal.</div>
+        <h3>Posiciones decimales</h3>
+        <p>Al igual que tenemos unidades, decenas y centenas, en la parte decimal tenemos:</p>
+        <ul>
+          <li><strong>Décimas:</strong> 1 lugar después de la coma (Ej: 0,5 = cinco décimas).</li>
+          <li><strong>Centésimas:</strong> 2 lugares después de la coma (Ej: 0,08 = ocho centésimas).</li>
+          <li><strong>Milésimas:</strong> 3 lugares después de la coma (Ej: 0,012 = doce milésimas).</li>
+        </ul>
+        <h3>¿Cómo se leen?</h3>
+        <p>Se lee primero la parte entera y luego la parte decimal, indicando la posición del último dígito:</p>
+        <ul>
+          <li><strong>4,2:</strong> Cuatro enteros y dos décimas.</li>
+          <li><strong>15,34:</strong> Quince enteros y treinta y cuatro centésimas.</li>
+          <li><strong>0,007:</strong> Siete milésimas (cuando el entero es cero, a veces solo se lee la parte decimal).</li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>En Colombia usamos la <strong>coma ( , )</strong> como separador decimal oficialmente, aunque en calculadoras y programación verás el <strong>punto ( . )</strong>. El punto en Colombia se usa para separar los miles (ej: 1.000 es mil, 1,00 es uno).</p>
+      </div>
+    </div>
+
+    <!-- ── Operaciones básicas ── -->
+    <div id="t-operaciones" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-operaciones">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-operaciones">
+        <h3>Suma y Resta</h3>
+        <p>La regla de oro para sumar o restar decimales es <strong>alinear la coma</strong>. Si es necesario, añade ceros para que todos tengan la misma cantidad de cifras decimales.</p>
+        <ul>
+          <li><strong>Suma (2,5 + 1,34):</strong><br>
+            &nbsp;&nbsp;2,50 (se añade un cero)<br>
+            +1,34<br>
+            -------<br>
+            &nbsp;&nbsp;3,84
+          </li>
+        </ul>
+        <h3>Multiplicación</h3>
+        <p>Se multiplican como si fueran números enteros (ignorando la coma). Al resultado se le pone la coma contando el <strong>total de cifras decimales</strong> de los factores originales.</p>
+        <div class="key-box">🔑 <strong>Ejemplo: 1,2 × 0,3</strong><br>12 × 3 = 36. El 1,2 tiene una cifra decimal y el 0,3 tiene otra. Total: 2 cifras decimales. Por tanto, la respuesta es <strong>0,36</strong>.</div>
+        <h3>División</h3>
+        <p>Para dividir con decimales, la estrategia principal es "eliminar" la coma del divisor multiplicando ambos números por 10, 100, 1000... según sea necesario.</p>
+        <ul>
+          <li><strong>Ejemplo (6,4 ÷ 0,2):</strong> Multiplicamos ambos por 10 para quitar la coma del divisor. Queda 64 ÷ 2 = 32.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Redondeo ── -->
+    <div id="t-redondeo" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-redondeo">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-redondeo">
+        <h3>¿Por qué redondeamos?</h3>
+        <p>A veces un número tiene demasiados decimales (ej. 3,14159...) y necesitamos una aproximación útil y manejable.</p>
+        <div class="key-box">📏 <strong>Regla de oro del redondeo:</strong> Fíjate en la cifra siguiente a la posición que quieres redondear. Si es <strong>5 o mayor (5, 6, 7, 8, 9)</strong>, le sumas 1 a tu última cifra. Si es <strong>menor que 5 (0, 1, 2, 3, 4)</strong>, se queda igual.</div>
+        <h3>Ejemplos de redondeo de 3,468</h3>
+        <ul>
+          <li><strong>A las décimas (1 decimal):</strong> Queremos quedarnos con 3,4. La siguiente cifra es 6. Como 6 es mayor que 5, el 4 sube a 5. Respuesta: <strong>3,5</strong>.</li>
+          <li><strong>A las centésimas (2 decimales):</strong> Queremos 3,46. La siguiente cifra es 8. Sube el 6 a 7. Respuesta: <strong>3,47</strong>.</li>
+          <li><strong>A la unidad (entero):</strong> Queremos 3. La siguiente cifra es 4. No sube. Respuesta: <strong>3</strong>.</li>
+        </ul>
+        <h3>Uso cotidiano</h3>
+        <p>Cuando compras algo de $1.250,90 pesos, el supermercado no puede cobrarte esos 90 centavos, así que el sistema lo redondea al entero más cercano o se usa la regla para el cobro final.</p>
+      </div>
+    </div>
+
+    <!-- ── Recta numérica ── -->
+    <div id="t-recta" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-recta">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-recta">
+        <h3>¿Cómo se ubican en la recta?</h3>
+        <p>La recta numérica de los números naturales solo tiene marcas en los enteros (0, 1, 2, 3...). Para los decimales, debemos <strong>dividir el espacio entre enteros</strong>.</p>
+        <ul>
+          <li>Para representar <strong>décimas</strong>: Dividimos el espacio entre 0 y 1 en 10 partes iguales. Cada marquita vale 0,1.</li>
+          <li>Para representar <strong>centésimas</strong>: Dividiríamos el espacio entre 0,1 y 0,2 en otras 10 partes iguales.</li>
+        </ul>
+        <h3>Ejemplo: Ubicar 2,7</h3>
+        <p>1. Localizamos los enteros: está entre el 2 y el 3.<br>
+        2. Dividimos el espacio entre 2 y 3 en 10 partecitas (décimas).<br>
+        3. Contamos 7 rayitas a partir del 2. ¡Ahí está el 2,7!</p>
+        <div class="key-box">🔍 <strong>Comparación visual:</strong> En la recta, un número es mayor que otro si está situado más a la derecha. 3,5 está más a la derecha que 3,09, por tanto 3,5 > 3,09.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Experimenta en tiempo real</h2>
+    <p class="v2-sec-desc">Mueve los deslizadores para ver cómo funciona la recta numérica y el redondeo.</p>
+  </div>
+
+  <!-- Simulador 1: Recta Numérica -->
+  <div class="sim-card" style="margin-bottom:24px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Ubicación en la Recta Numérica (0 a 10)</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <div class="sn-label">Elige un número decimal</div>
+        <input type="range" class="sn-slider" id="slRecta" min="0" max="100" value="43">
+        <div class="sn-hint"><span>0</span><span>5</span><span>10</span></div>
+      </div>
+      <div class="nl-container" id="nlContainer">
+        <div class="nl-line"></div>
+        <!-- Ticks added by JS -->
+        <div class="nl-point" id="nlPoint"></div>
+        <div class="nl-point-label" id="nlPointLabel">4,3</div>
+      </div>
+      <div style="text-align:center;font-size:.9rem;color:var(--text);margin-top:10px;">
+        El número <strong style="color:#fcbf49" id="nlNumber">4,3</strong> está ubicado entre el <strong id="nlLower">4</strong> y el <strong id="nlUpper">5</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulador 2: Calculadora de Redondeo -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Calculadora de Redondeo</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <div class="sn-label">Número con tres decimales (ej: 4,368)</div>
+        <input type="range" class="sn-slider" id="slRedondeo" min="1000" max="9999" value="4368">
+        <div class="sn-hint"><span>1,000</span><span>Mover para cambiar</span><span>9,999</span></div>
+        <div class="round-display" id="roundOrig">4,368</div>
+      </div>
+      <div class="round-opts">
+        <button class="round-btn active" data-round="unidad">A la Unidad</button>
+        <button class="round-btn" data-round="decima">A la Décima (1 dec)</button>
+        <button class="round-btn" data-round="centesima">A la Centésima (2 dec)</button>
+      </div>
+      <div class="round-expl" id="roundExpl">
+        <strong>Redondeado a la unidad: 4</strong><br>
+        La siguiente cifra es 3. Como 3 es menor que 5, el entero 4 no cambia.
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytPlayerWrap">
+    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('lxPPxUvMcpM')">
+      <img class="yt-thumb-img"
+           src="https://img.youtube.com/vi/lxPPxUvMcpM/hqdefault.jpg"
+           onerror="this.src='https://img.youtube.com/vi/lxPPxUvMcpM/mqdefault.jpg'"
+           alt="Números decimales">
+      <div class="yt-thumb-overlay">
+        <div class="yt-big-play">&#9654;</div>
+      </div>
+      <div class="yt-info-bar">
+        <div class="yt-title-bar">
+          Números decimales — Docente Luis Miguel Cabrera<br>
+          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Lectura, operaciones, redondeo y recta numérica · Toca para reproducir</span>
+        </div>
+        <a class="yt-ext-btn"
+           href="https://youtu.be/lxPPxUvMcpM"
+           target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytEmbedFrame">
+      <iframe id="ytIframe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Demuestra tu rapidez comparando y redondeando decimales. 10 rondas por juego.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: ¿Cuál es mayor? -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — ¿Cuál es MAYOR?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="pGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="pGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="pGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="pGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="pGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">Selecciona el número más grande</div>
+          <div class="game-base-lbl" style="font-size:.8rem;margin-top:0;">Ojo con la cantidad de decimales</div>
+        </div>
+        <div class="game-opts" id="pGame_opts"></div>
+        <div class="game-fb"      id="pGame_fb"></div>
+        <button class="game-next-btn" id="pGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="pGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="pGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="pGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="pGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Redondeo Rápido -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Redondeo rápido</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="fGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="fGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="fGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="fGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="fGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl" id="fGame_q">Redondea a la DÉCIMA</div>
+          <div class="game-number" id="fGame_n">3,46</div>
+          <div class="game-base-lbl">Elige la opción correcta</div>
+        </div>
+        <div class="game-opts" id="fGame_opts" style="grid-template-columns:1fr 1fr;"></div>
+        <div class="game-fb" id="fGame_fb"></div>
+        <button class="game-next-btn" id="fGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="fGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="fGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="fGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="fGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">➕</div>
+      <h4>Suma y resta: la coma manda</h4>
+      <p>Al hacer sumas y restas verticales, lo único importante es que <strong>las comas estén en la misma columna</strong>. Rellena con ceros a la derecha si un número es más corto que otro para no confundirte.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">✖️</div>
+      <h4>Multiplicación: cuenta los decimales</h4>
+      <p>Multiplica como si no existieran las comas. Al final, suma cuántos decimales había entre los dos números originales y <strong>cuenta esa misma cantidad de espacios de derecha a izquierda</strong> en la respuesta.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📏</div>
+      <h4>Añadir ceros a la derecha no cambia el valor</h4>
+      <p>El número <strong>0,5 es exactamente igual a 0,50 y a 0,500</strong>. Todos representan "la mitad". Pero añadir ceros entre la coma y el número sí cambia el valor (0,05 es más pequeño).</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📐</div>
+      <h4>Redondeo: mira al vecino de la derecha</h4>
+      <p>Si te piden redondear a la décima (un decimal), mira la cifra de la centésima. Si es 5, 6, 7, 8 o 9, le sumas uno a la décima. Si es 0, 1, 2, 3 o 4, lo dejas quieto.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Pensar que 0,15 es mayor que 0,2 porque 15 es mayor que 2.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Compara posición por posición: en las décimas, 2 es mayor que 1. Por tanto, <strong>0,2 > 0,15</strong> (0,2 es igual a 0,20).</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Sumar 2,4 + 1,03 = 3,7.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Hay que alinear las comas: 2,40 + 1,03 = <strong>3,43</strong>. Rellenar con ceros evita sumar décimas con centésimas.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Redondear 4,96 a la décima y escribir 4,9.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Como la centésima es 6, subimos la décima. Como es 9, sube a 10, lo que suma 1 al entero. La respuesta correcta es <strong>5,0</strong>.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Multiplicar 0,2 × 0,3 = 0,6.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>2 × 3 = 6. Hay un decimal en 0,2 y otro en 0,3 (total 2). Movemos la coma 2 lugares desde el 6. Respuesta correcta: <strong>0,06</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="fracciones.html"><small>← Tema anterior</small>Fracciones</a><a href="potencias-raices-y-numeros-reales.html"><small>Siguiente tema →</small>Potencias, raíces y números reales</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">🔢 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── VIDEO ── */
+function ytLoadEmbed(id) {
+  document.getElementById('ytThumbCard').style.display = 'none';
+  document.getElementById('ytEmbedFrame').classList.add('visible');
+  document.getElementById('ytIframe').src =
+    'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&color=white';
+}
+
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── PARTÍCULAS ── */
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#f77f00','#fcbf49','#d62828','rgba(252,191,73,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};`;
+    layer.appendChild(d);
+  }
+})();
+
+/* ── SCROLL ANIMATIONS ── */
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* ── TABS ── */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   SIMULADOR 1: RECTA NUMÉRICA
+══════════════════════════════════════ */
+(function(){
+  const sl = document.getElementById('slRecta');
+  const cont = document.getElementById('nlContainer');
+  const pt = document.getElementById('nlPoint');
+  const ptLbl = document.getElementById('nlPointLabel');
+  const numSp = document.getElementById('nlNumber');
+  const lowSp = document.getElementById('nlLower');
+  const upSp = document.getElementById('nlUpper');
+  
+  // Dibujar ticks
+  for(let i=0; i<=10; i++) {
+    let t = document.createElement('div');
+    t.className = 'nl-tick major';
+    t.style.left = (i*10) + '%';
+    cont.appendChild(t);
+    let l = document.createElement('div');
+    l.className = 'nl-tick-label';
+    l.style.left = (i*10) + '%';
+    l.textContent = i;
+    cont.appendChild(l);
+  }
+  
+  function updateRecta() {
+    let val = parseInt(sl.value);
+    let number = (val / 10).toFixed(1).replace('.', ',');
+    let entero = Math.floor(val/10);
+    pt.style.left = val + '%';
+    ptLbl.style.left = val + '%';
+    ptLbl.textContent = number;
+    numSp.textContent = number;
+    lowSp.textContent = entero;
+    upSp.textContent = (entero + 1);
+  }
+  
+  sl.addEventListener('input', updateRecta);
+  updateRecta();
+})();
+
+/* ══════════════════════════════════════
+   SIMULADOR 2: REDONDEO
+══════════════════════════════════════ */
+(function(){
+  const sl = document.getElementById('slRedondeo');
+  const orig = document.getElementById('roundOrig');
+  const btns = document.querySelectorAll('.round-btn');
+  const expl = document.getElementById('roundExpl');
+  
+  let currentRound = 'unidad';
+  
+  function updateRedondeo() {
+    let valStr = sl.value; // "4368"
+    let entero = valStr.substring(0,1);
+    let dec1 = valStr.substring(1,2);
+    let dec2 = valStr.substring(2,3);
+    let dec3 = valStr.substring(3,4);
+    
+    let original = entero + ',' + dec1 + dec2 + dec3;
+    orig.textContent = original;
+    
+    let n = parseInt(valStr); // e.g. 4368
+    
+    if(currentRound === 'unidad') {
+      let r = n / 1000;
+      let res = Math.round(r);
+      let comp = parseInt(dec1);
+      let text = `<strong>Redondeado a la unidad: ${res}</strong><br>`;
+      if(comp >= 5) text += `La décima es ${comp}. Como es 5 o mayor, el entero ${entero} sube a ${res}.`;
+      else text += `La décima es ${comp}. Como es menor que 5, el entero se queda en ${entero}.`;
+      expl.innerHTML = text;
+    } 
+    else if(currentRound === 'decima') {
+      let r = n / 100;
+      let res = (Math.round(r) / 10).toFixed(1).replace('.', ',');
+      let comp = parseInt(dec2);
+      let text = `<strong>Redondeado a la décima: ${res}</strong><br>`;
+      if(comp >= 5) text += `La centésima es ${comp}. Sube la décima en 1.`;
+      else text += `La centésima es ${comp}. La décima no cambia.`;
+      expl.innerHTML = text;
+    }
+    else if(currentRound === 'centesima') {
+      let r = n / 10;
+      let res = (Math.round(r) / 100).toFixed(2).replace('.', ',');
+      let comp = parseInt(dec3);
+      let text = `<strong>Redondeado a la centésima: ${res}</strong><br>`;
+      if(comp >= 5) text += `La milésima es ${comp}. Sube la centésima en 1.`;
+      else text += `La milésima es ${comp}. La centésima no cambia.`;
+      expl.innerHTML = text;
+    }
+  }
+  
+  sl.addEventListener('input', updateRedondeo);
+  btns.forEach(b => {
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentRound = b.dataset.round;
+      updateRedondeo();
+    });
+  });
+  updateRedondeo();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1: ¿Cuál es MAYOR?
+══════════════════════════════════════ */
+let pG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+
+function pGameNext() {
+  document.getElementById('pGame_fb').textContent = '';
+  document.getElementById('pGame_next').style.display = 'none';
+  document.getElementById('pGame_round').textContent = pG.round;
+  
+  // Generar dos números engañosos
+  let n1, n2, val1, val2;
+  let type = Math.floor(Math.random() * 3);
+  
+  if (type === 0) { // e.g. 0.3 vs 0.15
+    val1 = 0.3 + (Math.random()*0.6);
+    val2 = val1 - 0.1 + (Math.random()*0.05); // slightly smaller value
+    n1 = val1.toFixed(1);
+    n2 = val2.toFixed(2);
+  } else if (type === 1) { // e.g. 2.4 vs 2.45
+    val1 = 2 + Math.random()*2;
+    val2 = val1 + 0.05;
+    n1 = val1.toFixed(1);
+    n2 = val2.toFixed(2);
+  } else { // general
+    val1 = Math.random()*5;
+    val2 = Math.random()*5;
+    while(Math.abs(val1 - val2) < 0.1) val2 = Math.random()*5;
+    n1 = val1.toFixed(Math.floor(Math.random()*2)+1);
+    n2 = val2.toFixed(Math.floor(Math.random()*2)+1);
+  }
+  
+  let v1 = parseFloat(n1);
+  let v2 = parseFloat(n2);
+  
+  let html = '';
+  if (Math.random() > 0.5) {
+    pG.correctIdx = v1 > v2 ? 0 : 1;
+    html = `<button class="game-btn" onclick="pGameAns(0)">${n1.replace('.',',')}</button>
+            <button class="game-btn" onclick="pGameAns(1)">${n2.replace('.',',')}</button>`;
+  } else {
+    pG.correctIdx = v2 > v1 ? 0 : 1;
+    html = `<button class="game-btn" onclick="pGameAns(0)">${n2.replace('.',',')}</button>
+            <button class="game-btn" onclick="pGameAns(1)">${n1.replace('.',',')}</button>`;
+  }
+  
+  document.getElementById('pGame_opts').innerHTML = html;
+}
+
+function pGameAns(idx) {
+  let btns = document.getElementById('pGame_opts').querySelectorAll('button');
+  btns.forEach(b => b.disabled = true);
+  
+  let isCorrect = (idx === pG.correctIdx);
+  if(isCorrect) {
+    btns[idx].classList.add('correct');
+    document.getElementById('pGame_fb').innerHTML = '<span class="ok">¡Correcto!</span> Muy bien analizado.';
+    pG.score++;
+    document.getElementById('pGame_score').textContent = pG.score;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[pG.correctIdx].classList.add('correct');
+    document.getElementById('pGame_fb').innerHTML = '<span class="err">¡Error!</span> Recuerda comparar posición por posición.';
+    document.getElementById('pGame_miss').textContent = pG.round - pG.score;
+  }
+  
+  if(pG.round < pG.maxRounds) {
+    document.getElementById('pGame_next').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.getElementById('pGame_body').style.display = 'none';
+      document.getElementById('pGame_result').classList.add('show');
+      document.getElementById('pGame_resScore').textContent = `${pG.score}/10`;
+      let m = pG.score === 10 ? '¡Perfección absoluta! Eres un experto en decimales.' :
+              pG.score >= 7 ? '¡Gran trabajo! Tienes muy claro el concepto.' : 'Necesitas repasar la regla posicional.';
+      document.getElementById('pGame_resMsg').textContent = m;
+    }, 1200);
+  }
+}
+
+document.getElementById('pGame_next').onclick = () => { pG.round++; pGameNext(); };
+
+function pGameRestart() {
+  pG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+  document.getElementById('pGame_score').textContent = '0';
+  document.getElementById('pGame_miss').textContent = '0';
+  document.getElementById('pGame_result').classList.remove('show');
+  document.getElementById('pGame_body').style.display = 'flex';
+  pGameNext();
+}
+
+pGameNext();
+
+/* ══════════════════════════════════════
+   JUEGO 2: REDONDEO RÁPIDO
+══════════════════════════════════════ */
+let fG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+
+function fGameNext() {
+  document.getElementById('fGame_fb').textContent = '';
+  document.getElementById('fGame_next').style.display = 'none';
+  document.getElementById('fGame_round').textContent = fG.round;
+  
+  let qType = Math.random() > 0.5 ? 'decima' : 'unidad';
+  let numStr = (Math.random()*10 + 1).toFixed(2); // e.g. 5.67
+  let num = parseFloat(numStr);
+  let correctRes, wrongRes;
+  
+  if(qType === 'decima') {
+    document.getElementById('fGame_q').textContent = 'Redondea a la DÉCIMA';
+    correctRes = (Math.round(num*10)/10).toFixed(1);
+    wrongRes = correctRes === (Math.floor(num*10)/10).toFixed(1) ? (Math.ceil(num*10)/10).toFixed(1) : (Math.floor(num*10)/10).toFixed(1);
+  } else {
+    document.getElementById('fGame_q').textContent = 'Redondea a la UNIDAD';
+    correctRes = Math.round(num).toString();
+    wrongRes = correctRes === Math.floor(num).toString() ? Math.ceil(num).toString() : Math.floor(num).toString();
+  }
+  
+  document.getElementById('fGame_n').textContent = numStr.replace('.',',');
+  
+  let html = '';
+  if (Math.random() > 0.5) {
+    fG.correctIdx = 0;
+    html = `<button class="game-btn" onclick="fGameAns(0)">${correctRes.replace('.',',')}</button>
+            <button class="game-btn" onclick="fGameAns(1)">${wrongRes.replace('.',',')}</button>`;
+  } else {
+    fG.correctIdx = 1;
+    html = `<button class="game-btn" onclick="fGameAns(0)">${wrongRes.replace('.',',')}</button>
+            <button class="game-btn" onclick="fGameAns(1)">${correctRes.replace('.',',')}</button>`;
+  }
+  
+  document.getElementById('fGame_opts').innerHTML = html;
+}
+
+function fGameAns(idx) {
+  let btns = document.getElementById('fGame_opts').querySelectorAll('button');
+  btns.forEach(b => b.disabled = true);
+  
+  let isCorrect = (idx === fG.correctIdx);
+  if(isCorrect) {
+    btns[idx].classList.add('correct');
+    document.getElementById('fGame_fb').innerHTML = '<span class="ok">¡Correcto!</span> Bien redondeado.';
+    fG.score++;
+    document.getElementById('fGame_score').textContent = fG.score;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[fG.correctIdx].classList.add('correct');
+    document.getElementById('fGame_fb').innerHTML = '<span class="err">¡Error!</span> Mira bien la cifra de la derecha.';
+    document.getElementById('fGame_miss').textContent = fG.round - fG.score;
+  }
+  
+  if(fG.round < fG.maxRounds) {
+    document.getElementById('fGame_next').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.getElementById('fGame_body').style.display = 'none';
+      document.getElementById('fGame_result').classList.add('show');
+      document.getElementById('fGame_resScore').textContent = `${fG.score}/10`;
+      let m = fG.score === 10 ? '¡Excelente precisión!' : fG.score >= 7 ? 'Muy buen trabajo.' : 'Sigue practicando la regla de redondeo.';
+      document.getElementById('fGame_resMsg').textContent = m;
+    }, 1200);
+  }
+}
+
+document.getElementById('fGame_next').onclick = () => { fG.round++; fGameNext(); };
+
+function fGameRestart() {
+  fG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+  document.getElementById('fGame_score').textContent = '0';
+  document.getElementById('fGame_miss').textContent = '0';
+  document.getElementById('fGame_result').classList.remove('show');
+  document.getElementById('fGame_body').style.display = 'flex';
+  fGameNext();
+}
+
+fGameRestart();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+const questions = [
+  {
+    q: '¿Cómo se lee correctamente el número 4,05?',
+    opts: ['Cuatro enteros y cinco décimas', 'Cuatro enteros y cinco centésimas', 'Cuatro enteros y cinco milésimas', 'Cuarenta y cinco centésimas'],
+    ans: 1,
+    fb: 'El 5 está en la segunda posición decimal (centésimas).'
+  },
+  {
+    q: '¿Cuál es el resultado de la suma 3,5 + 2,14?',
+    opts: ['5,19', '5,64', '5,29', '3,49'],
+    ans: 1,
+    fb: 'Alineamos las comas: 3,50 + 2,14 = 5,64.'
+  },
+  {
+    q: 'Si redondeas 8,47 a la décima más cercana, obtienes:',
+    opts: ['8,4', '8,47', '8,5', '9,0'],
+    ans: 2,
+    fb: 'La centésima es 7 (mayor que 5), así que la décima sube de 4 a 5.'
+  },
+  {
+    q: '¿Cuál de los siguientes números es el mayor?',
+    opts: ['2,9', '2,09', '2,19', '2,899'],
+    ans: 0,
+    fb: '2,9 equivale a 2,900, que es mayor que 2,899.'
+  },
+  {
+    q: 'Al multiplicar 0,4 × 0,2, el resultado es:',
+    opts: ['0,8', '0,08', '0,008', '8'],
+    ans: 1,
+    fb: '4×2=8. Entre ambos factores hay 2 decimales en total. Por lo tanto, el resultado debe tener 2 decimales: 0,08.'
+  }
+];
+
+let qState = { idx:0, score:0, answered:false };
+const qOptsEl = document.getElementById('qOpts');
+const qNextBtn = document.getElementById('qNext');
+
+function renderQ() {
+  const q = questions[qState.idx];
+  document.getElementById('quizCnt').textContent = `Pregunta ${qState.idx+1} de ${questions.length}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFb').textContent = '';
+  document.getElementById('qFb').className = 'quiz-fb';
+  qNextBtn.style.display = 'none';
+  qState.answered = false;
+  qOptsEl.innerHTML = '';
+  const ltrs = ['A','B','C','D'];
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span>${o}`;
+    b.onclick = () => submitQ(i);
+    qOptsEl.appendChild(b);
+  });
+  document.getElementById('quizFill').style.width = ((qState.idx)/questions.length*100) + '%';
+}
+
+function submitQ(i) {
+  if (qState.answered) return;
+  qState.answered = true;
+  const q = questions[qState.idx];
+  const btns = qOptsEl.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.classList.add('answered'));
+  
+  if (i === q.ans) {
+    btns[i].classList.add('correct');
+    document.getElementById('qFb').innerHTML = `<span class="ok">¡Correcto!</span> ${q.fb}`;
+    qState.score++;
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    document.getElementById('qFb').innerHTML = `<span class="err">Incorrecto.</span> ${q.fb}`;
+  }
+  
+  qNextBtn.style.display = 'block';
+  if (qState.idx === questions.length - 1) {
+    qNextBtn.textContent = 'Ver resultados finales';
+  }
+}
+
+qNextBtn.onclick = () => {
+  if (qState.idx < questions.length - 1) {
+    qState.idx++;
+    renderQ();
+  } else {
+    document.getElementById('quizBody').style.display = 'none';
+    document.getElementById('quizCnt').style.display = 'none';
+    qNextBtn.style.display = 'none';
+    document.getElementById('quizFill').style.width = '100%';
+    const resEl = document.getElementById('quizResult');
+    resEl.style.display = 'flex';
+    document.getElementById('scoreBig').textContent = `${qState.score}/${questions.length}`;
+    
+    let m = '', h = '';
+    if (qState.score === 5) { m = '¡Excelente!'; h = 'Dominas los decimales a la perfección.'; }
+    else if (qState.score >= 3) { m = '¡Buen trabajo!'; h = 'Entendiste lo básico, pero repasa algunos detalles.'; }
+    else { m = '¡Puedes mejorar!'; h = 'Vuelve a leer la teoría y a practicar con los juegos.'; }
+    
+    document.getElementById('scoreMsg').textContent = m;
+    document.getElementById('scoreHint').textContent = h;
+  }
+};
+
+document.getElementById('qRestart').onclick = () => {
+  qState = { idx:0, score:0, answered:false };
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizCnt').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  qNextBtn.textContent = 'Siguiente →';
+  renderQ();
+};
+
+renderQ();
+
+</script>
+</body>
+</html>

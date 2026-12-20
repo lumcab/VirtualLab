@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Cuartiles y datos agrupados · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="estadistica">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Estadística</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Tablas, gráficos y dispersión</p>
+            <h1>Cuartiles y datos agrupados</h1>
+            <p class="n9-deck">Ordena datos, calcula cuartiles con un criterio declarado y explica qué se puede estimar desde una tabla agrupada.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Centro y cuartos</p>
+            <strong class="n9-hero-formula">RIC = Q₃ − Q₁</strong>
+            <figcaption>El recorrido intercuartílico mide la amplitud de la mitad central.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Se puede recuperar la mediana exacta si solo conoces el número de datos en cada intervalo?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Puedes identificar el intervalo mediano. Los valores originales dentro de ese intervalo se pierden y una mediana numérica obtenida por interpolación es una estimación.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Orden y mediana</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Cuartiles por mitades</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Frecuencias agrupadas</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Caja y dispersión central</button>
+            <button type="button" class="v2-tab" data-tab="idea-5">Barras e histogramas</button>
+            <button type="button" class="v2-tab" data-tab="idea-6">Tabla de doble entrada</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Orden y mediana</h3><p>Ordena de menor a mayor. Para n impar toma el valor central. Para n par, promedia los dos centrales.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Cuartiles por mitades</h3><p>Aquí se usa la mediana de cada mitad. Si n es impar, deja la mediana general fuera de las mitades. Otras convenciones producen resultados distintos; declara la que usas.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Frecuencias agrupadas</h3><p>La frecuencia cuenta casos en el intervalo. La acumulada suma desde el primero. Usa intervalos sin coincidencia, como [0, 10) y [10, 20), para contar cada caso una sola vez.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Caja y dispersión central</h3><p>Q₁ y Q₃ delimitan la caja. Q₂ es la mediana. Compara la amplitud Q₃ − Q₁ para determinar qué grupo tiene mayor dispersión central.</p></section>
+            <section class="n9-card" id="idea-5"><h3>Barras e histogramas</h3><p>Un gráfico de barras compara categorías, como actividades elegidas. Un histograma muestra intervalos consecutivos de una variable numérica, como tiempos. Con intervalos del mismo ancho, usa la frecuencia como altura. Si los anchos difieren, usa frecuencia dividida por ancho para que el área de cada rectángulo represente la frecuencia.</p></section>
+            <section class="n9-card" id="idea-6"><h3>Tabla de doble entrada</h3><p>Las filas y columnas representan dos características y cada celda cuenta sus coincidencias. Los totales de fila y columna son frecuencias marginales. Para comparar porcentajes entre grupos, divide por el total del grupo correspondiente. Por ejemplo, 6 de 12 y 7 de 20 dan 50 % y 35 %, aunque el segundo grupo tenga más casos.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Calcula cuartiles sin datos agrupados</h2><p>En 1, 2, 4, 6, 8, 9, 12, 14, Q₂ = (6 + 8)/2 = 7. Las mitades dan Q₁ = 3 y Q₃ = 10,5. El RIC es 7,5.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>¿Qué te dice cada resumen?</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Lista de 7 datos</option>
+            <option value="1">Añade un extremo</option>
+            <option value="2">Agrupa en intervalos</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Lista de 7 datos</h3>
+              <p>En 1, 2, 4, 7, 8, 12, 13, ¿qué valor debes dejar fuera de las mitades?</p>
+              <details><summary>Comprobar mi predicción</summary><p>Deja fuera 7, la mediana. La mitad inferior tiene mediana 2 y la superior, 12.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Añade un extremo</h3>
+              <p>Cambia el último dato, 13, por 100. ¿Cambian Q₁ y Q₃ en el ejemplo anterior?</p>
+              <details><summary>Comprobar mi predicción</summary><p>Q₁ = 2 y Q₃ = 12 se conservan. El rango aumenta, porque depende de los extremos.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Agrupa en intervalos</h3>
+              <p>Hay 4 datos en [0, 10), 9 en [10, 20) y 3 en [20, 30). ¿En qué intervalo está la mediana?</p>
+              <details><summary>Comprobar mi predicción</summary><p>Hay 16 datos y las posiciones centrales son 8 y 9. La frecuencia acumulada pasa de 4 a 13 en [10, 20), que es la clase mediana.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="h01">
+              <form class="n9-question" data-written-answer aria-labelledby="h01-titulo">
+                <span class="n9-bank-code">H01</span>
+                <h3 id="h01-titulo">Calcula la mediana de 3, 5, 9 y 11.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="7"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Promedia el segundo y tercer dato.</p></details>
+                <details><summary>Solución razonada</summary><p>(5 + 9)/2 = 7.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="h02">
+              <form class="n9-question" data-written-answer aria-labelledby="h02-titulo">
+                <span class="n9-bank-code">H02</span>
+                <h3 id="h02-titulo">En 1, 3, 4, 8, 10, 12, halla Q₁ por mitades.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="3"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>La mitad inferior contiene tres valores.</p></details>
+                <details><summary>Solución razonada</summary><p>La mediana de 1, 3, 4 es 3.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="h03">
+              <form class="n9-question" data-written-answer aria-labelledby="h03-titulo">
+                <span class="n9-bank-code">H03</span>
+                <h3 id="h03-titulo">En 1, 3, 4, 8, 10, 12, halla Q₃ por mitades.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="10"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Localiza la mediana de 8, 10, 12.</p></details>
+                <details><summary>Solución razonada</summary><p>El valor central de la mitad superior es 10.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="h04">
+              <form class="n9-question" data-written-answer aria-labelledby="h04-titulo">
+                <span class="n9-bank-code">H04</span>
+                <h3 id="h04-titulo">Si Q₁ = 12 y Q₃ = 21, calcula el RIC.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="9"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Resta el cuartil inferior al superior.</p></details>
+                <details><summary>Solución razonada</summary><p>21 − 12 = 9.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="h05">
+              <form class="n9-question" data-written-answer aria-labelledby="h05-titulo">
+                <span class="n9-bank-code">H05</span>
+                <h3 id="h05-titulo">Para frecuencias 4, 7 y 9, ¿cuál es la acumulada al terminar el segundo grupo?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="11"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Suma solo los dos primeros grupos.</p></details>
+                <details><summary>Solución razonada</summary><p>4 + 7 = 11.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="h06">
+              <form class="n9-question" data-choice aria-labelledby="h06-titulo">
+                <span class="n9-bank-code">H06</span>
+                <h3 id="h06-titulo">¿Qué sabes si solo conservas una tabla agrupada sin datos originales?</h3>
+                <label><input type="radio" name="opcion" required data-reason="La tabla retiene conteos, no valores individuales."> El valor mínimo exacto en todos los casos.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> La clase mediana, y una mediana numérica estimada con supuestos.</label>
+                <label><input type="radio" name="opcion" data-reason="La tabla retiene conteos, no valores individuales."> Las posiciones exactas dentro de cada intervalo.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>La tabla retiene conteos, no valores individuales.</p></details>
+                <details><summary>Solución razonada</summary><p>La clase mediana se localiza con frecuencias acumuladas. Los valores exactos dentro de la clase no suelen conocerse.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="h07">
+              <form class="n9-question" data-written-answer aria-labelledby="h07-titulo">
+                <span class="n9-bank-code">H07</span>
+                <h3 id="h07-titulo">Se registran 8 datos en [0, 5) y 12 en [5, 10). ¿Cuántos hay por debajo de 10?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="20"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Suma las dos frecuencias. El extremo 10 no pertenece al segundo intervalo.</p></details>
+                <details><summary>Solución razonada</summary><p>8 + 12 = 20. La notación [5, 10) incluye 5 y excluye 10.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="h08">
+              <form class="n9-question" data-choice aria-labelledby="h08-titulo">
+                <span class="n9-bank-code">H08</span>
+                <h3 id="h08-titulo">En 9A, 6 de 12 estudiantes eligen baloncesto. En 9B, lo eligen 7 de 20. ¿Qué grupo tiene la mayor proporción?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Compara cada cantidad con el tamaño de su grupo."> 9B: 7 es mayor que 6.</label>
+                <label><input type="radio" name="opcion" data-reason="Compara cada cantidad con el tamaño de su grupo."> Ambos tienen la misma proporción.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> 9A: 6 de 12 equivale al 50 %.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Compara cada cantidad con el tamaño de su grupo.</p></details>
+                <details><summary>Solución razonada</summary><p>En 9A la proporción es 6/12 = 50 %. En 9B es 7/20 = 35 %.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../estadistica/tablas-y-graficos.html">← Tablas y Gráficos</a>
+          <a href="../estadistica/dispersion-y-comparacion-de-datos.html">Dispersión y comparación de datos →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

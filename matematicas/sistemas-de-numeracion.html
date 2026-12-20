@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6" data-lesson="numeracion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistemas de Numeración | Matemáticas · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-tab.active { background: var(--accent-a); }
+    .f-eq          { color: #fcbf49; }
+    .f-sym         { color: #ffd166; }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring    { background: var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .sim-card {
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 22px; overflow: hidden;
+    }
+    .sim-tb {
+      background: rgba(247,127,0,.07);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 12px 18px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .sim-tag { display:flex; align-items:center; gap:8px; font-size:.82rem; font-weight:700; color:var(--text-muted); }
+    .sim-dot { width:8px; height:8px; border-radius:50%; background:#f77f00; box-shadow:0 0 8px #f77f00; animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px; display:flex; flex-direction:column; gap:18px; }
+
+    /* Slider + display grande */
+    .sn-label { font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--text-muted); margin-bottom:6px; }
+    .sn-slider { width:100%; accent-color:#f77f00; cursor:pointer; }
+    .sn-hint   { display:flex; justify-content:space-between; font-size:.68rem; color:var(--text-dim); margin-top:2px; }
+    .sn-big    { text-align:center; font-size:3rem; font-weight:900; font-family:'Consolas',monospace; background:var(--accent-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.1; padding:4px 0; }
+
+    /* Tarjetas de base (convertidor binario) */
+    .base-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .bc { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px 14px; border-left:3px solid var(--bc-c,#f77f00); transition:transform .2s; }
+    .bc:hover { transform:translateY(-2px); }
+    .bc-lbl  { font-size:.6rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--text-dim); margin-bottom:5px; }
+    .bc-val  { font-family:'Consolas',monospace; font-size:1.15rem; font-weight:900; color:var(--bc-c); word-break:break-all; line-height:1.3; min-height:1.4em; }
+    .bc-sub  { font-size:.68rem; color:var(--text-muted); margin-top:3px; }
+    .bc-dec { --bc-c:#fcbf49; } .bc-bin { --bc-c:#4cc9f0; } .bc-oct { --bc-c:#06d6a0; } .bc-hex { --bc-c:#f72585; }
+
+    /* Descomposición posicional */
+    .decomp-box { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:13px; padding:14px 16px; }
+    .decomp-ttl { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--text-muted); margin-bottom:12px; }
+    .decomp-row { display:flex; gap:5px; flex-wrap:wrap; align-items:flex-end; justify-content:center; min-height:68px; }
+    .d-col      { display:flex; flex-direction:column; align-items:center; gap:3px; animation:fadeInUp .15s ease both; }
+    .d-box      { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; font-weight:900; color:#fff; font-family:'Consolas',monospace; }
+    .d-pow      { font-size:.58rem; color:var(--text-dim); font-family:'Consolas',monospace; text-align:center; }
+    .d-val      { font-size:.6rem; color:#fcbf49; font-family:'Consolas',monospace; font-weight:700; }
+    .decomp-eq  { text-align:center; margin-top:9px; font-family:'Consolas',monospace; font-size:.8rem; color:var(--text-muted); line-height:1.6; word-break:break-word; }
+    .decomp-eq strong { color:#fcbf49; }
+
+    /* Pasos de conversión */
+    .steps-box  { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:13px; padding:14px 16px; }
+    .steps-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .steps-ttl  { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--text-muted); }
+    .steps-tabs { display:flex; gap:5px; }
+    .stab { padding:3px 11px; border-radius:50px; border:1px solid rgba(255,255,255,.1); background:transparent; color:var(--text-muted); font-size:.7rem; font-weight:700; cursor:pointer; transition:all .15s; font-family:inherit; }
+    .stab.on { background:var(--accent-a); border-color:var(--accent-a); color:#fff; }
+    .stab:hover:not(.on) { border-color:rgba(247,127,0,.4); color:#fcbf49; }
+    .steps-body { font-family:'Consolas',monospace; font-size:.8rem; }
+    .step-row   { display:flex; gap:8px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,.04); align-items:center; }
+    .step-row:last-child { border-bottom:none; }
+    .s-div { color:var(--text-muted); min-width:110px; }
+    .s-q   { color:#fcbf49; font-weight:700; min-width:50px; }
+    .s-rem { color:#4cc9f0; font-weight:700; }
+    .steps-result { margin-top:9px; padding:8px 13px; background:rgba(247,127,0,.08); border:1px solid rgba(247,127,0,.2); border-radius:8px; font-size:.8rem; color:#fcbf49; font-family:'Consolas',monospace; line-height:1.5; }
+
+    /* ── CONVERTIDOR ROMANO ── */
+    .roman-display {
+      text-align:center; font-size:2.8rem; font-weight:900;
+      letter-spacing:.06em; color:#fcbf49;
+      padding:8px 0; min-height:1.3em;
+      text-shadow:0 0 30px rgba(252,191,73,.35);
+      transition:all .12s;
+    }
+    .roman-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    .roman-table th { font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--text-dim); padding:5px 8px; text-align:left; border-bottom:1px solid rgba(255,255,255,.07); }
+    .roman-table td { padding:5px 8px; color:var(--text-muted); border-bottom:1px solid rgba(255,255,255,.04); font-family:'Consolas',monospace; }
+    .roman-table td:first-child { font-size:1.2rem; font-weight:900; color:#fcbf49; width:60px; }
+    .roman-table td:nth-child(2) { color:#f77f00; }
+    .roman-table td:last-child   { color:var(--text); font-weight:700; }
+    .roman-table tr:last-child td { border-bottom:none; }
+    .roman-sum { margin-top:10px; padding:9px 14px; background:rgba(247,127,0,.08); border:1px solid rgba(247,127,0,.2); border-radius:9px; font-size:.82rem; font-family:'Consolas',monospace; color:#fcbf49; line-height:1.6; }
+
+    /* ── MINIJUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.09); border-radius:22px; overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07); border-bottom:1px solid rgba(255,255,255,.06); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .game-body { padding:24px 20px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+    .game-stats { display:flex; gap:28px; }
+    .g-stat-val { font-size:1.9rem; font-weight:900; color:#fcbf49; font-family:'Consolas',monospace; text-align:center; }
+    .g-stat-lbl { font-size:.66rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; text-align:center; }
+    .game-q-lbl { font-size:.78rem; color:var(--text-muted); text-align:center; margin-bottom:4px; }
+    .game-number { font-size:4rem; font-weight:900; font-family:'Consolas',monospace; background:var(--accent-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; text-align:center; }
+    .game-roman-q { font-size:3rem; font-weight:900; letter-spacing:.08em; color:#fcbf49; text-align:center; text-shadow:0 0 24px rgba(252,191,73,.4); }
+    .game-base-lbl { font-size:.72rem; color:var(--text-dim); text-align:center; margin-top:3px; }
+    .game-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:480px; }
+    .game-btn { padding:14px 10px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:12px; cursor:pointer; font-family:'Consolas','Courier New',monospace; font-size:.97rem; font-weight:700; color:var(--text); transition:all .18s; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15); border-color:rgba(247,127,0,.4); color:#fcbf49; transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important; border-color:#06d6a0 !important; color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important; border-color:#e63946 !important; color:#e63946 !important; }
+    .game-btn:disabled { cursor:default; transform:none !important; }
+    .game-fb { font-size:.87rem; color:var(--text-muted); text-align:center; min-height:22px; }
+    .game-fb.ok  { color:#06d6a0; font-weight:700; }
+    .game-fb.err { color:#e63946; font-weight:700; }
+    .game-next-btn { padding:10px 32px; border-radius:50px; border:none; cursor:pointer; background:var(--accent-grad); color:#fff; font-size:.9rem; font-weight:800; font-family:inherit; box-shadow:0 4px 18px rgba(247,127,0,.35); transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none; flex-direction:column; align-items:center; gap:16px; padding:28px 20px; text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px; height:115px; border-radius:50%; background:var(--accent-grad); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem; font-weight:900; color:#fff; }
+    .game-result-sub   { font-size:.64rem; color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem; font-weight:700; color:var(--text); max-width:300px; }
+    .game-restart-btn  { padding:10px 32px; border-radius:50px; border:none; cursor:pointer; background:var(--accent-grad); color:#fff; font-size:.9rem; font-weight:800; font-family:inherit; box-shadow:0 4px 18px rgba(247,127,0,.35); transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+
+    /* ── DOS INTERACTIVOS LADO A LADO ── */
+    .dual-game-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4); border-top:1px solid var(--border); padding:1.8rem 0 2.2rem; margin-top:2rem; }
+    .footer-inner { max-width:1120px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .footer-brand { display:flex; align-items:center; gap:.9rem; }
+    .footer-avatar { width:44px; height:44px; border-radius:50%; background:var(--accent-grad); display:flex; align-items:center; justify-content:center; font-size:1.05rem; font-weight:900; color:#fff; box-shadow:0 0 18px rgba(247,127,0,.5); flex-shrink:0; }
+    .footer-name  { font-weight:800; font-size:.96rem; color:var(--text); }
+    .footer-role  { font-size:.75rem; color:var(--text-muted); margin-top:.1rem; }
+    .footer-right { display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+    .footer-badge { display:inline-flex; align-items:center; gap:.35rem; padding:.28rem .75rem; border-radius:100px; background:rgba(247,127,0,.12); border:1px solid rgba(247,127,0,.28); font-size:.73rem; font-weight:700; color:#fcbf49; }
+    .footer-tag   { font-size:.73rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .base-grid { grid-template-columns:1fr 1fr; }
+      .bc-val { font-size:1rem; }
+      .game-number { font-size:3rem; }
+      .game-roman-q { font-size:2.2rem; }
+      .roman-display { font-size:2.2rem; }
+      .sn-big { font-size:2.2rem; }
+      .footer-role { display:none; }
+    }
+    @media(max-width:380px) {
+      .base-grid { grid-template-columns:1fr; }
+      .game-opts  { grid-template-columns:1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+  <link rel="stylesheet" href="../css/contar-comparar-y-operar.css">
+  <link rel="stylesheet" href="../css/sistemas-de-numeracion.css">
+  <script defer src="../js/pestanas-leccion.js"></script>
+  <script defer src="../js/fisica-video.js"></script>
+</head>
+<body class="vl-migrated sn-page">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Matemáticas · Números y operaciones</a>
+
+<!-- HERO -->
+<main id="contenido">
+<div class="vl-lesson nl sn-intro">
+  <header class="nl-hero">
+    <div class="nl-hero-copy">
+      <h1>Sistemas de Numeración</h1>
+      <p>Descubre cuánto vale una cifra según su posición. Después escribe la misma cantidad en decimal, binario y números romanos.</p>
+      <a class="nl-action" href="#sec-sim">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="nl-hero-art sn-hero-art" role="img" aria-label="407: cuatro centenas, cero decenas y siete unidades. 400 más 0 más 7 es igual a 407.">
+      <div class="sn-hero-digits" aria-hidden="true">
+        <div><span>Centenas</span><strong>4</strong><span>400</span></div>
+        <div><span>Decenas</span><strong>0</strong><span>0</span></div>
+        <div><span>Unidades</span><strong>7</strong><span>7</span></div>
+      </div>
+      <div class="nl-equation" aria-hidden="true"><strong>400 + 0 + 7</strong><span>=</span><strong>407</strong></div>
+    </div>
+  </header>
+  <nav class="nl-jump" aria-label="Secciones de la lección">
+    <a href="#sec-teoria">Comprende</a>
+    <a href="#sec-ref">Compara</a>
+    <a href="#sec-sim">Explora</a>
+    <a href="#sec-video">Mira el video</a>
+    <a href="#sec-juegos">Juega</a>
+    <a href="#sec-quiz">Practica</a>
+  </nav>
+  <section class="sn-mission" aria-labelledby="sn-mission-title">
+    <h2 id="sn-mission-title">¿Cómo escribirías 42 en binario y en romano?</h2>
+    <p>Intenta escribir ambas representaciones y explica qué valores suman 42. Después, usa los convertidores para comprobarlas.</p>
+    <details>
+      <summary>Ver la explicación</summary>
+      <p>En binario, 42 se escribe <strong>101010₂</strong> porque 32 + 8 + 2 = 42. En romano se escribe <strong>XLII</strong> porque XL vale 40 y cada I vale 1. Los símbolos cambian, pero la cantidad sigue siendo 42.</p>
+    </details>
+  </section>
+</div>
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Explora un sistema a la vez. Compara los símbolos que usa y cómo se obtiene la cantidad que representan.</p>
+  </div>
+
+  <div class="v2-tabs" data-lesson-tabs="Sistemas de numeración">
+    <button class="v2-tab active" data-tab="t-dec">🔢 Decimal</button>
+    <button class="v2-tab"        data-tab="t-bin">💻 Binario</button>
+    <button class="v2-tab"        data-tab="t-rom">🏛️ Romano</button>
+    <button class="v2-tab"        data-tab="t-otros">🌍 Otros sistemas</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- ── Decimal (el más importante, más detallado) ── -->
+    <div id="t-dec" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-dec">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-dec">
+        <h3>¿Qué es el Sistema Decimal?</h3>
+        <p>El sistema decimal es el sistema de numeración más utilizado en el mundo. Se llama "decimal" porque su <strong>base es el número 10</strong>: usa exactamente <strong>10 dígitos</strong>: 0, 1, 2, 3, 4, 5, 6, 7, 8 y 9. Cualquier cantidad, por grande o pequeña que sea, puede expresarse combinando esos diez símbolos.</p>
+        <div class="key-box">💡 ¿Por qué base 10? Probablemente porque los humanos tenemos <strong>10 dedos</strong>. Culturas de todo el mundo llegaron de forma independiente al mismo sistema de conteo por esta razón.</div>
+        <h3>El Valor Posicional — La clave del sistema decimal</h3>
+        <p>Lo más poderoso del sistema decimal es que el <strong>valor de un dígito depende de su posición</strong>. Cada posición vale <strong>10 veces más</strong> que la posición a su derecha:</p>
+        <ul>
+          <li><strong>Unidades → 10⁰ = 1</strong>: la posición más a la derecha.</li>
+          <li><strong>Decenas → 10¹ = 10</strong>: una posición a la izquierda.</li>
+          <li><strong>Centenas → 10² = 100</strong>: dos posiciones a la izquierda.</li>
+          <li><strong>Millares → 10³ = 1.000</strong>: tres posiciones a la izquierda.</li>
+          <li><strong>Decenas de millar → 10⁴ = 10.000</strong>: cuatro posiciones a la izquierda.</li>
+        </ul>
+        <h3>¿Cómo se descompone un número?</h3>
+        <p>Todo número decimal se puede escribir como la <strong>suma de sus dígitos multiplicados por su valor posicional</strong>. Por ejemplo:</p>
+        <ul>
+          <li><strong>4.875</strong> = 4×1.000 + 8×100 + 7×10 + 5×1 = 4.000 + 800 + 70 + 5</li>
+          <li><strong>306</strong> = 3×100 + 0×10 + 6×1 (el cero ocupa el lugar de las decenas pero aporta cero)</li>
+        </ul>
+        <h3>El cero: el invento que lo cambió todo</h3>
+        <p>El dígito <strong>0</strong> es uno de los inventos matemáticos más importantes de la historia. Sin él, sería imposible distinguir entre 3, 30, 300 y 3.000. El cero como marcador de posición fue desarrollado en la India y llegó a Europa a través de los árabes.</p>
+        <h3>Ejemplo con contexto colombiano</h3>
+        <p>Imagina que una biblioteca de Neiva registra <strong>4.075</strong> préstamos. Se descompone en 4 × 1.000 + 0 × 100 + 7 × 10 + 5 × 1. El cero mantiene el lugar de las centenas.</p>
+      </div>
+    </div>
+
+    <!-- ── Binario ── -->
+    <div id="t-bin" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-bin">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-bin">
+        <h3>¿Qué es el Sistema Binario?</h3>
+        <p>El sistema binario tiene <strong>base 2</strong> y usa solo <strong>dos dígitos</strong>: el <strong>0</strong> y el <strong>1</strong>. Cada uno de estos dígitos se llama <em>bit</em> (del inglés <em>binary digit</em>). Con estos dos símbolos es posible representar cualquier número.</p>
+        <div class="key-box">💡 En los circuitos digitales, dos niveles de señal permiten representar <strong>0</strong> y <strong>1</strong>. Con secuencias de esos dos símbolos se codifican números, textos, imágenes y sonidos.</div>
+        <h3>Valor posicional en binario</h3>
+        <p>Igual que en decimal, cada posición tiene un valor. Pero aquí las posiciones son <strong>potencias de 2</strong>, de derecha a izquierda:</p>
+        <ul>
+          <li>Posición 0 → 2⁰ = <strong>1</strong></li>
+          <li>Posición 1 → 2¹ = <strong>2</strong></li>
+          <li>Posición 2 → 2² = <strong>4</strong></li>
+          <li>Posición 3 → 2³ = <strong>8</strong></li>
+          <li>Posición 4 → 2⁴ = <strong>16</strong></li>
+          <li>Posición 7 → 2⁷ = <strong>128</strong> (el mayor en un byte)</li>
+        </ul>
+        <h3>Convertir binario → decimal</h3>
+        <p>Multiplica cada bit por su potencia de 2 y suma todo:</p>
+        <ul>
+          <li><strong>1011₂</strong> = 1×8 + 0×4 + 1×2 + 1×1 = 8+0+2+1 = <strong>11₁₀</strong></li>
+          <li><strong>1101₂</strong> = 1×8 + 1×4 + 0×2 + 1×1 = 8+4+0+1 = <strong>13₁₀</strong></li>
+          <li><strong>10000000₂</strong> = 1×128 = <strong>128₁₀</strong></li>
+        </ul>
+        <h3>Convertir decimal → binario (algoritmo de divisiones)</h3>
+        <p>Divide el número entre 2 repetidamente. Anota el residuo de cada división. Lee los residuos de <strong>abajo hacia arriba</strong>:</p>
+        <ul>
+          <li>13 ÷ 2 = 6, resto <strong>1</strong></li>
+          <li>6 ÷ 2 = 3, resto <strong>0</strong></li>
+          <li>3 ÷ 2 = 1, resto <strong>1</strong></li>
+          <li>1 ÷ 2 = 0, resto <strong>1</strong></li>
+          <li>Resultado (↑ de abajo arriba): <strong>1101₂</strong></li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>En código ASCII, la letra A se identifica con el número 65. Ese número se escribe <strong>1000001₂</strong> y, con un cero al comienzo, <strong>01000001₂</strong> en un grupo de ocho bits.</p>
+      </div>
+    </div>
+
+    <!-- ── Romano ── -->
+    <div id="t-rom" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-rom">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-rom">
+        <h3>¿Qué es el Sistema de Numeración Romano?</h3>
+        <p>El sistema romano fue desarrollado por la antigua civilización romana y se usa <strong>hasta hoy</strong>: en relojes, capítulos de libros, siglos, Juegos Olímpicos, películas, papas y reyes. Usa <strong>7 letras del alfabeto latino</strong> como símbolos:</p>
+        <ul>
+          <li><strong>I = 1</strong></li>
+          <li><strong>V = 5</strong></li>
+          <li><strong>X = 10</strong></li>
+          <li><strong>L = 50</strong></li>
+          <li><strong>C = 100</strong> (de <em>Centum</em>)</li>
+          <li><strong>D = 500</strong></li>
+          <li><strong>M = 1.000</strong> (de <em>Mille</em>)</li>
+        </ul>
+        <div class="key-box">💡 Truco de memoria: <strong>I</strong>magina <strong>V</strong>acas <strong>X</strong>tra <strong>L</strong>argas <strong>C</strong>omiendo <strong>D</strong>uraznos con <strong>M</strong>iel → I V X L C D M = 1 5 10 50 100 500 1000.</div>
+        <h3>Regla 1: Adición</h3>
+        <p>Cuando un símbolo de <strong>igual o menor valor</strong> aparece a la derecha de otro, se <strong>suman</strong>:</p>
+        <ul>
+          <li>VI = 5 + 1 = <strong>6</strong></li>
+          <li>XII = 10 + 1 + 1 = <strong>12</strong></li>
+          <li>LXV = 50 + 10 + 5 = <strong>65</strong></li>
+          <li>MMXXVI = 1000+1000+10+10+5+1 = <strong>2026</strong></li>
+        </ul>
+        <h3>Regla 2: Sustracción (la regla especial)</h3>
+        <p>En la escritura romana convencional, la resta se usa en seis parejas. En cada una, el símbolo de menor valor aparece antes del mayor:</p>
+        <ul>
+          <li><strong>IV</strong> = 5 − 1 = <strong>4</strong></li>
+          <li><strong>IX</strong> = 10 − 1 = <strong>9</strong></li>
+          <li><strong>XL</strong> = 50 − 10 = <strong>40</strong></li>
+          <li><strong>XC</strong> = 100 − 10 = <strong>90</strong></li>
+          <li><strong>CD</strong> = 500 − 100 = <strong>400</strong></li>
+          <li><strong>CM</strong> = 1000 − 100 = <strong>900</strong></li>
+        </ul>
+        <h3>Regla 3: Repetición</h3>
+        <p>Un símbolo puede repetirse máximo <strong>3 veces seguidas</strong>: III = 3, XXX = 30, CCC = 300, MMM = 3000. Los símbolos V, L y D <strong>nunca se repiten</strong>.</p>
+        <h3>Ejemplos colombianos</h3>
+        <p>El Estadio de Fútbol de Neiva fue construido en el siglo <strong>XX</strong>. Los Juegos Olímpicos de París 2024 se escriben <strong>PARIS MMXXIV</strong>. El Canal RCN fue fundado en <strong>MCMXCVII</strong> (1997). Los capítulos de la Constitución Política de Colombia de 1991 usan numeración romana.</p>
+      </div>
+    </div>
+
+    <!-- ── Otros sistemas ── -->
+    <div id="t-otros" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-otros">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-otros">
+        <h3>Otros sistemas de numeración en la historia</h3>
+        <p>A lo largo de la historia, distintas civilizaciones desarrollaron sus propios sistemas para representar cantidades. Cada uno refleja la cultura, la astronomía y las necesidades de su época.</p>
+
+        <h3>🌽 Sistema Maya (Base 20 — Vigesimal)</h3>
+        <p>Los mayas, una de las civilizaciones más avanzadas de América, usaron un sistema de <strong>base 20</strong> (posiblemente porque contaban dedos de manos y pies). Tiene <strong>tres símbolos</strong>:</p>
+        <ul>
+          <li>🐚 <strong>Concha</strong> = 0 (¡los mayas inventaron el cero independientemente!)</li>
+          <li>● <strong>Punto</strong> = 1</li>
+          <li>― <strong>Barra</strong> = 5</li>
+        </ul>
+        <p>Los números se escriben en <strong>columnas verticales</strong>, de abajo hacia arriba, con potencias de 20. Con este sistema construyeron uno de los calendarios más precisos de la antigüedad — el <em>Tzolk'in</em> de 260 días y el <em>Haab'</em> de 365 días. Civilizaciones ancestrales colombianas como los <strong>Muiscas</strong> también usaron sistemas de base 20.</p>
+
+        <h3>𓂸 Sistema Egipcio (Base 10 — Jeroglíficos)</h3>
+        <p>Los antiguos egipcios también usaron base 10, pero su sistema era <strong>aditivo</strong> (sin valor posicional). Cada potencia de diez tenía su propio jeroglífico:</p>
+        <ul>
+          <li>| = 1 (bastón)</li>
+          <li>∩ = 10 (tobillo)</li>
+          <li>𓆼 = 100 (cuerda enrollada)</li>
+          <li>𓆿 = 1.000 (flor de loto)</li>
+          <li>𓂭 = 10.000 (dedo)</li>
+          <li>𓆐 = 100.000 (renacuajo)</li>
+          <li>𓁨 = 1.000.000 (hombre con los brazos alzados)</li>
+        </ul>
+        <p>Para escribir un número se repetían los símbolos tantas veces como fuera necesario. <strong>No existía el cero</strong> y no había valor posicional: el símbolo siempre valía lo mismo sin importar su posición.</p>
+
+        <h3>中 Sistema Chino (Base 10 — Caracteres)</h3>
+        <p>El sistema chino tradicional es también de <strong>base 10</strong> y usa caracteres únicos para cada valor. Tiene símbolos del 1 al 9 y para las potencias de 10 (10, 100, 1.000, 10.000). Es un sistema <strong>multiplicativo-aditivo</strong>: se combina un dígito con una potencia de diez.</p>
+        <ul>
+          <li>Ejemplo: 三百四十五 = 3×100 + 4×10 + 5 = <strong>345</strong></li>
+        </ul>
+        <p>Los caracteres chinos para números aún se usan en documentos oficiales, cheques bancarios y festividades en toda Asia. El año del dragón <strong>2024</strong> se escribe 二○二四 en chino moderno.</p>
+
+        <div class="key-box">💡 Lo que todos tienen en común: sin importar la cultura, todos los sistemas buscan resolver el mismo problema: <strong>representar cantidades de forma clara y sistemática</strong>. El decimal con valor posicional y el cero resultó ser el más eficiente.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REFERENCIA RÁPIDA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-ref">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📊 Referencia rápida</div>
+    <h2 class="v2-sec-title">Comparación de sistemas</h2>
+    <p class="v2-sec-desc">Compara los símbolos y las reglas de cada sistema. Como ejemplo, 407 en decimal se escribe 110010111₂ en binario y CDVII en romano.</p>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <div class="f-name">Decimal (Base 10)</div>
+      <div class="f-eq">0, 1, 2, 3 … 9</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Base</span><span class="f-desc">10 dígitos posibles</span><span class="f-unit">10</span></div>
+        <div class="f-var"><span class="f-sym">Posicional</span><span class="f-desc">cada posición = 10ⁿ</span><span class="f-unit">Sí</span></div>
+        <div class="f-var"><span class="f-sym">Cero</span><span class="f-desc">marcador de posición</span><span class="f-unit">Sí</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Binario (Base 2)</div>
+      <div class="f-eq">0, 1</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Base</span><span class="f-desc">2 dígitos — llamados bits</span><span class="f-unit">2</span></div>
+        <div class="f-var"><span class="f-sym">Posicional</span><span class="f-desc">cada posición = 2ⁿ</span><span class="f-unit">Sí</span></div>
+        <div class="f-var"><span class="f-sym">Uso</span><span class="f-desc">computadoras, electrónica</span><span class="f-unit">Informática</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Romano</div>
+      <div class="f-eq" style="font-size:1.1rem; letter-spacing:.05em;">I V X L C D M</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Símbolos</span><span class="f-desc">7 letras latinas</span><span class="f-unit">7</span></div>
+        <div class="f-var"><span class="f-sym">Posicional</span><span class="f-desc">no — sistema aditivo/sustractivo</span><span class="f-unit">No</span></div>
+        <div class="f-var"><span class="f-sym">Uso</span><span class="f-desc">relojes, siglos, libros, eventos</span><span class="f-unit">Cultural</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Maya (Base 20)</div>
+      <div class="f-eq" style="font-size:1rem;">🐚 ● ―</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Base</span><span class="f-desc">vigesimal (dedos de manos+pies)</span><span class="f-unit">20</span></div>
+        <div class="f-var"><span class="f-sym">Cero</span><span class="f-desc">inventado independientemente</span><span class="f-unit">Sí</span></div>
+        <div class="f-var"><span class="f-sym">Uso</span><span class="f-desc">calendario, astronomía mesoamericana</span><span class="f-unit">Histórico</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Egipcio (Base 10)</div>
+      <div class="f-eq" style="font-size:.9rem; line-height:1.5;">| ∩ 𓆼 𓆿 𓂭</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Base</span><span class="f-desc">jeroglífico por potencia de 10</span><span class="f-unit">10</span></div>
+        <div class="f-var"><span class="f-sym">Posicional</span><span class="f-desc">no — aditivo puro</span><span class="f-unit">No</span></div>
+        <div class="f-var"><span class="f-sym">Cero</span><span class="f-desc">no existía en este sistema</span><span class="f-unit">No</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Valor posicional</div>
+      <div class="f-eq">d × b<sup style="font-size:.85em">n</sup></div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">d</span><span class="f-desc">dígito en esa posición</span><span class="f-unit">0 ≤ d &lt; b</span></div>
+        <div class="f-var"><span class="f-sym">b</span><span class="f-desc">base del sistema</span><span class="f-unit">2, 10, 20…</span></div>
+        <div class="f-var"><span class="f-sym">n</span><span class="f-desc">posición (0 = derecha)</span><span class="f-unit">0, 1, 2…</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores</div>
+    <h2 class="v2-sec-title">Convertidores en vivo</h2>
+    <p class="v2-sec-desc">Mueve el deslizador para explorar o escribe un número exacto. Comprueba cómo cambia su representación y revisa los pasos.</p>
+  </div>
+
+  <!-- Convertidor binario -->
+  <div class="sim-card" style="margin-bottom:20px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>De decimal a binario, octal y hexadecimal</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <label class="sn-label" for="slNum">Número decimal (0 a 255)</label>
+        <input type="range" class="sn-slider" id="slNum" min="0" max="255" value="42">
+        <div class="sn-hint"><span>0</span><span>127</span><span>255</span></div>
+        <div class="sn-big" id="simDecDisplay">42</div>
+        <form class="sn-exact" id="exact-base">
+          <label for="exact-base-number">Número para convertir a otras bases
+            <input id="exact-base-number" name="numero" type="number" inputmode="numeric" min="0" max="255" step="1" required value="42">
+          </label>
+          <button class="v2-btn v2-btn-primary" type="submit">Convertir</button>
+        </form>
+      </div>
+      <div class="base-grid">
+        <div class="bc bc-dec"><div class="bc-lbl">🔢 Decimal (Base 10)</div><div class="bc-val" id="outDec">42</div><div class="bc-sub">Cotidiano</div></div>
+        <div class="bc bc-bin"><div class="bc-lbl">💻 Binario (Base 2)</div><div class="bc-val" id="outBin">101010</div><div class="bc-sub">Lenguaje de máquinas</div></div>
+        <div class="bc bc-oct"><div class="bc-lbl">🔣 Octal (Base 8)</div><div class="bc-val" id="outOct">52</div><div class="bc-sub">Grupos de 3 bits</div></div>
+        <div class="bc bc-hex"><div class="bc-lbl">🎨 Hexadecimal (Base 16)</div><div class="bc-val" id="outHex">2A</div><div class="bc-sub">Colores web, memoria</div></div>
+      </div>
+      <div class="decomp-box">
+        <div class="decomp-ttl">📐 Descomposición posicional decimal</div>
+        <div class="decomp-row" id="decompDigits"></div>
+        <div class="decomp-eq"  id="decompEq"></div>
+      </div>
+      <div class="steps-box">
+        <div class="steps-head">
+          <div class="steps-ttl">🔄 Pasos de conversión desde decimal</div>
+          <div class="steps-tabs">
+            <button class="stab on" id="stBin">→ Binario</button>
+            <button class="stab"    id="stOct">→ Octal</button>
+            <button class="stab"    id="stHex">→ Hex</button>
+          </div>
+        </div>
+        <div class="steps-body"   id="stepsContent"></div>
+        <div class="steps-result" id="stepsResult" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Convertidor romano -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>De decimal a números romanos</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <label class="sn-label" for="slRom">Número decimal (1 a 3.999)</label>
+        <input type="range" class="sn-slider" id="slRom" min="1" max="3999" value="2026">
+        <div class="sn-hint"><span>1</span><span>2000</span><span>3999</span></div>
+        <div class="sn-big" id="romDecDisplay">2026</div>
+        <form class="sn-exact" id="exact-romano">
+          <label for="exact-romano-number">Número para convertir a romano
+            <input id="exact-romano-number" name="numero" type="number" inputmode="numeric" min="1" max="3999" step="1" required value="2026">
+          </label>
+          <button class="v2-btn v2-btn-primary" type="submit">Convertir</button>
+        </form>
+      </div>
+      <div class="decomp-box">
+        <div class="decomp-ttl">🏛️ Equivalente romano</div>
+        <div class="roman-display" id="romanDisplay" role="status">MMXXVI</div>
+      </div>
+      <div class="steps-box">
+        <div class="steps-ttl" style="margin-bottom:10px;">📋 Descomposición símbolo por símbolo</div>
+        <table class="roman-table">
+          <thead><tr><th>Símbolo</th><th>Veces</th><th>Valor</th><th>Subtotal</th></tr></thead>
+          <tbody id="romanTable"></tbody>
+        </table>
+        <div class="roman-sum" id="romanSum"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="v2-section v2-wrap" id="sec-video">
+  <div class="nl sn-video-wrap">
+    <div class="nl-video">
+      <div class="nl-video-copy">
+        <h2>El Código Decimal</h2>
+        <p>En el video del docente Luis Miguel Cabrera, fíjate en cómo cambia el valor de una cifra según el lugar que ocupa. Después explica qué hace el cero en 407.</p>
+        <a href="https://www.youtube.com/watch?v=zduqKpHo7Jg" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+        <p class="nl-video-help" data-video-help></p>
+        <details>
+          <summary>Repasar por escrito</summary>
+          <p>El 4 de 407 aporta cuatro centenas, el 0 indica que no hay decenas y el 7 aporta siete unidades. Si se quitara el cero, quedaría 47 y el 4 pasaría a la posición de las decenas.</p>
+        </details>
+      </div>
+      <div class="nl-video-art">
+        <div class="nl-video-symbols" aria-hidden="true"><span>10</span><span>1</span><span>0</span><span>×</span></div>
+        <div class="nl-player" data-video-id="zduqKpHo7Jg">
+          <button type="button" aria-label="Reproducir El Código Decimal" hidden>▶</button>
+          <div class="ph-video-frame" hidden>
+            <iframe title="El Código Decimal, de Luis Miguel Cabrera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Cada juego tiene diez rondas. Antes de elegir, explica qué valores se suman o se restan para obtener la cantidad.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: Binario -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — Decimal a Binario</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="binRoundLbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="binBody">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="binScore">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="binRound">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="binMiss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">Convierte al sistema binario:</div>
+          <div class="game-number" id="binNum">13</div>
+          <div class="game-base-lbl">Base 10 → Base 2</div>
+        </div>
+        <div class="game-opts" id="binOpts"></div>
+        <div class="game-fb"      id="binFb" role="status"></div>
+        <button class="game-next-btn" id="binNext" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="binResult">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="binResScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="binResMsg"></div>
+        <button class="game-restart-btn" onclick="binRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Romano -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Romano a Decimal</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="romRoundLbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="romBody">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="romScore">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="romRound">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="romMiss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Cuánto vale este número romano?</div>
+          <div class="game-roman-q" id="romNum">XIV</div>
+          <div class="game-base-lbl">Romano → Decimal</div>
+        </div>
+        <div class="game-opts" id="romOpts"></div>
+        <div class="game-fb"      id="romFb" role="status"></div>
+        <button class="game-next-btn" id="romNext" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="romResult">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="romResScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="romResMsg"></div>
+        <button class="game-restart-btn" onclick="romRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🔄</div>
+      <h4>Residuos: siempre de abajo hacia arriba</h4>
+      <p>Al convertir decimal a binario (u otras bases) por divisiones sucesivas, el resultado se lee de <strong>abajo hacia arriba</strong>. El primer residuo que anotas es el <em>último</em> dígito del número.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🏛️</div>
+      <h4>IV vs VI — el orden importa en romano</h4>
+      <p><strong>IV = 4</strong> (resta: I antes de V). <strong>VI = 6</strong> (suma: I después de V). En romano, la posición a la izquierda significa restar; a la derecha, sumar. ¡El orden cambia todo el valor!</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🎯</div>
+      <h4>Memoriza las potencias de 2</h4>
+      <p>2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128. Con estas 8 potencias puedes convertir cualquier número de 0 a 255 al binario de inmediato.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🌍</div>
+      <h4>El valor posicional lo cambia todo</h4>
+      <p>Los sistemas con <strong>valor posicional</strong> (decimal, binario) son mucho más eficientes que los aditivos (romano, egipcio). El decimal puede añadir posiciones con los mismos diez dígitos. En la escritura romana, cada símbolo conserva su valor y las parejas autorizadas indican cuándo restar.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Leer 1001₂ como "mil uno" en decimal.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>1001₂ es binario. Su valor es 1×8+0×4+0×2+1×1 = <strong>9</strong> en decimal. El subíndice ₂ indica la base.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Escribir IIIII para representar el 5 en romano.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>El 5 en romano es <strong>V</strong>. Un símbolo puede repetirse máximo 3 veces. Para 5 existe el símbolo V; para 4 se usa IV (no IIII).</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Leer los residuos de arriba hacia abajo al convertir a binario.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Los residuos del algoritmo de división siempre se leen de <strong>abajo hacia arriba</strong> para obtener el número correcto.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que el sistema romano tiene valor posicional (como el decimal).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>El romano es aditivo/sustractivo, <strong>no posicional</strong>. El valor de cada símbolo es siempre el mismo (I=1, V=5…), solo la posición relativa entre símbolos indica suma o resta.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb" role="status"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="contar-comparar-y-operar.html"><small>← Tema anterior</small>Contar, comparar y operar</a><a href="enteros-y-recta-numerica.html"><small>Siguiente tema →</small>Enteros y recta numérica</a></nav>
+</main>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">🔢 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    if (!navigator.clipboard) {
+      btn.textContent = 'Copia manualmente el texto';
+      return;
+    }
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+function bindNumerationInput(slider, form, update) {
+  const exact = form.elements.numero;
+  slider.addEventListener('input', () => {
+    exact.value = slider.value;
+    update();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    slider.value = exact.value;
+    update();
+  });
+  update();
+}
+
+/* ══════════════════════════════════════
+   CONVERTIDOR DECIMAL / BINARIO
+══════════════════════════════════════ */
+(function () {
+  const sl = document.getElementById('slNum');
+  const cols = ['#fcbf49','#f77f00','#d62828','#4cc9f0','#06d6a0','#f72585','#a855f7','#3b82f6'];
+  let stBase = 2;
+
+  const stabMap = { 2: document.getElementById('stBin'), 8: document.getElementById('stOct'), 16: document.getElementById('stHex') };
+  Object.entries(stabMap).forEach(([b, btn]) => btn.addEventListener('click', () => {
+    Object.values(stabMap).forEach(x => x.classList.remove('on')); btn.classList.add('on');
+    stBase = +b; update();
+  }));
+
+  function sup(n) { return String(n).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]); }
+
+  function renderDecomp(n) {
+    const digs = document.getElementById('decompDigits');
+    const eq   = document.getElementById('decompEq');
+    digs.innerHTML = '';
+    const s = String(n), len = s.length;
+    const parts = [], sums = [];
+    s.split('').forEach((ch, i) => {
+      const d = +ch, pos = len-1-i, pot = Math.pow(10,pos), val = d*pot, col = cols[pos%cols.length];
+      const col_el = document.createElement('div'); col_el.className = 'd-col'; col_el.style.animationDelay = (i*.04)+'s';
+      const box = document.createElement('div'); box.className = 'd-box'; box.style.cssText = `background:${col};box-shadow:0 3px 12px ${col}44;`; box.textContent = d;
+      const pe = document.createElement('div'); pe.className = 'd-pow'; pe.textContent = `10${sup(pos)}`;
+      const ve = document.createElement('div'); ve.className = 'd-val'; ve.textContent = val.toLocaleString('es-CO');
+      col_el.appendChild(box); col_el.appendChild(pe); col_el.appendChild(ve); digs.appendChild(col_el);
+      parts.push(pos > 0 ? `${d}×${pot.toLocaleString('es-CO')}` : `${d}×1`);
+      sums.push(val.toLocaleString('es-CO'));
+    });
+    if (n === 0) { eq.innerHTML = '<strong>0</strong>'; return; }
+    eq.innerHTML = `<strong>${n.toLocaleString('es-CO')}</strong> = ${parts.join(' + ')} = <strong>${sums.join(' + ')}</strong> = <strong>${n.toLocaleString('es-CO')}</strong>`;
+  }
+
+  function hexD(v) { return v < 10 ? String(v) : 'ABCDEF'[v-10]; }
+
+  function renderSteps(n, base) {
+    const bLabels = { 2:['Binario','₂'], 8:['Octal','₈'], 16:['Hexadecimal','₁₆'] };
+    const [bName, bSub] = bLabels[base];
+    const steps = [];
+    let num = n;
+    if (num === 0) steps.push({div:0,q:0,r:0});
+    else while (num > 0) { steps.push({div:num, q:Math.floor(num/base), r:num%base}); num=Math.floor(num/base); }
+
+    document.getElementById('stepsContent').innerHTML = steps.map(s => {
+      const remStr = base===16 ? hexD(s.r)+(s.r>=10?` (${s.r})`:'') : String(s.r);
+      return `<div class="step-row"><span class="s-div">${s.div} ÷ ${base}</span><span class="s-q">= ${s.q}</span><span style="color:var(--text-dim)">resto</span><span class="s-rem">${remStr}</span></div>`;
+    }).join('');
+
+    const result = steps.map(s => base===16 ? hexD(s.r) : s.r).reverse().join('') || '0';
+    document.getElementById('stepsResult').innerHTML =
+      `Leyendo de abajo ↑ arriba: &nbsp;<strong>${n}₁₀ = ${result}${bSub}</strong> en ${bName}`;
+  }
+
+  function update() {
+    const n = +sl.value;
+    document.getElementById('simDecDisplay').textContent = n;
+    document.getElementById('outDec').textContent = n;
+    document.getElementById('outBin').textContent = n.toString(2);
+    document.getElementById('outOct').textContent = n.toString(8);
+    document.getElementById('outHex').textContent = n.toString(16).toUpperCase();
+    renderDecomp(n);
+    renderSteps(n, stBase);
+  }
+  bindNumerationInput(sl, document.getElementById('exact-base'), update);
+})();
+
+/* ══════════════════════════════════════
+   CONVERTIDOR ROMANO
+══════════════════════════════════════ */
+(function () {
+  const VALS = [1000,900,500,400,100,90,50,40,10,9,5,4,1];
+  const SYMS = ['M','CM','D','CD','C','XC','L','XL','X','IX','V','IV','I'];
+
+  function toRoman(n) {
+    let r = '', tmp = n;
+    VALS.forEach((v,i) => { while(tmp>=v){r+=SYMS[i];tmp-=v;} });
+    return r;
+  }
+
+  function breakdown(n) {
+    const rows = []; let tmp = n;
+    VALS.forEach((v,i) => {
+      let cnt = 0;
+      while (tmp >= v) { cnt++; tmp -= v; }
+      if (cnt > 0) rows.push({ sym: SYMS[i], val: v, cnt, total: v*cnt });
+    });
+    return rows;
+  }
+
+  function update() {
+    const n = +document.getElementById('slRom').value;
+    document.getElementById('romDecDisplay').textContent = n.toLocaleString('es-CO');
+    document.getElementById('romanDisplay').textContent = toRoman(n);
+    const rows = breakdown(n);
+    document.getElementById('romanTable').innerHTML = rows.map(r =>
+      `<tr><td>${r.sym}</td><td>${r.cnt}×</td><td>${r.val.toLocaleString('es-CO')}</td><td>${r.total.toLocaleString('es-CO')}</td></tr>`
+    ).join('');
+    const parts = rows.map(r => `${r.sym}${r.cnt>1?'×'+r.cnt:''} (${r.total.toLocaleString('es-CO')})`);
+    const sumStr = rows.map(r => r.total.toLocaleString('es-CO')).join(' + ');
+    document.getElementById('romanSum').innerHTML =
+      `${parts.join(' + ')} = ${sumStr} = <strong>${n.toLocaleString('es-CO')}</strong> &nbsp;→&nbsp; <strong>${toRoman(n)}</strong>`;
+  }
+
+  bindNumerationInput(document.getElementById('slRom'), document.getElementById('exact-romano'), update);
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1: DECIMAL → BINARIO
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  let round=0, score=0, misses=0, answered=false;
+
+  const $ = id => document.getElementById(id);
+  function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+  function wrongBin(correct, n) {
+    const set = new Set();
+    while (set.size < 3) {
+      let w;
+      if (Math.random()<.5) { const b=correct.split(''); b[rnd(0,b.length-1)]^=1; w=b.join(''); }
+      else w=rnd(Math.max(1,n-8),Math.min(127,n+8)).toString(2);
+      if (w!==correct) set.add(w);
+    }
+    return [...set];
+  }
+
+  function renderRound() {
+    answered=false;
+    const n=rnd(1,127), correct=n.toString(2);
+    const opts=[correct,...wrongBin(correct,n)].sort(()=>Math.random()-.5);
+    $('binNum').textContent=n;
+    $('binRoundLbl').textContent=`Ronda ${round+1}/10`;
+    $('binRound').textContent=round+1;
+    $('binFb').textContent=''; $('binFb').className='game-fb';
+    $('binNext').style.display='none';
+    $('binOpts').innerHTML='';
+    opts.forEach(opt=>{
+      const btn=document.createElement('button'); btn.className='game-btn'; btn.textContent=opt+'₂';
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('binOpts').querySelectorAll('.game-btn').forEach(b=>b.disabled=true);
+        if(opt===correct){ btn.classList.add('correct'); score++; $('binScore').textContent=score; $('binFb').textContent=`✓ ¡Correcto! ${n}₁₀ = ${correct}₂`; $('binFb').className='game-fb ok'; }
+        else{ btn.classList.add('wrong'); misses++; $('binMiss').textContent=misses; $('binOpts').querySelectorAll('.game-btn').forEach(b=>{if(b.textContent===correct+'₂')b.classList.add('correct');}); $('binFb').textContent=`✗ Era ${correct}₂. Divide ${n} entre 2 sucesivamente.`; $('binFb').className='game-fb err'; }
+        round++; if(round>=TOTAL) setTimeout(showResult,1100); else $('binNext').style.display='inline-block';
+      });
+      $('binOpts').appendChild(btn);
+    });
+  }
+
+  function showResult(){
+    $('binBody').style.display='none'; $('binResult').classList.add('show');
+    $('binResScore').textContent=score+'/10';
+    const p=score/TOTAL;
+    $('binResMsg').textContent=p===1?'🏆 ¡Perfecto! Dominas el binario.':p>=.7?'👍 ¡Muy bien! Sigue practicando.':p>=.5?'📖 Bien, pero repasa la teoría.':'💪 Usa el convertidor y vuelve a intentarlo.';
+  }
+
+  window.binRestart=()=>{ round=0;score=0;misses=0; $('binScore').textContent=0; $('binMiss').textContent=0; $('binResult').classList.remove('show'); $('binBody').style.display=''; renderRound(); };
+  $('binNext').addEventListener('click',()=>{ $('binNext').style.display='none'; renderRound(); });
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 2: ROMANO → DECIMAL
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  let round=0, score=0, misses=0, answered=false;
+
+  const VALS = [1000,900,500,400,100,90,50,40,10,9,5,4,1];
+  const SYMS = ['M','CM','D','CD','C','XC','L','XL','X','IX','V','IV','I'];
+  const POOL = [4,6,9,11,14,17,19,24,29,34,39,40,44,47,49,50,54,58,60,65,70,79,89,90,99,100,104,150,199,200,350,399,400,444,499,500,899,900,999,1000,1900,1994,2000,2024,2026];
+
+  const $ = id => document.getElementById(id);
+  function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+  function toRoman(n) { let r='',t=n; VALS.forEach((v,i)=>{while(t>=v){r+=SYMS[i];t-=v;}}); return r; }
+  function fromRoman(s) { let v=0; VALS.forEach((val,i)=>{while(s.startsWith(SYMS[i])){v+=val;s=s.slice(SYMS[i].length);}}); return v; }
+
+  function wrongDec(correct) {
+    const set=new Set();
+    while(set.size<3){
+      let w;
+      const delta=rnd(1,15)*[1,-1][rnd(0,1)];
+      w=Math.max(1,correct+delta);
+      if(w!==correct) set.add(w);
+    }
+    return [...set];
+  }
+
+  function renderRound(){
+    answered=false;
+    const n=POOL[rnd(0,POOL.length-1)];
+    const roman=toRoman(n);
+    const opts=[n,...wrongDec(n)].sort(()=>Math.random()-.5);
+    $('romNum').textContent=roman;
+    $('romRoundLbl').textContent=`Ronda ${round+1}/10`;
+    $('romRound').textContent=round+1;
+    $('romFb').textContent=''; $('romFb').className='game-fb';
+    $('romNext').style.display='none';
+    $('romOpts').innerHTML='';
+    opts.forEach(opt=>{
+      const btn=document.createElement('button'); btn.className='game-btn'; btn.textContent=opt.toLocaleString('es-CO');
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('romOpts').querySelectorAll('.game-btn').forEach(b=>b.disabled=true);
+        if(opt===n){ btn.classList.add('correct'); score++; $('romScore').textContent=score; $('romFb').textContent=`✓ ¡Correcto! ${roman} = ${n}`; $('romFb').className='game-fb ok'; }
+        else{ btn.classList.add('wrong'); misses++; $('romMiss').textContent=misses; $('romOpts').querySelectorAll('.game-btn').forEach(b=>{if(+b.textContent.replace(/\./g,'')===n||b.textContent===n.toLocaleString('es-CO'))b.classList.add('correct');}); $('romFb').textContent=`✗ Era ${n}. Recuerda: símbolo menor a la izquierda = restar.`; $('romFb').className='game-fb err'; }
+        round++; if(round>=TOTAL) setTimeout(showResult,1100); else $('romNext').style.display='inline-block';
+      });
+      $('romOpts').appendChild(btn);
+    });
+  }
+
+  function showResult(){
+    $('romBody').style.display='none'; $('romResult').classList.add('show');
+    $('romResScore').textContent=score+'/10';
+    const p=score/TOTAL;
+    $('romResMsg').textContent=p===1?'🏆 ¡Perfecto! Eres un experto en romano.':p>=.7?'👍 ¡Muy bien! Casi lo dominas.':p>=.5?'📖 Buen inicio, sigue practicando.':'💪 Usa el convertidor de romano y repasa.';
+  }
+
+  window.romRestart=()=>{ round=0;score=0;misses=0; $('romScore').textContent=0; $('romMiss').textContent=0; $('romResult').classList.remove('show'); $('romBody').style.display=''; renderRound(); };
+  $('romNext').addEventListener('click',()=>{ $('romNext').style.display='none'; renderRound(); });
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+(function () {
+  const preguntas = [
+    {
+      q: 'En el número 4.875, ¿cuánto aporta la cifra 8 al valor del número?',
+      opts: ['A) 8','B) 80','C) 800','D) 8.000'],
+      ans: 2,
+      fb: 'El 8 ocupa la posición de las centenas (10² = 100), representando 8×100 = 800. El valor posicional es: dígito × 10^posición.'
+    },
+    {
+      q: '¿Cuál es el equivalente decimal del número binario 1101₂?',
+      opts: ['A) 9','B) 11','C) 13','D) 15'],
+      ans: 2,
+      fb: '1101₂ = 1×8 + 1×4 + 0×2 + 1×1 = 8+4+0+1 = 13₁₀. Se multiplica cada bit por su potencia de 2 y se suman.'
+    },
+    {
+      q: '¿Cuánto vale el número romano XLIV?',
+      opts: ['A) 36','B) 44','C) 46','D) 54'],
+      ans: 1,
+      fb: 'XLIV = XL + IV = (50−10) + (5−1) = 40 + 4 = 44. XL usa la regla de sustracción (X antes de L), e IV también (I antes de V).'
+    },
+    {
+      q: '¿Por qué la cifra 3 vale 300 en 300 y vale 30 en 30?',
+      opts: ['A) La cifra 3 siempre aporta tres unidades','B) En el sistema decimal el valor de una cifra depende de su posición','C) Cada cero suma diez al valor de la cifra','D) El valor de la cifra se obtiene contando todos los dígitos'],
+      ans: 1,
+      fb: 'En 300, el 3 está en las centenas y aporta 3 × 100 = 300. En 30 está en las decenas y aporta 3 × 10 = 30.'
+    },
+    {
+      q: 'Al convertir 200₁₀ a binario, los residuos de arriba a abajo son: 0,0,0,1,0,0,1,1. ¿Cuál es el resultado correcto?',
+      opts: ['A) 00010011₂','B) 11001000₂','C) 10011000₂','D) 00110010₂'],
+      ans: 1,
+      fb: 'Los residuos se leen de abajo hacia arriba: 1,1,0,0,1,0,0,0 = 11001000₂. Comprobación: 128+64+8 = 200 ✓. Nunca leas los residuos de arriba hacia abajo.'
+    }
+  ];
+
+  let current=0, score=0, answered=false;
+  const $=id=>document.getElementById(id);
+  const letters=['A','B','C','D'];
+
+  function render(){
+    answered=false;
+    const p=preguntas[current];
+    $('qText').textContent=p.q;
+    $('quizCnt').textContent=`Pregunta ${current+1} de ${preguntas.length}`;
+    $('quizFill').style.width=(current/preguntas.length*100)+'%';
+    $('qFb').className='quiz-fb'; $('qFb').textContent='';
+    $('qNext').style.display='none';
+    $('qOpts').innerHTML='';
+    p.opts.forEach((opt,i)=>{
+      const btn=document.createElement('button'); btn.className='quiz-opt';
+      btn.style.cssText='display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;color:#fff;text-align:left;min-height:54px;transition:all .2s;';
+      const ltr=document.createElement('span'); ltr.className='opt-ltr'; ltr.textContent=letters[i];
+      ltr.style.cssText='display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#f77f00,#d62828);color:#fff;font-weight:900;font-size:.9rem;box-shadow:0 0 12px rgba(247,127,0,.5);';
+      btn.appendChild(ltr); btn.appendChild(document.createTextNode(opt.replace(/^[ABCD]\) /,'')));
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('qOpts').querySelectorAll('.quiz-opt').forEach(b=>b.classList.add('answered'));
+        if(i===p.ans){
+          btn.classList.add('correct'); btn.style.background='rgba(6,214,160,.18)'; btn.style.borderColor='#06d6a0'; ltr.style.background='linear-gradient(135deg,#06d6a0,#048a68)';
+          score++; $('qFb').textContent='✓ Correcto. '+p.fb; $('qFb').className='quiz-fb ok-fb show';
+        } else {
+          btn.classList.add('wrong'); btn.style.background='rgba(230,57,70,.18)'; btn.style.borderColor='#e63946'; ltr.style.background='linear-gradient(135deg,#e63946,#9b2226)';
+          const cb=$('qOpts').querySelectorAll('.quiz-opt')[p.ans]; cb.classList.add('correct'); cb.style.background='rgba(6,214,160,.18)'; cb.style.borderColor='#06d6a0';
+          const cl=cb.querySelector('.opt-ltr'); if(cl) cl.style.background='linear-gradient(135deg,#06d6a0,#048a68)';
+          $('qFb').textContent='✗ Incorrecto. '+p.fb; $('qFb').className='quiz-fb err-fb show';
+        }
+        $('qNext').style.display='inline-flex';
+      });
+      $('qOpts').appendChild(btn);
+    });
+  }
+
+  $('qNext').addEventListener('click',()=>{ current++; if(current>=preguntas.length) showResult(); else render(); });
+
+  function showResult(){
+    $('quizFill').style.width='100%'; $('quizBody').style.display='none';
+    document.querySelector('.quiz-foot').style.display='none'; $('quizResult').classList.add('show');
+    $('scoreBig').textContent=score+'/'+preguntas.length;
+    const p=score/preguntas.length;
+    if(p===1){ $('scoreMsg').textContent='🏆 ¡Perfecto! Dominaste los sistemas de numeración.'; $('scoreHint').textContent='Excelente. Estás listo para el siguiente tema.'; }
+    else if(p>=.6){ $('scoreMsg').textContent='👍 ¡Bien! Vas por buen camino.'; $('scoreHint').textContent='Repasa los tipos de conversión. ¡Casi lo logras!'; }
+    else { $('scoreMsg').textContent='📖 Necesitas repasar más.'; $('scoreHint').textContent='Vuelve a la teoría y usa los convertidores. ¡Tú puedes!'; }
+  }
+
+  $('qRestart').addEventListener('click',()=>{ current=0;score=0; $('quizBody').style.display=''; document.querySelector('.quiz-foot').style.display=''; $('quizResult').classList.remove('show'); render(); });
+  render();
+})();
+</script>
+
+</body>
+</html>

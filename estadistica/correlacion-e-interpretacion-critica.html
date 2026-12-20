@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Correlación e interpretación crítica · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="estadistica">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Estadística</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Correlación y modelos · Apoyo de Matemáticas</p>
+            <h1>Correlación e interpretación crítica</h1>
+            <p class="n9-deck">Describe asociación en diagramas de dispersión, compara ajustes lineal, exponencial y logarítmico y evita conclusiones causales injustificadas.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Datos emparejados</p>
+            <strong class="n9-hero-formula">−1 ≤ r ≤ 1</strong>
+            <figcaption>El coeficiente r mide asociación lineal de dos variables cuantitativas.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>Si dos mediciones aumentan juntas, ¿sabemos que una causa la otra?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Puedes detectar una asociación. Para hablar de causa necesitas evidencia adicional, considerar variables de confusión y revisar cómo se obtuvieron los datos.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Dispersión y r</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Residuo</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Ajustes no lineales</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Límites de predicción</button>
+            <button type="button" class="v2-tab" data-tab="idea-5">De la tabla al modelo</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Dispersión y r</h3><p>Pares (x; y) forman una nube. r positivo indica tendencia lineal ascendente; r negativo, descendente. Un r cercano a cero puede darse aunque haya una relación no lineal fuerte.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Residuo</h3><p>El residuo es valor observado menos valor predicho. Un patrón en los residuos indica que el modelo está dejando de explicar alguna estructura.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Ajustes no lineales</h3><p>Si razones sucesivas son casi constantes para pasos iguales de x y salidas positivas, ensaya una exponencial. Una regla logarítmica usa entradas x positivas y puede describir aumentos cada vez menores.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Límites de predicción</h3><p>Interpolar se mantiene dentro del rango observado. Extrapolar lo supera y exige más cautela. Un valor atípico puede cambiar mucho el ajuste o el coeficiente.</p></section>
+            <section class="n9-card" id="idea-5"><h3>De la tabla al modelo</h3><p>Guarda los pares originales y compara valores predichos. Para ajustar una exponencial positiva, busca una recta entre x y ln y. Para una logarítmica, ajusta entre ln x y y, con x positiva. Usa residuos en la escala original para comparar aciertos; un buen ajuste en la tabla no prueba causalidad.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Compara dos predicciones</h2><p>Para un valor observado de 12, el ajuste A predice 11 y B predice 14. Los residuos son 1 y −2, respectivamente. En este punto A tiene menor error absoluto; eso no basta para elegir el mejor modelo para todos los datos.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>¿Qué patrón sugiere la tabla?</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Incremento fijo</option>
+            <option value="1">Razón fija</option>
+            <option value="2">Aumento cada vez menor</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Incremento fijo</h3>
+              <p>Para x = 1, 2, 3 y 4, las salidas son 5, 8, 11 y 14.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Aumentan de 3 en 3. Un ajuste lineal es razonable y en estos puntos encaja exactamente.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Razón fija</h3>
+              <p>Para pasos iguales en x las salidas son 3, 6, 12 y 24.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Se duplican. La forma exponencial describe esos cuatro valores.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Aumento cada vez menor</h3>
+              <p>Si x duplica sucesivamente (1, 2, 4, 8) y las salidas suben una unidad en cada salto, ¿qué modelo ensayarías?</p>
+              <details><summary>Comprobar mi predicción</summary><p>Un logaritmo de base 2 aumenta una unidad al duplicar x. Revisa el ajuste con otros datos y no extrapoles sin justificación.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="k01">
+              <form class="n9-question" data-written-answer aria-labelledby="k01-titulo">
+                <span class="n9-bank-code">K01</span>
+                <h3 id="k01-titulo">El valor observado es 19 y el predicho es 21. ¿Cuál es el residuo?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="-2"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Resta observado menos predicho.</p></details>
+                <details><summary>Solución razonada</summary><p>19 − 21 = −2.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="k02">
+              <form class="n9-question" data-choice aria-labelledby="k02-titulo">
+                <span class="n9-bank-code">K02</span>
+                <h3 id="k02-titulo">¿Qué indica r = −0,93?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Mira primero el signo y luego la cercanía a −1."> Prueba de que x causa y.</label>
+                <label><input type="radio" name="opcion" data-reason="Mira primero el signo y luego la cercanía a −1."> Ausencia de asociación lineal.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Asociación lineal negativa fuerte.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Mira primero el signo y luego la cercanía a −1.</p></details>
+                <details><summary>Solución razonada</summary><p>El signo negativo indica pendiente descendente y el valor absoluto alto señala fuerte asociación lineal.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="k03">
+              <form class="n9-question" data-choice aria-labelledby="k03-titulo">
+                <span class="n9-bank-code">K03</span>
+                <h3 id="k03-titulo">¿Puede existir relación no lineal aunque r sea cercano a cero?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Imagina una nube en forma de U."> Solo si los datos están en orden alfabético.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Sí, porque r resume la asociación lineal.</label>
+                <label><input type="radio" name="opcion" data-reason="Imagina una nube en forma de U."> No, nunca.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Imagina una nube en forma de U.</p></details>
+                <details><summary>Solución razonada</summary><p>Una curva simétrica puede tener r cercano a cero a pesar de un patrón claro.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="k04">
+              <form class="n9-question" data-choice aria-labelledby="k04-titulo">
+                <span class="n9-bank-code">K04</span>
+                <h3 id="k04-titulo">Si los datos solo cubren edades de 12 a 16 años, predecir para los 30 años es…</h3>
+                <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> Extrapolar.</label>
+                <label><input type="radio" name="opcion" data-reason="Compara la edad con el rango observado."> Interpolar.</label>
+                <label><input type="radio" name="opcion" data-reason="Compara la edad con el rango observado."> Calcular un cuartil.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Compara la edad con el rango observado.</p></details>
+                <details><summary>Solución razonada</summary><p>30 está fuera del intervalo observado.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="k05">
+              <form class="n9-question" data-written-answer aria-labelledby="k05-titulo">
+                <span class="n9-bank-code">K05</span>
+                <h3 id="k05-titulo">Si las salidas 10, 20 y 40 corresponden a pasos iguales en x, ¿qué factor se mantiene?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="2"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Divide cada salida por la anterior.</p></details>
+                <details><summary>Solución razonada</summary><p>20/10 = 2 y 40/20 = 2.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="k06">
+              <form class="n9-question" data-choice aria-labelledby="k06-titulo">
+                <span class="n9-bank-code">K06</span>
+                <h3 id="k06-titulo">Dos variables muestran correlación alta. ¿Qué habría que investigar antes de inferir causa?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Una tercera variable puede explicar la asociación."> Solo el valor máximo.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> El diseño del estudio y posibles variables de confusión.</label>
+                <label><input type="radio" name="opcion" data-reason="Una tercera variable puede explicar la asociación."> Solo la unidad de medida.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Una tercera variable puede explicar la asociación.</p></details>
+                <details><summary>Solución razonada</summary><p>La fuerza de una asociación por sí sola no establece la dirección ni la existencia de causalidad.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../estadistica/conteo-y-combinatoria.html">← Conteo y combinatoria</a>
+          <a href="../noveno/index.html">Ruta de Noveno →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

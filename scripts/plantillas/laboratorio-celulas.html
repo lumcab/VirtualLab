@@ -1,0 +1,48 @@
+<section class="start-areas bio-lab" id="laboratorio" aria-labelledby="bio-lab-title" data-model="vegetal" data-part="membrana">
+  <h2 id="bio-lab-title">Laboratorio de Biología · Observa una célula</h2>
+  <p>Antes de explorar, predice qué estructuras tendrán en común. Cambia de modelo y elige una estructura para ver dónde está y qué función cumple.</p>
+  <div class="bio-lab-workbench" hidden>
+    <div class="bio-visual">
+      <fieldset class="bio-samples">
+        <legend>Muestra</legend>
+        <label><input type="radio" name="bio-model" value="vegetal" checked> Célula de una hoja</label>
+        <label><input type="radio" name="bio-model" value="animal"> Célula animal</label>
+      </fieldset>
+      <div class="bio-stage">
+        <div class="bio-cell" aria-hidden="true">
+          <span class="bio-membrane"></span>
+          <span class="bio-nucleus"></span>
+          <span class="bio-chloroplast bio-chloroplast-top"></span>
+          <span class="bio-chloroplast bio-chloroplast-bottom"></span>
+          <span class="bio-chloroplast bio-chloroplast-right"></span>
+        </div>
+      </div>
+      <p class="bio-caption" id="bio-caption">Modelo de una célula vegetal de una hoja. Las estructuras y sus tamaños son esquemáticos.</p>
+    </div>
+    <div class="bio-controls">
+      <div role="group" class="bio-parts" aria-label="Estructuras para explorar">
+        <button type="button" data-cell-part="membrana" aria-pressed="true">Membrana</button>
+        <button type="button" data-cell-part="nucleo" aria-pressed="false">Núcleo</button>
+        <button type="button" data-cell-part="pared" data-plant-only aria-pressed="false">Pared celular</button>
+        <button type="button" data-cell-part="cloroplastos" data-plant-only aria-pressed="false">Cloroplastos</button>
+      </div>
+      <div class="bio-description" role="status" aria-atomic="true">
+        <strong id="bio-part-title">Membrana</strong>
+        <p id="bio-part-text">Rodea la célula y regula el paso de sustancias. Está en los dos modelos.</p>
+      </div>
+      <fieldset class="bio-check">
+        <legend>¿Qué estructura aparece en los dos modelos?</legend>
+        <div class="bio-check-options">
+          <button type="button" data-cell-answer="membrana">Membrana</button>
+          <button type="button" data-cell-answer="pared">Pared celular</button>
+        </div>
+        <p id="bio-answer" role="status" aria-atomic="true"></p>
+      </fieldset>
+    </div>
+  </div>
+  <details class="bio-compare">
+    <summary>Comparar los dos modelos por escrito</summary>
+    <p>Los dos modelos muestran membrana y núcleo. En este modelo de una célula de una hoja hay pared celular y cloroplastos. El modelo animal no los muestra porque esas estructuras no están en la célula animal.</p>
+  </details>
+  <noscript><p>En estos modelos, ambas células tienen membrana y núcleo. La célula de una hoja también tiene pared celular y cloroplastos.</p></noscript>
+</section>

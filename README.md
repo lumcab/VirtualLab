@@ -1,15 +1,16 @@
 <div align="center">
 
-# VirtualLab
+# VirtualLab 4.0
 
 **Laboratorio Virtual de Ciencias y Matemáticas**
 
-![Estado](https://img.shields.io/badge/Estado-Activo-22c55e?style=for-the-badge)
-![Arquitectura](https://img.shields.io/badge/Arquitectura-HTML%20%2B%20CSS%20%2B%20JS-7c3aed?style=for-the-badge)
-![Licencia](https://img.shields.io/badge/Licencia-MIT-f59e0b?style=for-the-badge)
-![Año](https://img.shields.io/badge/Año-2026-0ea5e9?style=for-the-badge)
+![Estado](https://img.shields.io/badge/Estado-Activo-22c55e?style=for-the-badge) ![Arquitectura](https://img.shields.io/badge/Arquitectura-HTML%20%2B%20CSS%20%2B%20JS-7c3aed?style=for-the-badge) ![Licencia](https://img.shields.io/badge/Licencia-MIT-f59e0b?style=for-the-badge) ![Año](https://img.shields.io/badge/A%C3%B1o-2026-0ea5e9?style=for-the-badge)
 
-Recursos interactivos para apoyar el aprendizaje de **Matemáticas**, **Geometría** y **Física** en distintos grados y períodos académicos.
+Recursos interactivos para apoyar el aprendizaje de **Matemáticas**, **Geometría**, **Estadística**, **Física**, **Biología** y **Química** de sexto a undécimo.
+
+[**Abrir VirtualLab 4.0**](https://virtuallab.lumcab.workers.dev/) · [Ruta de Noveno](noveno/index.html) · [Explorar las materias](#materias-disponibles) · [Ver la arquitectura](#estructura-del-proyecto)
+
+[Cuadernillos de Noveno](noveno/index.html) · [Física de Décimo](fisica/index.html#decimo) · [Física de Undécimo](fisica/index.html#undecimo)
 
 </div>
 
@@ -17,76 +18,58 @@ Recursos interactivos para apoyar el aprendizaje de **Matemáticas**, **Geometr�
 
 ## Descripción
 
-**VirtualLab** es un sitio educativo estático creado por **Luis Miguel Cabrera** para organizar contenidos por materia, período y tema, con una experiencia visual moderna y ligera.
+**VirtualLab** es un sitio educativo estático creado por **Luis Miguel Cabrera** para organizar contenidos por área, materia, grado y tema, con una experiencia visual moderna y ligera. La versión local incluye **148 páginas verificadas**, **86 temas en el catálogo** y **35 guías de aplicaciones**.
 
 El proyecto está pensado para:
 
 - presentar teoría de forma clara
-- incluir interacciones en `canvas` y herramientas visuales
-- acompañar cada tema con un mini quiz
-- funcionar bien sin dependencias pesadas
+- incluir simuladores y herramientas visuales
+- acompañar los temas con ejercicios, cuestionarios o proyectos
+- funcionar bien en computadores y celulares
 - poder editarse fácilmente archivo por archivo
 
 ---
 
 ## Materias Disponibles
 
-### Matemáticas 6°
+### Matemáticas
 
-- Período 1: Sistemas de numeración, Ecuaciones e inecuaciones, Introducción a la estadística
-- Período 2: Múltiplos y divisores, Factores primos, MCM y MCD, Tablas y gráficos
-- Período 3: Fracciones, Estadística y experimentos aleatorios
-- Período 4: Decimales, Razones y porcentajes, Probabilidad y conjuntos
+- [Matemáticas](matematicas/index.html) · Sistemas de numeración, números y operaciones, proporcionalidad y álgebra.
+- [Geometría](geometria/index.html) · Construcciones, ángulos, polígonos y transformaciones.
+- [Estadística](estadistica/index.html) · Lectura de datos, tablas, gráficos y probabilidad.
 
-### Geometría 6°
+### Ciencias Naturales y Educación Ambiental
 
-- Período 1: Conceptos básicos de geometría, Construcción de rectas
-- Período 2: Ángulos y construcción de ángulos
-- Período 3: Plano cartesiano y polígonos
-- Período 4: Transformaciones geométricas
-
-### Física 10°
-
-- Período 1: Introducción a la física, Magnitudes unidades y vectores, Cinemática
-- Período 2: Estática y dinámica, Trabajo y energía, Impulso y gravitación
-- Período 3: Hidrostática, Hidrodinámica, Ecuación de Bernoulli
-- Período 4: Temperatura y calor, Termodinámica
-
-### Física 11°
-
-- Período 1: Movimiento armónico simple, Ondas y sonido, Sísmica y ondas sísmicas
-- Período 2: Naturaleza de la luz, Refracción e instrumentos ópticos
-- Período 3: Electrostática, Electrodinámica
-- Período 4: Magnetismo, Electromagnetismo
+- [Física](fisica/index.html) · De observar y medir a estudiar el movimiento, la energía, las ondas y los campos. Las lecciones de décimo y undécimo reúnen **139 ejercicios propuestos** con pistas y soluciones.
+- [Biología](biologia/index.html) · Rutas por grado con lecciones y laboratorios interactivos.
+- [Química](quimica/index.html) · Rutas por grado con lecciones y laboratorios sobre la materia y sus cambios.
+- [Aplicaciones de las ciencias](ciencias/aplicaciones/index.html) · Experimentos, proyectos escolares y orientación para el informe.
 
 ---
 
 ## Qué Incluye Cada Tema
 
-La estructura pedagógica del proyecto sigue una línea común:
+Según la lección, encontrarás:
 
 - cabecera y contexto del tema
-- teoría esencial
-- interacción o simulador
+- teoría esencial y ejemplos resueltos
+- interacción, simulador o video de apoyo
 - aplicación pedagógica o lectura guiada
-- quiz corto
-- navegación pedagógica entre temas
+- cuestionario corto o ejercicios propuestos
+- navegación entre temas
 
 ---
 
 ## Interacciones Destacadas
 
-Algunas páginas ya incluyen experiencias interactivas como:
+- [Generador de tono y osciloscopio](fisica/ondas-y-sonido.html#osciloscopio) · Ajusta la frecuencia y la amplitud, compara tonos graves y agudos y pasa al simulador Doppler.
+- [Péndulo simple](fisica/movimiento-armonico-simple.html#pendulo) · Cambia la longitud y observa el período en una gráfica de posición sincronizada con el movimiento.
+- [Comparador de movimiento](fisica/cinematica.html#sec-sim) · Explora MRU, MRUV y caída libre.
+- [Suma gráfica de vectores](fisica/magnitudes-unidades-y-vectores.html) · Compara el dibujo con el cálculo por componentes.
+- [Ondas sísmicas](fisica/sismica-y-ondas-sismicas.html#sec-sim) · Compara la llegada de las ondas P y S.
+- [Sistemas de numeración](matematicas/sistemas-de-numeracion.html) · Convierte entre los sistemas decimal, romano y binario.
 
-- conversor decimal, romano y binario
-- flor mandala con regla, compás y transportador
-- construcción de rectas paralelas, perpendiculares y secantes
-- notación científica con lectura visual de escala
-- suma de 2 o 3 vectores en forma gráfica y analítica
-- conversor de magnitudes entre SI y sistema inglés/escolar
-- comparador de MRU, MRUV y caída libre
-- simulador de MAS, ondas y sonido
-- sismograma didáctico con ondas `P`, `S` y superficiales
+El osciloscopio y el péndulo funcionan también al abrir las lecciones localmente.
 
 ---
 
@@ -94,12 +77,14 @@ Algunas páginas ya incluyen experiencias interactivas como:
 
 El proyecto usa una base simple y fácil de mantener:
 
-- **HTML5** para la estructura
-- **CSS3** para estilos globales, layout, componentes y temas
-- **JavaScript vanilla** para navegación, quizzes y simulaciones
-- **Canvas API** para visualizaciones e interacciones
+- **HTML5 y CSS3** para la estructura, los estilos, los temas y el diseño adaptable.
+- **JavaScript vanilla** para la búsqueda, la navegación, los cuestionarios y los simuladores.
+- **SVG y Canvas 2D** para ilustraciones, gráficas y animaciones.
+- **Web Audio API** para generar los tonos del osciloscopio.
+- **JSON y Python 3** para organizar los datos y generar páginas estáticas.
+- **Node.js** para ejecutar las pruebas y comprobar la sintaxis de JavaScript.
 
-No usa frameworks pesados ni procesos de build obligatorios.
+Para usar el sitio basta con un navegador. YouTube y PhET requieren conexión.
 
 ---
 
@@ -107,100 +92,78 @@ No usa frameworks pesados ni procesos de build obligatorios.
 
 ```text
 VirtualLab/
-├── index.html
-├── css/
-│   ├── global.css
-│   ├── layout.css
-│   ├── components.css
-│   └── themes.css
-├── js/
-│   ├── config.js
-│   ├── main.js
-│   ├── navigation.js
-│   ├── router.js
-│   ├── site-map.js
-│   ├── storage.js
-│   ├── theme-toggle.js
-│   ├── quiz-engine.js
-│   ├── graph-engine.js
-│   └── simulator-engine.js
-├── components/
-│   ├── navbar.html
-│   ├── sidebar.html
-│   ├── footer.html
-│   └── quiz-template.html
-├── matematicas6/
-├── geometria6/
-├── fisica10/
-└── fisica11/
+├── index.html                 Portada principal
+├── areas/matematicas/         Entrada al área de Matemáticas
+├── ciencias/                  Entrada y proyectos del área de Ciencias
+├── matematicas/               Lecciones de Matemáticas
+├── geometria/                 Lecciones de Geometría
+├── estadistica/               Lecciones de Estadística
+├── fisica/                    Lecciones de Física
+├── biologia/                  Lecciones de Biología
+├── quimica/                   Lecciones de Química
+├── assets/                    Ilustraciones, iconos y recursos visuales
+├── css/                       Estilos, temas y componentes
+├── js/                        Navegación y simuladores
+├── datos/                     Catálogo, rutas y actividades en JSON
+├── scripts/
+│   ├── plantillas/            Plantillas HTML
+│   ├── construir.py          Generador de páginas
+│   └── verificar.py          Verificador de enlaces, datos y JavaScript
+└── tests/                     Pruebas de Física
 ```
+
+El código fuente se mantiene en [GitHub](https://github.com/lumcab/VirtualLab). El sitio se sirve desde [Cloudflare Workers](https://virtuallab.lumcab.workers.dev/).
 
 ---
 
 ## Navegación y Configuración
 
-La información principal de materias, períodos y temas vive en:
-
-- [js/site-map.js](./js/site-map.js)
-
-La configuración general de marca vive en:
-
-- [js/config.js](./js/config.js)
-
-La shell compartida del sitio se renderiza desde:
-
-- [js/navigation.js](./js/navigation.js)
+- [Catálogo de temas](datos/catalogo.json) · Áreas, contenidos y rutas de las lecciones.
+- [Rutas por grado](datos/rutas-por-grado.json) · Orden de las lecciones para cada nivel.
+- [Ejercicios propuestos de Física](datos/fisica-practica.json) · Enunciados, pistas, soluciones y procedencia.
+- [Generador de páginas](scripts/construir.py) · Portada, índices y lecciones que se reconstruyen desde los datos y las plantillas.
 
 ---
 
 ## Diseño Actual
 
-El sitio usa un sistema visual por temas:
-
-- **Matemáticas**: ámbar
-- **Geometría**: azul/cian
-- **Física 10**: violeta pizarra
-- **Física 11**: violeta/magenta
-
-Además cuenta con:
+El sitio conserva una identidad visual por materia y una navegación común. Cuenta con:
 
 - modo claro y oscuro
-- fondos dinámicos suaves
-- tarjetas con relieve y animaciones ligeras
-- interacciones adaptadas a la paleta de cada materia
+- tarjetas y portadas con paletas por tema
+- ilustraciones científicas y diagramas con ejes, escalas y unidades
+- controles que se pueden usar en computador o celular
 
 ---
 
 ## Uso Local
 
-Como es un proyecto estático, basta con abrir `index.html` en el navegador o servir la carpeta con un servidor local simple.
-
-Ejemplo:
+Abre `index.html` en el navegador o sirve la carpeta con Python:
 
 ```bash
-python3 -m http.server
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Luego abre en el navegador:
+Luego abre [http://127.0.0.1:8765](http://127.0.0.1:8765).
 
-```text
-http://localhost:8000
+Para regenerar las páginas y ejecutar las comprobaciones:
+
+```bash
+python3 -B scripts/construir.py
+python3 -B scripts/verificar.py
+node tests/fisica.cjs
 ```
 
 ---
 
 ## Convenciones del Proyecto
 
-Para mantener consistencia:
+- Cuidar la jerarquía visual y el orden de las páginas y los documentos existentes al actualizarlos.
+- Mantener las rutas del catálogo y verificar los enlaces después de editar.
+- Reutilizar los estilos, controles y simuladores compartidos.
+- Para trabajar sobre las lecciones existentes, usar los generadores habituales. Reservar `scripts/migrar_recursos.py` para importaciones desde VirtualLab 3.0.
 
-- no inventar rutas fuera de `js/site-map.js`
-- cada tema debe conservar teoría, interacción, quiz y navegación
-- priorizar rendimiento y compatibilidad
-- reutilizar los motores compartidos de simulación y gráfica cuando sea posible
-
-Referencia interna:
-
-- [Copilot.md](./Copilot.md)
+Consulta el [mapa temático](ESTRUCTURA.md), la [guía de continuidad](CONTINUIDAD.md) y el [registro de verificación](VERIFICACION.md).
 
 ---
 
@@ -213,4 +176,4 @@ Proyecto educativo 2026
 
 ## Licencia
 
-Este proyecto se distribuye bajo licencia **MIT**.
+Este proyecto se distribuye bajo la licencia [MIT](LICENSE.txt).

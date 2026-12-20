@@ -1,0 +1,15 @@
+<section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="{kind}">
+  <script type="application/json" data-lab-config>{config}</script>
+  <div class="lab-live-heading">
+    <h2 id="lab-live-title">{title}</h2>
+    <p>{intro}</p>
+  </div>
+  <div class="lab-live-console" data-lab-console hidden>
+    <div class="lab-live-controls" data-lab-controls></div>
+    <div class="lab-live-stage">
+      <div class="lab-live-scene" data-lab-scene></div>
+      <p class="lab-live-result" data-lab-result role="status" aria-atomic="true"></p>
+    </div>
+  </div>
+  <noscript><p>{fallback}</p></noscript>
+</section>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Dispersión y comparación de datos · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="estadistica">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Estadística</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Tablas, gráficos y dispersión</p>
+            <h1>Dispersión y comparación de datos</h1>
+            <p class="n9-deck">Compara conjuntos con centro parecido usando rango, RIC y variabilidad en las unidades apropiadas.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Dos grupos, un mismo promedio</p>
+            <strong class="n9-hero-formula">La media no describe la dispersión</strong>
+            <figcaption>Compara la posición central y la variación alrededor de ella.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Dos grupos con promedio 10 pueden tener comportamientos muy distintos?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Sí. 9, 10, 11 y 2, 10, 18 tienen media 10, pero el segundo grupo tiene mayor separación entre medidas.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Rango</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">RIC</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Varianza poblacional</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Desviación estándar</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Rango</h3><p>Rango = máximo − mínimo. Resume la amplitud total, pero puede cambiar mucho al modificar un solo extremo.</p></section>
+            <section class="n9-card" id="idea-2"><h3>RIC</h3><p>El recorrido intercuartílico usa Q₃ − Q₁. Describe la mitad central y suele ser menos sensible que el rango a extremos aislados.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Varianza poblacional</h3><p>Para describir toda una población, promedia los cuadrados de las desviaciones respecto a la media. Si estimas desde una muestra, una convención habitual para la varianza muestral divide entre n − 1.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Desviación estándar</h3><p>Es la raíz cuadrada de la varianza correspondiente y usa las unidades de los datos. Una desviación mayor indica mayor dispersión alrededor de la media.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Compara los valores 2, 4 y 6</h2><p>La media es 4. Las desviaciones son −2, 0 y 2. Para toda esta población la varianza es 8/3 y la desviación estándar es aproximadamente 1,63.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>¿Qué cambia y qué se conserva?</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Traslada todos los datos</option>
+            <option value="1">Multiplica los datos</option>
+            <option value="2">Añade un dato extremo</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Traslada todos los datos</h3>
+              <p>Suma 5 a 2, 4 y 6. ¿Cambian media y rango?</p>
+              <details><summary>Comprobar mi predicción</summary><p>La media pasa de 4 a 9. El rango sigue en 4: la separación entre datos es igual.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Multiplica los datos</h3>
+              <p>Duplica cada valor de 2, 4 y 6. ¿Qué pasa con el rango?</p>
+              <details><summary>Comprobar mi predicción</summary><p>La lista queda 4, 8, 12. Su rango es 8, el doble del anterior.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Añade un dato extremo</h3>
+              <p>Cambia 6 por 60. ¿Qué medida simple se altera de manera notable?</p>
+              <details><summary>Comprobar mi predicción</summary><p>El rango pasa de 4 a 58. La media también sube.</p></details>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" data-noveno-visual="dispersion" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Mueve el dato extremo</h2><p>Los tres primeros datos son 2, 4 y 6. Aumenta el cuarto dato y compara la media, la mediana y el rango.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-bars-stage" aria-hidden="true"><span>2</span><span>4</span><span>6</span><span>8</span></div>
+            <div class="n9-control"><label for="visual-extremo">Cuarto dato <output for="visual-extremo"></output></label><input id="visual-extremo" name="extremo" type="range" min="6" max="20" value="8"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="w01">
+              <form class="n9-question" data-written-answer aria-labelledby="w01-titulo">
+                <span class="n9-bank-code">W01</span>
+                <h3 id="w01-titulo">Calcula el rango de 4, 10, 8, 12.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="8"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Busca el máximo y el mínimo.</p></details>
+                <details><summary>Solución razonada</summary><p>12 − 4 = 8.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="w02">
+              <form class="n9-question" data-written-answer aria-labelledby="w02-titulo">
+                <span class="n9-bank-code">W02</span>
+                <h3 id="w02-titulo">Calcula la media de 6, 6, 12.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="8"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Suma los valores y divide entre 3.</p></details>
+                <details><summary>Solución razonada</summary><p>24/3 = 8.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="w03">
+              <form class="n9-question" data-written-answer aria-labelledby="w03-titulo">
+                <span class="n9-bank-code">W03</span>
+                <h3 id="w03-titulo">Calcula el RIC si Q₁ = 6 y Q₃ = 14.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="8"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Usa Q₃ − Q₁.</p></details>
+                <details><summary>Solución razonada</summary><p>14 − 6 = 8.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="w04">
+              <form class="n9-question" data-choice aria-labelledby="w04-titulo">
+                <span class="n9-bank-code">W04</span>
+                <h3 id="w04-titulo">¿Cuál grupo tiene mayor rango?</h3>
+                <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> 2, 10 y 18</label>
+                <label><input type="radio" name="opcion" data-reason="Compara los extremos de cada lista."> 9, 10 y 11</label>
+                <label><input type="radio" name="opcion" data-reason="Compara los extremos de cada lista."> 10, 10 y 10</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Compara los extremos de cada lista.</p></details>
+                <details><summary>Solución razonada</summary><p>Los rangos son 16, 2 y 0, respectivamente.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="w05">
+              <form class="n9-question" data-choice aria-labelledby="w05-titulo">
+                <span class="n9-bank-code">W05</span>
+                <h3 id="w05-titulo">Si los datos están en centímetros, ¿en qué unidades se expresa la desviación estándar?</h3>
+                <label><input type="radio" name="opcion" required data-reason="La desviación estándar es raíz de la varianza."> Centímetros cuadrados</label>
+                <label><input type="radio" name="opcion" data-reason="La desviación estándar es raíz de la varianza."> Sin unidades</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Centímetros</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>La desviación estándar es raíz de la varianza.</p></details>
+                <details><summary>Solución razonada</summary><p>La raíz devuelve la unidad original, centímetros.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="w06">
+              <form class="n9-question" data-written-answer aria-labelledby="w06-titulo">
+                <span class="n9-bank-code">W06</span>
+                <h3 id="w06-titulo">Para la población 2 y 6, calcula la varianza poblacional.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="4"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>La media es 4. Eleva al cuadrado cada desviación y promedia.</p></details>
+                <details><summary>Solución razonada</summary><p>Las desviaciones son −2 y 2. El promedio de 4 y 4 es 4.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../estadistica/cuartiles-y-datos-agrupados.html">← Cuartiles y datos agrupados</a>
+          <a href="../estadistica/probabilidad-y-conjuntos.html">Probabilidad y Conjuntos →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,2571 @@
+{
+  "routes": [
+    [
+      {
+        "id": "matematicas",
+        "title": "Matemáticas"
+      },
+      [
+        [
+          "Primer período · Reales y complejos",
+          [
+            "numeros-reales-y-racionalizacion",
+            "numeros-imaginarios-y-complejos"
+          ]
+        ],
+        [
+          "Segundo período · Funciones y sistemas",
+          [
+            "funciones-y-graficas",
+            "funcion-lineal-y-pendiente",
+            "sistemas-de-ecuaciones"
+          ]
+        ],
+        [
+          "Tercer período · Funciones y modelos",
+          [
+            "ecuaciones-y-funciones-cuadraticas",
+            "modelos-polinomicos-y-composicion",
+            "funciones-exponenciales-y-logaritmos"
+          ]
+        ],
+        [
+          "Cuarto período · Sucesiones y series",
+          [
+            "sucesiones-y-patrones",
+            "sumas-y-series"
+          ]
+        ]
+      ]
+    ],
+    [
+      {
+        "id": "geometria",
+        "title": "Geometría"
+      },
+      [
+        [
+          "Primer período · Congruencia y semejanza",
+          [
+            "congruencia-y-teorema-de-pitagoras",
+            "semejanza-y-escala"
+          ]
+        ],
+        [
+          "Segundo período · Círculos y circunferencias",
+          [
+            "circunferencia-y-circulo"
+          ]
+        ],
+        [
+          "Tercer período · Sólidos y cuerpos redondos",
+          [
+            "cuerpos-volumenes-y-unidades"
+          ]
+        ],
+        [
+          "Cuarto período · Pitágoras y trigonometría",
+          [
+            "razones-trigonometricas"
+          ]
+        ]
+      ]
+    ],
+    [
+      {
+        "id": "estadistica",
+        "title": "Estadística"
+      },
+      [
+        [
+          "Tablas, gráficos y dispersión",
+          [
+            "tablas-y-graficos",
+            "cuartiles-y-datos-agrupados",
+            "dispersion-y-comparacion-de-datos"
+          ]
+        ],
+        [
+          "Probabilidad y conteo",
+          [
+            "probabilidad-y-conjuntos",
+            "conteo-y-combinatoria"
+          ]
+        ],
+        [
+          "Correlación y modelos · Apoyo de Matemáticas",
+          [
+            "correlacion-e-interpretacion-critica"
+          ]
+        ]
+      ]
+    ],
+    [
+      {
+        "id": "fisica",
+        "title": "Física"
+      },
+      [
+        [
+          "Medir y describir el movimiento",
+          [
+            "medir-longitud-masa-y-tiempo",
+            "magnitudes-unidades-y-vectores",
+            "describir-el-movimiento",
+            "cinematica"
+          ]
+        ],
+        [
+          "Fuerzas y gravitación",
+          [
+            "dinamica-y-equilibrio",
+            "impulso-y-gravitacion"
+          ]
+        ]
+      ]
+    ],
+    [
+      {
+        "id": "biologia",
+        "title": "Biología"
+      },
+      [
+        [
+          "Ciencias · Biología",
+          [
+            "transmision-de-la-herencia",
+            "origen-y-evolucion-de-la-vida",
+            "taxonomia-y-clasificacion",
+            "distribucion-de-los-seres-vivos"
+          ]
+        ]
+      ]
+    ],
+    [
+      {
+        "id": "quimica",
+        "title": "Química"
+      },
+      [
+        [
+          "Ciencias · Química",
+          [
+            "soluciones",
+            "concentracion-de-soluciones",
+            "acidos-y-bases",
+            "introduccion-a-la-quimica-inorganica"
+          ]
+        ]
+      ]
+    ]
+  ],
+  "existing": {
+    "numeros-reales-y-racionalizacion": [
+      "../matematicas/numeros-reales-y-racionalizacion.html",
+      "Números reales y racionalización"
+    ],
+    "numeros-imaginarios-y-complejos": [
+      "../matematicas/numeros-imaginarios-y-complejos.html",
+      "Números imaginarios y complejos"
+    ],
+    "funcion-lineal-y-pendiente": [
+      "../matematicas/funcion-lineal-y-pendiente.html",
+      "Función lineal y pendiente"
+    ],
+    "sistemas-de-ecuaciones": [
+      "../matematicas/sistemas-de-ecuaciones.html",
+      "Sistemas de ecuaciones"
+    ],
+    "semejanza-y-escala": [
+      "../geometria/semejanza-y-escala.html",
+      "Semejanza y Escala"
+    ],
+    "probabilidad-y-conjuntos": [
+      "../estadistica/probabilidad-y-conjuntos.html",
+      "Probabilidad y Conjuntos"
+    ],
+    "medir-longitud-masa-y-tiempo": [
+      "../fisica/medir-longitud-masa-y-tiempo.html",
+      "Medir: longitud, masa y tiempo"
+    ],
+    "magnitudes-unidades-y-vectores": [
+      "../fisica/magnitudes-unidades-y-vectores.html",
+      "Magnitudes, Unidades y Vectores"
+    ],
+    "describir-el-movimiento": [
+      "../fisica/describir-el-movimiento.html",
+      "Describir el movimiento"
+    ],
+    "cinematica": [
+      "../fisica/cinematica.html",
+      "Cinemática"
+    ],
+    "dinamica-y-equilibrio": [
+      "../fisica/dinamica-y-equilibrio.html",
+      "Dinámica y Equilibrio"
+    ],
+    "impulso-y-gravitacion": [
+      "../fisica/impulso-y-gravitacion.html",
+      "Impulso y Gravitación"
+    ],
+    "tablas-y-graficos": [
+      "../estadistica/tablas-y-graficos.html",
+      "Tablas y Gráficos"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "transmision-de-la-herencia",
+      "title": "Transmisión de la herencia",
+      "path": "biologia/transmision-de-la-herencia.html",
+      "code": "B",
+      "goal": "Relaciona genes, alelos y cromosomas. Predice probabilidades en un modelo mendeliano sencillo.",
+      "concepts": [
+        [
+          "Cromosomas y genes",
+          "Los cromosomas contienen ADN. Un gen es una región con información funcional. Un alelo es una versión de un gen."
+        ],
+        [
+          "Genotipo y fenotipo",
+          "El genotipo describe las variantes que posee el organismo. El fenotipo es una característica observable y puede depender tanto de genes como del ambiente."
+        ],
+        [
+          "Dominancia completa",
+          "En un modelo con A dominante y a recesivo, AA y Aa producen el fenotipo dominante; aa produce el recesivo. Dominante describe un patrón de expresión; no indica mayor frecuencia ni mejor adaptación."
+        ],
+        [
+          "Segregación y probabilidad",
+          "En el modelo mendeliano, los dos alelos se separan durante la formación de gametos. Cada casilla del cuadro de Punnett muestra una combinación posible bajo sus supuestos."
+        ]
+      ],
+      "cases": [
+        [
+          "AA × aa",
+          "Predice qué alelos pueden recibir los descendientes.",
+          "Todos reciben A de un progenitor y a del otro. El genotipo esperado es Aa en todos."
+        ],
+        [
+          "Aa × Aa",
+          "Predice la proporción esperada del fenotipo recesivo con dominancia completa.",
+          "El cuadro produce AA, Aa, Aa y aa. La probabilidad de aa es 1/4."
+        ],
+        [
+          "Aa × aa",
+          "Predice si el fenotipo dominante es posible.",
+          "Sí. Los genotipos posibles esperados son Aa y aa, cada uno con probabilidad 1/2."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Cómo se llama una versión de un gen?",
+          [
+            "Alelo",
+            "Fenotipo",
+            "Cromosoma completo"
+          ],
+          "Piensa en A y a como versiones de la misma región.",
+          "Alelo es el nombre que se da a una variante del gen."
+        ],
+        [
+          "Con dominancia completa, ¿qué genotipo presenta el fenotipo recesivo?",
+          [
+            "aa",
+            "AA",
+            "Aa"
+          ],
+          "Necesita dos copias del alelo recesivo en este modelo.",
+          "AA y Aa producen el rasgo dominante; aa produce el recesivo."
+        ],
+        [
+          "En Aa × Aa, ¿cuál es la probabilidad de obtener Aa?",
+          "1/2",
+          "Cuenta cuántas de las cuatro casillas son Aa.",
+          "Dos casillas de cuatro corresponden a Aa."
+        ],
+        [
+          "En AA × aa, ¿cuál es la probabilidad de obtener aa?",
+          "0",
+          "Un progenitor solo aporta A.",
+          "Todos los descendientes son Aa en este modelo."
+        ],
+        [
+          "Un rasgo depende de varios genes y del ambiente. ¿Basta un cuadro con un solo par de alelos para explicarlo?",
+          [
+            "No, el modelo es demasiado simple.",
+            "Sí, siempre.",
+            "Sí, si hay menos de cuatro descendientes."
+          ],
+          "Compara los supuestos del cuadro con el rasgo descrito.",
+          "El cuadro de un gen es un modelo limitado. No incluye múltiples genes ni la influencia ambiental."
+        ],
+        [
+          "¿Qué representa 25 % de probabilidad en un cruce?",
+          [
+            "Una proporción esperada en muchos eventos.",
+            "Una garantía en cada familia de cuatro.",
+            "La frecuencia exacta de todos los alelos en la población."
+          ],
+          "Distingue expectativa de resultado observado.",
+          "Una proporción probabilística no impone el resultado de cada grupo pequeño."
+        ]
+      ],
+      "card": [
+        "Un rasgo, dos alelos",
+        "Aa × Aa → AA, Aa, Aa, aa",
+        "Cada descendiente recibe un alelo de cada progenitor en este modelo."
+      ],
+      "opening": [
+        "¿Un resultado de 25 % significa que en cada cuatro descendientes uno tendrá el rasgo?",
+        "No es una garantía. Cada evento contribuye a una distribución y los resultados de un grupo pequeño pueden diferir de la proporción esperada."
+      ],
+      "example": [
+        "Cruza en un caso hipotético Aa y aa",
+        "Los gametos del primer progenitor llevan A o a; los del segundo llevan a. La descendencia esperada es 1/2 Aa y 1/2 aa."
+      ],
+      "lab": "Laboratorio de cruces hipotéticos",
+      "interactive": "herencia"
+    },
+    {
+      "id": "origen-y-evolucion-de-la-vida",
+      "title": "Origen y evolución de la vida",
+      "path": "biologia/origen-y-evolucion-de-la-vida.html",
+      "code": "I",
+      "goal": "Distingue las preguntas sobre el origen de la vida y explica la evolución de poblaciones con evidencias.",
+      "concepts": [
+        [
+          "Origen de la vida",
+          "Las hipótesis exploran cómo pudieron surgir moléculas, compartimentos y procesos capaces de copiar información. Son preguntas abiertas que se investigan con evidencia y modelos."
+        ],
+        [
+          "Evolución de poblaciones",
+          "Una población evoluciona si varían las frecuencias de características heredables a lo largo de generaciones. Una persona o animal puede desarrollarse o aclimatarse durante su vida, pero eso no equivale a que evolucione la población."
+        ],
+        [
+          "Selección natural",
+          "Con variación heredable, ciertos rasgos pueden asociarse con diferente supervivencia y reproducción en un ambiente. Su frecuencia puede cambiar. No implica que un individuo decida transformarse."
+        ],
+        [
+          "Evidencias complementarias",
+          "Los fósiles ubican organismos en secuencias temporales. Las homologías, la distribución de especies y la comparación de ADN aportan información distinta y complementaria."
+        ]
+      ],
+      "cases": [
+        [
+          "Cambio durante una vida",
+          "Una planta se inclina hacia la luz dentro de una semana. ¿Demuestra evolución de la población?",
+          "Describe una respuesta de un individuo. No demuestra un cambio heredable entre generaciones."
+        ],
+        [
+          "Cambio entre generaciones",
+          "En un modelo, aumenta la proporción de individuos de un color que se reproduce más en cierto fondo. ¿Qué dato necesitas?",
+          "Comprueba que el color es heredable y que el éxito reproductivo difiere en ese ambiente."
+        ],
+        [
+          "Comparación de evidencias",
+          "Dos especies se parecen por fuera, pero la anatomía interna y el ADN cuentan una historia distinta. ¿Qué conviene hacer?",
+          "Contrasta todas las evidencias. Un parecido superficial puede surgir por adaptación a ambientes parecidos."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Qué unidad cambia a través de generaciones en evolución?",
+          [
+            "Población",
+            "Un individuo que se ejercita",
+            "Un fósil ya formado"
+          ],
+          "Busca la unidad con frecuencias heredables.",
+          "La evolución describe cambios en poblaciones durante generaciones."
+        ],
+        [
+          "¿Qué rasgo debe tener una diferencia para que contribuya a evolución por selección natural?",
+          [
+            "Ser heredable y asociarse a diferencias de éxito reproductivo.",
+            "Aparecer solo por entrenamiento personal.",
+            "Ser diferente en un individuo sin descendencia."
+          ],
+          "Piensa en cómo pasa a la generación siguiente.",
+          "La variación heredable y la reproducción diferencial permiten cambios de frecuencia."
+        ],
+        [
+          "¿Qué evidencia informa directamente de organismos en estratos antiguos?",
+          [
+            "Registro fósil",
+            "Tabla de solubilidad",
+            "Indicador de pH"
+          ],
+          "Busca vestigios preservados en roca.",
+          "Los fósiles registran organismos o rastros del pasado."
+        ],
+        [
+          "En una población modelo, un rasgo pasó de 20 de 100 a 50 de 100 individuos. ¿Cuántos puntos porcentuales aumentó?",
+          "30",
+          "Resta el porcentaje inicial al final.",
+          "La frecuencia pasó de 20 % a 50 %. Aumentó 30 puntos porcentuales."
+        ],
+        [
+          "¿Qué aportan las homologías?",
+          [
+            "Información sobre estructuras heredadas de un ancestro común.",
+            "Prueba de que toda semejanza externa implica parentesco cercano.",
+            "Una medición directa de la edad de cualquier individuo."
+          ],
+          "Distingue semejanza estructural heredada de parecido superficial.",
+          "Las homologías pueden apoyar un parentesco al compararse con otras evidencias."
+        ],
+        [
+          "Una hipótesis sobre el origen de la vida, ¿se contrasta solo con observar la selección actual?",
+          [
+            "No. Requiere evidencia y modelos de cómo surgieron los primeros sistemas.",
+            "Sí, ambas preguntas son idénticas.",
+            "Sí, si se observan suficientes individuos."
+          ],
+          "Origen y diversificación hacen preguntas distintas.",
+          "La selección explica cambios en poblaciones ya existentes. El origen de la vida indaga cómo aparecieron los primeros sistemas vivos."
+        ]
+      ],
+      "card": [
+        "Evidencia y explicación",
+        "Población · variación · generaciones",
+        "La evolución se observa en cambios heredables en poblaciones a través del tiempo."
+      ],
+      "opening": [
+        "¿Un fósil por sí solo explica cómo se originó la vida?",
+        "Un fósil puede aportar datos sobre organismos que vivieron en el pasado. El origen de la vida estudia cómo pudieron formarse sistemas capaces de mantenerse y reproducirse."
+      ],
+      "example": [
+        "Morfología y parentesco",
+        "Las aletas de una ballena y las extremidades anteriores de otros mamíferos tienen un patrón óseo comparable. Comparar anatomía y ADN permite evaluar el parentesco con más de una línea de evidencia."
+      ],
+      "lab": "¿Qué explicación encaja con los datos?"
+    },
+    {
+      "id": "taxonomia-y-clasificacion",
+      "title": "Taxonomía y clasificación",
+      "path": "biologia/taxonomia-y-clasificacion.html",
+      "code": "X",
+      "goal": "Usa criterios observables y evidencia de parentesco para interpretar claves, nombres y árboles.",
+      "concepts": [
+        [
+          "Taxonomía y sistemática",
+          "La taxonomía nombra y clasifica organismos. La sistemática considera su diversidad y relaciones evolutivas."
+        ],
+        [
+          "Jerarquía",
+          "Una secuencia frecuente es dominio, reino, filo, clase, orden, familia, género y especie. La clasificación puede revisarse al obtener nueva evidencia."
+        ],
+        [
+          "Nomenclatura binomial",
+          "El nombre científico de especie combina género y epíteto específico. Se escribe en cursiva, con la inicial del género mayúscula y el epíteto en minúsculas; por ejemplo, Homo sapiens."
+        ],
+        [
+          "Claves y árboles",
+          "Una clave dicotómica orienta una identificación mediante pares de opciones. Un árbol muestra hipótesis de parentesco; el orden en que aparecen las puntas del dibujo no determina cercanía."
+        ]
+      ],
+      "cases": [
+        [
+          "Dos nombres científicos",
+          "Compara Panthera onca y Panthera leo. ¿Comparten género?",
+          "Sí. La primera palabra en ambos nombres es Panthera."
+        ],
+        [
+          "Clave de aula",
+          "Paso 1: tiene columna vertebral o no. Paso 2 para vertebrados: tiene plumas o no. ¿Qué ruta toma una paloma?",
+          "Columna vertebral y luego plumas. La clave orienta al grupo de las aves."
+        ],
+        [
+          "Parecido por función",
+          "Murciélagos y aves usan alas. ¿Un rasgo funcional basta para situarlos en el mismo grupo inmediato?",
+          "No. Compara esqueleto, desarrollo y otras evidencias. La función compartida no basta para determinar parentesco."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Qué nivel es más específico?",
+          [
+            "Género",
+            "Reino",
+            "Dominio"
+          ],
+          "Lee la jerarquía de amplia a estrecha.",
+          "Un género contiene especies. Reino y dominio reúnen grupos mucho más amplios."
+        ],
+        [
+          "En Homo sapiens, ¿cuál es el género?",
+          [
+            "Homo",
+            "sapiens",
+            "El nombre completo es solo el género."
+          ],
+          "Es la primera palabra del binomio.",
+          "Homo es el género y sapiens, el epíteto específico."
+        ],
+        [
+          "¿Cuántas alternativas ofrece cada paso de una clave dicotómica típica?",
+          "2",
+          "Di- significa dos.",
+          "Cada paso presenta un par de opciones."
+        ],
+        [
+          "¿Qué indica un nodo en un árbol filogenético sencillo?",
+          [
+            "Un ancestro común hipotético.",
+            "Siempre una especie viva al día de hoy.",
+            "La altura física de los organismos."
+          ],
+          "El nodo une ramas de linajes.",
+          "Un nodo representa el ancestro del que se separan las ramas."
+        ],
+        [
+          "Si una revisión de ADN contradice una clasificación previa, ¿qué se hace?",
+          [
+            "Se comparan evidencias y se revisa la hipótesis.",
+            "Se descartan todos los datos nuevos.",
+            "Se conserva por obligación la primera clasificación."
+          ],
+          "Los modelos científicos cambian ante evidencia suficiente.",
+          "Los nombres y grupos pueden ajustarse si la nueva evidencia lo justifica."
+        ],
+        [
+          "Si dos nombres tienen mismo género y diferente epíteto, ¿qué puede afirmarse?",
+          [
+            "Son especies distintas dentro del mismo género.",
+            "Son necesariamente la misma especie.",
+            "Pertenecen siempre a dominios distintos."
+          ],
+          "Interpreta las dos palabras juntas.",
+          "La combinación identifica la especie; el género es la primera parte compartida."
+        ]
+      ],
+      "card": [
+        "Niveles taxonómicos",
+        "Familia → Género → Especie",
+        "Una categoría más específica comparte un conjunto más estrecho de rasgos y relaciones."
+      ],
+      "opening": [
+        "Si dos animales vuelan, ¿deben estar en el mismo grupo cercano?",
+        "El vuelo puede aparecer en linajes diferentes. Para inferir parentesco se comparan rasgos homólogos, historia y evidencia molecular."
+      ],
+      "example": [
+        "Lee una relación entre dos especies",
+        "Panthera onca y Panthera leo comparten el género Panthera. Eso apoya una clasificación cercana, pero los epítetos distintos distinguen sus especies."
+      ],
+      "lab": "Identifica usando criterios"
+    },
+    {
+      "id": "distribucion-de-los-seres-vivos",
+      "title": "Distribución de los seres vivos",
+      "path": "biologia/distribucion-de-los-seres-vivos.html",
+      "code": "A",
+      "goal": "Explica cómo clima, barreras, dispersión e historia influyen en los lugares donde se registran especies.",
+      "concepts": [
+        [
+          "Distribución y hábitat",
+          "La distribución es el área donde se encuentra una especie. El hábitat es el conjunto local de condiciones y recursos que usa. Los datos de presencia dependen también del esfuerzo de búsqueda."
+        ],
+        [
+          "Factores ambientales",
+          "Temperatura, humedad, altitud, tipo de suelo y luz influyen en el establecimiento. La competencia y otras relaciones entre organismos también influyen."
+        ],
+        [
+          "Barreras y dispersión",
+          "Ríos, montañas, mares o zonas urbanas pueden separar poblaciones. La capacidad de dispersión varía entre especies y condiciona qué lugares alcanzan."
+        ],
+        [
+          "Endemismo y evidencia",
+          "Una especie endémica se encuentra naturalmente en una zona restringida. Un sitio sin registro puede reflejar falta de observación en lugar de ausencia."
+        ]
+      ],
+      "cases": [
+        [
+          "Hábitat y barrera",
+          "Dos bosques tienen humedad similar pero están separados por una carretera ancha. ¿Qué hipótesis probarías?",
+          "La carretera puede reducir la conectividad. Contrasta la hipótesis con observaciones en sitios conectados y aislados."
+        ],
+        [
+          "Esfuerzo distinto",
+          "Un sitio tiene 8 registros en 4 visitas y otro 6 registros en 2 visitas. Compara registros por visita.",
+          "Los promedios son 2 y 3 por visita. Eso no equivale a conocer el número total de organismos."
+        ],
+        [
+          "Gradiente de altitud",
+          "Describe una variable que debes registrar al comparar observaciones a distintas alturas.",
+          "Temperatura o humedad, junto con un esfuerzo de búsqueda comparable. La altitud por sí sola no explica todo."
+        ]
+      ],
+      "practice": [
+        [
+          "En un bosque hubo 15 registros en 5 recorridos. ¿Cuál es el promedio por recorrido?",
+          "3",
+          "Divide el conteo por el esfuerzo.",
+          "15/5 = 3 registros por recorrido."
+        ],
+        [
+          "¿Qué significa endémica?",
+          [
+            "Con distribución natural restringida a una región.",
+            "Presente en todos los continentes.",
+            "Observada solo una vez en cualquier lugar."
+          ],
+          "Busca la restricción geográfica natural.",
+          "El endemismo se refiere a un área natural limitada."
+        ],
+        [
+          "¿Cuál es una explicación alternativa cuando no hay registros?",
+          [
+            "Se hicieron pocas observaciones.",
+            "La especie desapareció con certeza.",
+            "El terreno no tiene temperatura."
+          ],
+          "Distingue la evidencia de ausencia de la falta de detección.",
+          "Un muestreo limitado puede pasar por alto una especie presente."
+        ],
+        [
+          "Si un río separa dos poblaciones, ¿qué factor ilustra?",
+          [
+            "Una barrera a la dispersión.",
+            "Un resultado de un cruce mendeliano.",
+            "Una unidad de capacidad."
+          ],
+          "Piensa en el paso de individuos entre regiones.",
+          "Un río puede dificultar el movimiento y separar poblaciones."
+        ],
+        [
+          "Dos lugares se visitaron 6 veces cada uno y se obtuvieron 24 y 12 registros. ¿Cuántos registros por visita obtuvo en promedio el primer lugar?",
+          "4",
+          "Divide sus registros entre sus recorridos.",
+          "24/6 = 4."
+        ],
+        [
+          "¿Qué comparación mejora la interpretación de dos sitios?",
+          [
+            "Mismo esfuerzo y condiciones de observación descritas.",
+            "Contar solo el sitio con más registros.",
+            "Comparar datos sin describir cómo se obtuvieron."
+          ],
+          "Controla las diferencias de búsqueda.",
+          "El esfuerzo comparable reduce un sesgo al contrastar los registros."
+        ]
+      ],
+      "card": [
+        "Biogeografía",
+        "Ambiente + historia + dispersión",
+        "Las regiones con condiciones similares no necesariamente albergan las mismas especies."
+      ],
+      "opening": [
+        "¿Por qué dos montañas con temperatura similar pueden tener especies distintas?",
+        "Pueden diferir en lluvias, suelos, corredores, aislamiento y tiempo desde que sus poblaciones se separaron."
+      ],
+      "example": [
+        "Compara registros escolares hipotéticos",
+        "En bosque hay 12 registros tras 6 recorridos, y en potrero hay 6 tras 2. Los registros por recorrido son 2 y 3. El conteo total por sí solo no controla el esfuerzo."
+      ],
+      "lab": "¿Por qué aparece aquí?"
+    },
+    {
+      "id": "soluciones",
+      "title": "Soluciones",
+      "path": "quimica/soluciones.html",
+      "code": "O",
+      "goal": "Identifica soluto y disolvente y distingue velocidad de disolución, solubilidad y saturación.",
+      "concepts": [
+        [
+          "Soluto y disolvente",
+          "En una solución acuosa, el agua actúa como disolvente. El soluto es lo que se distribuye en él. Una solución puede ser líquida, sólida o gaseosa."
+        ],
+        [
+          "Mezcla homogénea",
+          "Una solución tiene aspecto uniforme. Material suspendido o separado puede indicar que hay más de una fase. No toda mezcla transparente permite conocer su composición solo con verla."
+        ],
+        [
+          "Saturación",
+          "A condiciones dadas, una solución saturada contiene la cantidad máxima de soluto disuelto en equilibrio. Una insaturada puede admitir más."
+        ],
+        [
+          "Rapidez y cantidad",
+          "Agitar o reducir el tamaño de las partículas suele acelerar el proceso porque cambia el contacto. La solubilidad de equilibrio es otra magnitud y depende del sistema."
+        ]
+      ],
+      "cases": [
+        [
+          "Por debajo del límite",
+          "Máximo 30 g de soluto por 100 g de agua. Se añaden 18 g.",
+          "Queda insaturada. A esas condiciones podrían disolverse 12 g más."
+        ],
+        [
+          "En el límite",
+          "Con el mismo máximo, se añaden exactamente 30 g.",
+          "La solución queda saturada si se ha alcanzado el equilibrio."
+        ],
+        [
+          "Por encima del límite",
+          "Con el mismo máximo, se añaden 42 g.",
+          "Quedan 30 g disueltos y 12 g fuera de la solución en equilibrio."
+        ]
+      ],
+      "practice": [
+        [
+          "En agua con sal disuelta, ¿cuál es el disolvente?",
+          [
+            "Agua",
+            "Sal",
+            "La masa total"
+          ],
+          "El medio acuoso contiene y distribuye el soluto.",
+          "El agua es el disolvente y la sal es el soluto."
+        ],
+        [
+          "¿Cuántas fases macroscópicas tiene una solución uniforme?",
+          "1",
+          "Piensa en una mezcla sin regiones separadas visibles.",
+          "Una solución homogénea presenta una sola fase macroscópica."
+        ],
+        [
+          "Si el límite es 25 g y hay 16 g disueltos a igual temperatura y masa de agua, ¿cuántos gramos más admite?",
+          "9",
+          "Resta lo que ya está disuelto al límite.",
+          "25 − 16 = 9 g."
+        ],
+        [
+          "Si se añaden 32 g de A con solubilidad máxima 27 g a estas condiciones, ¿cuántos gramos quedan sin disolver?",
+          "5",
+          "Solo cuenta el exceso sobre el máximo.",
+          "32 − 27 = 5 g."
+        ],
+        [
+          "¿Qué puede cambiar al agitar sin cambiar temperatura ni composición?",
+          [
+            "La rapidez de disolución.",
+            "Siempre la solubilidad de equilibrio.",
+            "La masa de soluto que se añadió."
+          ],
+          "Distingue tiempo de equilibrio.",
+          "Agitar aumenta el contacto y puede acelerar el proceso."
+        ],
+        [
+          "¿Qué variable influye especialmente en la solubilidad de un gas en un líquido?",
+          [
+            "La presión del gas.",
+            "El color del recipiente.",
+            "El nombre de la muestra."
+          ],
+          "Piensa en qué ocurre cuando se reduce la presión de una bebida carbonatada.",
+          "La presión del gas afecta la cantidad que puede permanecer disuelta."
+        ]
+      ],
+      "card": [
+        "Mezcla homogénea",
+        "Soluto + disolvente → solución",
+        "La composición se ve uniforme a escala macroscópica."
+      ],
+      "opening": [
+        "¿Agitar hace que siempre quepa más soluto en el mismo líquido?",
+        "Puede acelerar la disolución. La cantidad máxima en equilibrio depende de la naturaleza del soluto y disolvente, la temperatura y, para gases, la presión."
+      ],
+      "example": [
+        "Datos de solubilidad hipotéticos",
+        "Si a una temperatura fija se disuelven como máximo 30 g de A en 100 g de agua, 20 g forman una solución insaturada. Con 35 g añadidos y equilibrio, 30 g están disueltos y 5 g quedan aparte."
+      ],
+      "lab": "Simula qué ocurre al añadir soluto"
+    },
+    {
+      "id": "concentracion-de-soluciones",
+      "title": "Concentración de soluciones",
+      "path": "quimica/concentracion-de-soluciones.html",
+      "code": "P",
+      "goal": "Interpreta g/L y porcentajes masa/masa o masa/volumen y distingue volumen de solución de masa de disolvente.",
+      "concepts": [
+        [
+          "Concentración en g/L",
+          "Divide la masa de soluto en gramos por el volumen final de solución en litros. Convierte mL a L dividiendo entre 1000."
+        ],
+        [
+          "Porcentaje masa/masa",
+          "El porcentaje m/m es masa de soluto dividida por masa total de solución y multiplicada por 100. Usa la misma unidad de masa arriba y abajo."
+        ],
+        [
+          "Porcentaje masa/volumen",
+          "Una expresión de p % m/V corresponde a p gramos de soluto por 100 mL de solución en esta convención. No se interpreta como porcentaje m/m sin conocer la densidad."
+        ],
+        [
+          "Dilución ideal",
+          "Si no se pierde ni se añade soluto, la cantidad de soluto se conserva. Para la misma unidad de concentración, c₁V₁ = c₂V₂. Al aumentar el volumen final, baja la concentración."
+        ]
+      ],
+      "cases": [
+        [
+          "Mismo volumen",
+          "A tiene 8 g en 0,5 L y B tiene 12 g en 0,5 L. ¿Cuál es más concentrada?",
+          "B: 24 g/L frente a 16 g/L de A."
+        ],
+        [
+          "Misma masa",
+          "Una solución con 10 g se amplía de 0,25 L a 0,5 L sin perder soluto.",
+          "La concentración pasa de 40 a 20 g/L. El soluto permanece en 10 g."
+        ],
+        [
+          "Porcentaje de masa",
+          "Hay 4 g de soluto y 96 g de agua. ¿Qué porcentaje m/m resulta?",
+          "La masa total es 100 g; el porcentaje m/m es 4 %."
+        ]
+      ],
+      "practice": [
+        [
+          "Hay 15 g de soluto en 0,5 L. Calcula g/L.",
+          "30",
+          "Divide 15 por 0,5.",
+          "15/0,5 = 30 g/L."
+        ],
+        [
+          "Convierte 250 mL a litros.",
+          "1/4",
+          "Divide entre 1000.",
+          "250/1000 = 0,25 L."
+        ],
+        [
+          "Hay 8 g de soluto en 200 g de solución. ¿Qué valor tiene el porcentaje m/m?",
+          "4",
+          "Multiplica la razón por 100.",
+          "(8/200) × 100 = 4 %."
+        ],
+        [
+          "¿Cuántos gramos de soluto hay en 250 mL de una solución 2 % m/V?",
+          "5",
+          "2 % m/V son 2 g por cada 100 mL de solución.",
+          "2 × 250/100 = 5 g."
+        ],
+        [
+          "Si 10 g en 0,25 L se diluyen a 1 L sin perder soluto, ¿cuál es la concentración final en g/L?",
+          "10",
+          "La masa de soluto se conserva.",
+          "c = 10 g/1 L = 10 g/L."
+        ],
+        [
+          "¿Qué masa aparece en el denominador del porcentaje m/m?",
+          [
+            "Masa total de solución.",
+            "Masa de soluto solamente.",
+            "Volumen de disolvente."
+          ],
+          "El denominador representa el total.",
+          "Se suma la masa de soluto y de los demás componentes de la solución."
+        ]
+      ],
+      "card": [
+        "Cantidad por volumen",
+        "c = m / V",
+        "Si m se mide en gramos y V en litros de solución, c se expresa en g/L."
+      ],
+      "opening": [
+        "¿El frasco con más gramos de soluto siempre tiene una solución más concentrada?",
+        "No. También importa la cantidad de solución. 10 g en 0,1 L son 100 g/L, mientras que 20 g en 1 L son 20 g/L."
+      ],
+      "example": [
+        "Decide cuál es más concentrada",
+        "A tiene 6 g en 300 mL: 6/0,3 = 20 g/L. B tiene 9 g en 600 mL: 9/0,6 = 15 g/L. A tiene mayor concentración."
+      ],
+      "lab": "Compara cantidades y volúmenes"
+    },
+    {
+      "id": "acidos-y-bases",
+      "title": "Ácidos y bases",
+      "path": "quimica/acidos-y-bases.html",
+      "code": "L",
+      "goal": "Interpreta la escala de pH, compara muestras hipotéticas y explica el alcance de un indicador.",
+      "concepts": [
+        [
+          "Ácidos y bases en agua",
+          "En el modelo escolar, un ácido puede donar protones y una base aceptarlos. En soluciones acuosas diluidas, un ácido aumenta la presencia de H₃O⁺ y una base puede aumentar OH⁻."
+        ],
+        [
+          "Referencia neutra",
+          "A unos 25 °C, una solución acuosa neutra tiene pH 7. Valores menores son ácidos y mayores básicos en esas condiciones. La neutralidad depende de la temperatura."
+        ],
+        [
+          "Lectura de indicadores",
+          "Un indicador cambia de color en un intervalo de pH. Se interpreta con su tabla de referencia. Un solo color suele ubicar un rango, no un pH exacto."
+        ],
+        [
+          "Fuerza y concentración",
+          "La fuerza describe el grado de ionización de un ácido o una base. La concentración dice cuánto hay por volumen. Un pH medido no basta por sí solo para identificar el compuesto."
+        ]
+      ],
+      "cases": [
+        [
+          "Una muestra ácida",
+          "El medidor virtual marca pH 4 a 25 °C.",
+          "Se clasifica como ácida. Una medición de pH no identifica por sí sola qué ácido está presente."
+        ],
+        [
+          "Una muestra cercana al neutro",
+          "El medidor marca pH 7 a 25 °C.",
+          "Este valor corresponde a neutralidad en las condiciones indicadas."
+        ],
+        [
+          "Una muestra básica",
+          "El medidor marca pH 9 a 25 °C.",
+          "La muestra es básica. Consulta el intervalo de transición del indicador para interpretar su color."
+        ]
+      ],
+      "practice": [
+        [
+          "A 25 °C, ¿cómo se clasifica pH 5?",
+          [
+            "Ácido",
+            "Básico",
+            "Neutro"
+          ],
+          "Compara 5 con 7.",
+          "A esa temperatura, pH 5 está por debajo de 7."
+        ],
+        [
+          "A 25 °C, ¿cuál es el pH de referencia neutro?",
+          "7",
+          "Es la referencia de la escala escolar a esa temperatura.",
+          "Una solución acuosa neutra tiene pH 7 a unos 25 °C."
+        ],
+        [
+          "¿Cuántas veces mayor es la actividad de H⁺ en pH 3 que en pH 5?",
+          "100",
+          "Cada unidad cambia por un factor diez.",
+          "La diferencia es 2; 10² = 100."
+        ],
+        [
+          "¿Qué entrega un indicador con un único intervalo de transición?",
+          [
+            "Una estimación del intervalo de pH.",
+            "El nombre exacto de la sustancia.",
+            "Su masa molecular."
+          ],
+          "El cambio de color es gradual en un intervalo.",
+          "El indicador da una lectura cualitativa o aproximada."
+        ],
+        [
+          "¿Cuál es más básica a igual temperatura?",
+          [
+            "La muestra de pH 10.",
+            "La muestra de pH 8.",
+            "Son iguales porque ambas superan 7."
+          ],
+          "Valores mayores indican mayor basicidad en la escala.",
+          "10 es mayor que 8."
+        ],
+        [
+          "¿Una solución más concentrada contiene necesariamente un ácido más fuerte?",
+          [
+            "No. Fuerza y concentración describen propiedades distintas.",
+            "Sí, siempre.",
+            "Sí, si el vaso es más grande."
+          ],
+          "Compara cantidad por volumen con grado de ionización.",
+          "La concentración depende de cantidad por volumen. La fuerza depende del comportamiento de ionización."
+        ]
+      ],
+      "card": [
+        "Una escala logarítmica",
+        "pH 3 → pH 4",
+        "Una unidad de pH implica un factor diez en la actividad de H⁺."
+      ],
+      "opening": [
+        "¿De pH 3 a pH 6 la acidez baja a la mitad?",
+        "No. Son tres unidades en una escala logarítmica. La actividad de H⁺ en la de pH 3 es mil veces mayor que en la de pH 6."
+      ],
+      "example": [
+        "Compara dos muestras con pH 3 y 5",
+        "La muestra de pH 3 es más ácida. Dos unidades representan un factor 10² = 100 en actividad de H⁺."
+      ],
+      "lab": "Laboratorio virtual de indicadores",
+      "interactive": "ph"
+    },
+    {
+      "id": "introduccion-a-la-quimica-inorganica",
+      "title": "Introducción a la química inorgánica",
+      "path": "quimica/introduccion-a-la-quimica-inorganica.html",
+      "code": "Z",
+      "goal": "Reconoce familias comunes a partir de su fórmula y usa cargas para explicar por qué una fórmula iónica es neutra.",
+      "concepts": [
+        [
+          "Óxidos",
+          "Muchos compuestos binarios con oxígeno se clasifican como óxidos. Ejemplos: CO₂ y MgO. Existen excepciones y otras familias con oxígeno, así que conviene mirar toda la fórmula."
+        ],
+        [
+          "Hidróxidos e hidruros",
+          "El hidróxido de sodio NaOH contiene el grupo OH⁻. Un hidruro es un compuesto binario con hidrógeno; en hidruros metálicos sencillos, como NaH, se describe H⁻."
+        ],
+        [
+          "Ácidos y sales",
+          "HCl en agua se conoce como ácido clorhídrico. NaCl y CaCO₃ son sales. Una sal iónica combina cationes y aniones en proporciones que compensan sus cargas."
+        ],
+        [
+          "Nombres y fórmulas",
+          "Para nombrar NaCl, el anión cloruro se indica antes del catión sodio. Si un metal tiene varios estados de oxidación, un número romano puede señalar el usado en el compuesto."
+        ]
+      ],
+      "cases": [
+        [
+          "MgO",
+          "Magnesio y oxígeno forman un compuesto binario. Predice su familia.",
+          "Óxido de magnesio. Mg²⁺ y O²⁻ se combinan en proporción 1 a 1."
+        ],
+        [
+          "NaOH",
+          "Observa el grupo OH en la fórmula. ¿Cómo se clasifica?",
+          "Es hidróxido de sodio. Na⁺ y OH⁻ se compensan 1 a 1."
+        ],
+        [
+          "CaCl₂",
+          "Compara el catión Ca²⁺ con el anión Cl⁻. ¿Cuántos aniones hacen falta?",
+          "Dos aniones cloruro por cada catión calcio. Es la sal cloruro de calcio."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Qué familia representa MgO?",
+          [
+            "Óxido",
+            "Hidróxido",
+            "Hidruro"
+          ],
+          "Es binario e incluye oxígeno.",
+          "MgO es óxido de magnesio."
+        ],
+        [
+          "¿Qué ion caracteriza a NaOH en este modelo?",
+          [
+            "OH⁻",
+            "Cl⁻",
+            "H⁻"
+          ],
+          "Ubica el grupo OH.",
+          "Contiene el anión hidróxido."
+        ],
+        [
+          "¿Cuántos aniones Cl⁻ compensan un catión Ca²⁺?",
+          "2",
+          "Cada cloruro aporta −1.",
+          "Dos aniones suman −2."
+        ],
+        [
+          "¿Cuál es la fórmula neutra para Al³⁺ y O²⁻?",
+          [
+            "Al₂O₃",
+            "AlO",
+            "Al₃O₂"
+          ],
+          "Busca un total de 6 para cada signo.",
+          "Dos Al³⁺ suman +6 y tres O²⁻ suman −6."
+        ],
+        [
+          "¿Qué familia representa NaCl?",
+          [
+            "Sal",
+            "Óxido",
+            "Hidróxido"
+          ],
+          "Identifica los iones acompañantes.",
+          "Na⁺ y Cl⁻ forman la sal cloruro de sodio."
+        ],
+        [
+          "En el nombre hierro(III), ¿qué indica III?",
+          [
+            "El estado de oxidación +3 del hierro.",
+            "Tres átomos de hierro en cada fórmula.",
+            "Que el compuesto contiene tres elementos."
+          ],
+          "Distingue subíndice de número romano.",
+          "En la nomenclatura de Stock, el número indica el estado de oxidación del metal."
+        ]
+      ],
+      "card": [
+        "Compuestos iónicos",
+        "Ca²⁺ + 2 Cl⁻ → CaCl₂",
+        "En el compuesto, las cargas se compensan."
+      ],
+      "opening": [
+        "¿Por qué en cloruro de calcio hay dos cloruros y no uno?",
+        "El calcio aporta carga +2 y cada cloruro aporta −1. Dos cargas −1 compensan la carga +2."
+      ],
+      "example": [
+        "Construye la fórmula del óxido de aluminio",
+        "El aluminio puede aportar Al³⁺ y el óxido O²⁻. El menor total común es 6: dos Al³⁺ y tres O²⁻. La fórmula es Al₂O₃."
+      ],
+      "lab": "Identifica la familia y revisa las cargas"
+    },
+    {
+      "id": "cuartiles-y-datos-agrupados",
+      "title": "Cuartiles y datos agrupados",
+      "path": "estadistica/cuartiles-y-datos-agrupados.html",
+      "code": "H",
+      "goal": "Ordena datos, calcula cuartiles con un criterio declarado y explica qué se puede estimar desde una tabla agrupada.",
+      "concepts": [
+        [
+          "Orden y mediana",
+          "Ordena de menor a mayor. Para n impar toma el valor central. Para n par, promedia los dos centrales."
+        ],
+        [
+          "Cuartiles por mitades",
+          "Aquí se usa la mediana de cada mitad. Si n es impar, deja la mediana general fuera de las mitades. Otras convenciones producen resultados distintos; declara la que usas."
+        ],
+        [
+          "Frecuencias agrupadas",
+          "La frecuencia cuenta casos en el intervalo. La acumulada suma desde el primero. Usa intervalos sin coincidencia, como [0, 10) y [10, 20), para contar cada caso una sola vez."
+        ],
+        [
+          "Caja y dispersión central",
+          "Q₁ y Q₃ delimitan la caja. Q₂ es la mediana. Compara la amplitud Q₃ − Q₁ para determinar qué grupo tiene mayor dispersión central."
+        ],
+        [
+          "Barras e histogramas",
+          "Un gráfico de barras compara categorías, como actividades elegidas. Un histograma muestra intervalos consecutivos de una variable numérica, como tiempos. Con intervalos del mismo ancho, usa la frecuencia como altura. Si los anchos difieren, usa frecuencia dividida por ancho para que el área de cada rectángulo represente la frecuencia."
+        ],
+        [
+          "Tabla de doble entrada",
+          "Las filas y columnas representan dos características y cada celda cuenta sus coincidencias. Los totales de fila y columna son frecuencias marginales. Para comparar porcentajes entre grupos, divide por el total del grupo correspondiente. Por ejemplo, 6 de 12 y 7 de 20 dan 50 % y 35 %, aunque el segundo grupo tenga más casos."
+        ]
+      ],
+      "cases": [
+        [
+          "Lista de 7 datos",
+          "En 1, 2, 4, 7, 8, 12, 13, ¿qué valor debes dejar fuera de las mitades?",
+          "Deja fuera 7, la mediana. La mitad inferior tiene mediana 2 y la superior, 12."
+        ],
+        [
+          "Añade un extremo",
+          "Cambia el último dato, 13, por 100. ¿Cambian Q₁ y Q₃ en el ejemplo anterior?",
+          "Q₁ = 2 y Q₃ = 12 se conservan. El rango aumenta, porque depende de los extremos."
+        ],
+        [
+          "Agrupa en intervalos",
+          "Hay 4 datos en [0, 10), 9 en [10, 20) y 3 en [20, 30). ¿En qué intervalo está la mediana?",
+          "Hay 16 datos y las posiciones centrales son 8 y 9. La frecuencia acumulada pasa de 4 a 13 en [10, 20), que es la clase mediana."
+        ]
+      ],
+      "practice": [
+        [
+          "Calcula la mediana de 3, 5, 9 y 11.",
+          "7",
+          "Promedia el segundo y tercer dato.",
+          "(5 + 9)/2 = 7."
+        ],
+        [
+          "En 1, 3, 4, 8, 10, 12, halla Q₁ por mitades.",
+          "3",
+          "La mitad inferior contiene tres valores.",
+          "La mediana de 1, 3, 4 es 3."
+        ],
+        [
+          "En 1, 3, 4, 8, 10, 12, halla Q₃ por mitades.",
+          "10",
+          "Localiza la mediana de 8, 10, 12.",
+          "El valor central de la mitad superior es 10."
+        ],
+        [
+          "Si Q₁ = 12 y Q₃ = 21, calcula el RIC.",
+          "9",
+          "Resta el cuartil inferior al superior.",
+          "21 − 12 = 9."
+        ],
+        [
+          "Para frecuencias 4, 7 y 9, ¿cuál es la acumulada al terminar el segundo grupo?",
+          "11",
+          "Suma solo los dos primeros grupos.",
+          "4 + 7 = 11."
+        ],
+        [
+          "¿Qué sabes si solo conservas una tabla agrupada sin datos originales?",
+          [
+            "La clase mediana, y una mediana numérica estimada con supuestos.",
+            "Las posiciones exactas dentro de cada intervalo.",
+            "El valor mínimo exacto en todos los casos."
+          ],
+          "La tabla retiene conteos, no valores individuales.",
+          "La clase mediana se localiza con frecuencias acumuladas. Los valores exactos dentro de la clase no suelen conocerse."
+        ],
+        [
+          "Se registran 8 datos en [0, 5) y 12 en [5, 10). ¿Cuántos hay por debajo de 10?",
+          "20",
+          "Suma las dos frecuencias. El extremo 10 no pertenece al segundo intervalo.",
+          "8 + 12 = 20. La notación [5, 10) incluye 5 y excluye 10."
+        ],
+        [
+          "En 9A, 6 de 12 estudiantes eligen baloncesto. En 9B, lo eligen 7 de 20. ¿Qué grupo tiene la mayor proporción?",
+          [
+            "9A: 6 de 12 equivale al 50 %.",
+            "9B: 7 es mayor que 6.",
+            "Ambos tienen la misma proporción."
+          ],
+          "Compara cada cantidad con el tamaño de su grupo.",
+          "En 9A la proporción es 6/12 = 50 %. En 9B es 7/20 = 35 %."
+        ]
+      ],
+      "card": [
+        "Centro y cuartos",
+        "RIC = Q₃ − Q₁",
+        "El recorrido intercuartílico mide la amplitud de la mitad central."
+      ],
+      "opening": [
+        "¿Se puede recuperar la mediana exacta si solo conoces el número de datos en cada intervalo?",
+        "Puedes identificar el intervalo mediano. Los valores originales dentro de ese intervalo se pierden y una mediana numérica obtenida por interpolación es una estimación."
+      ],
+      "example": [
+        "Calcula cuartiles sin datos agrupados",
+        "En 1, 2, 4, 6, 8, 9, 12, 14, Q₂ = (6 + 8)/2 = 7. Las mitades dan Q₁ = 3 y Q₃ = 10,5. El RIC es 7,5."
+      ],
+      "lab": "¿Qué te dice cada resumen?"
+    },
+    {
+      "id": "dispersion-y-comparacion-de-datos",
+      "title": "Dispersión y comparación de datos",
+      "path": "estadistica/dispersion-y-comparacion-de-datos.html",
+      "code": "W",
+      "goal": "Compara conjuntos con centro parecido usando rango, RIC y variabilidad en las unidades apropiadas.",
+      "concepts": [
+        [
+          "Rango",
+          "Rango = máximo − mínimo. Resume la amplitud total, pero puede cambiar mucho al modificar un solo extremo."
+        ],
+        [
+          "RIC",
+          "El recorrido intercuartílico usa Q₃ − Q₁. Describe la mitad central y suele ser menos sensible que el rango a extremos aislados."
+        ],
+        [
+          "Varianza poblacional",
+          "Para describir toda una población, promedia los cuadrados de las desviaciones respecto a la media. Si estimas desde una muestra, una convención habitual para la varianza muestral divide entre n − 1."
+        ],
+        [
+          "Desviación estándar",
+          "Es la raíz cuadrada de la varianza correspondiente y usa las unidades de los datos. Una desviación mayor indica mayor dispersión alrededor de la media."
+        ]
+      ],
+      "cases": [
+        [
+          "Traslada todos los datos",
+          "Suma 5 a 2, 4 y 6. ¿Cambian media y rango?",
+          "La media pasa de 4 a 9. El rango sigue en 4: la separación entre datos es igual."
+        ],
+        [
+          "Multiplica los datos",
+          "Duplica cada valor de 2, 4 y 6. ¿Qué pasa con el rango?",
+          "La lista queda 4, 8, 12. Su rango es 8, el doble del anterior."
+        ],
+        [
+          "Añade un dato extremo",
+          "Cambia 6 por 60. ¿Qué medida simple se altera de manera notable?",
+          "El rango pasa de 4 a 58. La media también sube."
+        ]
+      ],
+      "practice": [
+        [
+          "Calcula el rango de 4, 10, 8, 12.",
+          "8",
+          "Busca el máximo y el mínimo.",
+          "12 − 4 = 8."
+        ],
+        [
+          "Calcula la media de 6, 6, 12.",
+          "8",
+          "Suma los valores y divide entre 3.",
+          "24/3 = 8."
+        ],
+        [
+          "Calcula el RIC si Q₁ = 6 y Q₃ = 14.",
+          "8",
+          "Usa Q₃ − Q₁.",
+          "14 − 6 = 8."
+        ],
+        [
+          "¿Cuál grupo tiene mayor rango?",
+          [
+            "2, 10 y 18",
+            "9, 10 y 11",
+            "10, 10 y 10"
+          ],
+          "Compara los extremos de cada lista.",
+          "Los rangos son 16, 2 y 0, respectivamente."
+        ],
+        [
+          "Si los datos están en centímetros, ¿en qué unidades se expresa la desviación estándar?",
+          [
+            "Centímetros",
+            "Centímetros cuadrados",
+            "Sin unidades"
+          ],
+          "La desviación estándar es raíz de la varianza.",
+          "La raíz devuelve la unidad original, centímetros."
+        ],
+        [
+          "Para la población 2 y 6, calcula la varianza poblacional.",
+          "4",
+          "La media es 4. Eleva al cuadrado cada desviación y promedia.",
+          "Las desviaciones son −2 y 2. El promedio de 4 y 4 es 4."
+        ]
+      ],
+      "card": [
+        "Dos grupos, un mismo promedio",
+        "La media no describe la dispersión",
+        "Compara la posición central y la variación alrededor de ella."
+      ],
+      "opening": [
+        "¿Dos grupos con promedio 10 pueden tener comportamientos muy distintos?",
+        "Sí. 9, 10, 11 y 2, 10, 18 tienen media 10, pero el segundo grupo tiene mayor separación entre medidas."
+      ],
+      "example": [
+        "Compara los valores 2, 4 y 6",
+        "La media es 4. Las desviaciones son −2, 0 y 2. Para toda esta población la varianza es 8/3 y la desviación estándar es aproximadamente 1,63."
+      ],
+      "lab": "¿Qué cambia y qué se conserva?",
+      "interactive": "dispersion"
+    },
+    {
+      "id": "conteo-y-combinatoria",
+      "title": "Conteo y combinatoria",
+      "path": "estadistica/conteo-y-combinatoria.html",
+      "code": "N",
+      "goal": "Decide si importa el orden, si se permiten repeticiones y cómo usar el conteo para calcular probabilidades.",
+      "concepts": [
+        [
+          "Principio multiplicativo",
+          "Si hay m formas de realizar un paso y, para cada primera elección, n formas de realizar el siguiente, hay m·n resultados. Un diagrama de árbol ayuda a enumerarlos."
+        ],
+        [
+          "Orden y repetición",
+          "Para una clave de dos dígitos con repetición permitida hay 10·10. Sin repetición hay 10·9. Una clave puede permitir 0 inicial; un número de dos cifras no lo permite."
+        ],
+        [
+          "Combinaciones",
+          "Al elegir k elementos de n distintos sin importar el orden, C(n,k) = n!/(k!(n − k)!). Para parejas, cuenta primero las ordenadas y divide entre 2."
+        ],
+        [
+          "Probabilidad por conteo",
+          "Si los resultados elementales son equiprobables, divide los favorables por el total. Si no lo son, usa las probabilidades dadas o justificadas para cada caso."
+        ]
+      ],
+      "cases": [
+        [
+          "Elección de atuendo",
+          "Hay 3 camisetas y 2 pantalones. ¿Cuántos conjuntos distintos puedes formar?",
+          "Hay 3 × 2 = 6 resultados."
+        ],
+        [
+          "Dos cargos",
+          "Hay 5 candidatos y se asignan dos cargos distintos sin repetir persona.",
+          "Hay 5 × 4 = 20 asignaciones posibles."
+        ],
+        [
+          "Dos integrantes",
+          "Con los mismos 5 candidatos se eligen dos integrantes sin cargos.",
+          "Hay 20/2 = 10 parejas."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Cuántas claves de dos dígitos hay si se permiten repeticiones y cero inicial?",
+          "100",
+          "Cada posición admite 10 dígitos.",
+          "10 × 10 = 100."
+        ],
+        [
+          "¿Cuántas claves anteriores quedan si no se repite ningún dígito?",
+          "90",
+          "La segunda posición pierde una opción.",
+          "10 × 9 = 90."
+        ],
+        [
+          "¿Cuántas parejas sin orden se pueden elegir entre 6 personas?",
+          "15",
+          "Cuenta 6 × 5 y elimina el doble conteo.",
+          "30/2 = 15."
+        ],
+        [
+          "Con 4 bebidas y 3 refrigerios, ¿cuántas opciones de uno de cada hay?",
+          "12",
+          "Multiplica opciones de los dos pasos.",
+          "4 × 3 = 12."
+        ],
+        [
+          "¿Cuántas formas hay de sentar 3 personas distintas en una fila de tres sillas?",
+          "6",
+          "Cuenta cuántas personas pueden ocupar cada silla.",
+          "3 × 2 × 1 = 6."
+        ],
+        [
+          "Se lanza un dado justo. ¿Cuál es la probabilidad de obtener un múltiplo de 3?",
+          "1/3",
+          "Enumera entre 1 y 6 los múltiplos de 3.",
+          "Los favorables son 3 y 6. La probabilidad es 2/6 = 1/3."
+        ]
+      ],
+      "card": [
+        "Elecciones sucesivas",
+        "m · n",
+        "Si cada primera opción permite las mismas n segundas opciones, multiplica."
+      ],
+      "opening": [
+        "¿Elegir dos representantes equivale a elegir presidencia y secretaría?",
+        "No. Dos representantes forman un grupo sin cargos. En presidencia y secretaría intercambiar los cargos cambia el resultado."
+      ],
+      "example": [
+        "Selecciona un equipo de 2 entre 5 personas",
+        "Hay 5·4 = 20 parejas ordenadas. Como intercambiar integrantes no crea otro equipo, se divide entre 2 y quedan 10."
+      ],
+      "lab": "El orden cambia el conteo"
+    },
+    {
+      "id": "correlacion-e-interpretacion-critica",
+      "title": "Correlación e interpretación crítica",
+      "path": "estadistica/correlacion-e-interpretacion-critica.html",
+      "code": "K",
+      "goal": "Describe asociación en diagramas de dispersión, compara ajustes lineal, exponencial y logarítmico y evita conclusiones causales injustificadas.",
+      "concepts": [
+        [
+          "Dispersión y r",
+          "Pares (x; y) forman una nube. r positivo indica tendencia lineal ascendente; r negativo, descendente. Un r cercano a cero puede darse aunque haya una relación no lineal fuerte."
+        ],
+        [
+          "Residuo",
+          "El residuo es valor observado menos valor predicho. Un patrón en los residuos indica que el modelo está dejando de explicar alguna estructura."
+        ],
+        [
+          "Ajustes no lineales",
+          "Si razones sucesivas son casi constantes para pasos iguales de x y salidas positivas, ensaya una exponencial. Una regla logarítmica usa entradas x positivas y puede describir aumentos cada vez menores."
+        ],
+        [
+          "Límites de predicción",
+          "Interpolar se mantiene dentro del rango observado. Extrapolar lo supera y exige más cautela. Un valor atípico puede cambiar mucho el ajuste o el coeficiente."
+        ],
+        [
+          "De la tabla al modelo",
+          "Guarda los pares originales y compara valores predichos. Para ajustar una exponencial positiva, busca una recta entre x y ln y. Para una logarítmica, ajusta entre ln x y y, con x positiva. Usa residuos en la escala original para comparar aciertos; un buen ajuste en la tabla no prueba causalidad."
+        ]
+      ],
+      "cases": [
+        [
+          "Incremento fijo",
+          "Para x = 1, 2, 3 y 4, las salidas son 5, 8, 11 y 14.",
+          "Aumentan de 3 en 3. Un ajuste lineal es razonable y en estos puntos encaja exactamente."
+        ],
+        [
+          "Razón fija",
+          "Para pasos iguales en x las salidas son 3, 6, 12 y 24.",
+          "Se duplican. La forma exponencial describe esos cuatro valores."
+        ],
+        [
+          "Aumento cada vez menor",
+          "Si x duplica sucesivamente (1, 2, 4, 8) y las salidas suben una unidad en cada salto, ¿qué modelo ensayarías?",
+          "Un logaritmo de base 2 aumenta una unidad al duplicar x. Revisa el ajuste con otros datos y no extrapoles sin justificación."
+        ]
+      ],
+      "practice": [
+        [
+          "El valor observado es 19 y el predicho es 21. ¿Cuál es el residuo?",
+          "-2",
+          "Resta observado menos predicho.",
+          "19 − 21 = −2."
+        ],
+        [
+          "¿Qué indica r = −0,93?",
+          [
+            "Asociación lineal negativa fuerte.",
+            "Prueba de que x causa y.",
+            "Ausencia de asociación lineal."
+          ],
+          "Mira primero el signo y luego la cercanía a −1.",
+          "El signo negativo indica pendiente descendente y el valor absoluto alto señala fuerte asociación lineal."
+        ],
+        [
+          "¿Puede existir relación no lineal aunque r sea cercano a cero?",
+          [
+            "Sí, porque r resume la asociación lineal.",
+            "No, nunca.",
+            "Solo si los datos están en orden alfabético."
+          ],
+          "Imagina una nube en forma de U.",
+          "Una curva simétrica puede tener r cercano a cero a pesar de un patrón claro."
+        ],
+        [
+          "Si los datos solo cubren edades de 12 a 16 años, predecir para los 30 años es…",
+          [
+            "Extrapolar.",
+            "Interpolar.",
+            "Calcular un cuartil."
+          ],
+          "Compara la edad con el rango observado.",
+          "30 está fuera del intervalo observado."
+        ],
+        [
+          "Si las salidas 10, 20 y 40 corresponden a pasos iguales en x, ¿qué factor se mantiene?",
+          "2",
+          "Divide cada salida por la anterior.",
+          "20/10 = 2 y 40/20 = 2."
+        ],
+        [
+          "Dos variables muestran correlación alta. ¿Qué habría que investigar antes de inferir causa?",
+          [
+            "El diseño del estudio y posibles variables de confusión.",
+            "Solo la unidad de medida.",
+            "Solo el valor máximo."
+          ],
+          "Una tercera variable puede explicar la asociación.",
+          "La fuerza de una asociación por sí sola no establece la dirección ni la existencia de causalidad."
+        ]
+      ],
+      "card": [
+        "Datos emparejados",
+        "−1 ≤ r ≤ 1",
+        "El coeficiente r mide asociación lineal de dos variables cuantitativas."
+      ],
+      "opening": [
+        "Si dos mediciones aumentan juntas, ¿sabemos que una causa la otra?",
+        "Puedes detectar una asociación. Para hablar de causa necesitas evidencia adicional, considerar variables de confusión y revisar cómo se obtuvieron los datos."
+      ],
+      "example": [
+        "Compara dos predicciones",
+        "Para un valor observado de 12, el ajuste A predice 11 y B predice 14. Los residuos son 1 y −2, respectivamente. En este punto A tiene menor error absoluto; eso no basta para elegir el mejor modelo para todos los datos."
+      ],
+      "lab": "¿Qué patrón sugiere la tabla?"
+    },
+    {
+      "id": "congruencia-y-teorema-de-pitagoras",
+      "title": "Congruencia y teorema de Pitágoras",
+      "path": "geometria/congruencia-y-teorema-de-pitagoras.html",
+      "code": "G",
+      "goal": "Justifica cuándo dos triángulos conservan el tamaño o la forma y aplica la proporcionalidad en segmentos.",
+      "concepts": [
+        [
+          "Razones entre segmentos",
+          "Expresa las dos longitudes en la misma unidad. La razón de 15 cm a 5 dm es 15/50 = 3/10. Una proporción iguala dos razones."
+        ],
+        [
+          "Teorema de Tales",
+          "En un triángulo ABC, si D está sobre AB, E sobre AC y DE es paralela a BC, los triángulos ADE y ABC son semejantes. Sus lados homólogos y los segmentos AD/DB y AE/EC son proporcionales."
+        ],
+        [
+          "Criterios de semejanza",
+          "AA requiere dos ángulos correspondientes iguales; LAL usa dos lados proporcionales y el ángulo entre ellos igual; LLL requiere los tres lados homólogos proporcionales."
+        ],
+        [
+          "Congruencia y verificación",
+          "LLL, LAL y ALA permiten justificar congruencia. En triángulos rectángulos, Pitágoras relaciona catetos a y b con hipotenusa c por a² + b² = c². Comprueba que el ángulo recto sea el opuesto a c."
+        ]
+      ],
+      "cases": [
+        [
+          "Copia al doble",
+          "Los lados 3, 4 y 5 se convierten en 6, 8 y 10. ¿Son congruentes?",
+          "Son semejantes por LLL con factor 2. Sus lados correspondientes tienen distinta longitud."
+        ],
+        [
+          "Copia exacta",
+          "Dos triángulos tienen lados 3, 4 y 5, aunque uno esté girado. ¿Qué cambia?",
+          "Cambia la orientación. Son congruentes por LLL."
+        ],
+        [
+          "Una paralela",
+          "En el esquema ADE y ABC se cumple DE ∥ BC. AD = 3, DB = 6 y AE = 4. Predice EC.",
+          "AD/DB = AE/EC; 3/6 = 4/EC y EC = 8."
+        ]
+      ],
+      "practice": [
+        [
+          "Simplifica la razón de 18 cm a 6 dm.",
+          "3/10",
+          "Convierte 6 dm a 60 cm.",
+          "18/60 = 3/10."
+        ],
+        [
+          "¿Qué criterio basta si los tres lados correspondientes son iguales?",
+          [
+            "LLL",
+            "AA",
+            "Solo un ángulo igual"
+          ],
+          "Busca el que compara longitudes en los tres pares.",
+          "LLL demuestra congruencia."
+        ],
+        [
+          "Un lado de 5 cm pasa a 15 cm. ¿Cuál es el factor de ampliación?",
+          "3",
+          "Divide la nueva longitud por la original.",
+          "15/5 = 3."
+        ],
+        [
+          "Si AD/DB = AE/EC, AD = 4, DB = 2 y AE = 10, halla EC.",
+          "5",
+          "Plantea 4/2 = 10/EC.",
+          "2 × EC = 10, luego EC = 5."
+        ],
+        [
+          "Con catetos de 6 y 8 cm, halla la hipotenusa.",
+          "10",
+          "Usa Pitágoras.",
+          "√(36 + 64) = 10 cm."
+        ],
+        [
+          "Dos triángulos son semejantes con factor 3. ¿Por qué factor cambia el área?",
+          "9",
+          "El área incluye dos dimensiones.",
+          "El largo y el ancho se triplican. Por eso el área se multiplica por 3² = 9."
+        ]
+      ],
+      "card": [
+        "Escala de triángulos",
+        "Lados homólogos en razón k",
+        "Si k = 1 y los triángulos son semejantes, también son congruentes."
+      ],
+      "opening": [
+        "¿Un plano ampliado al doble conserva las medidas originales?",
+        "Conserva los ángulos y la forma. Cada longitud se duplica y el área se cuadruplica."
+      ],
+      "example": [
+        "Mide la altura de un árbol por su sombra",
+        "Una vara vertical mide 1,5 m y su sombra 2 m. En el mismo momento el árbol proyecta una sombra de 8 m. Los triángulos son semejantes por AA, así que la altura es 1,5 × 8/2 = 6 m."
+      ],
+      "lab": "Compara el efecto de la escala"
+    },
+    {
+      "id": "circunferencia-y-circulo",
+      "title": "Circunferencia y círculo",
+      "path": "geometria/circunferencia-y-circulo.html",
+      "code": "D",
+      "goal": "Distingue borde y región, interpreta cuerdas y tangentes y calcula longitudes o áreas circulares.",
+      "concepts": [
+        [
+          "Partes",
+          "La circunferencia es el conjunto de puntos a distancia r del centro. El círculo incluye también su interior. Una cuerda une dos puntos de la circunferencia y un arco recorre parte de ella."
+        ],
+        [
+          "Tangente y secante",
+          "Una tangente toca la circunferencia en un punto. En el punto de tangencia, el radio es perpendicular a la tangente. Una secante corta en dos puntos."
+        ],
+        [
+          "Longitud y área",
+          "El perímetro es C = 2πr = πd y el área es A = πr². Una longitud se expresa en cm o m. Un área se expresa en cm² o m²."
+        ],
+        [
+          "Arco y sector",
+          "Con ángulo central θ en grados, la fracción de vuelta es θ/360. Multiplica C por esa fracción para un arco, o A para un sector."
+        ],
+        [
+          "Ángulo central e inscrito",
+          "El ángulo central tiene vértice en el centro y mide igual que su arco interceptado. El inscrito tiene vértice sobre la circunferencia y mide la mitad del arco que intercepta. Si ese arco es una semicircunferencia de 180°, el ángulo inscrito es de 90°."
+        ],
+        [
+          "Perímetro de regiones compuestas",
+          "En un sector propio suma la longitud del arco y los dos radios para hallar el perímetro. En una corona circular, resta las áreas interna y externa en el orden grande menos pequeña; para cercar ambos bordes se suman sus longitudes."
+        ]
+      ],
+      "cases": [
+        [
+          "Radio de 2",
+          "Predice el área y el perímetro para r = 2 cm.",
+          "El perímetro es 4π cm y el área es 4π cm². Coincide el coeficiente, pero las magnitudes son distintas."
+        ],
+        [
+          "Radio de 4",
+          "Duplica el radio anterior. Compara borde y área.",
+          "El perímetro pasa a 8π y el área a 16π."
+        ],
+        [
+          "Sector de 90°",
+          "Si r = 4 cm, ¿qué parte del círculo ocupa el sector?",
+          "Es un cuarto. El área es 4π cm² y el arco mide 2π cm."
+        ]
+      ],
+      "practice": [
+        [
+          "Una tapa tiene diámetro 14 cm. ¿Cuál es su radio?",
+          "7",
+          "El diámetro mide dos radios.",
+          "r = 14/2 = 7 cm."
+        ],
+        [
+          "¿Qué relación tiene la tangente con el radio en el contacto?",
+          [
+            "Son perpendiculares.",
+            "Son paralelos.",
+            "Forman siempre 45°."
+          ],
+          "La tangente toca sin cruzar.",
+          "El radio y la tangente forman un ángulo recto."
+        ],
+        [
+          "¿Cuál es el coeficiente de π en el perímetro para r = 6?",
+          "12",
+          "Aplica 2πr y escribe solo el número que multiplica a π.",
+          "2 × 6 = 12."
+        ],
+        [
+          "¿Cuál es el coeficiente de π en el área para d = 10?",
+          "25",
+          "Calcula primero el radio.",
+          "r = 5 y r² = 25."
+        ],
+        [
+          "Un sector ocupa 120°. ¿Qué fracción del área total representa?",
+          "1/3",
+          "Divide el ángulo entre 360.",
+          "120/360 = 1/3."
+        ],
+        [
+          "¿Cuánto mide el arco de una semicircunferencia de radio 7 cm?",
+          [
+            "7π cm",
+            "14π cm",
+            "49π cm"
+          ],
+          "Toma la mitad de la longitud del borde.",
+          "C = 14π cm. El arco pedido mide 7π cm."
+        ],
+        [
+          "Un ángulo inscrito intercepta un arco de 120°. ¿Cuántos grados mide?",
+          "60",
+          "Usa la mitad del arco interceptado.",
+          "120/2 = 60°."
+        ],
+        [
+          "¿Qué área tiene una corona con radios 5 cm y 3 cm?",
+          [
+            "16π cm²",
+            "4π cm²",
+            "34π cm²"
+          ],
+          "Resta las áreas de los círculos, no sus radios.",
+          "π(5² − 3²) = 16π cm²."
+        ]
+      ],
+      "card": [
+        "Radio y diámetro",
+        "d = 2r",
+        "El diámetro es una cuerda que cruza por el centro."
+      ],
+      "opening": [
+        "¿Qué se duplica y qué se cuadruplica si el radio se duplica?",
+        "La longitud de la circunferencia se duplica. El área del círculo se cuadruplica."
+      ],
+      "example": [
+        "Sendero circular",
+        "Un jardín de radio 5 m necesita borde y césped. Su borde mide 10π m. El césped cubre 25π m²."
+      ],
+      "lab": "Del círculo al sector",
+      "interactive": "circulo"
+    },
+    {
+      "id": "cuerpos-volumenes-y-unidades",
+      "title": "Cuerpos, volúmenes y unidades",
+      "path": "geometria/cuerpos-volumenes-y-unidades.html",
+      "code": "V",
+      "goal": "Distingue área lateral, área total y volumen, y convierte capacidad y volumen con unidades consistentes.",
+      "concepts": [
+        [
+          "Prismas y cilindros",
+          "V = A_base·h. En un prisma recto el área lateral es perímetro de la base por altura. En un cilindro recto es 2πrh; para el área total se añaden dos áreas πr²."
+        ],
+        [
+          "Pirámides y conos",
+          "Si la base y la altura son las mismas que las del prisma o cilindro correspondiente, su volumen es un tercio. En un cono recto el área lateral es πrg, donde g es la generatriz."
+        ],
+        [
+          "Esfera",
+          "Su área total es 4πr² y su volumen es (4/3)πr³. Duplicar el radio multiplica el área por 4 y el volumen por 8."
+        ],
+        [
+          "Unidades y medición",
+          "1 L = 1 dm³, 1 mL = 1 cm³ y 1 m³ = 1000 L. El desplazamiento de agua puede medir el volumen sumergido de un sólido irregular que no absorbe ni se disuelve."
+        ],
+        [
+          "Área lateral de una pirámide regular",
+          "Si P es el perímetro de la base y g la apotema lateral, el área lateral es Pg/2. Suma el área de la base para hallar el área total. La apotema lateral mide sobre una cara y suele ser distinta de la altura perpendicular."
+        ]
+      ],
+      "cases": [
+        [
+          "Mide un prisma",
+          "La base es un rectángulo de 3 m por 2 m y la altura es 4 m.",
+          "El volumen es 6 × 4 = 24 m³."
+        ],
+        [
+          "Cambia a una pirámide",
+          "Conserva el área de base y la altura del prisma.",
+          "El volumen es 24/3 = 8 m³."
+        ],
+        [
+          "Mide por desplazamiento",
+          "El nivel pasa de 120 mL a 155 mL al sumergir un sólido.",
+          "El volumen sumergido es 35 mL, equivalentes a 35 cm³."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Cuál es el volumen en cm³ de un cubo de 4 cm de arista?",
+          "64",
+          "Eleva la longitud al cubo.",
+          "4³ = 64 cm³."
+        ],
+        [
+          "¿Cuál es el coeficiente de π en V de un cilindro de r = 3 cm y h = 5 cm?",
+          "45",
+          "Calcula r²h.",
+          "9 × 5 = 45."
+        ],
+        [
+          "Una pirámide tiene área de base 18 m² y altura 4 m. ¿Cuál es su volumen en m³?",
+          "24",
+          "Divide el producto de área y altura por 3.",
+          "18 × 4/3 = 24."
+        ],
+        [
+          "Convierte 1750 cm³ a litros.",
+          "7/4",
+          "Cada litro equivale a 1000 cm³.",
+          "1750/1000 = 1,75 L = 7/4 L."
+        ],
+        [
+          "¿Cuál es el coeficiente de π en el área lateral del cilindro de radio 2 cm y altura 7 cm?",
+          "28",
+          "Usa 2πrh.",
+          "2 × 2 × 7 = 28."
+        ],
+        [
+          "Si el radio de una esfera se triplica, ¿por cuánto se multiplica su volumen?",
+          "27",
+          "El radio aparece elevado al cubo.",
+          "3³ = 27."
+        ],
+        [
+          "Una pirámide regular tiene perímetro de base 20 cm y apotema lateral 6 cm. ¿Cuál es su área lateral en cm²?",
+          "60",
+          "Usa Pg/2.",
+          "20 × 6/2 = 60 cm²."
+        ]
+      ],
+      "card": [
+        "Capacidad y volumen",
+        "1 L = 1 dm³",
+        "Cada litro ocupa 1000 cm³."
+      ],
+      "opening": [
+        "¿Dos envases con el mismo volumen necesitan la misma cantidad de material?",
+        "Pueden requerir áreas superficiales distintas. El volumen describe lo que cabe y el área describe la superficie."
+      ],
+      "example": [
+        "Estima la capacidad de una caja",
+        "Una caja con medidas interiores de 4 dm por 3 dm por 2 dm contiene 24 dm³, equivalentes a 24 L."
+      ],
+      "lab": "Misma altura, distintas bases"
+    },
+    {
+      "id": "razones-trigonometricas",
+      "title": "Razones trigonométricas",
+      "path": "geometria/razones-trigonometricas.html",
+      "code": "T",
+      "goal": "Usa Pitágoras y seno, coseno o tangente para hallar alturas, distancias y ángulos en triángulos rectángulos.",
+      "concepts": [
+        [
+          "Identifica los lados",
+          "La hipotenusa es el lado mayor y queda frente al ángulo recto. Respecto al ángulo agudo θ, el cateto opuesto queda al frente y el adyacente toca el ángulo."
+        ],
+        [
+          "Las tres razones",
+          "sen θ = opuesto/hipotenusa; cos θ = adyacente/hipotenusa; tan θ = opuesto/adyacente. Se mantienen entre triángulos rectángulos semejantes."
+        ],
+        [
+          "Razones recíprocas",
+          "Cosecante = 1/seno, secante = 1/coseno, cotangente = 1/tangente cuando el denominador no es cero. Para hallar el ángulo usa arcoseno, arcocoseno o arcotangente; son operaciones distintas de tomar el recíproco."
+        ],
+        [
+          "Medir en contexto",
+          "Haz el bosquejo, elige la razón según las dos longitudes, conserva unidades y verifica el modo grados de la calculadora. Si observas desde los ojos, añade su altura para obtener la altura total."
+        ]
+      ],
+      "cases": [
+        [
+          "Igual altura y distancia",
+          "En un triángulo rectángulo, los catetos miden ambos 4 m. Predice la tangente.",
+          "tan θ = 4/4 = 1; el ángulo agudo es 45°."
+        ],
+        [
+          "Aumenta la distancia",
+          "Conserva la altura en 4 m, pero aléjate hasta 8 m. ¿Qué pasa con el ángulo?",
+          "La tangente pasa de 1 a 1/2. El ángulo baja de 45° a aproximadamente 26,6°."
+        ],
+        [
+          "Cambia el referente",
+          "En un triángulo 3–4–5, mira desde el ángulo opuesto al lado 4. ¿Cuál es su coseno?",
+          "El cateto adyacente mide 3 y la hipotenusa 5. El coseno es 3/5."
+        ]
+      ],
+      "practice": [
+        [
+          "Si el opuesto mide 5 y la hipotenusa 13, calcula sen θ.",
+          "5/13",
+          "Usa opuesto dividido entre hipotenusa.",
+          "sen θ = 5/13."
+        ],
+        [
+          "Si el adyacente mide 12 y la hipotenusa 13, calcula cos θ.",
+          "12/13",
+          "Usa adyacente dividido entre hipotenusa.",
+          "cos θ = 12/13."
+        ],
+        [
+          "Con cateto opuesto 9 y adyacente 12, calcula tan θ.",
+          "3/4",
+          "Divide cateto opuesto entre adyacente.",
+          "9/12 = 3/4."
+        ],
+        [
+          "Si dos catetos miden 5 y 12, ¿cuánto mide la hipotenusa?",
+          "13",
+          "Calcula √(5² + 12²).",
+          "25 + 144 = 169. Su raíz es 13."
+        ],
+        [
+          "Si el seno de un ángulo agudo vale 1/2, ¿cuántos grados mide?",
+          "30",
+          "Usa arcoseno con la calculadora en grados.",
+          "sen 30° = 1/2."
+        ],
+        [
+          "Un árbol está a 10 m en horizontal y el ángulo de elevación es 45° desde el suelo. Halla su altura en metros.",
+          "10",
+          "Usa altura = distancia × tan θ.",
+          "10 × 1 = 10 m."
+        ]
+      ],
+      "card": [
+        "Un ángulo de referencia",
+        "tan θ = opuesto / adyacente",
+        "Los nombres opuesto y adyacente dependen del ángulo elegido."
+      ],
+      "opening": [
+        "¿A qué distancia se mide una sombra para estimar la altura de un árbol?",
+        "Desde el pie del árbol hasta el extremo de su sombra, en terreno nivelado. Con el ángulo de elevación de ese extremo, la altura es distancia × tan θ."
+      ],
+      "example": [
+        "Estima una altura sin subir",
+        "A 8 m del pie de un poste se observa su parte superior con 45° desde una marca a nivel del suelo. La diferencia vertical es 8·tan(45°) = 8 m."
+      ],
+      "lab": "Cambia el ángulo de observación"
+    },
+    {
+      "id": "ecuaciones-y-funciones-cuadraticas",
+      "title": "Ecuaciones y funciones cuadráticas",
+      "path": "matematicas/ecuaciones-y-funciones-cuadraticas.html",
+      "code": "Q",
+      "goal": "Interpreta el vértice, el eje y las raíces para explicar qué cambia al modificar una parábola.",
+      "concepts": [
+        [
+          "Forma general",
+          "Si a es distinto de cero, f(x) = ax² + bx + c describe una parábola. El cruce con el eje vertical es (0; c). Abre hacia arriba si a > 0 y hacia abajo si a < 0."
+        ],
+        [
+          "Vértice y simetría",
+          "Para f(x) = a(x − h)² + k, el eje es x = h. Dos entradas equidistantes de h tienen la misma salida. En forma general, h = −b/(2a) y k = f(h)."
+        ],
+        [
+          "Raíces y discriminante",
+          "Resolver ax² + bx + c = 0 equivale a hallar cruces con el eje x. Δ = b² − 4ac. Si Δ > 0 hay dos raíces reales; si Δ = 0 hay una raíz real doble; si Δ < 0 no hay cruces reales."
+        ],
+        [
+          "Factoriza cuando se puede",
+          "Para x² − 5x + 6, busca números cuyo producto sea 6 y suma −5. Obtienes (x − 2)(x − 3). El producto vale cero si al menos un factor vale cero."
+        ]
+      ],
+      "cases": [
+        [
+          "Traslación",
+          "Compara y = x² con y = (x − 3)² + 2. Predice el nuevo vértice.",
+          "Cambia de (0; 0) a (3; 2); la abertura y la amplitud se conservan."
+        ],
+        [
+          "Reflexión",
+          "Compara y = (x − 3)² + 2 con y = −(x − 3)² + 2.",
+          "El vértice permanece en (3; 2). La primera abre hacia arriba y la segunda hacia abajo."
+        ],
+        [
+          "Distancia al eje",
+          "Para f(x) = (x − 2)² + 1, compara f(0) y f(4).",
+          "Ambas valen 5 porque las dos entradas quedan a distancia 2 del eje x = 2."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Cuál es el eje de f(x) = (x + 2)² − 3?",
+          "-2",
+          "Escribe x + 2 como x − (−2).",
+          "El vértice está en (−2; −3), por eso el eje es x = −2."
+        ],
+        [
+          "¿Cuál es la ordenada del vértice de y = −2(x − 3)² + 8?",
+          "8",
+          "Busca el valor de y cuando el cuadrado es cero.",
+          "En x = 3, la salida es 8."
+        ],
+        [
+          "¿Cuáles son las raíces de x² − 9 = 0?",
+          [
+            "−3 y 3",
+            "Solo 3",
+            "−9 y 9"
+          ],
+          "Usa la diferencia de cuadrados.",
+          "(x − 3)(x + 3) = 0. Por tanto, x puede ser −3 o 3."
+        ],
+        [
+          "¿Cuántas raíces reales tiene x² + 2x + 5 = 0?",
+          "0",
+          "Calcula el discriminante.",
+          "Δ = 4 − 20 = −16. No hay raíces reales."
+        ],
+        [
+          "El área de un rectángulo de perímetro 20 es A(x) = x(10 − x). ¿Qué lado x maximiza el área?",
+          "5",
+          "Reescribe A(x) = −x² + 10x y halla el eje.",
+          "x = −10/(−2) = 5. El rectángulo de área máxima es un cuadrado."
+        ],
+        [
+          "En h(t) = −t² + 6t, ¿a qué tiempo positivo vuelve el objeto al suelo?",
+          "6",
+          "Factoriza h(t).",
+          "h(t) = t(6 − t). La raíz positiva es t = 6."
+        ]
+      ],
+      "card": [
+        "Vértice de la parábola",
+        "y = a(x − h)² + k",
+        "El vértice es (h; k). El signo de a determina hacia dónde abre."
+      ],
+      "opening": [
+        "¿En qué instante una pelota alcanza su altura máxima?",
+        "Si su altura es h(t) = −(t − 2)² + 5, el cuadrado es mínimo cuando t = 2. En ese instante la altura es 5."
+      ],
+      "example": [
+        "Encuentra el mínimo de f(x) = x² − 4x + 1",
+        "El eje es x = 4/2 = 2. Al evaluar f(2) obtienes 4 − 8 + 1 = −3. Como a es positivo, ese valor es el mínimo."
+      ],
+      "lab": "¿Mover, abrir o cortar?",
+      "interactive": "parabola"
+    },
+    {
+      "id": "modelos-polinomicos-y-composicion",
+      "title": "Modelos polinómicos y composición",
+      "path": "matematicas/modelos-polinomicos-y-composicion.html",
+      "code": "M",
+      "goal": "Reconoce términos dominantes, evalúa cúbicas y compón funciones cuidando el orden y el dominio.",
+      "concepts": [
+        [
+          "Grado y coeficiente principal",
+          "El grado es el exponente más alto con coeficiente distinto de cero. Una función cúbica tiene grado 3; y = −x³ + 2x tiene coeficiente principal −1."
+        ],
+        [
+          "Comportamiento en los extremos",
+          "Para valores de x muy alejados de cero, el término de mayor grado domina. Grado par y coeficiente positivo: ambos extremos suben. Grado impar positivo: el izquierdo baja y el derecho sube. Cambiar el signo invierte esas direcciones."
+        ],
+        [
+          "Cúbicas y raíces",
+          "Una cúbica puede cruzar el eje x una o tres veces, o tener una raíz repetida. En x³ − x = x(x − 1)(x + 1), los ceros son −1, 0 y 1."
+        ],
+        [
+          "Composición y dominio",
+          "Para g(f(x)), x debe servir como entrada de f y f(x) debe pertenecer al dominio de g. Si g es raíz cuadrada, la salida de f debe ser no negativa."
+        ]
+      ],
+      "cases": [
+        [
+          "Sumar y duplicar",
+          "Empieza en x = 3. Primero suma 1 y después duplica.",
+          "(3 + 1) × 2 = 8."
+        ],
+        [
+          "Duplicar y sumar",
+          "Con x = 3, duplica primero y suma 1 después.",
+          "3 × 2 + 1 = 7. Las dos composiciones dan reglas distintas."
+        ],
+        [
+          "Restringir una entrada",
+          "Si f(x) = x − 4 y g(u) = √u, decide si g(f(3)) existe en los reales.",
+          "f(3) = −1. Su raíz cuadrada no es real. Se requiere x ≥ 4."
+        ]
+      ],
+      "practice": [
+        [
+          "¿Qué grado tiene p(x) = 2x⁴ − x² + 8?",
+          "4",
+          "Identifica la potencia mayor con coeficiente distinto de cero.",
+          "El término de mayor grado es 2x⁴."
+        ],
+        [
+          "Si p(x) = x³ − x, ¿cuánto vale p(2)?",
+          "6",
+          "Calcula primero la potencia.",
+          "8 − 2 = 6."
+        ],
+        [
+          "¿Cuáles son los ceros de x³ − 4x?",
+          [
+            "−2, 0 y 2",
+            "Solo −2 y 2",
+            "0 y 4"
+          ],
+          "Saca factor común x y factoriza x² − 4.",
+          "x(x − 2)(x + 2) vale cero si x es 0, 2 o −2."
+        ],
+        [
+          "Si f(x) = x + 2 y g(x) = 3x, calcula g(f(4)).",
+          "18",
+          "La función interior se aplica primero.",
+          "f(4) = 6 y g(6) = 18."
+        ],
+        [
+          "Con f(x) = 2x y g(x) = x², calcula f(g(3)).",
+          "18",
+          "Aquí se eleva al cuadrado antes de multiplicar por 2.",
+          "g(3) = 9, y f(9) = 18."
+        ],
+        [
+          "¿Qué entradas admiten g(f(x)) si f(x) = x − 5 y g(u) = √u?",
+          [
+            "x ≥ 5",
+            "x > 0",
+            "Todos los reales"
+          ],
+          "El radicando puede ser cero pero nunca negativo.",
+          "x − 5 ≥ 0 equivale a x ≥ 5."
+        ]
+      ],
+      "card": [
+        "Composición de funciones",
+        "(g ∘ f)(x) = g(f(x))",
+        "La salida de f se convierte en la entrada de g."
+      ],
+      "opening": [
+        "¿Sale igual duplicar un precio y añadir $500 que añadir $500 antes de duplicarlo?",
+        "No. Con x = 2000, duplicar y después sumar da 4500. Al sumar primero y duplicar después se obtiene 5000."
+      ],
+      "example": [
+        "Compón f(x) = 2x + 1 y g(x) = x²",
+        "g(f(x)) = (2x + 1)², mientras f(g(x)) = 2x² + 1. Para x = 2 dan 25 y 9. El orden importa."
+      ],
+      "lab": "¿Qué cambia al invertir el orden?"
+    },
+    {
+      "id": "funciones-exponenciales-y-logaritmos",
+      "title": "Funciones exponenciales y logaritmos",
+      "path": "matematicas/funciones-exponenciales-y-logaritmos.html",
+      "code": "E",
+      "goal": "Distingue variaciones por factor, interpreta la función inversa y resuelve ecuaciones con dominio válido.",
+      "concepts": [
+        [
+          "Crecimiento y decrecimiento",
+          "En A·bˣ con A > 0, b > 0 y b distinto de 1, hay crecimiento si b > 1 y decrecimiento si 0 < b < 1. A es el valor inicial."
+        ],
+        [
+          "Inversa logarítmica",
+          "log_b(u) = v equivale a bᵛ = u. La base es positiva y distinta de 1. El argumento u debe ser positivo; log_b(1) = 0."
+        ],
+        [
+          "Ecuaciones",
+          "Si ambas partes pueden escribirse con la misma base, iguala exponentes. Por ejemplo 2ˣ = 32 da x = 5. En log₂(x − 1) = 3, exige x > 1 y después despeja x = 9."
+        ],
+        [
+          "Comparar ajustes",
+          "Ante datos positivos, un patrón de razones cercanas a un valor fijo sugiere un ajuste exponencial. Un modelo logarítmico puede representar aumentos cada vez menores con entradas positivas; compara residuos y contexto."
+        ],
+        [
+          "Cómo armar y comparar un ajuste",
+          "Para y = A·bˣ con y positiva, lleva los pares (x, ln y) a una recta: su intercepto es ln A y su pendiente es ln b. Para y = a + b ln x con x positiva, ajusta una recta a (ln x, y). En ambos casos vuelve a calcular las predicciones de y y compara residuos en las unidades originales."
+        ]
+      ],
+      "cases": [
+        [
+          "Aumento fijo",
+          "Observa los datos 4, 7, 10, 13. ¿Diferencia o razón constante?",
+          "La diferencia se mantiene en 3. Describe una regla afín."
+        ],
+        [
+          "Aumento proporcional",
+          "Observa 4, 8, 16, 32. Predice el siguiente dato.",
+          "La razón es 2. El siguiente valor es 64."
+        ],
+        [
+          "Tiempo desconocido",
+          "Con C(n) = 80·(1/2)ⁿ, ¿cuándo se obtienen 20 unidades?",
+          "20/80 = 1/4 = (1/2)². Esto ocurre después de dos etapas."
+        ]
+      ],
+      "practice": [
+        [
+          "Si P(n) = 5·3ⁿ, calcula P(2).",
+          "45",
+          "Primero evalúa 3².",
+          "3² = 9 y 5 × 9 = 45."
+        ],
+        [
+          "¿Cuál función decrece para x real?",
+          [
+            "y = 10·(1/2)ˣ",
+            "y = 10·2ˣ",
+            "y = 2·10ˣ"
+          ],
+          "Busca una base entre cero y uno.",
+          "Multiplicar repetidamente por 1/2 reduce la magnitud."
+        ],
+        [
+          "Resuelve 3ˣ = 81.",
+          "4",
+          "Escribe 81 como potencia de 3.",
+          "81 = 3⁴, así que x = 4."
+        ],
+        [
+          "Calcula log₂(32).",
+          "5",
+          "Busca el exponente que transforma 2 en 32.",
+          "2⁵ = 32."
+        ],
+        [
+          "Resuelve log₃(x − 2) = 2.",
+          "11",
+          "El argumento x − 2 debe ser positivo.",
+          "x − 2 = 3² = 9, así que x = 11."
+        ],
+        [
+          "En A(t) = 120·(0,5)ᵗ, ¿cuánto queda al cabo de 2 etapas?",
+          "30",
+          "Queda la mitad cada vez.",
+          "120 → 60 → 30."
+        ],
+        [
+          "Las mediciones (2; 12) y (3; 24) están separadas por un paso en x. Si ajustas y = A·bˣ a esos dos puntos, ¿cuánto vale b?",
+          "2",
+          "Al dividir las dos reglas se cancela A.",
+          "b = 24/12 = 2. Al comprobar, A = 12/2² = 3."
+        ]
+      ],
+      "card": [
+        "Crecer por factor",
+        "y = A · bˣ",
+        "La salida se multiplica por b cuando x aumenta una unidad."
+      ],
+      "opening": [
+        "¿Un saldo que se duplica cada paso siempre aumenta en la misma cantidad?",
+        "No. Si empieza en 5 pasa por 5, 10, 20, 40. El factor es 2 y los aumentos son 5, 10 y 20."
+      ],
+      "example": [
+        "Cantidad de material después de tres etapas",
+        "Si se conserva la mitad en cada etapa y el valor inicial es 80, C(n) = 80·(1/2)ⁿ. C(3) = 10. El 80 es la cantidad inicial y 1/2 es el factor por etapa."
+      ],
+      "lab": "¿Cuándo conviene usar un factor?",
+      "related": [
+        "estadistica/correlacion-e-interpretacion-critica.html",
+        "Correlación e interpretación crítica"
+      ]
+    },
+    {
+      "id": "sucesiones-y-patrones",
+      "title": "Sucesiones y patrones",
+      "path": "matematicas/sucesiones-y-patrones.html",
+      "code": "U",
+      "goal": "Describe una lista ordenada mediante su término general, estudia su crecimiento y comprueba cotas.",
+      "concepts": [
+        [
+          "Índice y términos",
+          "Una sucesión asigna un valor a cada índice natural. En aₙ = 2n + 1, a₁ = 3 y a₂ = 5. El índice determina la posición."
+        ],
+        [
+          "Aritmética y geométrica",
+          "La sucesión aritmética añade una diferencia d. La geométrica multiplica por una razón r y puede escribirse aₙ = a₁rⁿ⁻¹."
+        ],
+        [
+          "Monotonía y cotas",
+          "Una sucesión creciente mantiene o aumenta sus términos; si siempre suben, es estrictamente creciente. Una cota superior queda por encima de todos los términos. Por ejemplo 1 − 1/n crece y está acotada superiormente por 1."
+        ],
+        [
+          "Operar término a término",
+          "Con aₙ = n y bₙ = 2n, la suma en el índice n vale 3n. Para formar un cociente, el término divisor debe ser distinto de cero."
+        ]
+      ],
+      "cases": [
+        [
+          "Cantidad fija",
+          "Compara 8, 12, 16, 20. Predice el término 6.",
+          "Se suman 4. Los siguientes son 24 y 28."
+        ],
+        [
+          "Factor fijo",
+          "Compara 81, 27, 9, 3. Predice el término 6.",
+          "Se multiplica por 1/3. Los siguientes son 1 y 1/3."
+        ],
+        [
+          "Una cota visible",
+          "Observa 1/2, 2/3, 3/4, 4/5. ¿Puede un término llegar a 1?",
+          "El término n/(n + 1) siempre es menor que 1. Se aproxima a 1 sin alcanzarlo."
+        ]
+      ],
+      "practice": [
+        [
+          "Calcula a₈ si aₙ = 3n − 2.",
+          "22",
+          "Reemplaza n por 8.",
+          "3 × 8 − 2 = 22."
+        ],
+        [
+          "¿Cuál es la diferencia de 10, 7, 4, 1…?",
+          "-3",
+          "Resta el primer término al segundo.",
+          "7 − 10 = −3."
+        ],
+        [
+          "¿Qué término sigue a 2, 6, 18, 54…?",
+          "162",
+          "Identifica el factor de paso.",
+          "Se multiplica por 3. 54 × 3 = 162."
+        ],
+        [
+          "Halla el término 6 si a₁ = 7 y d = 4.",
+          "27",
+          "Del primero al sexto hay cinco pasos.",
+          "a₆ = 7 + 5 × 4 = 27."
+        ],
+        [
+          "¿Cómo se comporta aₙ = 1/n para n ≥ 1?",
+          [
+            "Decrece y está acotada inferiormente por 0.",
+            "Crece sin cota superior.",
+            "Es constante desde n = 2."
+          ],
+          "Compara 1, 1/2, 1/3.",
+          "Al crecer el denominador, disminuye el valor. Todos los términos son positivos."
+        ],
+        [
+          "Si aₙ = n + 2 y bₙ = 3n, calcula (a + b)₄.",
+          "18",
+          "Evalúa cada sucesión en el mismo índice.",
+          "a₄ = 6 y b₄ = 12. La suma es 18."
+        ]
+      ],
+      "card": [
+        "Término general",
+        "aₙ = a₁ + (n − 1)d",
+        "El término inicial se escribe con n = 1."
+      ],
+      "opening": [
+        "Si las primeras figuras tienen 4, 7, 10 y 13 fichas, ¿cuántas tendrá la figura 20?",
+        "Cada figura añade 3 fichas. La regla es aₙ = 4 + 3(n − 1). Para n = 20 necesita 61 fichas."
+      ],
+      "example": [
+        "Término general de 6, 11, 16, 21…",
+        "La diferencia es 5. aₙ = 6 + 5(n − 1) = 5n + 1. Con n = 12 obtienes 61."
+      ],
+      "lab": "¿Qué patrón mantiene la lista?"
+    },
+    {
+      "id": "sumas-y-series",
+      "title": "Sumas y series",
+      "path": "matematicas/sumas-y-series.html",
+      "code": "J",
+      "goal": "Calcula sumas aritméticas y geométricas y distingue una suma parcial de una serie convergente.",
+      "concepts": [
+        [
+          "Término y suma",
+          "aₙ es un término. Sₙ suma desde el primero hasta el n-ésimo. Para 2, 4, 6, el tercer término es 6 y la tercera suma parcial es 12."
+        ],
+        [
+          "Serie aritmética finita",
+          "Sₙ = n(a₁ + aₙ)/2. Emparejar un término inicial con uno final produce pares de la misma suma."
+        ],
+        [
+          "Serie geométrica",
+          "Para r distinto de 1, Sₙ = a₁(1 − rⁿ)/(1 − r). Si r = 1, todos los términos son iguales y Sₙ = na₁."
+        ],
+        [
+          "Serie infinita",
+          "Una serie geométrica no nula converge si el valor absoluto de r es menor que 1. Su suma es a₁/(1 − r). Si ese criterio falla, no uses la fórmula de suma infinita."
+        ]
+      ],
+      "cases": [
+        [
+          "Media unidad",
+          "Suma 1/2 + 1/4 + 1/8.",
+          "La suma parcial es 7/8. Falta 1/8 para llegar al límite 1."
+        ],
+        [
+          "Aumenta el factor",
+          "Suma 1 + 2 + 4 + 8. ¿Qué pasa si se añade otro término?",
+          "La suma parcial es 15. El siguiente término es 16; la nueva suma es 31. Las sumas crecen sin límite."
+        ],
+        [
+          "Cambia el signo",
+          "Escribe las primeras tres sumas de 1 − 1/2 + 1/4 − …",
+          "Las sumas son 1, 1/2 y 3/4. Oscilan alrededor de 2/3 y se acercan a ese valor."
+        ]
+      ],
+      "practice": [
+        [
+          "Calcula 3 + 6 + 9 + 12.",
+          "30",
+          "Suma los cuatro términos o usa promedio por cantidad.",
+          "El promedio es (3 + 12)/2 = 7,5. Por 4 da 30."
+        ],
+        [
+          "Si a₁ = 5 y a₆ = 20 en una sucesión aritmética, halla S₆.",
+          "75",
+          "S₆ = 6(5 + 20)/2.",
+          "6 × 25/2 = 75."
+        ],
+        [
+          "Calcula 2 + 6 + 18 + 54.",
+          "80",
+          "Calcula la suma parcial de cuatro términos.",
+          "2 + 6 = 8, más 18 es 26 y más 54 es 80."
+        ],
+        [
+          "¿Cuál es la suma infinita 4 + 2 + 1 + …?",
+          "8",
+          "La razón es 1/2, que cumple el criterio.",
+          "4/(1 − 1/2) = 8."
+        ],
+        [
+          "¿Qué pasa con 3 + 6 + 12 + 24 + …?",
+          [
+            "Las sumas parciales crecen sin límite.",
+            "La suma es −3.",
+            "La suma es 6."
+          ],
+          "La razón 2 es mayor que 1.",
+          "La fórmula de suma infinita no se aplica. Los términos crecen y las sumas también."
+        ],
+        [
+          "En S₄ de la sucesión 1, 3, 9, 27…, ¿qué diferencia hay entre S₄ y a₄?",
+          [
+            "S₄ = 40 y a₄ = 27.",
+            "Ambos valen 27.",
+            "S₄ = 27 y a₄ = 40."
+          ],
+          "Identifica el cuarto término y luego suma los cuatro.",
+          "El cuarto término es 27. La suma 1 + 3 + 9 + 27 es 40."
+        ]
+      ],
+      "card": [
+        "Sumas parciales",
+        "Sₙ = a₁ + a₂ + … + aₙ",
+        "La sucesión de sumas parciales indica qué ocurre al añadir términos."
+      ],
+      "opening": [
+        "¿Pueden infinitas cantidades tener una suma finita?",
+        "Sí. 1/2 + 1/4 + 1/8 + … converge a 1. Sus sumas parciales se acercan a 1 porque la distancia restante se reduce a la mitad."
+      ],
+      "example": [
+        "Suma los primeros 8 múltiplos positivos de 3",
+        "El primero es 3 y el octavo 24. S₈ = 8(3 + 24)/2 = 108."
+      ],
+      "lab": "¿Se acerca la suma a un límite?"
+    },
+    {
+      "id": "funciones-y-graficas",
+      "title": "Funciones y gráficas",
+      "path": "matematicas/funciones-y-graficas.html",
+      "code": "Y",
+      "goal": "Reconoce cuándo una regla asigna una salida única y conecta lenguaje verbal, tabla, gráfica y fórmula.",
+      "card": [
+        "Entrada y salida",
+        "x → f(x)",
+        "Cada entrada del dominio tiene exactamente una salida."
+      ],
+      "opening": [
+        "¿Pueden dos entradas tener la misma salida?",
+        "Sí. En f(x) = x², tanto −2 como 2 producen 4. Lo que impide ser función es que una misma entrada tenga dos salidas diferentes."
+      ],
+      "concepts": [
+        [
+          "Dominio y rango",
+          "El dominio es el conjunto de entradas admitidas. El rango reúne las salidas obtenidas. Si x cuenta personas, el dominio no incluye fracciones de persona."
+        ],
+        [
+          "Regla y tabla",
+          "La regla f(x) = 2x + 1 asigna 1, 3 y 5 a x = 0, 1 y 2. La tabla registra esos pares; para describir una función completa importan su regla y su dominio."
+        ],
+        [
+          "Lectura gráfica",
+          "Cada punto (x; y) expresa que f(x) = y en una gráfica funcional. Una vertical que corta la gráfica en más de un punto revela dos salidas para una misma entrada."
+        ],
+        [
+          "Datos discretos y continuos",
+          "Si x incluye solo conteos, los puntos válidos se muestran separados. Si x representa una magnitud continua en un intervalo, unir con la curva del modelo puede describir entradas intermedias."
+        ]
+      ],
+      "example": [
+        "De una descripción a una función",
+        "Una tarifa hipotética de 2 unidades fijas más 3 por paso se escribe C(x) = 3x + 2. Para 0, 1 y 2 pasos hay costos de 2, 5 y 8 unidades. Los puntos son (0; 2), (1; 5) y (2; 8)."
+      ],
+      "lab": "Lee una regla en tres representaciones",
+      "cases": [
+        [
+          "Una regla",
+          "Si g(x) = 3x − 2, predice la salida de x = 4.",
+          "g(4) = 3 × 4 − 2 = 10. El punto correspondiente es (4; 10)."
+        ],
+        [
+          "Una tabla",
+          "Una tabla muestra (0; 1), (1; 3), (2; 5). ¿Qué regla afín coincide?",
+          "La salida aumenta 2 cada vez y empieza en 1. La regla afín es f(x) = 2x + 1."
+        ],
+        [
+          "Una relación que falla",
+          "La tabla registra (2; 3) y (2; 5) al mismo tiempo. ¿Define y como función de x?",
+          "No. La entrada 2 tiene dos salidas distintas."
+        ]
+      ],
+      "practice": [
+        [
+          "Si f(x) = 3x − 2, calcula f(4).",
+          "10",
+          "Sustituye 4 en la regla.",
+          "3 × 4 − 2 = 10."
+        ],
+        [
+          "Si f(x) = x² + 1, calcula f(−3).",
+          "10",
+          "Eleva −3 al cuadrado antes de sumar.",
+          "(−3)² + 1 = 10."
+        ],
+        [
+          "¿Cuál tabla no define y como función de x?",
+          [
+            "(1; 2), (1; 4)",
+            "(1; 2), (2; 2)",
+            "(1; 2), (2; 4)"
+          ],
+          "Revisa si una misma x aparece con salidas distintas.",
+          "El primer caso repite la entrada 1 con salidas 2 y 4."
+        ],
+        [
+          "¿Cuál es el rango de f(x)=2x sobre el dominio {0, 1, 2}?",
+          [
+            "{0, 2, 4}",
+            "{0, 1, 2}",
+            "{2}"
+          ],
+          "Calcula las tres salidas.",
+          "f(0)=0, f(1)=2 y f(2)=4."
+        ],
+        [
+          "El punto (3; 7) está en la gráfica de f. ¿Cuánto vale f(3)?",
+          "7",
+          "El primer valor es la entrada.",
+          "El segundo valor es la salida: 7."
+        ],
+        [
+          "Se cobra por empacar cajas completas y x es la cantidad. ¿Cómo debe verse la gráfica para las entradas permitidas?",
+          [
+            "Puntos separados en los enteros permitidos.",
+            "Una recta válida para todas las entradas negativas.",
+            "Solo la recta vertical x = 1."
+          ],
+          "Las entradas son cantidades enteras.",
+          "Aunque la fórmula se pueda calcular en fracciones, el contexto de cajas completas solo admite los conteos."
+        ]
+      ]
+    }
+  ]
+}

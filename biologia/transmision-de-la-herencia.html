@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Transmisión de la herencia · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html">Matemáticas</a>
+        <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="biologia">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Biología</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Ciencias · Biología</p>
+            <h1>Transmisión de la herencia</h1>
+            <p class="n9-deck">Relaciona genes, alelos y cromosomas. Predice probabilidades en un modelo mendeliano sencillo.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Un rasgo, dos alelos</p>
+            <strong class="n9-hero-formula">Aa × Aa → AA, Aa, Aa, aa</strong>
+            <figcaption>Cada descendiente recibe un alelo de cada progenitor en este modelo.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Un resultado de 25 % significa que en cada cuatro descendientes uno tendrá el rasgo?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No es una garantía. Cada evento contribuye a una distribución y los resultados de un grupo pequeño pueden diferir de la proporción esperada.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Cromosomas y genes</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Genotipo y fenotipo</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Dominancia completa</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Segregación y probabilidad</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Cromosomas y genes</h3><p>Los cromosomas contienen ADN. Un gen es una región con información funcional. Un alelo es una versión de un gen.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Genotipo y fenotipo</h3><p>El genotipo describe las variantes que posee el organismo. El fenotipo es una característica observable y puede depender tanto de genes como del ambiente.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Dominancia completa</h3><p>En un modelo con A dominante y a recesivo, AA y Aa producen el fenotipo dominante; aa produce el recesivo. Dominante describe un patrón de expresión; no indica mayor frecuencia ni mejor adaptación.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Segregación y probabilidad</h3><p>En el modelo mendeliano, los dos alelos se separan durante la formación de gametos. Cada casilla del cuadro de Punnett muestra una combinación posible bajo sus supuestos.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Cruza en un caso hipotético Aa y aa</h2><p>Los gametos del primer progenitor llevan A o a; los del segundo llevan a. La descendencia esperada es 1/2 Aa y 1/2 aa.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>Laboratorio de cruces hipotéticos</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">AA × aa</option>
+            <option value="1">Aa × Aa</option>
+            <option value="2">Aa × aa</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>AA × aa</h3>
+              <p>Predice qué alelos pueden recibir los descendientes.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Todos reciben A de un progenitor y a del otro. El genotipo esperado es Aa en todos.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Aa × Aa</h3>
+              <p>Predice la proporción esperada del fenotipo recesivo con dominancia completa.</p>
+              <details><summary>Comprobar mi predicción</summary><p>El cuadro produce AA, Aa, Aa y aa. La probabilidad de aa es 1/4.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Aa × aa</h3>
+              <p>Predice si el fenotipo dominante es posible.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Sí. Los genotipos posibles esperados son Aa y aa, cada uno con probabilidad 1/2.</p></details>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" data-noveno-visual="herencia" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Construye un cuadro de Punnett</h2><p>Cambia los dos genotipos. Predice qué proporción de las casillas tendrá aa antes de leer el resultado.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <table class="n9-punnett" aria-label="Cuadro de Punnett"></table>
+
+            <div class="n9-visual-choices"><label for="visual-padre1">Genotipo 1</label><select id="visual-padre1" name="padre1"><option>AA</option><option selected>Aa</option><option>aa</option></select><label for="visual-padre2">Genotipo 2</label><select id="visual-padre2" name="padre2"><option>AA</option><option selected>Aa</option><option>aa</option></select></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="b01">
+              <form class="n9-question" data-choice aria-labelledby="b01-titulo">
+                <span class="n9-bank-code">B01</span>
+                <h3 id="b01-titulo">¿Cómo se llama una versión de un gen?</h3>
+                <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> Alelo</label>
+                <label><input type="radio" name="opcion" data-reason="Piensa en A y a como versiones de la misma región."> Fenotipo</label>
+                <label><input type="radio" name="opcion" data-reason="Piensa en A y a como versiones de la misma región."> Cromosoma completo</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Piensa en A y a como versiones de la misma región.</p></details>
+                <details><summary>Solución razonada</summary><p>Alelo es el nombre que se da a una variante del gen.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="b02">
+              <form class="n9-question" data-choice aria-labelledby="b02-titulo">
+                <span class="n9-bank-code">B02</span>
+                <h3 id="b02-titulo">Con dominancia completa, ¿qué genotipo presenta el fenotipo recesivo?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Necesita dos copias del alelo recesivo en este modelo."> AA</label>
+                <label><input type="radio" name="opcion" data-reason="Necesita dos copias del alelo recesivo en este modelo."> Aa</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> aa</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Necesita dos copias del alelo recesivo en este modelo.</p></details>
+                <details><summary>Solución razonada</summary><p>AA y Aa producen el rasgo dominante; aa produce el recesivo.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="b03">
+              <form class="n9-question" data-written-answer aria-labelledby="b03-titulo">
+                <span class="n9-bank-code">B03</span>
+                <h3 id="b03-titulo">En Aa × Aa, ¿cuál es la probabilidad de obtener Aa?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="1/2"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Cuenta cuántas de las cuatro casillas son Aa.</p></details>
+                <details><summary>Solución razonada</summary><p>Dos casillas de cuatro corresponden a Aa.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="b04">
+              <form class="n9-question" data-written-answer aria-labelledby="b04-titulo">
+                <span class="n9-bank-code">B04</span>
+                <h3 id="b04-titulo">En AA × aa, ¿cuál es la probabilidad de obtener aa?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="0"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Un progenitor solo aporta A.</p></details>
+                <details><summary>Solución razonada</summary><p>Todos los descendientes son Aa en este modelo.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="b05">
+              <form class="n9-question" data-choice aria-labelledby="b05-titulo">
+                <span class="n9-bank-code">B05</span>
+                <h3 id="b05-titulo">Un rasgo depende de varios genes y del ambiente. ¿Basta un cuadro con un solo par de alelos para explicarlo?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Compara los supuestos del cuadro con el rasgo descrito."> Sí, siempre.</label>
+                <label><input type="radio" name="opcion" data-reason="Compara los supuestos del cuadro con el rasgo descrito."> Sí, si hay menos de cuatro descendientes.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> No, el modelo es demasiado simple.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Compara los supuestos del cuadro con el rasgo descrito.</p></details>
+                <details><summary>Solución razonada</summary><p>El cuadro de un gen es un modelo limitado. No incluye múltiples genes ni la influencia ambiental.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="b06">
+              <form class="n9-question" data-choice aria-labelledby="b06-titulo">
+                <span class="n9-bank-code">B06</span>
+                <h3 id="b06-titulo">¿Qué representa 25 % de probabilidad en un cruce?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Distingue expectativa de resultado observado."> La frecuencia exacta de todos los alelos en la población.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Una proporción esperada en muchos eventos.</label>
+                <label><input type="radio" name="opcion" data-reason="Distingue expectativa de resultado observado."> Una garantía en cada familia de cuatro.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Distingue expectativa de resultado observado.</p></details>
+                <details><summary>Solución razonada</summary><p>Una proporción probabilística no impone el resultado de cada grupo pequeño.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../noveno/index.html">← Ruta de Noveno</a>
+          <a href="../biologia/origen-y-evolucion-de-la-vida.html">Origen y evolución de la vida →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Ácidos y bases · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html">Matemáticas</a>
+        <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="quimica">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Química</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Ciencias · Química</p>
+            <h1>Ácidos y bases</h1>
+            <p class="n9-deck">Interpreta la escala de pH, compara muestras hipotéticas y explica el alcance de un indicador.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Una escala logarítmica</p>
+            <strong class="n9-hero-formula">pH 3 → pH 4</strong>
+            <figcaption>Una unidad de pH implica un factor diez en la actividad de H⁺.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿De pH 3 a pH 6 la acidez baja a la mitad?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. Son tres unidades en una escala logarítmica. La actividad de H⁺ en la de pH 3 es mil veces mayor que en la de pH 6.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Ácidos y bases en agua</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Referencia neutra</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Lectura de indicadores</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Fuerza y concentración</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Ácidos y bases en agua</h3><p>En el modelo escolar, un ácido puede donar protones y una base aceptarlos. En soluciones acuosas diluidas, un ácido aumenta la presencia de H₃O⁺ y una base puede aumentar OH⁻.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Referencia neutra</h3><p>A unos 25 °C, una solución acuosa neutra tiene pH 7. Valores menores son ácidos y mayores básicos en esas condiciones. La neutralidad depende de la temperatura.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Lectura de indicadores</h3><p>Un indicador cambia de color en un intervalo de pH. Se interpreta con su tabla de referencia. Un solo color suele ubicar un rango, no un pH exacto.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Fuerza y concentración</h3><p>La fuerza describe el grado de ionización de un ácido o una base. La concentración dice cuánto hay por volumen. Un pH medido no basta por sí solo para identificar el compuesto.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Compara dos muestras con pH 3 y 5</h2><p>La muestra de pH 3 es más ácida. Dos unidades representan un factor 10² = 100 en actividad de H⁺.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>Laboratorio virtual de indicadores</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Una muestra ácida</option>
+            <option value="1">Una muestra cercana al neutro</option>
+            <option value="2">Una muestra básica</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Una muestra ácida</h3>
+              <p>El medidor virtual marca pH 4 a 25 °C.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Se clasifica como ácida. Una medición de pH no identifica por sí sola qué ácido está presente.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Una muestra cercana al neutro</h3>
+              <p>El medidor marca pH 7 a 25 °C.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Este valor corresponde a neutralidad en las condiciones indicadas.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Una muestra básica</h3>
+              <p>El medidor marca pH 9 a 25 °C.</p>
+              <details><summary>Comprobar mi predicción</summary><p>La muestra es básica. Consulta el intervalo de transición del indicador para interpretar su color.</p></details>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" data-noveno-visual="ph" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Lee el medidor virtual</h2><p>Mueve el cursor y clasifica una muestra acuosa a 25 °C. El color es una ayuda visual del modelo.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-ph-scale" aria-hidden="true"><span class="n9-ph-tick"></span></div>
+            <div class="n9-control"><label for="visual-ph">pH de la muestra <output for="visual-ph"></output></label><input id="visual-ph" name="ph" type="range" min="0" max="14" value="7"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="l01">
+              <form class="n9-question" data-choice aria-labelledby="l01-titulo">
+                <span class="n9-bank-code">L01</span>
+                <h3 id="l01-titulo">A 25 °C, ¿cómo se clasifica pH 5?</h3>
+                <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> Ácido</label>
+                <label><input type="radio" name="opcion" data-reason="Compara 5 con 7."> Básico</label>
+                <label><input type="radio" name="opcion" data-reason="Compara 5 con 7."> Neutro</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Compara 5 con 7.</p></details>
+                <details><summary>Solución razonada</summary><p>A esa temperatura, pH 5 está por debajo de 7.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="l02">
+              <form class="n9-question" data-written-answer aria-labelledby="l02-titulo">
+                <span class="n9-bank-code">L02</span>
+                <h3 id="l02-titulo">A 25 °C, ¿cuál es el pH de referencia neutro?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="7"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Es la referencia de la escala escolar a esa temperatura.</p></details>
+                <details><summary>Solución razonada</summary><p>Una solución acuosa neutra tiene pH 7 a unos 25 °C.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="l03">
+              <form class="n9-question" data-written-answer aria-labelledby="l03-titulo">
+                <span class="n9-bank-code">L03</span>
+                <h3 id="l03-titulo">¿Cuántas veces mayor es la actividad de H⁺ en pH 3 que en pH 5?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="100"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Cada unidad cambia por un factor diez.</p></details>
+                <details><summary>Solución razonada</summary><p>La diferencia es 2; 10² = 100.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="l04">
+              <form class="n9-question" data-choice aria-labelledby="l04-titulo">
+                <span class="n9-bank-code">L04</span>
+                <h3 id="l04-titulo">¿Qué entrega un indicador con un único intervalo de transición?</h3>
+                <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> Una estimación del intervalo de pH.</label>
+                <label><input type="radio" name="opcion" data-reason="El cambio de color es gradual en un intervalo."> El nombre exacto de la sustancia.</label>
+                <label><input type="radio" name="opcion" data-reason="El cambio de color es gradual en un intervalo."> Su masa molecular.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>El cambio de color es gradual en un intervalo.</p></details>
+                <details><summary>Solución razonada</summary><p>El indicador da una lectura cualitativa o aproximada.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="l05">
+              <form class="n9-question" data-choice aria-labelledby="l05-titulo">
+                <span class="n9-bank-code">L05</span>
+                <h3 id="l05-titulo">¿Cuál es más básica a igual temperatura?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Valores mayores indican mayor basicidad en la escala."> La muestra de pH 8.</label>
+                <label><input type="radio" name="opcion" data-reason="Valores mayores indican mayor basicidad en la escala."> Son iguales porque ambas superan 7.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> La muestra de pH 10.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Valores mayores indican mayor basicidad en la escala.</p></details>
+                <details><summary>Solución razonada</summary><p>10 es mayor que 8.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="l06">
+              <form class="n9-question" data-choice aria-labelledby="l06-titulo">
+                <span class="n9-bank-code">L06</span>
+                <h3 id="l06-titulo">¿Una solución más concentrada contiene necesariamente un ácido más fuerte?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Compara cantidad por volumen con grado de ionización."> Sí, si el vaso es más grande.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> No. Fuerza y concentración describen propiedades distintas.</label>
+                <label><input type="radio" name="opcion" data-reason="Compara cantidad por volumen con grado de ionización."> Sí, siempre.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Compara cantidad por volumen con grado de ionización.</p></details>
+                <details><summary>Solución razonada</summary><p>La concentración depende de cantidad por volumen. La fuerza depende del comportamiento de ionización.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../quimica/concentracion-de-soluciones.html">← Concentración de soluciones</a>
+          <a href="../quimica/introduccion-a-la-quimica-inorganica.html">Introducción a la química inorgánica →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

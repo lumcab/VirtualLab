@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Probabilidad y Conjuntos | Estadística · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-badge      { background:rgba(247,127,0,.12); border-color:rgba(247,127,0,.35); color:#fcbf49; }
+    .badge-dot     { background:#fcbf49; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(247,127,0,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(247,127,0,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#f77f00;box-shadow:0 0 14px #f77f00; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(252,191,73,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#fcbf49;box-shadow:0 0 14px #fcbf49; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(214,40,40,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#d62828;box-shadow:0 0 14px #d62828;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#f77f00;box-shadow:0 0 8px #f77f00;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    
+    /* Ruleta / Probabilidad */
+    .dice-container { display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:20px; }
+    .dice-box { width:100px; height:100px; background:#fff; border-radius:15px; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 -5px 10px rgba(0,0,0,.1), 0 5px 15px rgba(0,0,0,.5); cursor:pointer; transition:transform .2s; }
+    .dice-box:hover { transform:scale(1.05); }
+    .dice-box:active { transform:scale(0.95); }
+    .dice-face { width:100%; height:100%; display:grid; grid-template-areas: "a . c" "e g f" "d . b"; padding:15px; }
+    .dot { width:18px; height:18px; background:#111; border-radius:50%; margin:auto; display:none; }
+    /* Dice faces */
+    .d1 .dot-g { display:block; }
+    .d2 .dot-a, .d2 .dot-b { display:block; }
+    .d3 .dot-a, .d3 .dot-g, .d3 .dot-b { display:block; }
+    .d4 .dot-a, .d4 .dot-c, .d4 .dot-d, .d4 .dot-b { display:block; }
+    .d5 .dot-a, .d5 .dot-c, .d5 .dot-g, .d5 .dot-d, .d5 .dot-b { display:block; }
+    .d6 .dot-a, .d6 .dot-c, .d6 .dot-e, .d6 .dot-f, .d6 .dot-d, .d6 .dot-b { display:block; }
+    .dot-a{grid-area:a;} .dot-b{grid-area:b;} .dot-c{grid-area:c;} .dot-d{grid-area:d;} .dot-e{grid-area:e;} .dot-f{grid-area:f;} .dot-g{grid-area:g;}
+    
+    .stats-box { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:15px; flex:1; min-width:200px; }
+    .stat-row { display:flex; justify-content:space-between; font-family:'Consolas',monospace; font-size:.9rem; margin-bottom:5px; border-bottom:1px solid rgba(255,255,255,.05); padding-bottom:5px; }
+    .prob-bar-container { width:100%; height:8px; background:rgba(0,0,0,.5); border-radius:4px; overflow:hidden; margin-top:2px; }
+    .prob-bar { height:100%; background:var(--accent-grad); width:0%; transition:width 0.3s ease; }
+
+    /* Diagrama de Venn Interactivo */
+    .venn-container { position:relative; width:300px; height:200px; margin:0 auto; display:flex; justify-content:center; align-items:center; }
+    .circle-a, .circle-b { position:absolute; width:160px; height:160px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; cursor:pointer; mix-blend-mode:screen; transition:all .3s; }
+    .circle-a { background:rgba(247,127,0,.6); left:30px; }
+    .circle-b { background:rgba(6,214,160,.6); right:30px; }
+    .circle-int { position:absolute; width:160px; height:160px; border-radius:50%; left:30px; background:rgba(252,191,73,.8); clip-path:circle(80px at 100% 50%); opacity:0; transition:all .3s; pointer-events:none; }
+    .circle-a:hover, .circle-b:hover { transform:scale(1.05); }
+    .venn-label-a { position:absolute; top:20px; left:40px; font-weight:bold; color:#fcbf49; }
+    .venn-label-b { position:absolute; top:20px; right:40px; font-weight:bold; color:#06d6a0; }
+    .venn-info { background:rgba(247,127,0,.09); border:1px solid rgba(247,127,0,.22); border-radius:12px; padding:15px; text-align:center; min-height:80px; display:flex; align-items:center; justify-content:center; font-size:.95rem; }
+    
+    .venn-btn-group { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:15px; }
+    .v-btn { padding:8px 15px; border-radius:20px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:var(--text); font-size:.8rem; cursor:pointer; transition:all .2s; }
+    .v-btn:hover { background:rgba(255,255,255,.1); }
+    .v-btn.active { background:var(--accent-a); color:#fff; border-color:var(--accent-c); }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#fcbf49;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.85rem;color:var(--text);text-align:center;margin-bottom:4px; font-weight:700; line-height:1.4; }
+    .game-number { font-size:2rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;text-align:center; }
+    .game-base-lbl { font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:3px; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:'Consolas','Courier New',monospace;font-size:1.1rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15);border-color:rgba(247,127,0,.4);color:#fcbf49;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(247,127,0,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(247,127,0,.12);border:1px solid rgba(247,127,0,.28);font-size:.73rem;font-weight:700;color:#fcbf49; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .game-number { font-size:1.6rem; }
+      .yt-big-play { width:60px;height:60px;font-size:1.3rem; }
+      .footer-role { display:none; }
+      .venn-container { transform:scale(0.8); height:160px; }
+    }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-3">Ver ruta de Estadística · Probabilidad</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Estadística</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-3" style="color:inherit;text-decoration:none;">Probabilidad</a>
+        &nbsp;·&nbsp; Tema 3
+      </div>
+      <h1>Probabilidad y Conjuntos</h1>
+      <p class="hero-sub">
+        Adéntrate en el mundo del azar. Aprende a predecir resultados usando fracciones, entiende los eventos posibles e imposibles, y usa diagramas de Venn para organizar grupos de elementos lógicamente.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🎲 Probabilidad</span>
+        <span class="h-tag">🔵 Conjuntos</span>
+        <span class="h-tag">📊 Diagramas Venn</span>
+        <span class="h-tag">🎯 Regla de Laplace</span>
+        <span class="h-tag">🎮 2 Minijuegos</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-conjuntos">🔵 Conjuntos</button>
+    <button class="v2-tab"        data-tab="t-venn">📊 Diagramas de Venn</button>
+    <button class="v2-tab"        data-tab="t-laplace">🎯 Regla de Laplace</button>
+    <button class="v2-tab"        data-tab="t-eventos">🎲 Tipos de Eventos</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- ── Conjuntos ── -->
+    <div id="t-conjuntos" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-conjuntos">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-conjuntos">
+        <h3>¿Qué es un conjunto?</h3>
+        <p>Un <strong>conjunto</strong> es una colección o agrupación de elementos bien definidos que comparten alguna característica en común. Se nombran con letras mayúsculas (A, B, C) y sus elementos se encierran entre llaves { }.</p>
+        <div class="key-box">💡 <strong>Ejemplo:</strong> A = {lunes, martes, miércoles, jueves, viernes, sábado, domingo}. Este es el conjunto de los días de la semana.</div>
+        <h3>Relación de pertenencia</h3>
+        <p>Si un elemento está dentro de un conjunto, decimos que <strong>pertenece (∈)</strong> a él. Si no está, <strong>no pertenece (∉)</strong>.</p>
+        <ul>
+          <li>"lunes" ∈ A (lunes pertenece al conjunto A).</li>
+          <li>"enero" ∉ A (enero no pertenece, ¡es un mes!).</li>
+        </ul>
+        <h3>Operaciones Básicas</h3>
+        <p><strong>Unión (∪):</strong> Agrupa todos los elementos de dos conjuntos. Es como juntar las canicas de dos bolsas en una sola. "Todo lo de A y todo lo de B".</p>
+        <p><strong>Intersección (∩):</strong> Formado SOLO por los elementos que están repetidos en ambos conjuntos al mismo tiempo. "Lo que tienen en común".</p>
+      </div>
+    </div>
+
+    <!-- ── Diagramas de Venn ── -->
+    <div id="t-venn" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-venn">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-venn">
+        <h3>¿Qué son los Diagramas de Venn?</h3>
+        <p>Son ilustraciones usadas en matemáticas para mostrar visualmente la relación lógica entre diferentes conjuntos. Se representan normalmente usando círculos superpuestos.</p>
+        <div class="key-box">🔍 <strong>Partes clave de un diagrama de dos círculos:</strong><br>
+        - El círculo A representa todos los elementos del primer grupo.<br>
+        - El círculo B representa todos los elementos del segundo grupo.<br>
+        - <strong>La zona donde se cruzan</strong> (en el medio) es la <strong>Intersección (A ∩ B)</strong>. Aquí van los elementos que cumplen las condiciones de ambos círculos a la vez.</div>
+        <h3>Ejemplo práctico</h3>
+        <p>Imagina que en 6° grado hacemos una encuesta:<br>
+        - Círculo A: Estudiantes que juegan Fútbol.<br>
+        - Círculo B: Estudiantes que juegan Baloncesto.<br>
+        Los que juegan AMBOS deportes se dibujan en la parte donde los círculos se cruzan. Los que no juegan ninguno, se dibujan por fuera de los círculos (en el conjunto universal).</p>
+      </div>
+    </div>
+
+    <!-- ── Regla de Laplace ── -->
+    <div id="t-laplace" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-laplace">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-laplace">
+        <h3>¿Qué es la Probabilidad?</h3>
+        <p>La probabilidad es una medida matemática que nos dice qué tan posible es que ocurra un evento al azar. Se expresa como una fracción, un decimal (de 0 a 1) o un porcentaje (0% a 100%).</p>
+        <div class="key-box">🎯 <strong>Regla de Laplace:</strong><br>
+        Probabilidad = (Casos Favorables) / (Casos Totales Posibles)</div>
+        <h3>Ejemplos de Laplace</h3>
+        <ul>
+          <li><strong>Lanzar una moneda y que caiga "Cara":</strong><br>
+            Casos favorables: 1 (solo hay una cara).<br>
+            Casos posibles: 2 (cara o sello).<br>
+            Probabilidad = 1/2 = 0,5 = <strong>50%</strong>.
+          </li>
+          <li><strong>Lanzar un dado y sacar un número par (2, 4, 6):</strong><br>
+            Casos favorables: 3 (el 2, el 4 o el 6).<br>
+            Casos posibles: 6 (los números del 1 al 6).<br>
+            Probabilidad = 3/6 = 1/2 = <strong>50%</strong>.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Tipos de Eventos ── -->
+    <div id="t-eventos" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-eventos">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-eventos">
+        <h3>Clasificación de Eventos</h3>
+        <p>Al realizar un experimento aleatorio (como sacar una balota de una bolsa a ciegas), los eventos o resultados se clasifican según qué tan seguros estamos de que pasen.</p>
+        <div class="key-box">
+          <ul>
+            <li><strong>Evento Seguro:</strong> Es el que SIEMPRE va a ocurrir. Su probabilidad es 1 (o 100%).<br>
+            <em>Ejemplo: Lanzar un dado normal y sacar un número menor que 7. ¡Todos lo son!</em></li>
+            <li><strong>Evento Imposible:</strong> Es el que NUNCA puede ocurrir. Su probabilidad es 0 (o 0%).<br>
+            <em>Ejemplo: Sacar una balota azul de una bolsa que solo tiene rojas.</em></li>
+            <li><strong>Evento Probable (Posible):</strong> Puede que ocurra o puede que no. Su probabilidad está entre el 0% y el 100%.<br>
+            <em>Ejemplo: Lanzar un dado y que salga un 5 (probabilidad 1/6).</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Experimenta el azar y los conjuntos</h2>
+    <p class="v2-sec-desc">Lanza el dado para comprobar la probabilidad empírica y explora cómo se cruzan los conjuntos.</p>
+  </div>
+
+  <!-- Simulador 1: Lanzamiento de Dado -->
+  <div class="sim-card" style="margin-bottom:24px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Generador de Eventos Aleatorios (Dado)</div>
+      <button class="v-btn" style="padding:4px 12px;font-size:.75rem;" onclick="resetDice()">Reiniciar contador</button>
+    </div>
+    <div class="sim-body" style="flex-direction:row; flex-wrap:wrap;">
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+        <div class="dice-container">
+          <div class="dice-box" id="diceElement" onclick="rollDice()">
+            <div class="dice-face d1" id="diceFace">
+              <div class="dot dot-a"></div><div class="dot dot-b"></div><div class="dot dot-c"></div><div class="dot dot-d"></div>
+              <div class="dot dot-e"></div><div class="dot dot-f"></div><div class="dot dot-g"></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:.8rem;color:var(--text-dim);">Haz clic en el dado para lanzar</div>
+      </div>
+      
+      <div class="stats-box">
+        <div style="font-size:.8rem;color:var(--accent-c);margin-bottom:10px;">Total de lanzamientos: <strong id="tLanz">0</strong></div>
+        <div id="diceStats">
+          <!-- Populated via JS -->
+        </div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-top:10px;">
+          Según Laplace, cada número debería salir el <strong>16.6%</strong> de las veces (1/6). A medida que lanzas más veces, la probabilidad empírica (la barra) se acercará al 16.6%.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulador 2: Diagrama de Venn -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Diagrama de Venn Interactivo</div>
+    </div>
+    <div class="sim-body">
+      <div class="venn-container">
+        <div class="circle-a" id="c_a"></div>
+        <div class="circle-b" id="c_b"></div>
+        <div class="circle-int" id="c_int"></div>
+        <div class="venn-label-a">Conjunto A</div>
+        <div class="venn-label-b">Conjunto B</div>
+      </div>
+      
+      <div class="venn-btn-group">
+        <button class="v-btn active" data-venn="all">Mostrar Todo</button>
+        <button class="v-btn" data-venn="a">Solo A</button>
+        <button class="v-btn" data-venn="b">Solo B</button>
+        <button class="v-btn" data-venn="int">Intersección (A ∩ B)</button>
+        <button class="v-btn" data-venn="uni">Unión (A ∪ B)</button>
+      </div>
+
+      <div class="venn-info" id="vennInfo">
+        <strong>Mostrando Todo:</strong> Visualizas los dos conjuntos completos de forma independiente. El naranja representa A y el verde representa B.
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytPlayerWrap">
+    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('aKHSVdafBeg')">
+      <img class="yt-thumb-img"
+           src="https://img.youtube.com/vi/aKHSVdafBeg/hqdefault.jpg"
+           onerror="this.src='https://img.youtube.com/vi/aKHSVdafBeg/mqdefault.jpg'"
+           alt="Probabilidad y Conjuntos">
+      <div class="yt-thumb-overlay">
+        <div class="yt-big-play">&#9654;</div>
+      </div>
+      <div class="yt-info-bar">
+        <div class="yt-title-bar">
+          Probabilidad y Conjuntos — Docente Luis Miguel Cabrera<br>
+          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Regla de Laplace, Diagramas de Venn y azar · Toca para reproducir</span>
+        </div>
+        <a class="yt-ext-btn"
+           href="https://youtu.be/aKHSVdafBeg"
+           target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytEmbedFrame">
+      <iframe id="ytIframe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Identifica el tipo de evento y calcula fracciones de probabilidad rápidamente.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: Tipo de Evento -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — Clasifica el Evento</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="pGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="pGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="pGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="pGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="pGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-base-lbl">¿Qué tipo de evento es este?</div>
+          <div class="game-q-lbl" id="pGame_q_ratio" style="font-size:1.2rem; min-height:60px; display:flex; align-items:center;">
+            "Lanzar una moneda y que caiga Cara"
+          </div>
+        </div>
+        <div class="game-opts" id="pGame_opts" style="grid-template-columns:1fr; max-width:300px; gap:8px;">
+          <!-- Generado dinámicamente -->
+        </div>
+        <div class="game-fb" id="pGame_fb"></div>
+        <button class="game-next-btn" id="pGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="pGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="pGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="pGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="pGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Regla de Laplace -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Laplace Fraccionario</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="fGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="fGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="fGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="fGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="fGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl" id="fGame_q" style="min-height:50px;">
+            Hay 3 bolas ROJAS y 2 bolas AZULES en una bolsa.
+          </div>
+          <div class="game-base-lbl">Probabilidad de sacar una bola:</div>
+          <div class="game-number" id="fGame_n" style="font-size:2rem; color:#f77f00;">ROJA</div>
+        </div>
+        <div class="game-opts" id="fGame_opts" style="grid-template-columns:1fr 1fr;"></div>
+        <div class="game-fb" id="fGame_fb"></div>
+        <button class="game-next-btn" id="fGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="fGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="fGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="fGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="fGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🎯</div>
+      <h4>Laplace = Favorables sobre Totales</h4>
+      <p>Siempre pon abajo (denominador) TODAS las opciones posibles, y arriba (numerador) lo que te están pidiendo buscar. Por ejemplo: probabilidad de sacar un 3 en un dado = 1/6 (hay un solo tres, y seis caras posibles).</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">∪</div>
+      <h4>Unión significa TODO</h4>
+      <p>La unión de conjuntos (A ∪ B) incluye todos los elementos de A, todos los de B y los que comparten. En el diagrama de Venn, significa pintar TODAS las bolas completas.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">∩</div>
+      <h4>Intersección es "lo compartido"</h4>
+      <p>La intersección (A ∩ B) son solo los elementos que pertenecen a A <strong>y al mismo tiempo</strong> a B. Visualmente es la zona del centro donde los círculos se cruzan.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">0️⃣</div>
+      <h4>Probabilidad Imposible = 0</h4>
+      <p>Si te piden la probabilidad de sacar un 7 lanzando un solo dado normal de seis caras, el resultado es 0/6, es decir, 0 (0%). ¡Es un evento imposible!</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Decir que la probabilidad de lanzar una moneda es 2.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La probabilidad NUNCA puede ser mayor a 1. La probabilidad correcta es 1/2 (o 0,5). Las respuestas como "2" o "150%" son imposibles en probabilidad clásica.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que Intersección (∩) y Unión (∪) son lo mismo.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Unión (∪) junta TODO. Intersección (∩) toma SOLO los repetidos. Fíjate en el símbolo: la U parece una taza que recoge todo, la ∩ es estricta (solo el centro).</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>En probabilidad, no contar bien los "casos totales".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Si hay 3 bolas rojas y 2 azules, y piden la probabilidad de roja, la respuesta NO es 3/2. La suma total es 5, así que la respuesta correcta es <strong>3/5</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="estadistica-y-aleatoriedad.html"><small>← Tema anterior</small>Estadística y Aleatoriedad</a><a href="conteo-y-combinatoria.html"><small>Siguiente tema →</small>Conteo y combinatoria</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">🔢 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── VIDEO ── */
+function ytLoadEmbed(id) {
+  document.getElementById('ytThumbCard').style.display = 'none';
+  document.getElementById('ytEmbedFrame').classList.add('visible');
+  document.getElementById('ytIframe').src =
+    'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&color=white';
+}
+
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── PARTÍCULAS ── */
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#f77f00','#fcbf49','#d62828','rgba(252,191,73,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};`;
+    layer.appendChild(d);
+  }
+})();
+
+/* ── SCROLL ANIMATIONS ── */
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* ── TABS ── */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   SIMULADOR 1: DADO Y ESTADÍSTICAS
+══════════════════════════════════════ */
+let diceStats = [0,0,0,0,0,0];
+let totalRolls = 0;
+const dFace = document.getElementById('diceFace');
+const dStats = document.getElementById('diceStats');
+
+function updateDiceStatsUI() {
+  document.getElementById('tLanz').textContent = totalRolls;
+  let html = '';
+  for(let i=0; i<6; i++) {
+    let p = totalRolls > 0 ? ((diceStats[i]/totalRolls)*100).toFixed(1) : '0.0';
+    html += `
+      <div class="stat-row">
+        <div style="width:25px;">${i+1} 🎲</div>
+        <div style="width:40px;text-align:right">${diceStats[i]}</div>
+        <div style="flex:1; margin:0 10px; display:flex; flex-direction:column; justify-content:center;">
+          <div class="prob-bar-container"><div class="prob-bar" style="width:${p}%"></div></div>
+        </div>
+        <div style="width:45px;text-align:right">${p}%</div>
+      </div>
+    `;
+  }
+  dStats.innerHTML = html;
+}
+
+function rollDice() {
+  // Animación rápida CSS
+  dFace.className = 'dice-face';
+  setTimeout(() => {
+    let r = Math.floor(Math.random() * 6) + 1; // 1-6
+    dFace.className = 'dice-face d' + r;
+    diceStats[r-1]++;
+    totalRolls++;
+    updateDiceStatsUI();
+  }, 50);
+}
+
+function resetDice() {
+  diceStats = [0,0,0,0,0,0];
+  totalRolls = 0;
+  dFace.className = 'dice-face d1'; // volver al 1 default
+  updateDiceStatsUI();
+}
+
+// Inicializar tabla
+updateDiceStatsUI();
+
+
+/* ══════════════════════════════════════
+   SIMULADOR 2: DIAGRAMA VENN
+══════════════════════════════════════ */
+(function(){
+  const ca = document.getElementById('c_a');
+  const cb = document.getElementById('c_b');
+  const cint = document.getElementById('c_int');
+  const info = document.getElementById('vennInfo');
+  const btns = document.querySelectorAll('.v-btn[data-venn]');
+  
+  function applyVenn(mode) {
+    // reset
+    ca.style.background = 'rgba(247,127,0,.1)';
+    cb.style.background = 'rgba(6,214,160,.1)';
+    ca.style.border = '1px dashed rgba(247,127,0,.4)';
+    cb.style.border = '1px dashed rgba(6,214,160,.4)';
+    cint.style.opacity = '0';
+    
+    if (mode === 'all') {
+      ca.style.background = 'rgba(247,127,0,.6)';
+      cb.style.background = 'rgba(6,214,160,.6)';
+      ca.style.border = 'none';
+      cb.style.border = 'none';
+      info.innerHTML = "<strong>Mostrando Todo:</strong> Visualizas los dos conjuntos completos de forma independiente. El naranja representa A y el verde representa B.";
+    } else if (mode === 'a') {
+      ca.style.background = 'rgba(247,127,0,.8)';
+      ca.style.border = 'none';
+      info.innerHTML = "<strong>Conjunto A:</strong> Todo lo que pertenece a A, sin importar si también está en B.";
+    } else if (mode === 'b') {
+      cb.style.background = 'rgba(6,214,160,.8)';
+      cb.style.border = 'none';
+      info.innerHTML = "<strong>Conjunto B:</strong> Todo lo que pertenece a B, sin importar si también está en A.";
+    } else if (mode === 'int') {
+      ca.style.background = 'transparent';
+      cb.style.background = 'transparent';
+      ca.style.border = '1px dashed rgba(247,127,0,.6)';
+      cb.style.border = '1px dashed rgba(6,214,160,.6)';
+      cint.style.opacity = '1';
+      info.innerHTML = "<strong>Intersección (A ∩ B):</strong> La zona central. Solo los elementos que están en AMBOS conjuntos al mismo tiempo.";
+    } else if (mode === 'uni') {
+      ca.style.background = 'rgba(252,191,73,.8)';
+      cb.style.background = 'rgba(252,191,73,.8)';
+      ca.style.border = 'none';
+      cb.style.border = 'none';
+      info.innerHTML = "<strong>Unión (A ∪ B):</strong> Todo el interior de ambos círculos coloreado como una sola zona.";
+    }
+  }
+
+  btns.forEach(b => {
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      applyVenn(b.dataset.venn);
+    });
+  });
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1: Tipo de Evento
+══════════════════════════════════════ */
+let pG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+
+const eventosDB = [
+  { text: "Lanzar un dado y sacar un número del 1 al 6", type: 0 }, // Seguro
+  { text: "Sacar una carta roja de una baraja donde todas son negras", type: 1 }, // Imposible
+  { text: "Lanzar una moneda y que caiga sello", type: 2 }, // Probable
+  { text: "Que mañana llueva en tu ciudad", type: 2 }, // Probable
+  { text: "Sacar un 8 al lanzar un solo dado normal", type: 1 }, // Imposible
+  { text: "Que el agua se evapore a 100°C al nivel del mar", type: 0 }, // Seguro
+  { text: "Ganar la lotería comprando un solo boleto", type: 2 }, // Probable
+  { text: "Tener más de 30 días en el mes de Febrero", type: 1 }, // Imposible
+  { text: "Que el día siguiente al lunes sea martes", type: 0 } // Seguro
+];
+
+function pGameNext() {
+  document.getElementById('pGame_fb').textContent = '';
+  document.getElementById('pGame_next').style.display = 'none';
+  document.getElementById('pGame_round').textContent = pG.round;
+  
+  let q = eventosDB[Math.floor(Math.random() * eventosDB.length)];
+  document.getElementById('pGame_q_ratio').textContent = `"${q.text}"`;
+  pG.correctIdx = q.type;
+  
+  let html = `
+    <button class="game-btn" onclick="pGameAns(0)">Evento SEGURO</button>
+    <button class="game-btn" onclick="pGameAns(1)">Evento IMPOSIBLE</button>
+    <button class="game-btn" onclick="pGameAns(2)">Evento PROBABLE</button>
+  `;
+  document.getElementById('pGame_opts').innerHTML = html;
+}
+
+function pGameAns(idx) {
+  let btns = document.getElementById('pGame_opts').querySelectorAll('button');
+  btns.forEach(b => b.disabled = true);
+  
+  let isCorrect = (idx === pG.correctIdx);
+  if(isCorrect) {
+    btns[idx].classList.add('correct');
+    document.getElementById('pGame_fb').innerHTML = '<span class="ok">¡Correcto!</span> Bien clasificado.';
+    pG.score++;
+    document.getElementById('pGame_score').textContent = pG.score;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[pG.correctIdx].classList.add('correct');
+    document.getElementById('pGame_fb').innerHTML = '<span class="err">¡Error!</span> Recuerda la definición del evento.';
+    document.getElementById('pGame_miss').textContent = pG.round - pG.score;
+  }
+  
+  if(pG.round < pG.maxRounds) {
+    document.getElementById('pGame_next').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.getElementById('pGame_body').style.display = 'none';
+      document.getElementById('pGame_result').classList.add('show');
+      document.getElementById('pGame_resScore').textContent = `${pG.score}/10`;
+      let m = pG.score === 10 ? '¡Clasificación perfecta!' :
+              pG.score >= 7 ? 'Muy buen trabajo analizando eventos.' : 'Repasa las definiciones de posibilidad.';
+      document.getElementById('pGame_resMsg').textContent = m;
+    }, 1200);
+  }
+}
+
+document.getElementById('pGame_next').onclick = () => { pG.round++; pGameNext(); };
+
+function pGameRestart() {
+  pG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+  document.getElementById('pGame_score').textContent = '0';
+  document.getElementById('pGame_miss').textContent = '0';
+  document.getElementById('pGame_result').classList.remove('show');
+  document.getElementById('pGame_body').style.display = 'flex';
+  pGameNext();
+}
+
+pGameRestart();
+
+/* ══════════════════════════════════════
+   JUEGO 2: LAPLACE
+══════════════════════════════════════ */
+let fG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+
+function gcd(a,b) { return b ? gcd(b, a%b) : a; }
+function simplify(n,d) { let g = gcd(n,d); return `${n/g}/${d/g}`; }
+
+function fGameNext() {
+  document.getElementById('fGame_fb').textContent = '';
+  document.getElementById('fGame_next').style.display = 'none';
+  document.getElementById('fGame_round').textContent = fG.round;
+  
+  let rojas = Math.floor(Math.random()*5)+1; // 1 to 5
+  let azules = Math.floor(Math.random()*4)+2; // 2 to 5
+  let total = rojas + azules;
+  
+  let askRojas = Math.random() > 0.5;
+  let color = askRojas ? 'ROJA' : 'AZUL';
+  let fav = askRojas ? rojas : azules;
+  
+  document.getElementById('fGame_q').textContent = `En una bolsa hay ${rojas} bolas rojas y ${azules} azules.`;
+  document.getElementById('fGame_n').textContent = color;
+  document.getElementById('fGame_n').style.color = askRojas ? '#e63946' : '#0077b6';
+  
+  let correctRes = `${fav}/${total}`;
+  let wrongRes1 = `${fav}/${askRojas ? azules : rojas}`; // Fav / otras
+  let wrongRes2 = `${askRojas ? azules : rojas}/${total}`; // otras / total
+  
+  let optsArr = [correctRes];
+  if(wrongRes1 !== correctRes) optsArr.push(wrongRes1);
+  if(optsArr.length < 2) optsArr.push(`${fav+1}/${total}`); // fallback
+  
+  let finalOpts = [optsArr[0], optsArr[1]];
+  
+  let html = '';
+  if (Math.random() > 0.5) {
+    fG.correctIdx = 0;
+    html = `<button class="game-btn" onclick="fGameAns(0)">${finalOpts[0]}</button>
+            <button class="game-btn" onclick="fGameAns(1)">${finalOpts[1]}</button>`;
+  } else {
+    fG.correctIdx = 1;
+    html = `<button class="game-btn" onclick="fGameAns(0)">${finalOpts[1]}</button>
+            <button class="game-btn" onclick="fGameAns(1)">${finalOpts[0]}</button>`;
+  }
+  
+  document.getElementById('fGame_opts').innerHTML = html;
+}
+
+function fGameAns(idx) {
+  let btns = document.getElementById('fGame_opts').querySelectorAll('button');
+  btns.forEach(b => b.disabled = true);
+  
+  let isCorrect = (idx === fG.correctIdx);
+  if(isCorrect) {
+    btns[idx].classList.add('correct');
+    document.getElementById('fGame_fb').innerHTML = '<span class="ok">¡Correcto!</span> Casos favorables / Totales.';
+    fG.score++;
+    document.getElementById('fGame_score').textContent = fG.score;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[fG.correctIdx].classList.add('correct');
+    document.getElementById('fGame_fb').innerHTML = '<span class="err">¡Error!</span> El denominador DEBE ser la suma total de elementos.';
+    document.getElementById('fGame_miss').textContent = fG.round - fG.score;
+  }
+  
+  if(fG.round < fG.maxRounds) {
+    document.getElementById('fGame_next').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.getElementById('fGame_body').style.display = 'none';
+      document.getElementById('fGame_result').classList.add('show');
+      document.getElementById('fGame_resScore').textContent = `${fG.score}/10`;
+      let m = fG.score === 10 ? '¡Excelente aplicación de Laplace!' : fG.score >= 7 ? 'Muy buen trabajo.' : 'Recuerda sumar el total antes de dividir.';
+      document.getElementById('fGame_resMsg').textContent = m;
+    }, 1200);
+  }
+}
+
+document.getElementById('fGame_next').onclick = () => { fG.round++; fGameNext(); };
+
+function fGameRestart() {
+  fG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+  document.getElementById('fGame_score').textContent = '0';
+  document.getElementById('fGame_miss').textContent = '0';
+  document.getElementById('fGame_result').classList.remove('show');
+  document.getElementById('fGame_body').style.display = 'flex';
+  fGameNext();
+}
+
+fGameRestart();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+const questions = [
+  {
+    q: '¿Qué dice la regla de Laplace para encontrar la probabilidad?',
+    opts: ['Multiplicar lo bueno por lo malo', 'Dividir Casos Favorables entre Casos Totales', 'Restar el total menos lo que busco', 'Dividir los casos totales entre los favorables'],
+    ans: 1,
+    fb: 'La fórmula es clara: (Favorables) / (Totales).'
+  },
+  {
+    q: 'Si un evento tiene una probabilidad de 0, se le conoce como:',
+    opts: ['Evento Probable', 'Evento Seguro', 'Evento Imposible', 'Evento Nulo'],
+    ans: 2,
+    fb: 'La probabilidad 0 significa que NUNCA ocurrirá, es imposible.'
+  },
+  {
+    q: 'En teoría de conjuntos, la UNIÓN (A ∪ B) agrupa:',
+    opts: ['Solo los repetidos', 'A todos los elementos sin importar de qué círculo vengan', 'A ninguno de los dos', 'Solo a los del círculo A'],
+    ans: 1,
+    fb: 'La unión significa "juntar todo" (como vaciar dos alcancías juntas).'
+  },
+  {
+    q: 'Lanzas un dado de seis caras. ¿Cuál es la probabilidad de obtener un 5?',
+    opts: ['1/5', '1/6', '5/6', '6/1'],
+    ans: 1,
+    fb: 'Hay un solo "5" (1 caso favorable) y seis caras posibles (6). Resultado: 1/6.'
+  },
+  {
+    q: 'La intersección (A ∩ B) en un Diagrama de Venn se representa dibujando en:',
+    opts: ['Solo el borde de los círculos', 'La parte central donde los círculos se cruzan', 'La zona exterior a los círculos', 'Todo el interior de los dos círculos'],
+    ans: 1,
+    fb: 'La intersección abarca únicamente la zona compartida (superpuesta).'
+  }
+];
+
+let qState = { idx:0, score:0, answered:false };
+const qOptsEl = document.getElementById('qOpts');
+const qNextBtn = document.getElementById('qNext');
+
+function renderQ() {
+  const q = questions[qState.idx];
+  document.getElementById('quizCnt').textContent = `Pregunta ${qState.idx+1} de ${questions.length}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFb').textContent = '';
+  document.getElementById('qFb').className = 'quiz-fb';
+  qNextBtn.style.display = 'none';
+  qState.answered = false;
+  qOptsEl.innerHTML = '';
+  const ltrs = ['A','B','C','D'];
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span>${o}`;
+    b.onclick = () => submitQ(i);
+    qOptsEl.appendChild(b);
+  });
+  document.getElementById('quizFill').style.width = ((qState.idx)/questions.length*100) + '%';
+}
+
+function submitQ(i) {
+  if (qState.answered) return;
+  qState.answered = true;
+  const q = questions[qState.idx];
+  const btns = qOptsEl.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.classList.add('answered'));
+  
+  if (i === q.ans) {
+    btns[i].classList.add('correct');
+    document.getElementById('qFb').innerHTML = `<span class="ok">¡Correcto!</span> ${q.fb}`;
+    qState.score++;
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    document.getElementById('qFb').innerHTML = `<span class="err">Incorrecto.</span> ${q.fb}`;
+  }
+  
+  qNextBtn.style.display = 'block';
+  if (qState.idx === questions.length - 1) {
+    qNextBtn.textContent = 'Ver resultados finales';
+  }
+}
+
+qNextBtn.onclick = () => {
+  if (qState.idx < questions.length - 1) {
+    qState.idx++;
+    renderQ();
+  } else {
+    document.getElementById('quizBody').style.display = 'none';
+    document.getElementById('quizCnt').style.display = 'none';
+    qNextBtn.style.display = 'none';
+    document.getElementById('quizFill').style.width = '100%';
+    const resEl = document.getElementById('quizResult');
+    resEl.style.display = 'flex';
+    document.getElementById('scoreBig').textContent = `${qState.score}/${questions.length}`;
+    
+    let m = '', h = '';
+    if (qState.score === 5) { m = '¡Excelente!'; h = 'Dominas la probabilidad clásica.'; }
+    else if (qState.score >= 3) { m = '¡Buen trabajo!'; h = 'Entendiste lo básico, no olvides la diferencia entre unión e intersección.'; }
+    else { m = '¡Puedes mejorar!'; h = 'Repasa la regla de Laplace y las partes del Diagrama de Venn.'; }
+    
+    document.getElementById('scoreMsg').textContent = m;
+    document.getElementById('scoreHint').textContent = h;
+  }
+};
+
+document.getElementById('qRestart').onclick = () => {
+  qState = { idx:0, score:0, answered:false };
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizCnt').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  qNextBtn.textContent = 'Siguiente →';
+  renderQ();
+};
+
+renderQ();
+
+</script>
+</body>
+</html>

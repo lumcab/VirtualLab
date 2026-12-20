@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Ecuaciones y funciones cuadráticas · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="matematicas">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Matemáticas</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Tercer período · Funciones y modelos</p>
+            <h1>Ecuaciones y funciones cuadráticas</h1>
+            <p class="n9-deck">Interpreta el vértice, el eje y las raíces para explicar qué cambia al modificar una parábola.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Vértice de la parábola</p>
+            <strong class="n9-hero-formula">y = a(x − h)² + k</strong>
+            <figcaption>El vértice es (h; k). El signo de a determina hacia dónde abre.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿En qué instante una pelota alcanza su altura máxima?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Si su altura es h(t) = −(t − 2)² + 5, el cuadrado es mínimo cuando t = 2. En ese instante la altura es 5.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Forma general</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Vértice y simetría</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Raíces y discriminante</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Factoriza cuando se puede</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Forma general</h3><p>Si a es distinto de cero, f(x) = ax² + bx + c describe una parábola. El cruce con el eje vertical es (0; c). Abre hacia arriba si a &gt; 0 y hacia abajo si a &lt; 0.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Vértice y simetría</h3><p>Para f(x) = a(x − h)² + k, el eje es x = h. Dos entradas equidistantes de h tienen la misma salida. En forma general, h = −b/(2a) y k = f(h).</p></section>
+            <section class="n9-card" id="idea-3"><h3>Raíces y discriminante</h3><p>Resolver ax² + bx + c = 0 equivale a hallar cruces con el eje x. Δ = b² − 4ac. Si Δ &gt; 0 hay dos raíces reales; si Δ = 0 hay una raíz real doble; si Δ &lt; 0 no hay cruces reales.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Factoriza cuando se puede</h3><p>Para x² − 5x + 6, busca números cuyo producto sea 6 y suma −5. Obtienes (x − 2)(x − 3). El producto vale cero si al menos un factor vale cero.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Encuentra el mínimo de f(x) = x² − 4x + 1</h2><p>El eje es x = 4/2 = 2. Al evaluar f(2) obtienes 4 − 8 + 1 = −3. Como a es positivo, ese valor es el mínimo.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>¿Mover, abrir o cortar?</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Traslación</option>
+            <option value="1">Reflexión</option>
+            <option value="2">Distancia al eje</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Traslación</h3>
+              <p>Compara y = x² con y = (x − 3)² + 2. Predice el nuevo vértice.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Cambia de (0; 0) a (3; 2); la abertura y la amplitud se conservan.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Reflexión</h3>
+              <p>Compara y = (x − 3)² + 2 con y = −(x − 3)² + 2.</p>
+              <details><summary>Comprobar mi predicción</summary><p>El vértice permanece en (3; 2). La primera abre hacia arriba y la segunda hacia abajo.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Distancia al eje</h3>
+              <p>Para f(x) = (x − 2)² + 1, compara f(0) y f(4).</p>
+              <details><summary>Comprobar mi predicción</summary><p>Ambas valen 5 porque las dos entradas quedan a distancia 2 del eje x = 2.</p></details>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" data-noveno-visual="parabola" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Mueve el vértice</h2><p>Predice qué le pasa al vértice y a la abertura al variar un solo parámetro.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <canvas width="360" height="260" aria-hidden="true"></canvas>
+            <div class="n9-control"><label for="visual-h">Desplazamiento h <output for="visual-h"></output></label><input id="visual-h" name="h" type="range" min="-3" max="3" value="0"></div>
+            <div class="n9-control"><label for="visual-k">Desplazamiento k <output for="visual-k"></output></label><input id="visual-k" name="k" type="range" min="-3" max="3" value="0"></div>
+            <div class="n9-visual-choices"><label for="visual-a">Coeficiente a</label><select id="visual-a" name="a"><option value="1">1</option><option value="2">2</option><option value="-1">−1</option><option value="-2">−2</option></select></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="q01">
+              <form class="n9-question" data-written-answer aria-labelledby="q01-titulo">
+                <span class="n9-bank-code">Q01</span>
+                <h3 id="q01-titulo">¿Cuál es el eje de f(x) = (x + 2)² − 3?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="-2"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Escribe x + 2 como x − (−2).</p></details>
+                <details><summary>Solución razonada</summary><p>El vértice está en (−2; −3), por eso el eje es x = −2.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="q02">
+              <form class="n9-question" data-written-answer aria-labelledby="q02-titulo">
+                <span class="n9-bank-code">Q02</span>
+                <h3 id="q02-titulo">¿Cuál es la ordenada del vértice de y = −2(x − 3)² + 8?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="8"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Busca el valor de y cuando el cuadrado es cero.</p></details>
+                <details><summary>Solución razonada</summary><p>En x = 3, la salida es 8.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="q03">
+              <form class="n9-question" data-choice aria-labelledby="q03-titulo">
+                <span class="n9-bank-code">Q03</span>
+                <h3 id="q03-titulo">¿Cuáles son las raíces de x² − 9 = 0?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Usa la diferencia de cuadrados."> −9 y 9</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> −3 y 3</label>
+                <label><input type="radio" name="opcion" data-reason="Usa la diferencia de cuadrados."> Solo 3</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Usa la diferencia de cuadrados.</p></details>
+                <details><summary>Solución razonada</summary><p>(x − 3)(x + 3) = 0. Por tanto, x puede ser −3 o 3.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="q04">
+              <form class="n9-question" data-written-answer aria-labelledby="q04-titulo">
+                <span class="n9-bank-code">Q04</span>
+                <h3 id="q04-titulo">¿Cuántas raíces reales tiene x² + 2x + 5 = 0?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="0"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Calcula el discriminante.</p></details>
+                <details><summary>Solución razonada</summary><p>Δ = 4 − 20 = −16. No hay raíces reales.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="q05">
+              <form class="n9-question" data-written-answer aria-labelledby="q05-titulo">
+                <span class="n9-bank-code">Q05</span>
+                <h3 id="q05-titulo">El área de un rectángulo de perímetro 20 es A(x) = x(10 − x). ¿Qué lado x maximiza el área?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="5"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Reescribe A(x) = −x² + 10x y halla el eje.</p></details>
+                <details><summary>Solución razonada</summary><p>x = −10/(−2) = 5. El rectángulo de área máxima es un cuadrado.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="q06">
+              <form class="n9-question" data-written-answer aria-labelledby="q06-titulo">
+                <span class="n9-bank-code">Q06</span>
+                <h3 id="q06-titulo">En h(t) = −t² + 6t, ¿a qué tiempo positivo vuelve el objeto al suelo?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="6"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Factoriza h(t).</p></details>
+                <details><summary>Solución razonada</summary><p>h(t) = t(6 − t). La raíz positiva es t = 6.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../matematicas/sistemas-de-ecuaciones.html">← Sistemas de ecuaciones</a>
+          <a href="../matematicas/modelos-polinomicos-y-composicion.html">Modelos polinómicos y composición →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

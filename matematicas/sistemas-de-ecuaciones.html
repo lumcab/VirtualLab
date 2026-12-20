@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Sistemas de ecuaciones · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-2.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno-periodo-2.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-systems">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="index.html#noveno">Matemáticas · Noveno</a><span>Segundo período</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Segundo período · Clases 9 a 16</p>
+            <h1>Sistemas de ecuaciones</h1>
+            <p class="n9-deck">Encuentra los pares que satisfacen dos ecuaciones lineales a la vez. Descubre cómo la gráfica y los cinco métodos explican la misma solución.</p>
+            <ul class="n9-hero-topics" aria-label="Temas de la lección"><li>Sistemas 2 × 2</li><li>Intersecciones</li><li>Cinco métodos</li></ul>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure">
+            <strong class="n9-hero-formula">(1; 2) es la solución</strong>
+            <div class="n9-plane n9-p2-plot" aria-hidden="true">
+              <span class="n9-axis n9-axis-real">x</span>
+              <span class="n9-axis n9-axis-imag">y</span>
+              <span class="n9-p2-line" style="--top: 41.6667%; --angle: -45deg"></span>
+              <span class="n9-p2-line n9-p2-second" style="--top: 25%; --angle: 45deg"></span>
+              <span class="n9-dot n9-p2-dot" style="--x: 58.3333%; --y: 33.3333%"><b>P</b></span>
+            </div>
+            <figcaption>Las rectas y = x + 1 e y = −x + 3 se cruzan en P. El par (1; 2) satisface las dos ecuaciones.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a>
+          <a href="#conceptos">Comprende</a>
+          <a href="#formulas">Consulta las fórmulas</a>
+          <a href="#laboratorio">Experimenta</a>
+          <a href="#demostracion">Demostración</a>
+          <a href="#cierre">Reto en contexto</a>
+          <a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Puede el mismo par cumplir dos condiciones?</h2>
+          <p>Dos números suman 7 y el primero supera al segundo en 1. Si solo sabes la suma puedes pensar en varios pares. Usa ambas condiciones para encontrar el único posible.</p>
+          <details><summary>Piensa tu respuesta y abre la explicación</summary><p>Si x + y = 7 y x − y = 1, suma las ecuaciones: 2x = 8. Entonces x = 4 e y = 3. Comprueba tanto la suma como la diferencia.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Gráfico</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Igualación y sustitución</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Eliminación</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Cramer</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1">
+              <h3>1. La solución simultánea</h3>
+              <p>Una solución es un par que satisface cada ecuación. En el plano, se ubica en los puntos comunes de sus dos gráficas. Las rectas secantes tienen un punto común, las paralelas distintas ninguno y las coincidentes infinitos.</p>
+              <p>Para y = x + 1 e y = −x + 3, traza ambas rectas y lee (1; 2). Sustituye en cada ecuación. Si la intersección cae entre marcas, la lectura es aproximada y conviene un método algebraico.</p>
+              <p>Una ecuación como x = 2 describe una recta vertical y también puede formar parte de un sistema.</p>
+            </section>
+            <section class="n9-card" id="idea-2">
+              <h3>2. Reduce el problema a una incógnita</h3>
+              <p><strong>Igualación.</strong> Si y = x + 1 e y = −x + 3, iguala las dos expresiones para y. Queda x + 1 = −x + 3, así que x = 1 e y = 2.</p>
+              <p><strong>Sustitución.</strong> En x + y = 7 y x − y = 1, despeja x = y + 1 de la segunda ecuación. En la primera queda y + 1 + y = 7. Resulta y = 3 y luego x = 4.</p>
+            </section>
+            <section class="n9-card" id="idea-3">
+              <h3>3. Suma o resta ecuaciones</h3>
+              <p>Haz que los coeficientes de una variable sean opuestos y suma las ecuaciones. Multiplica todos los términos, incluido el resultado del lado derecho, cuando necesites escalar una ecuación.</p>
+              <p>En 2x + 3y = 8 y x − y = 1, multiplica la segunda por 3: 3x − 3y = 3. Al sumar obtienes 5x = 11. Así x = 11/5 e y = 6/5.</p>
+            </section>
+            <section class="n9-card" id="idea-4">
+              <h3>4. Usa determinantes si D es distinto de cero</h3>
+              <p>Para ax + by = e y cx + dy = f, calcula D = ad − bc. Luego reemplaza la columna de x o de y por la de términos independientes para obtener Dₓ o Dᵧ.</p>
+              <p>Con x + y = 7 y x − y = 1, D = −2, Dₓ = −8 y Dᵧ = −6. Entonces x = 4 e y = 3.</p>
+              <p>Si D = 0, no dividas. Sigue con reducción: una igualdad imposible como 0 = 3 indica incompatibilidad; una identidad como 0 = 0 junto con una ecuación de recta indica infinitas soluciones.</p>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section" id="formulas">
+          <h2>Fórmulas para consultar</h2>
+          <div class="n9-formula-grid">
+            <div class="n9-card"><h3>Punto común</h3><p class="n9-formula">y₁(x) = y₂(x)</p><p>Iguala expresiones para y cuando ambas rectas están despejadas.</p></div>
+            <div class="n9-card"><h3>Determinante principal</h3><p class="n9-formula">D = ad − bc</p><p>Coeficientes de ax + by = e y cx + dy = f.</p></div>
+            <div class="n9-card"><h3>Regla de Cramer</h3><p class="n9-formula">x = (ed − bf)/D; y = (af − ec)/D</p><p>Válida para solución única cuando D es distinto de cero.</p></div>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio gráfico</p>
+            <h2>¿Cuántos puntos tienen en común?</h2>
+            <p>La recta continua queda fija en y = x + 1. Cambia la pendiente y el intercepto de la recta discontinua, o elige uno de los tres casos.</p>
+            <p><strong>Predice:</strong> Predice qué pasará si la segunda recta tiene pendiente 1. ¿En qué caso se verá una sola recta?</p>
+            <details><summary>Ver la explicación</summary><p>Con pendiente 1 las rectas nunca se cruzan en un único punto. Si los interceptos difieren, son paralelas. Si ambos son 1, coinciden.</p></details>
+          </div>
+          <div class="n9-panel" data-p2-graph="sistema" hidden>
+            <div class="n9-p2-legend"><span>Recta fija: y = x + 1</span><span>Recta ajustable</span></div>
+            <div class="n9-plane n9-p2-plot" aria-hidden="true">
+              <span class="n9-axis n9-axis-real">x</span>
+              <span class="n9-axis n9-axis-imag">y</span>
+              <span class="n9-p2-line" style="--top: 41.6667%; --angle: -45deg"></span>
+              <span class="n9-p2-line n9-p2-second"></span>
+              <span class="n9-dot n9-p2-dot" data-crossing><b>P</b></span>
+            </div>
+            <div class="n9-p2-controls">
+              <div class="n9-control">
+                <label for="p2-m">Pendiente <var>m</var> = <output for="p2-m" data-m-label></output></label>
+                <input id="p2-m" name="pendiente" type="range" min="-3" max="3" value="-1">
+              </div>
+              <div class="n9-control">
+                <label for="p2-b">Intercepto <var>b</var> = <output for="p2-b" data-b-label></output></label>
+                <input id="p2-b" name="intercepto" type="range" min="-3" max="3" value="3">
+              </div>
+            </div>
+            <div class="n9-p2-presets">
+              <button type="button" data-preset-m="-1" data-preset-b="3">Una solución</button>
+              <button type="button" data-preset-m="1" data-preset-b="-2">Ninguna solución</button>
+              <button type="button" data-preset-m="1" data-preset-b="1">Infinitas soluciones</button>
+            </div>
+            <div class="n9-live" role="status" aria-atomic="true">
+              <p class="n9-formula" data-expression></p>
+              <p data-result></p>
+            </div>
+          </div>
+        </section>
+        <section class="n9-card n9-demo" id="demostracion" data-n9-demo="pasos">
+          <div>
+            <p class="n9-kicker">Demostración por pasos</p>
+            <h2>Elimina una incógnita con una suma</h2>
+            <p>Compara coeficientes. Al sumar dos términos opuestos, esa incógnita desaparece de la ecuación resultante.</p>
+            <div class="n9-demo-controls" hidden>
+              <button type="button" data-back>Paso anterior</button>
+              <button type="button" data-next>Siguiente paso</button>
+              <output></output>
+            </div>
+            <div class="n9-demo-text" role="status" aria-atomic="true">
+              <p data-demo-step>Observa que +y y −y tienen el mismo valor absoluto y signos opuestos. No necesitas multiplicar las ecuaciones.</p>
+              <p data-demo-step>Suma miembro a miembro: x + x = 2x, y − y = 0 y 7 + 1 = 8. Queda 2x = 8.</p>
+              <p data-demo-step>Divide entre 2 y obtén x = 4. Sustituye en x + y = 7 para obtener y = 3. Verifica que 4 − 3 = 1.</p>
+            </div>
+          </div>
+          <div class="n9-p2-demo-example">
+            <p class="n9-formula">x <span data-crossed>+ y</span> = 7</p><p class="n9-formula">x <span data-crossed>− y</span> = 1</p>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="cierre">
+          <p class="n9-kicker">Reto en contexto · 5 minutos</p>
+          <h2>Recaudo en la feria escolar</h2>
+          <p>En un caso hipotético se venden 12 entradas. La tarifa adulta es $4.000 y la juvenil, $2.500. El total es $39.000. Escribe el sistema y explica por qué la respuesta tiene sentido.</p>
+          <details><summary>Consultar la solución</summary><p>Sea a la cantidad de entradas adultas y j la juvenil. a + j = 12 y 4.000a + 2.500j = 39.000. Con j = 12 − a, queda 1.500a = 9.000. Son 6 adultas y 6 juveniles, enteros no negativos que suman 12 y recaudan $39.000.</p></details>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+        <p class="n9-kicker">Banco de práctica</p><h2>Ejercicios propuestos</h2>
+        <p>Resuelve en el cuaderno. Luego comprueba tu respuesta y compárala con la solución. Puedes usar fracciones equivalentes o decimales exactos.</p>
+        <details class="n9-bank-group" open><summary>Lectura gráfica y número de soluciones · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="s01">
+        <form class="n9-question" data-written-answer aria-labelledby="s01-p">
+        <span class="n9-bank-code">S01</span><h3 id="s01-p">Halla el punto común a y = x + 1 e y = −x + 3.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="1"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="2"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Iguala x + 1 y −x + 3.</p></details>
+        <details><summary>Solución razonada</summary><p>2x = 2, por lo que x = 1 e y = 2.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s02">
+        <form class="n9-question" data-choice aria-labelledby="s02-p">
+        <span class="n9-bank-code">S02</span><h3 id="s02-p">Clasifica y = 2x + 1 e y = 2x − 4.</h3>
+        <label><input type="radio" name="opcion" required data-reason="Compara pendientes e interceptos."> Solución única</label>
+        <label><input type="radio" name="opcion" data-reason="Compara pendientes e interceptos."> Infinitas soluciones</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Ninguna solución</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Compara pendientes e interceptos.</p></details>
+        <details><summary>Solución razonada</summary><p>Tienen la misma pendiente e interceptos distintos. Son paralelas distintas.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s03">
+        <form class="n9-question" data-choice aria-labelledby="s03-p">
+        <span class="n9-bank-code">S03</span><h3 id="s03-p">Clasifica 2x + 4y = 8 y x + 2y = 4.</h3>
+        <label><input type="radio" name="opcion" required data-reason="Compara la primera ecuación con el doble de la segunda."> Solución única</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Infinitas soluciones</label>
+        <label><input type="radio" name="opcion" data-reason="Compara la primera ecuación con el doble de la segunda."> Ninguna solución</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Compara la primera ecuación con el doble de la segunda.</p></details>
+        <details><summary>Solución razonada</summary><p>La primera ecuación es exactamente el doble de la segunda. Comparten todos sus puntos.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s04">
+        <form class="n9-question" data-written-answer aria-labelledby="s04-p">
+        <span class="n9-bank-code">S04</span><h3 id="s04-p">Encuentra la intersección de x = 2 e y = 3x − 1.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="2"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="5"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>La primera ecuación fija x.</p></details>
+        <details><summary>Solución razonada</summary><p>Sustituye x = 2 en y = 3x − 1. Se obtiene y = 5.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s05">
+        <form class="n9-question" data-choice aria-labelledby="s05-p">
+        <span class="n9-bank-code">S05</span><h3 id="s05-p">¿Qué par satisface al mismo tiempo x + y = 7 y x − y = 1?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Prueba ambas ecuaciones para cada par."> (3; 4)</label>
+        <label><input type="radio" name="opcion" data-reason="Prueba ambas ecuaciones para cada par."> (5; 2)</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> (4; 3)</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Prueba ambas ecuaciones para cada par.</p></details>
+        <details><summary>Solución razonada</summary><p>(4; 3) suma 7 y su diferencia en ese orden es 1.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s06">
+        <form class="n9-question" data-choice aria-labelledby="s06-p">
+        <span class="n9-bank-code">S06</span><h3 id="s06-p">Al reducir un sistema, aparece 0 = 6. ¿Qué se concluye?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Pregúntate si alguna elección de x e y puede hacer cierta esa igualdad."> La solución es (0; 6).</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> No hay solución.</label>
+        <label><input type="radio" name="opcion" data-reason="Pregúntate si alguna elección de x e y puede hacer cierta esa igualdad."> Hay infinitas soluciones.</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Pregúntate si alguna elección de x e y puede hacer cierta esa igualdad.</p></details>
+        <details><summary>Solución razonada</summary><p>0 = 6 es imposible para cualquier par. Las ecuaciones iniciales son incompatibles.</p></details>
+        </form></article>
+        </div></details>
+        <details class="n9-bank-group"><summary>Igualación y sustitución · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="s07">
+        <form class="n9-question" data-written-answer aria-labelledby="s07-p">
+        <span class="n9-bank-code">S07</span><h3 id="s07-p">Resuelve por igualación: y = 3x − 1 e y = x + 5.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="3"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="8"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Iguala 3x − 1 a x + 5.</p></details>
+        <details><summary>Solución razonada</summary><p>2x = 6, así que x = 3 e y = 8.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s08">
+        <form class="n9-question" data-written-answer aria-labelledby="s08-p">
+        <span class="n9-bank-code">S08</span><h3 id="s08-p">Resuelve por sustitución: x = 2y y x + y = 12.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="8"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="4"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Cambia x por 2y en la segunda ecuación.</p></details>
+        <details><summary>Solución razonada</summary><p>3y = 12; por eso y = 4 y x = 8.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s09">
+        <form class="n9-question" data-written-answer aria-labelledby="s09-p">
+        <span class="n9-bank-code">S09</span><h3 id="s09-p">Resuelve y = −2x + 7 y 3x + y = 9.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="2"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="3"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Sustituye y en la segunda ecuación.</p></details>
+        <details><summary>Solución razonada</summary><p>3x − 2x + 7 = 9. Resulta x = 2 e y = 3.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s10">
+        <form class="n9-question" data-written-answer aria-labelledby="s10-p">
+        <span class="n9-bank-code">S10</span><h3 id="s10-p">Resuelve y = x − 2 y x + 2y = 11.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="5"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="3"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Sustituye y por x − 2.</p></details>
+        <details><summary>Solución razonada</summary><p>x + 2(x − 2) = 11; entonces 3x = 15. La solución es (5; 3).</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s11">
+        <form class="n9-question" data-written-answer aria-labelledby="s11-p">
+        <span class="n9-bank-code">S11</span><h3 id="s11-p">Resuelve por igualación: x = 2y + 1 y x = 9 − 2y.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="5"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="2"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Iguala las expresiones de x.</p></details>
+        <details><summary>Solución razonada</summary><p>2y + 1 = 9 − 2y; 4y = 8; luego y = 2 y x = 5.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s12">
+        <form class="n9-question" data-written-answer aria-labelledby="s12-p">
+        <span class="n9-bank-code">S12</span><h3 id="s12-p">Resuelve x + 2y = 7 y 3x − y = 7.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="3"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="2"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Despeja y = 3x − 7 en la segunda ecuación.</p></details>
+        <details><summary>Solución razonada</summary><p>x + 2(3x − 7) = 7; 7x = 21. Luego x = 3 e y = 2.</p></details>
+        </form></article>
+        </div></details>
+        <details class="n9-bank-group"><summary>Eliminación y regla de Cramer · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="s13">
+        <form class="n9-question" data-written-answer aria-labelledby="s13-p">
+        <span class="n9-bank-code">S13</span><h3 id="s13-p">Resuelve por eliminación: 2x + y = 11 y x − y = 1.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="4"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="3"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Suma las ecuaciones para cancelar y.</p></details>
+        <details><summary>Solución razonada</summary><p>3x = 12, así que x = 4. En x − y = 1 queda y = 3.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s14">
+        <form class="n9-question" data-written-answer aria-labelledby="s14-p">
+        <span class="n9-bank-code">S14</span><h3 id="s14-p">Resuelve 3x + 2y = 19 y 2x − y = 1 por eliminación.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="3"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="5"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Multiplica la segunda ecuación por 2 antes de sumar.</p></details>
+        <details><summary>Solución razonada</summary><p>Al sumar con 4x − 2y = 2, queda 7x = 21. Luego x = 3 e y = 5.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s15">
+        <form class="n9-question" data-written-answer aria-labelledby="s15-p">
+        <span class="n9-bank-code">S15</span><h3 id="s15-p">Resuelve 2x + 3y = 8 y x − y = 1. Da valores exactos.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="11/5"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="6/5"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Multiplica la segunda ecuación por 3 para eliminar y.</p></details>
+        <details><summary>Solución razonada</summary><p>5x = 11, así que x = 11/5. Como x − y = 1, y = 6/5.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s16">
+        <form class="n9-question" data-written-answer aria-labelledby="s16-p">
+        <span class="n9-bank-code">S16</span><h3 id="s16-p">Halla D para 2x + 3y = 8 y x − y = 1.</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="-5"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Usa ad − bc con los coeficientes de x e y.</p></details>
+        <details><summary>Solución razonada</summary><p>D = 2(−1) − 3(1) = −5.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s17">
+        <form class="n9-question" data-written-answer aria-labelledby="s17-p">
+        <span class="n9-bank-code">S17</span><h3 id="s17-p">Usa Cramer para 5x + 2y = 16 y x − y = −1.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="2"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="3"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Calcula D y reemplaza una columna a la vez.</p></details>
+        <details><summary>Solución razonada</summary><p>D = −7, Dₓ = −14 y Dᵧ = −21. Se obtiene x = 2 e y = 3.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s18">
+        <form class="n9-question" data-choice aria-labelledby="s18-p">
+        <span class="n9-bank-code">S18</span><h3 id="s18-p">Para 2x − 4y = 6 y x − 2y = 3, D vale 0. ¿Qué afirmación es correcta?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Divide toda la primera ecuación entre 2 y compárala con la segunda."> Cramer da una solución única al dividir por D.</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Las rectas coinciden, así que hay infinitas soluciones.</label>
+        <label><input type="radio" name="opcion" data-reason="Divide toda la primera ecuación entre 2 y compárala con la segunda."> D vale 0, así que no hay ninguna solución.</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Divide toda la primera ecuación entre 2 y compárala con la segunda.</p></details>
+        <details><summary>Solución razonada</summary><p>Se obtiene exactamente x − 2y = 3. Como D = 0 no se puede aplicar la división de Cramer.</p></details>
+        </form></article>
+        </div></details>
+        <details class="n9-bank-group"><summary>Problemas de clase y evaluación · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="s19">
+        <form class="n9-question" data-written-answer aria-labelledby="s19-p">
+        <span class="n9-bank-code">S19</span><h3 id="s19-p">En una feria se venden 10 entradas, adultas de $5.000 y juveniles de $3.000. El recaudo es $38.000. Escribe primero la cantidad adulta y luego la juvenil.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="4"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="6"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Plantea a + j = 10 y 5a + 3j = 38 en miles de pesos.</p></details>
+        <details><summary>Solución razonada</summary><p>Con j = 10 − a queda 5a + 30 − 3a = 38. Son 4 adultas y 6 juveniles.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s20">
+        <form class="n9-question" data-written-answer aria-labelledby="s20-p">
+        <span class="n9-bank-code">S20</span><h3 id="s20-p">Dos números suman 26 y el primero supera al segundo por 8. Escribe primero el mayor.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="17"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="9"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Suma las ecuaciones x + y = 26 y x − y = 8.</p></details>
+        <details><summary>Solución razonada</summary><p>2x = 34; x = 17. El otro número es 26 − 17 = 9.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s21">
+        <form class="n9-question" data-written-answer aria-labelledby="s21-p">
+        <span class="n9-bank-code">S21</span><h3 id="s21-p">Se empacan 14 bolsas, unas con 2 semillas y otras con 5. En total hay 49 semillas. Escribe primero la cantidad de bolsas de 2.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="7"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="7"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Si a y b son las cantidades, a + b = 14 y 2a + 5b = 49.</p></details>
+        <details><summary>Solución razonada</summary><p>Resta 2(a + b) = 28 de la segunda ecuación. Resulta 3b = 21 y a = b = 7.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s22">
+        <form class="n9-question" data-written-answer aria-labelledby="s22-p">
+        <span class="n9-bank-code">S22</span><h3 id="s22-p">A cobra C = 3000 + 2000x y B cobra C = 5000 + 1500x, en pesos y con x en km. Escribe la distancia y el costo común, en ese orden.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="4"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="11000"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>La solución cumple ambas tarifas. Iguala las dos reglas del costo.</p></details>
+        <details><summary>Solución razonada</summary><p>500x = 2000 da x = 4. Luego C = 3000 + 2000(4) = $11.000.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s23">
+        <form class="n9-question" data-choice aria-labelledby="s23-p">
+        <span class="n9-bank-code">S23</span><h3 id="s23-p">Dos planes cobran $3.000 por km. Uno cobra $2.000 fijos y el otro $4.000. ¿Se igualan a alguna distancia?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Escribe las reglas y compara los coeficientes de x."> Sí, exactamente a los 2 km.</label>
+        <label><input type="radio" name="opcion" data-reason="Escribe las reglas y compara los coeficientes de x."> Sí, para cualquier distancia.</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> No. La diferencia entre sus costos se mantiene en $2.000.</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Escribe las reglas y compara los coeficientes de x.</p></details>
+        <details><summary>Solución razonada</summary><p>Las dos reglas tienen pendiente 3.000 y distinto intercepto. Las gráficas son paralelas.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="s24">
+        <form class="n9-question" data-written-answer aria-labelledby="s24-p">
+        <span class="n9-bank-code">S24</span><h3 id="s24-p">Tres cuadernos y dos lápices cuestan $19.000. Dos cuadernos y un lápiz cuestan $12.000. Escribe el precio, en pesos, de un cuaderno y un lápiz, en ese orden.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="5000"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="2000"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Duplica la segunda ecuación para eliminar el precio del lápiz.</p></details>
+        <details><summary>Solución razonada</summary><p>4c + 2l = 24.000 menos 3c + 2l = 19.000 da c = 5.000. Luego l = 12.000 − 10.000 = 2.000.</p></details>
+        </form></article>
+        </div></details>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar Matemáticas de Noveno">
+          <a href="funcion-lineal-y-pendiente.html">← Función lineal y pendiente</a>
+          <a href="index.html#noveno">Volver a Matemáticas de Noveno →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

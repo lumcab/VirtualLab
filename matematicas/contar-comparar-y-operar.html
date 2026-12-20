@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Contar, comparar y operar · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/contar-comparar-y-operar.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/contar-comparar-y-operar.js"></script>
+    <script defer src="../js/fisica-video.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-lesson nl">
+        <a class="nl-back" href="index.html#etapa-1">← Números y operaciones</a>
+        <header class="nl-hero">
+          <div class="nl-hero-copy">
+            <h1>Contar, comparar y operar</h1>
+            <p>Compara números naturales, elige la operación que responde a una pregunta y comprueba si el resultado tiene sentido.</p>
+            <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="nl-hero-art" role="img" aria-label="Tres grupos de cuatro fichas. En total hay doce fichas.">
+            <div class="nl-groups" aria-hidden="true">
+              <div class="nl-group"><i></i><i></i><i></i><i></i></div>
+              <div class="nl-group"><i></i><i></i><i></i><i></i></div>
+              <div class="nl-group"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="nl-equation" aria-hidden="true"><strong>3 × 4</strong> <span>=</span> <strong>12</strong></div>
+          </div>
+        </header>
+
+        <nav class="nl-jump" aria-label="Secciones de la lección">
+          <a href="#laboratorio">Explora</a>
+          <a href="#conceptos">Comprende</a>
+          <a href="#video">Mira el video</a>
+          <a href="#practica">Practica</a>
+        </nav>
+
+        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+          <div class="nl-lab-copy">
+            <h2 id="nl-lab-title">¿Alcanza para los cuadernos del grupo?</h2>
+            <p>El curso dispone de $20.000 y necesita cuatro cuadernos de $3.500. Antes de hacer la cuenta exacta, estima el gasto redondeando el precio de cada cuaderno a $4.000. ¿Qué operación te permite saber cuánto dinero quedará?</p>
+            <dl class="nl-price">
+              <div><dt>Presupuesto</dt><dd>$20.000</dd></div>
+              <div><dt>Por cuaderno</dt><dd>$3.500</dd></div>
+            </dl>
+            <details>
+              <summary>Ver el ejemplo con cuatro cuadernos</summary>
+              <p>Cuatro cuadernos a unos $4.000 cada uno cuestan cerca de $16.000. Como $3.500 es menor que $4.000, el gasto exacto será menor que esa estimación. Multiplica 4 × 3.500 = 14.000 y resta 20.000 − 14.000 = 6.000. Quedan $6.000.</p>
+            </details>
+          </div>
+          <div class="nl-console" data-budget="20000" data-price="3500" hidden>
+            <div class="nl-control">
+              <label for="nl-quantity">Cuadernos</label>
+              <output id="nl-count" for="nl-quantity">4</output>
+            </div>
+            <input id="nl-quantity" type="range" min="1" max="8" value="4" aria-describedby="nl-prediction">
+            <div class="nl-scale" aria-hidden="true"><span>1</span><span>8</span></div>
+            <div class="nl-books" aria-hidden="true"></div>
+            <p id="nl-prediction">Elige una cantidad. Antes de comprobar, estima si te alcanza el dinero.</p>
+            <button class="vl-button" type="button" id="nl-check">Comprobar presupuesto</button>
+            <div class="nl-result" id="nl-result" role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+
+        <section class="nl-concepts" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <p>Los números naturales sirven para contar. En esta lección incluimos el 0 para indicar que no hay elementos. También sirven para ordenar cantidades y expresar cuántas unidades las separan.</p>
+          <div class="nl-concept-grid">
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">&lt;  &gt;  =</span>
+              <h3>Comparar y ordenar</h3>
+              <p>Un número con más cifras es mayor si ambos se escriben sin ceros a la izquierda. Si tienen la misma cantidad de cifras, compara desde la izquierda. En 3.807 y 3.780 coinciden los millares, pero 8 centenas son más que 7 centenas, así que 3.807 &gt; 3.780. El signo se abre hacia el número mayor y = indica igualdad.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">+  −  ×  ÷</span>
+              <h3>Elegir la operación</h3>
+              <p>Suma para reunir cantidades. Resta para calcular cuánto queda o cuánto separa dos cantidades. Multiplica si conoces el número de grupos iguales y el tamaño de cada grupo. Divide si quieres hallar cuántos grupos caben o cuánto recibe cada grupo. Por ejemplo, con 24 lápices y cajas de 6 lápices necesitas 4 cajas. Si repartes esos mismos 24 lápices entre 6 estudiantes, cada uno recibe 4 lápices.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">26 = 6 × 4 + 2</span>
+              <h3>Interpretar lo que sobra</h3>
+              <p>Si repartes 26 lápices entre 6 estudiantes, cada uno recibe 4 y sobran 2. Comprueba con 6 × 4 + 2 = 26. El residuo debe ser menor que el divisor porque, de lo contrario, todavía podrías dar un lápiz más a cada estudiante. La división entre cero no está definida.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">( ) → × ÷ → + −</span>
+              <h3>Leer una expresión con varias operaciones</h3>
+              <p>Resuelve lo que está entre paréntesis. Después calcula multiplicaciones y divisiones en el orden en que aparecen. Al final, calcula sumas y restas de izquierda a derecha. Por ejemplo, 24 ÷ 6 × 2 = 4 × 2 = 8.</p>
+            </div>
+          </div>
+          <div class="nl-example">
+            <h3>Ejemplos explicados</h3>
+            <details>
+              <summary>Dos maneras de comparar</summary>
+              <p>En dos jornadas se recolectaron 1.408 y 1.480 tapas. Los millares y las centenas coinciden. Al comparar decenas, 0 es menor que 8, así que 1.408 &lt; 1.480. Para saber cuántas tapas más se recolectaron en la segunda jornada, calcula 1.480 − 1.408 = 72.</p>
+            </details>
+            <details>
+              <summary>Cuando hace falta un grupo adicional</summary>
+              <p>Para llevar 29 botellas en cajas de máximo 6, calcula 29 ÷ 6. Llenas 4 cajas y quedan 5 botellas, porque 4 × 6 + 5 = 29. Necesitas 5 cajas en total aunque la última no se llene.</p>
+            </details>
+            <details>
+              <summary>Paréntesis y jerarquía</summary>
+              <p>En 5 + 2 × (9 − 4), empieza con 9 − 4 = 5. El producto es 2 × 5 = 10 y la suma final da 5 + 10 = 15.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="nl-video" id="video">
+          <div class="nl-video-copy">
+            <h2>Las cuatro operaciones</h2>
+            <p>Mientras miras el video, piensa qué operación te da el costo de varios cuadernos iguales y cuál te permite calcular el vuelto.</p>
+            <a href="https://www.youtube.com/watch?v=WBqXpj1_96g" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+            <p class="nl-video-help" data-video-help></p>
+            <details>
+              <summary>Repasar las operaciones por escrito</summary>
+              <ul>
+                <li><strong>Suma.</strong> Si reúnes 8 fichas y 5 fichas, tienes 13.</li>
+                <li><strong>Resta.</strong> Si tienes 13 fichas y quitas 5, quedan 8.</li>
+                <li><strong>Multiplicación.</strong> Con 3 bolsas de 4 fichas tienes 12 fichas.</li>
+                <li><strong>División.</strong> Si repartes 12 fichas entre 3 personas por igual, cada una recibe 4.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="nl-video-art">
+            <div class="nl-video-symbols" aria-hidden="true"><span>+</span><span>−</span><span>×</span><span>÷</span></div>
+            <div class="nl-player" data-video-id="WBqXpj1_96g">
+              <button type="button" aria-label="Reproducir Operaciones básicas con números naturales" hidden>▶</button>
+              <div class="ph-video-frame" hidden>
+                <iframe title="Operaciones básicas con números naturales" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="nl-practice" id="practica">
+            <!-- Práctica con comprobación -->
+            <section class="vl-practice">
+              <h2>Ahora prueba tú</h2>
+              <form data-answer="20" data-explanation="Primero 3 × 4 = 12; después 8 + 12 = 20.">
+                <label for="respuesta">Calcula 8 + 3 × 4.</label>
+                <div class="vl-answer">
+                  <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                  <button class="vl-button" type="submit">Comprobar</button>
+                </div>
+                <p class="vl-feedback" role="status" aria-live="polite"></p>
+              </form>
+              <details>
+                <summary>Ver la solución razonada</summary>
+                <p>Primero 3 × 4 = 12; después 8 + 12 = 20.</p>
+              </details>
+            </section>
+          <section class="vl-practice">
+            <p class="vl-eyebrow">PRÁCTICA GRADUADA</p>
+            <h2>Ejercicios para avanzar</h2>
+            <p>Resuelve cada ejercicio y comprueba tu respuesta. Intenta resolverlo antes de abrir la solución razonada.</p>
+          <div class="vl-example">
+            <h3>Comparar cantidades</h3>
+            <form data-answer="4092" data-explanation="Coinciden los millares y las centenas. 9 decenas son más que 2 decenas, así que 4092 es mayor." data-hint="Compara las cifras de izquierda a derecha y detente en la primera diferencia.">
+              <label for="contar-comparar-y-operar-ejercicio-1">¿Cuál es mayor, 4092 o 4029? Escribe el número mayor.</label>
+              <div class="vl-answer">
+                <input id="contar-comparar-y-operar-ejercicio-1" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>Coinciden los millares y las centenas. 9 decenas son más que 2 decenas, así que 4092 es mayor.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Repartir y revisar el residuo</h3>
+            <form data-answer="5" data-explanation="Cada estudiante recibe 4. Como 6 × 4 = 24, sobran 29 − 24 = 5 tarjetas." data-hint="Busca el mayor múltiplo de 6 que no supera 29. Resta ese múltiplo de 29.">
+              <label for="contar-comparar-y-operar-ejercicio-2">Reparte 29 tarjetas en partes iguales entre 6 estudiantes. ¿Cuántas tarjetas sobran?</label>
+              <div class="vl-answer">
+                <input id="contar-comparar-y-operar-ejercicio-2" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>Cada estudiante recibe 4. Como 6 × 4 = 24, sobran 29 − 24 = 5 tarjetas.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Operaciones del mismo nivel</h3>
+            <form data-answer="12" data-explanation="De izquierda a derecha, 36 ÷ 6 = 6 y 6 × 2 = 12." data-hint="La división y la multiplicación tienen la misma prioridad. Empieza por la que aparece primero.">
+              <label for="contar-comparar-y-operar-ejercicio-3">Calcula 36 ÷ 6 × 2.</label>
+              <div class="vl-answer">
+                <input id="contar-comparar-y-operar-ejercicio-3" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>De izquierda a derecha, 36 ÷ 6 = 6 y 6 × 2 = 12.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Paréntesis y varias operaciones</h3>
+            <form data-answer="9" data-explanation="El paréntesis da 12. Al dividir entre 3 obtienes 4 y al sumar 5 llegas a 9." data-hint="Calcula primero la resta entre paréntesis y luego decide entre dividir y sumar.">
+              <label for="contar-comparar-y-operar-ejercicio-4">Calcula (18 − 6) ÷ 3 + 5.</label>
+              <div class="vl-answer">
+                <input id="contar-comparar-y-operar-ejercicio-4" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>El paréntesis da 12. Al dividir entre 3 obtienes 4 y al sumar 5 llegas a 9.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Elegir operaciones en un problema</h3>
+            <form data-answer="25000" data-explanation="Las entradas cuestan $20.000 y los refrescos $5.000. Al sumar los dos gastos se obtiene $25.000." data-hint="Calcula por separado el costo de las entradas y el de los refrescos. Suma ambos subtotales.">
+              <label for="contar-comparar-y-operar-ejercicio-5">En una feria, 5 entradas cuestan $4.000 cada una y 2 refrescos cuestan $2.500 cada uno. ¿Cuánto se paga en total? Escribe solo las cifras, sin puntos ni signo de pesos.</label>
+              <div class="vl-answer">
+                <input id="contar-comparar-y-operar-ejercicio-5" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>Las entradas cuestan $20.000 y los refrescos $5.000. Al sumar los dos gastos se obtiene $25.000.</p>
+            </details>
+          </div>
+          </section>
+        </div>
+
+        <section class="vl-note">
+          <h2>Error frecuente</h2>
+          <p>Al calcular 8 + 3 × 4, sumar primero da 44 porque cambia la expresión por (8 + 3) × 4. Sin paréntesis, el producto se calcula primero y el resultado es 20.</p>
+        </section>
+        <section class="vl-note">
+          <h2>Actividad contextualizada</h2>
+          <p>Prepara el presupuesto de una salida con 6 cajas de lápices a $3.200 y 4 cartulinas a $1.500. Antes de calcular, estima si alcanzan $30.000. Luego halla el gasto total y el vuelto. Explica por qué conviene usar dos multiplicaciones.</p>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>Cada tipo de material tiene su propio precio. Las cajas cuestan 6 × 3.200 = $19.200 y las cartulinas 4 × 1.500 = $6.000. Se gastan $25.200 y sobran $4.800. Una comprobación es sumar 25.200 + 4.800 = 30.000.</p>
+          </details>
+        </section>
+        <p class="nl-ending">Para comprobar tu estrategia, nombra qué representa cada resultado. En el presupuesto, cada producto es un subtotal, la suma es el gasto y la resta es el dinero que queda.</p>
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="index.html">← Ver la ruta completa</a>
+          <a href="sistemas-de-numeracion.html"><small>Siguiente tema →</small>Sistemas de Numeración</a>
+        </nav>
+      </article>
+
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

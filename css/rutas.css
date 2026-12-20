@@ -1,0 +1,712 @@
+/* ==========================================================================
+   VirtualLab · Interfaz de rutas
+   Hoja de estilos compartida por la portada, los índices de área, las guías
+   y las lecciones. Define las variables de color y los componentes .vl-*.
+   ========================================================================== */
+
+:root {
+  --vl-ink: #193c36;
+  --vl-muted: #566963;
+  --vl-paper: #fafbf7;
+  --vl-line: #dce4db;
+  --vl-accent: #196453
+}
+* {
+  box-sizing: border-box
+}
+.vl-page {
+  margin: 0;
+  background: var(--vl-paper);
+  color: var(--vl-ink);
+  font-family: Arial,Helvetica,sans-serif;
+  line-height: 1.65
+}
+.vl-page a {
+  color: inherit
+}
+.vl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1240px;
+  margin: auto;
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--vl-line);
+  font-family: Arial,sans-serif
+}
+.vl-logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+  font-size: 24px;
+  text-decoration: none;
+  color: var(--vl-ink)
+}
+.vl-logo span {
+  font-size: 34px;
+  color: #287963
+}
+.vl-header nav {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap
+}
+.vl-header nav a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 0;
+  color: var(--vl-ink)
+}
+.vl-header nav a:hover, .vl-header [aria-current] {
+  border-bottom: 2px solid #287963
+}
+.vl-page main {
+  max-width: 1240px;
+  margin: auto
+}
+.vl-hero {
+  padding: 70px 40px 65px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center
+}
+.vl-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--vl-muted);
+  margin: 0 0 20px
+}
+.vl-page h1, .vl-page h2, .vl-page h3 {
+  line-height: 1.13;
+  letter-spacing: -1.2px
+}
+.vl-page h1 {
+  font-size: clamp(38px,4.3vw,61px);
+  margin: 0 0 24px;
+  font-weight: 600
+}
+.vl-page h1 em {
+  font-family: Georgia,serif;
+  font-weight: 400;
+  color: #27715b
+}
+.vl-intro {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 600px;
+  color: var(--vl-muted)
+}
+.vl-button {
+  display: inline-flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 21px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--vl-ink);
+  color: #fff!important;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer
+}
+.vl-hero .vl-button {
+  margin-top: 15px
+}
+.vl-button:hover {
+  background: #2b6656
+}
+.vl-art {
+  width: 100%;
+  height: auto;
+  transform: rotate(-3deg)
+}
+.vl-section {
+  padding: 35px 40px 55px
+}
+.vl-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 30px
+}
+.vl-section-head p:not(.vl-eyebrow) {
+  font-size: 14px;
+  color: var(--vl-muted)
+}
+.vl-page h2 {
+  font-size: 30px;
+  margin: 0 0 16px
+}
+.vl-areas {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px
+}
+.vl-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 27px 22px;
+  border: 1px solid var(--vl-line);
+  border-radius: 12px;
+  background: white;
+  text-decoration: none;
+  transition: transform .2s,border-color .2s
+}
+.vl-area:hover {
+  transform: translateY(-4px);
+  border-color: var(--tone)
+}
+.matematicas {
+  --tone: #9a501c;
+  --tint: #fff1e4
+}
+.estadistica {
+  --tone: #506a9b;
+  --tint: #edf2fd
+}
+.geometria {
+  --tone: #27715b;
+  --tint: #e8f5ee
+}
+.fisica {
+  --tone: #775292;
+  --tint: #f4edfc
+}
+.vl-area-icon {
+  font-family: Georgia,serif;
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  background: var(--tint);
+  color: var(--tone);
+  border-radius: 12px;
+  font-size: 38px;
+  margin-bottom: 28px
+}
+.vl-area small {
+  font-size: 10px;
+  color: var(--vl-muted);
+  letter-spacing: 1px
+}
+.vl-area h3 {
+  font-size: 25px;
+  margin: 13px 0
+}
+.vl-area p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vl-muted);
+  margin: 0 0 25px
+}
+.vl-area strong {
+  font-size: 13px;
+  margin-top: auto;
+  color: var(--tone);
+  display: flex;
+  justify-content: space-between;
+  width: 100%
+}
+.vl-band {
+  margin: 20px 40px 30px;
+  padding: 38px;
+  background: #eaf0e9;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px
+}
+.vl-band p {
+  color: var(--vl-muted)
+}
+.vl-band ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: stage
+}
+.vl-band li {
+  counter-increment: stage;
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  border-bottom: 1px solid #cfdbce;
+  padding: 10px 0
+}
+.vl-band li:before {
+  content: '0' counter(stage);
+  grid-row: span 2;
+  color: #577869;
+  font-size: 13px
+}
+.vl-band li span {
+  font-size: 13px;
+  color: var(--vl-muted)
+}
+.vl-search {
+  max-width: 650px;
+  margin: 22px 0
+}
+.vl-search label {
+  font-size: 13px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6px
+}
+.vl-search input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #b5c6bc;
+  border-radius: 7px;
+  background: white;
+  color: #193c36;
+  font-size: 16px
+}
+.vl-search p {
+  font-size: 13px;
+  min-height: 22px;
+  color: var(--vl-muted);
+  margin: 8px 0
+}
+.vl-topic-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px
+}
+.vl-topic {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  padding: 17px 20px;
+  background: white;
+  border: 1px solid var(--vl-line);
+  border-radius: 8px;
+  text-decoration: none;
+  min-width: 0
+}
+.vl-topic:hover {
+  border-color: var(--tone);
+  background: var(--tint)
+}
+.vl-topic-num {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tone);
+  min-width: 26px
+}
+.vl-topic small {
+  display: block;
+  font-size: 11px;
+  color: var(--vl-muted)
+}
+.vl-topic strong {
+  font-size: 15px;
+  line-height: 1.45;
+  display: block
+}
+.vl-arrow {
+  margin-left: auto;
+  color: var(--tone)
+}
+.vl-note {
+  border-top: 1px solid var(--vl-line)
+}
+.vl-note p {
+  max-width: 800px;
+  color: var(--vl-muted)
+}
+.vl-footer {
+  max-width: 1160px;
+  margin: 30px auto 0;
+  border-top: 1px solid var(--vl-line);
+  padding: 30px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  font-family: Arial,sans-serif;
+  color: var(--vl-muted);
+  font-size: 13px
+}
+.vl-footer strong {
+  color: var(--vl-ink);
+  font-size: 20px
+}
+.vl-footer a {
+  color: var(--vl-ink)
+}
+.vl-route-head {
+  padding: 35px 40px 40px;
+  background: linear-gradient(120deg,var(--tint),transparent)
+}
+.vl-back {
+  display: inline-block;
+  font-size: 14px;
+  margin-bottom: 36px;
+  text-decoration: none
+}
+.vl-route-head h1 {
+  font-size: 64px
+}
+.vl-stages {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px
+}
+.vl-stages a {
+  border: 1px solid var(--vl-line);
+  padding: 8px 12px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 12px;
+  background: white
+}
+.vl-help {
+  font-size: 14px;
+  color: var(--vl-muted);
+  line-height: 1.7
+}
+.vl-block {
+  margin-top: 45px;
+  scroll-margin-top: 20px
+}
+.vl-block-title {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 20px
+}
+.vl-block-title>span {
+  font-size: 40px;
+  font-family: Georgia,serif;
+  color: var(--tone)
+}
+.vl-block-title small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--vl-muted)
+}
+.vl-block-title h2 {
+  font-size: 24px;
+  margin: 5px 0
+}
+.vl-lesson {
+  max-width: 880px;
+  margin: auto;
+  padding: 35px 40px 65px
+}
+.vl-lesson h1 {
+  font-size: 44px
+}
+.vl-lesson section {
+  margin: 36px 0
+}
+.vl-lesson h2 {
+  font-size: 25px
+}
+.vl-lesson p {
+  font-size: 17px;
+  line-height: 1.85
+}
+.vl-lesson .vl-eyebrow {
+  font-size: 11px
+}
+.vl-prerequisite {
+  border-left: 3px solid var(--tone);
+  padding: 12px 18px;
+  background: var(--tint);
+  font-size: 14px!important
+}
+.vl-example {
+  border: 1px solid var(--vl-line);
+  background: white;
+  border-radius: 12px;
+  padding: 28px
+}
+.vl-practice form label {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 16px
+}
+.vl-answer {
+  display: flex;
+  gap: 10px
+}
+.vl-answer input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #a3b6a9;
+  border-radius: 6px;
+  font-size: 17px
+}
+.vl-feedback {
+  font-size: 15px!important
+}
+.vl-feedback[data-state=correct] {
+  color: #166534
+}
+.vl-feedback[data-state=retry] {
+  color: #914313
+}
+.vl-practice summary {
+  cursor: pointer;
+  color: var(--tone);
+  font-weight: 600
+}
+.vl-sequence {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 0;
+  border-top: 1px solid var(--vl-line);
+  font-family: Arial,sans-serif
+}
+.vl-sequence a {
+  flex: 1;
+  color: var(--vl-ink);
+  font-size: 15px;
+  text-decoration: none;
+  padding: 16px;
+  border: 1px solid var(--vl-line);
+  border-radius: 8px;
+  background: #fff
+}
+.vl-sequence a:last-child {
+  text-align: right
+}
+.vl-sequence small {
+  display: block;
+  font-size: 11px;
+  color: #566963
+}
+.vl-skip {
+  position: absolute;
+  top: -100px;
+  background: white;
+  color: #193c36;
+  padding: 15px;
+  z-index: 1000
+}
+.vl-skip:focus {
+  top: 5px
+}
+.vl-page :focus-visible, .vl-header :focus-visible, .vl-sequence :focus-visible {
+  outline: 3px solid #c16e31;
+  outline-offset: 4px
+}
+[hidden] {
+  display: none!important
+}
+.vl-migrated .vl-header {
+  background: #fafbf7;
+  max-width: none;
+  justify-content: space-around
+}
+.vl-migrated .vl-sequence {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 20px
+}
+.vl-migrated .vl-route-return {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  background: #eaf0e9;
+  color: #193c36;
+  font: 14px Arial,sans-serif
+}
+.vl-migrated .v2-page-nav {
+  display: none
+}
+@media(max-width:1000px) {
+  .vl-header nav {
+    gap: 14px
+  }
+  .vl-hero {
+    gap: 20px
+  }
+  .vl-areas {
+    grid-template-columns: repeat(2,1fr)
+  }
+  .vl-footer {
+    margin: 20px 40px
+  }
+  .vl-band {
+    gap: 35px
+  }
+  .vl-hero h1 {
+    font-size: 45px
+  }
+}
+@media(max-width:650px) {
+  .vl-header {
+    padding: 18px 20px;
+    display: block
+  }
+  .vl-header nav {
+    margin-top: 15px;
+    gap: 10px 18px
+  }
+  .vl-header nav a {
+    font-size: 13px
+  }
+  .vl-hero {
+    padding: 40px 20px;
+    grid-template-columns: 1fr
+  }
+  .vl-hero h1 {
+    font-size: 41px
+  }
+  .vl-art {
+    max-width: 420px;
+    margin: 20px auto 0;
+    transform: none
+  }
+  .vl-section {
+    padding: 25px 20px 35px
+  }
+  .vl-section-head {
+    display: block
+  }
+  .vl-section-head br {
+    display: none
+  }
+  .vl-areas {
+    gap: 10px
+  }
+  .vl-area {
+    padding: 20px 15px
+  }
+  .vl-area h3 {
+    font-size: 21px;
+    letter-spacing: -.6px
+  }
+  .vl-area p {
+    font-size: 13px
+  }
+  .vl-area small {
+    font-size: 9px
+  }
+  .vl-band {
+    margin: 15px 20px;
+    padding: 25px;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+  .vl-topic-list {
+    grid-template-columns: 1fr
+  }
+  .vl-footer {
+    margin: 20px;
+    display: block
+  }
+  .vl-route-head {
+    padding: 30px 20px
+  }
+  .vl-route-head h1 {
+    font-size: 43px
+  }
+  .vl-lesson {
+    padding: 25px 20px
+  }
+  .vl-lesson h1 {
+    font-size: 35px
+  }
+  .vl-sequence {
+    flex-direction: column
+  }
+  .vl-sequence a:last-child {
+    text-align: left
+  }
+  .vl-example {
+    padding: 20px
+  }
+  .vl-answer {
+    flex-direction: column
+  }
+  .vl-block-title h2 {
+    font-size: 22px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior: auto!important;
+    transition: none!important;
+    animation: none!important
+  }
+}
+
+/* El tema oscuro también se aplica mientras se carga el selector. */
+html:not([data-theme="light"]) {
+  color-scheme: dark;
+  --vl-ink: #edf2f8;
+  --vl-muted: #b4c1d3;
+  --vl-paper: #111827;
+  --vl-surface: #1f2937;
+  --vl-line: #364457;
+  --vl-accent: #89e5d2;
+}
+html:not([data-theme="light"]) .matematicas { --tone: #ffc589; --tint: #322439; }
+html:not([data-theme="light"]) .estadistica { --tone: #bacdff; --tint: #232f4d; }
+html:not([data-theme="light"]) .geometria { --tone: #91ddbb; --tint: #203a3c; }
+html:not([data-theme="light"]) .fisica { --tone: #d9bcff; --tint: #2e2846; }
+
+html:not([data-theme="light"]) :is(.vl-area, .vl-topic, .vl-stages a, .vl-example, .vl-sequence a, .vl-skip, .vl-search input, .vl-answer input) {
+  background: var(--vl-surface);
+  color: var(--vl-ink);
+  border-color: var(--vl-line);
+}
+html:not([data-theme="light"]) :is(.vl-band, .vl-migrated .vl-header, .vl-migrated .vl-route-return) {
+  background: #192438;
+  color: var(--vl-ink);
+}
+html:not([data-theme="light"]) :is(.vl-band li, .vl-header nav a:hover, .vl-header [aria-current]) { border-color: var(--vl-line); }
+html:not([data-theme="light"]) :is(.vl-logo span, .vl-page h1 em, .vl-band li::before) { color: var(--vl-accent); }
+html:not([data-theme="light"]) .vl-sequence small { color: var(--vl-muted); }
+html:not([data-theme="light"]) .vl-button { background: #27675b; }
+html:not([data-theme="light"]) .vl-button:hover { background: #2e7869; }
+html:not([data-theme="light"]) .vl-feedback[data-state="correct"] { color: #9be6bb; }
+html:not([data-theme="light"]) .vl-feedback[data-state="retry"] { color: #ffd1a3; }
+html:not([data-theme="light"]) .vl-topic:hover { background: var(--tint); border-color: var(--tone); }
+
+.vl-header .theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--vl-line);
+  border-radius: 8px;
+  background: var(--vl-paper);
+  color: var(--vl-ink);
+  font: 700 22px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+@media (max-width:650px) {
+  .vl-header .theme-toggle { margin-top: 12px; }
+}
+
+@media (max-width:650px) {
+  .vl-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .vl-header nav { grid-row: 2; grid-column: 1 / -1; margin-top: 0; }
+  .vl-header > .nav-right, .vl-header > .theme-toggle {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 0;
+  }
+}

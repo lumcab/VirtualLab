@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Los seres vivos están formados por células · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/portada.css">
+    <link rel="stylesheet" href="../css/indices.css">
+    <link rel="stylesheet" href="../css/fisica-lab.css">
+    <link rel="stylesheet" href="../css/lecciones-ciencias.css">
+    <link rel="stylesheet" href="../css/laboratorios-ciencias.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/fisica-video.js"></script>
+    <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/laboratorios-ciencias.js"></script>
+    <script defer src="../js/laboratorio-celulas.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html">Matemáticas</a>
+        <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-start science-lesson biologia">
+        <a class="index-back" href="index.html#celula">← Biología · Sexto</a>
+        <header class="science-hero">
+          <div class="science-hero-copy">
+            <p class="science-course">Biología · Sexto · Período 1</p>
+            <h1>Los seres vivos están formados por células</h1>
+            <p>Mira de cerca una hoja y una célula animal. Compara sus estructuras y aprende a calcular el aumento del microscopio.</p>
+            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure><img src="../assets/ciencias/microscopio.webp" alt="Microscopio óptico con un portaobjetos, junto a una hoja verde." fetchpriority="high"></figure>
+        </header>
+        <nav class="science-jump" aria-label="Secciones de la lección">
+          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
+          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+        </nav>
+        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
+        <script type="application/json" data-lab-config>{"kind": "guided", "title": "Identifica la muestra al microscopio", "intro": "Escoge una muestra. Usa las pistas para explicar qué estás viendo antes de ponerle un nombre.", "fallback": "Para distinguir los modelos, compara primero la presencia de núcleo y después la presencia de pared y cloroplastos.", "selector": "Selecciona un portaobjetos", "cases": [{"name": "Muestra de hoja", "symbol": "A", "clue": "La muestra tiene membrana, una capa rígida externa y estructuras verdes.", "ending": "Diagnóstico del modelo: célula vegetal fotosintética. Ahora compárala con la raíz.", "steps": [{"prompt": "¿Qué estructura compartirá con una célula animal?", "correct": 0, "record": "Membrana presente", "choices": [["Membrana", "Exacto. Ambas células necesitan separar su interior del medio."], ["Pared celular", "La célula animal tiene membrana, pero carece de pared."], ["Cloroplastos", "La célula animal carece de cloroplastos."]]}, {"prompt": "¿Qué identifica mejor esta muestra?", "correct": 1, "record": "Célula vegetal de una hoja", "choices": [["Procariota", "Busca el núcleo del modelo y recuerda que los cloroplastos son orgánulos membranosos."], ["Vegetal fotosintética", "La combinación de pared y cloroplastos es coherente con una célula de hoja."], ["Animal", "Una célula animal no presenta pared celular ni cloroplastos."]]}], "visuals": ["plant-cell", "plant-cell", "plant-cell"]}, {"name": "Muestra de raíz", "symbol": "B", "clue": "Hay núcleo y pared celular. En este tejido no se observan cloroplastos.", "ending": "El caso separa dos pistas: tener núcleo distingue el modelo eucariota; la pared y el tipo de tejido ayudan a identificarlo como vegetal.", "steps": [{"prompt": "¿La falta de cloroplastos descarta que sea vegetal?", "correct": 1, "record": "Una raíz puede carecer de cloroplastos", "choices": [["Sí", "Los tejidos de la raíz pueden carecer de cloroplastos y seguir siendo vegetales."], ["No", "Una raíz cumple funciones que difieren de las de una hoja iluminada."]]}, {"prompt": "¿Qué pista descarta aquí una célula procariota?", "correct": 0, "record": "Núcleo delimitado", "choices": [["El núcleo delimitado", "El núcleo rodeado por una envoltura indica que el modelo es eucariota."], ["La membrana plasmática", "También aparece en los modelos procariotas."]]}], "visuals": ["root-cell", "root-cell", "root-cell"]}, {"name": "Muestra bacteriana", "symbol": "C", "clue": "La muestra tiene ADN, membrana y ribosomas. No se distingue una envoltura alrededor del ADN.", "ending": "Compara tus decisiones con la tabla de la lección y explica por qué tener ADN no implica tener núcleo.", "steps": [{"prompt": "¿Qué comparten esta muestra y las anteriores?", "correct": 0, "record": "ADN y ribosomas", "choices": [["ADN y ribosomas", "Son componentes compartidos entre estos modelos."], ["Núcleo delimitado", "En este modelo el ADN está en una región sin envoltura nuclear."]]}, {"prompt": "¿Qué clase de célula describe el modelo?", "correct": 1, "record": "Célula procariota", "choices": [["Eucariota", "Falta el núcleo delimitado que caracteriza a los modelos eucariotas de esta lección."], ["Procariota", "La descripción corresponde al modelo de una célula con nucleoide."]]}], "visuals": ["microbe", "microbe", "microbe"]}]}</script>
+        <div class="lab-live-heading">
+          <h2 id="lab-live-title">Identifica la muestra al microscopio</h2>
+          <p>Escoge una muestra. Usa las pistas para explicar qué estás viendo antes de ponerle un nombre.</p>
+        </div>
+        <div class="lab-live-console" data-lab-console hidden>
+          <div class="lab-live-controls" data-lab-controls></div>
+          <div class="lab-live-stage">
+            <div class="lab-live-scene" data-lab-scene></div>
+            <p class="lab-live-result" data-lab-result role="status" aria-atomic="true"></p>
+          </div>
+        </div>
+        <noscript><p>Para distinguir los modelos, compara primero la presencia de núcleo y después la presencia de pared y cloroplastos.</p></noscript>
+      </section>
+
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <h2 id="pregunta-titulo">¿Qué tienen en común una cebolla y un perro?</h2>
+          <p>Imagina que observas, con un microscopio, una lámina fina de cebolla y una muestra de tejido animal. Dibuja qué esperarías ver en las dos y marca una diferencia.</p>
+          <details><summary>Comparar tu predicción</summary>
+            <p>Las dos muestras contienen células. La cebolla tiene paredes celulares que delimitan cada célula. Una célula animal está rodeada por una membrana y carece de pared celular.</p>
+          </details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Explicar la teoría celular, reconocer estructuras compartidas y comparar una célula animal, una vegetal y una procariota.</p></aside>
+      </section>
+
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <h2 id="conceptos-titulo">La célula es la unidad básica de la vida</h2>
+        <ol class="science-grid science-principles">
+          <li>Los seres vivos están formados por una o más células.</li>
+          <li>La célula es la unidad básica de estructura y funcionamiento.</li>
+          <li>Toda célula proviene de otra célula preexistente.</li>
+        </ol>
+
+        <h3>Cómo llegamos a conocerla</h3>
+        <ol class="science-timeline">
+          <li><strong>1665 · Robert Hooke</strong><span>Observó compartimentos en corcho y los llamó células.</span></li>
+          <li><strong>Década de 1670 · Antonie van Leeuwenhoek</strong><span>Describió microorganismos observados con lentes de gran aumento.</span></li>
+          <li><strong>1838–1839 · Schleiden y Schwann</strong><span>Relacionaron las observaciones de plantas y animales con una estructura celular común.</span></li>
+          <li><strong>Siglo XIX · División celular</strong><span>Se consolidó, con aportes de Remak y Virchow, la idea de que las células proceden de células anteriores.</span></li>
+        </ol>
+
+        <h3>Qué tienen las células</h3>
+        <div class="science-grid">
+          <article><h4>Membrana</h4><p>Rodea la célula y regula el intercambio con el entorno.</p></article>
+          <article><h4>Citoplasma</h4><p>Contiene agua y otras sustancias. En él ocurren muchos procesos celulares.</p></article>
+          <article><h4>ADN y ribosomas</h4><p>El ADN guarda información hereditaria. Los ribosomas fabrican proteínas.</p></article>
+        </div>
+        <div class="science-table" tabindex="0" role="region" aria-label="Comparación de células">
+          <table>
+            <caption>Compara modelos celulares típicos</caption>
+            <thead><tr><th scope="col">Tipo</th><th scope="col">Ubicación del ADN</th><th scope="col">Estructuras que ayudan a reconocerlo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Procariota</th><td>En una región del citoplasma llamada nucleoide.</td><td>Membrana y ribosomas, sin núcleo delimitado. Las bacterias y arqueas son procariotas.</td></tr>
+              <tr><th scope="row">Animal</th><td>La mayor parte, dentro del núcleo.</td><td>Membrana, núcleo y mitocondrias en este modelo. Carece de pared celular.</td></tr>
+              <tr><th scope="row">Vegetal</th><td>La mayor parte, dentro del núcleo.</td><td>Pared celular y una gran vacuola central en células maduras. Los cloroplastos aparecen en células fotosintéticas, como muchas de las hojas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details><summary>Más orgánulos y sus funciones</summary><p>Las mitocondrias producen gran parte del ATP durante la respiración celular. El retículo endoplasmático participa en la síntesis de proteínas y lípidos, el aparato de Golgi modifica y distribuye sustancias y las vacuolas almacenan materiales. En las plantas, la vacuola central también contribuye a mantener firme la célula.</p></details>
+        <details><summary>Del universo a las primeras células</summary>
+          <p>El universo se ha expandido desde un estado muy caliente y denso. Mucho después, una nube de gas y polvo dio origen al Sol y a los planetas, incluida la Tierra, hace unos 4 600 millones de años. Son procesos distintos que se estudian con evidencias como la radiación cósmica de fondo, los discos alrededor de estrellas jóvenes y las edades de meteoritos.</p>
+          <p>El origen de la vida sigue siendo una pregunta abierta. Una hipótesis propone que moléculas que se formaron sin vida dieron lugar a sistemas químicos cada vez más organizados. Experimentos como el de Miller y Urey obtuvieron moléculas orgánicas en condiciones simuladas. Entre ese resultado y la aparición de una célula quedan pasos por explicar.</p>
+          <p><a href="https://science.nasa.gov/solar-system/solar-system-facts/">Formación del sistema solar · NASA</a></p>
+        </details>
+      </section>
+
+      <section class="start-areas bio-lab" id="laboratorio" aria-labelledby="bio-lab-title" data-model="vegetal" data-part="membrana">
+        <h2 id="bio-lab-title">Laboratorio de Biología · Observa una célula</h2>
+        <p>Antes de explorar, predice qué estructuras tendrán en común. Cambia de modelo y elige una estructura para ver dónde está y qué función cumple.</p>
+        <div class="bio-lab-workbench" hidden>
+          <div class="bio-visual">
+            <fieldset class="bio-samples">
+              <legend>Muestra</legend>
+              <label><input type="radio" name="bio-model" value="vegetal" checked> Célula de una hoja</label>
+              <label><input type="radio" name="bio-model" value="animal"> Célula animal</label>
+            </fieldset>
+            <div class="bio-stage">
+              <div class="bio-cell" aria-hidden="true">
+                <span class="bio-membrane"></span>
+                <span class="bio-nucleus"></span>
+                <span class="bio-chloroplast bio-chloroplast-top"></span>
+                <span class="bio-chloroplast bio-chloroplast-bottom"></span>
+                <span class="bio-chloroplast bio-chloroplast-right"></span>
+              </div>
+            </div>
+            <p class="bio-caption" id="bio-caption">Modelo de una célula vegetal de una hoja. Las estructuras y sus tamaños son esquemáticos.</p>
+          </div>
+          <div class="bio-controls">
+            <div role="group" class="bio-parts" aria-label="Estructuras para explorar">
+              <button type="button" data-cell-part="membrana" aria-pressed="true">Membrana</button>
+              <button type="button" data-cell-part="nucleo" aria-pressed="false">Núcleo</button>
+              <button type="button" data-cell-part="pared" data-plant-only aria-pressed="false">Pared celular</button>
+              <button type="button" data-cell-part="cloroplastos" data-plant-only aria-pressed="false">Cloroplastos</button>
+            </div>
+            <div class="bio-description" role="status" aria-atomic="true">
+              <strong id="bio-part-title">Membrana</strong>
+              <p id="bio-part-text">Rodea la célula y regula el paso de sustancias. Está en los dos modelos.</p>
+            </div>
+            <fieldset class="bio-check">
+              <legend>¿Qué estructura aparece en los dos modelos?</legend>
+              <div class="bio-check-options">
+                <button type="button" data-cell-answer="membrana">Membrana</button>
+                <button type="button" data-cell-answer="pared">Pared celular</button>
+              </div>
+              <p id="bio-answer" role="status" aria-atomic="true"></p>
+            </fieldset>
+          </div>
+        </div>
+        <details class="bio-compare">
+          <summary>Comparar los dos modelos por escrito</summary>
+          <p>Los dos modelos muestran membrana y núcleo. En este modelo de una célula de una hoja hay pared celular y cloroplastos. El modelo animal no los muestra porque esas estructuras no están en la célula animal.</p>
+        </details>
+        <noscript><p>En estos modelos, ambas células tienen membrana y núcleo. La célula de una hoja también tiene pared celular y cloroplastos.</p></noscript>
+      </section>
+
+
+      <section class="science-lesson-section science-entry-case" id="aumento" aria-labelledby="aumento-titulo">
+        <div>
+          <h2 id="aumento-titulo">Ajusta el aumento del microscopio</h2>
+          <p>La luz atraviesa una muestra fina. El objetivo forma una imagen ampliada y el ocular la amplía de nuevo. El revólver permite elegir el objetivo y los tornillos ajustan el enfoque. La <strong>resolución</strong> indica qué detalles cercanos pueden distinguirse por separado.</p>
+          <p class="science-formula">Aumento total = aumento del ocular × aumento del objetivo</p>
+          <form class="science-magnification" data-magnification hidden>
+            <label for="ocular">Ocular<select id="ocular" name="ocular"><option value="10">10×</option><option value="15">15×</option></select></label>
+            <label for="objetivo">Objetivo<select id="objetivo" name="objetivo"><option value="4">4×</option><option value="10">10×</option><option value="40">40×</option></select></label>
+            <output for="ocular objetivo" aria-live="polite">10 × 4 = 40×</output>
+          </form>
+          <noscript><p>Ejemplo: un ocular de 10× y un objetivo de 4× producen 40× de aumento total.</p></noscript>
+        </div>
+        <aside><h3>Registro de observación</h3><p>Si tu docente muestra una lámina preparada, dibuja lo que distingues, escribe fecha y aumento y señala qué estructuras puedes identificar con evidencia. Compara tu dibujo con el modelo.</p></aside>
+      </section>
+
+      <section class="ph-section ph-video-section" id="video">
+        <p class="ph-kicker">CLASE EN VIDEO</p>
+        <h2>Introducción a la célula</h2>
+        <p class="ph-lead">Repasa la idea de célula antes de comparar los modelos.</p>
+        <p class="ph-video-credit"><strong>Khan Academy en Español</strong></p>
+        <div class="ph-video-wrap" data-video-id="EBjcb2C6RW0">
+          <button type="button" class="ph-video-card" aria-label="Reproducir: Introducción a la célula" hidden>
+            <img class="ph-video-thumb" src="https://img.youtube.com/vi/EBjcb2C6RW0/hqdefault.jpg" alt="" loading="lazy">
+            <span class="ph-video-overlay">
+              <span class="ph-video-play" aria-hidden="true">▶</span>
+            </span>
+            <span class="ph-video-bar">
+              <strong>Introducción a la célula</strong>
+              <small>Pulsa para reproducir</small>
+            </span>
+          </button>
+          <div class="ph-video-frame" hidden>
+            <iframe title="Introducción a la célula" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="ph-video-access">
+          <a class="ph-btn" href="https://www.youtube.com/watch?v=EBjcb2C6RW0" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+        </div>
+        <div class="ph-video-closing">
+          <p><strong>Después del video:</strong> Anota qué evidencia usarías para decir que una muestra está formada por células.</p>
+        </div></section>
+
+      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <h2 id="practica-titulo">Ponlo en práctica</h2>
+        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="1"><legend>1. La lámina vegetal tiene una capa rígida externa. ¿Qué estructura estás describiendo?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="El núcleo está dentro de la célula y contiene la mayor parte del ADN."><span>Núcleo</span></label>
+      <label><input type="radio" name="pregunta-1" value="1" required data-explanation="La pared está por fuera de la membrana y ayuda a sostener la célula vegetal."><span>Pared celular</span></label>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="La vacuola almacena sustancias dentro de la célula."><span>Vacuola</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="0"><legend>2. Una célula tiene ADN y ribosomas, pero carece de núcleo delimitado. ¿Qué tipo de célula describe el caso?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="Su material genético está en una región sin envoltura nuclear."><span>Procariota</span></label>
+      <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Las células animales del modelo son eucariotas y tienen núcleo."><span>Animal típica</span></label>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Las células vegetales del modelo son eucariotas y tienen núcleo."><span>Vegetal típica</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="2"><legend>3. Si el ocular dice 15× y el objetivo 10×, ¿cuál es el aumento total?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="La suma de los aumentos no da el aumento total."><span>25×</span></label>
+      <label><input type="radio" name="pregunta-3" value="1" required data-explanation="Ese valor corresponde solo al objetivo."><span>10×</span></label>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El aumento total es 15 × 10 = 150×."><span>150×</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="1"><legend>4. En una célula de raíz no observas cloroplastos. ¿Qué explicación encaja con lo estudiado?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="Una célula de raíz puede ser vegetal aunque no tenga cloroplastos."><span>Es necesariamente una célula animal.</span></label>
+      <label><input type="radio" name="pregunta-4" value="1" required data-explanation="La función del tejido y la exposición a la luz ayudan a explicar esta diferencia con la hoja."><span>Muchas células de raíz carecen de cloroplastos.</span></label>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Raíces y tallos también están formados por células."><span>Una planta está formada solo por células de hoja.</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="0"><legend>5. ¿Qué afirmación forma parte de la teoría celular?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="Las células aparecen por división de células preexistentes."><span>Una célula proviene de otra célula.</span></label>
+      <label><input type="radio" name="pregunta-5" value="1" required data-explanation="También hay organismos unicelulares."><span>Todo ser vivo tiene muchas células.</span></label>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Las procariotas carecen de núcleo delimitado."><span>Todas las células tienen núcleo.</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>Pared celular</strong> La pared está por fuera de la membrana y ayuda a sostener la célula vegetal.</li><li><strong>Procariota</strong> Su material genético está en una región sin envoltura nuclear.</li><li><strong>150×</strong> El aumento total es 15 × 10 = 150×.</li><li><strong>Muchas células de raíz carecen de cloroplastos.</strong> La función del tejido y la exposición a la luz ayudan a explicar esta diferencia con la hoja.</li><li><strong>Una célula proviene de otra célula.</strong> Las células aparecen por división de células preexistentes.</li></ol></details></div>
+        <div class="science-entry-case science-transfer">
+          <div><h3>Tu explicación en tres dibujos</h3><p>Compara una célula de hoja, una animal y una bacteriana. Marca en las tres dónde está el ADN. Haz una leyenda con una estructura común y una diferencia explicada.</p></div>
+          <aside><h3>Proyecto relacionado</h3><a href="../ciencias/aplicaciones/frijoles-y-luz.html">Investiga la germinación del fríjol →</a></aside>
+        </div>
+        <p class="science-references">Para ampliar: <a href="https://es.khanacademy.org/science/biology/structure-of-a-cell/prokaryotic-and-eukaryotic-cells">Estructura celular · Khan Academy</a> · <a href="https://openstax.org/books/biology-2e/pages/4-1-studying-cells">Microscopía y teoría celular · OpenStax</a> · <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">Células eucariotas · OpenStax</a>.</p>
+      </section>
+
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="index.html#celula">← Índice de Biología</a>
+          <a href="caracteristicas-seres-vivos.html"><small>Siguiente tema →</small>Características de los seres vivos</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablas y Gráficos | Estadística · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-badge      { background:rgba(247,127,0,.12); border-color:rgba(247,127,0,.35); color:#fcbf49; }
+    .badge-dot     { background:#fcbf49; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(247,127,0,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(247,127,0,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#f77f00;box-shadow:0 0 14px #f77f00; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(252,191,73,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#fcbf49;box-shadow:0 0 14px #fcbf49; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(214,40,40,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#d62828;box-shadow:0 0 14px #d62828;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#f77f00;box-shadow:0 0 8px #f77f00;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+
+    /* ── SELECTOR DE DATASET ── */
+    .ds-selector { display:flex;gap:8px;flex-wrap:wrap; }
+    .ds-btn { padding:7px 16px;border-radius:50px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text-muted);font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s; }
+    .ds-btn.active { background:var(--accent-grad);border-color:transparent;color:#fff;box-shadow:0 3px 12px rgba(247,127,0,.35); }
+    .ds-btn:hover:not(.active) { border-color:rgba(247,127,0,.4);color:#fcbf49; }
+    .ds-title { font-size:.8rem;font-weight:700;color:var(--text-muted);text-align:center; }
+
+    /* ── GRÁFICO DE BARRAS CSS ── */
+    .chart-outer { display:flex;align-items:flex-end;gap:8px;height:200px;padding:0 4px;border-bottom:2px solid rgba(255,255,255,.14);border-left:2px solid rgba(255,255,255,.14);position:relative;margin-bottom:4px; }
+    .chart-col { flex:1;min-width:28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%; }
+    .chart-bar { width:68%;border-radius:6px 6px 0 0;transition:height .45s cubic-bezier(.4,0,.2,1);position:relative;min-height:4px; }
+    .chart-bar::after { content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:900;color:#fcbf49;white-space:nowrap;font-family:'Consolas',monospace; }
+    .chart-x-row { display:flex;gap:8px;margin-top:2px; }
+    .chart-x-lbl { flex:1;text-align:center;font-size:.62rem;color:var(--text-muted);line-height:1.3;padding-top:4px; }
+
+    /* ── TABLA DE DATOS ── */
+    .data-table-wrap { overflow-x:auto; }
+    .data-table { width:100%;border-collapse:collapse;font-size:.84rem; }
+    .data-table th { background:rgba(247,127,0,.14);color:#fcbf49;padding:8px 12px;text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;white-space:nowrap; }
+    .data-table td { padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text);font-family:'Consolas',monospace; }
+    .data-table td:first-child { font-family:inherit;font-weight:700;color:var(--text); }
+    .data-table tr:hover td { background:rgba(247,127,0,.05); }
+    .td-bar { height:8px;border-radius:4px;transition:width .4s ease; }
+
+    /* ── GRÁFICO CIRCULAR SVG ── */
+    .pie-layout { display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center; }
+    .pie-svg-wrap { width:200px;flex-shrink:0; }
+    .pie-legend { display:flex;flex-direction:column;gap:8px; }
+    .pie-leg-item { display:flex;align-items:center;gap:9px;font-size:.82rem;color:var(--text); }
+    .pie-leg-dot { width:13px;height:13px;border-radius:4px;flex-shrink:0; }
+    .pie-leg-label { flex:1;min-width:0; }
+    .pie-leg-pct { font-family:'Consolas',monospace;font-weight:700;color:#fcbf49;font-size:.8rem; }
+    .freq-table { width:100%;border-collapse:collapse;font-size:.8rem;margin-top:4px; }
+    .freq-table th { background:rgba(247,127,0,.12);color:#fcbf49;padding:6px 10px;text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700; }
+    .freq-table td { padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text);font-family:'Consolas',monospace;font-size:.78rem; }
+    .freq-table td:first-child { font-family:inherit;font-weight:700; }
+    .freq-total { font-weight:900;color:#fcbf49 !important; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#fcbf49;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.78rem;color:var(--text-muted);text-align:center;margin-bottom:4px; }
+    .game-scenario { font-size:.97rem;font-weight:700;color:var(--text);text-align:center;max-width:380px;line-height:1.5; }
+    .mini-table { border-collapse:collapse;font-size:.82rem;margin:4px auto; }
+    .mini-table th { background:rgba(247,127,0,.12);color:#fcbf49;padding:5px 12px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em; }
+    .mini-table td { padding:5px 12px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text);font-family:'Consolas',monospace; }
+    .mini-table td:first-child { font-family:inherit; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:13px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center;line-height:1.3; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15);border-color:rgba(247,127,0,.4);color:#fcbf49;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18) !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } .pie-layout { grid-template-columns:1fr; justify-items:center; } }
+
+    /* ── TEORÍA GRÁFICO ESTÁTICO ── */
+    .theory-svg { width:100%;max-width:500px;display:block;margin:1rem auto; }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(247,127,0,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(247,127,0,.12);border:1px solid rgba(247,127,0,.28);font-size:.73rem;font-weight:700;color:#fcbf49; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+    @media(max-width:600px) { .chart-bar::after { font-size:.6rem; } .yt-big-play { width:60px;height:60px;font-size:1.3rem; } .footer-role { display:none; } }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Estadística · Leer y organizar datos</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Estadística</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Leer y organizar datos</a>
+        &nbsp;·&nbsp; Tema 4
+      </div>
+      <h1>Tablas y Gráficos</h1>
+      <p class="hero-sub">
+        Aprende a organizar datos en tablas de frecuencia y a leer e interpretar gráficos de barras, de líneas y circulares. Convierte información numérica en representaciones visuales claras y precisas.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">📊 Tablas de datos</span>
+        <span class="h-tag">📈 Gráficos de barras</span>
+        <span class="h-tag">📉 Gráficos de líneas</span>
+        <span class="h-tag">🥧 Gráficos circulares</span>
+        <span class="h-tag">🎯 Análisis e interpretación</span>
+        <span class="h-tag">🎮 2 Minijuegos</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-tablas">📊 Tablas</button>
+    <button class="v2-tab"        data-tab="t-barras">📈 Barras</button>
+    <button class="v2-tab"        data-tab="t-lineas">📉 Líneas</button>
+    <button class="v2-tab"        data-tab="t-circular">🥧 Circular</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- TABLAS -->
+    <div id="t-tablas" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-tablas">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-tablas">
+        <h3>¿Qué es una tabla de datos?</h3>
+        <p>Una <strong>tabla de datos</strong> es una forma de organizar información en filas y columnas. Permite leer, comparar y analizar datos de manera ordenada y rápida.</p>
+
+        <h3>Partes de una tabla</h3>
+        <ul>
+          <li><strong>Encabezado:</strong> la fila o columna con los nombres de cada categoría o variable.</li>
+          <li><strong>Filas:</strong> cada registro u observación del conjunto de datos.</li>
+          <li><strong>Columnas:</strong> cada variable o tipo de dato registrado.</li>
+          <li><strong>Datos:</strong> los valores numéricos o textuales dentro de la tabla.</li>
+        </ul>
+
+        <h3>Tabla de frecuencias</h3>
+        <p>Una <strong>tabla de frecuencias</strong> organiza datos contando cuántas veces aparece cada valor. Tiene dos tipos de frecuencia:</p>
+        <ul>
+          <li><strong>Frecuencia absoluta (f):</strong> cuántas veces aparece ese dato. Ej: 12 estudiantes eligieron fútbol.</li>
+          <li><strong>Frecuencia relativa (fr):</strong> qué parte del total representa, expresada en porcentaje. <br>fr = (f ÷ total) × 100 %</li>
+        </ul>
+        <div class="teoria-formula">Ejemplo: 30 estudiantes eligieron su deporte favorito
+Deporte    | f  | fr (%)
+-----------+----+-------
+Fútbol     | 12 | 40 %
+Baloncesto |  8 | 26.7 %
+Natación   |  5 | 16.7 %
+Atletismo  |  3 | 10 %
+Voleibol   |  2 |  6.7 %
+Total      | 30 | 100 %</div>
+      </div>
+    </div>
+
+    <!-- BARRAS -->
+    <div id="t-barras" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-barras">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-barras">
+        <h3>¿Qué es un gráfico de barras?</h3>
+        <p>Un <strong>gráfico de barras</strong> representa datos con rectángulos (barras) cuya longitud es proporcional al valor que representan. Es ideal para <strong>comparar cantidades entre categorías</strong>.</p>
+
+        <h3>¿Cuándo usar el gráfico de barras?</h3>
+        <ul>
+          <li>Para comparar categorías: deportes, materias, países, productos…</li>
+          <li>Cuando los datos son discretos o categóricos (no continuos).</li>
+          <li>Para responder: ¿cuál es el mayor? ¿cuál es el menor?</li>
+        </ul>
+
+        <h3>Partes del gráfico</h3>
+        <ul>
+          <li><strong>Título:</strong> describe qué muestra el gráfico.</li>
+          <li><strong>Eje X (horizontal):</strong> categorías (deportes, materias, etc.).</li>
+          <li><strong>Eje Y (vertical):</strong> escala numérica (frecuencia, cantidad, puntos).</li>
+          <li><strong>Barras:</strong> cada barra representa una categoría; su altura indica el valor.</li>
+        </ul>
+
+        <h3>Cómo leer un gráfico de barras</h3>
+        <ul>
+          <li>La barra más alta = el valor mayor (moda o máximo).</li>
+          <li>La barra más corta = el valor menor (mínimo).</li>
+          <li>Para leer un valor exacto: traza una línea horizontal desde la cima de la barra hasta el eje Y.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LÍNEAS -->
+    <div id="t-lineas" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-lineas">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-lineas">
+        <h3>¿Qué es un gráfico de líneas?</h3>
+        <p>Un <strong>gráfico de líneas</strong> conecta puntos de datos con segmentos rectos. Es ideal para mostrar la <strong>evolución de un valor a lo largo del tiempo</strong> o para identificar tendencias.</p>
+
+        <h3>¿Cuándo usar el gráfico de líneas?</h3>
+        <ul>
+          <li>Cuando el eje X representa tiempo (días, meses, años, horas).</li>
+          <li>Para mostrar tendencias: ¿aumenta? ¿disminuye? ¿se mantiene constante?</li>
+          <li>Para ver cambios continuos entre un momento y otro.</li>
+        </ul>
+
+        <h3>Cómo leer un gráfico de líneas</h3>
+        <ul>
+          <li><strong>Tendencia ascendente:</strong> la línea sube → los valores aumentan con el tiempo.</li>
+          <li><strong>Tendencia descendente:</strong> la línea baja → los valores disminuyen.</li>
+          <li><strong>Tendencia constante:</strong> la línea es horizontal → los valores no cambian.</li>
+          <li>El <strong>punto más alto</strong> indica el momento de mayor valor; el más bajo, el menor.</li>
+        </ul>
+
+        <h3>Ejemplo visual</h3>
+        <p>Temperatura diaria en una semana (°C):</p>
+        <svg class="theory-svg" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfico de líneas: temperatura semanal">
+          <!-- Ejes -->
+          <line x1="40" y1="10" x2="40" y2="130" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+          <line x1="40" y1="130" x2="315" y2="130" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+          <!-- Líneas guía Y -->
+          <line x1="38" y1="40" x2="315" y2="40" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+          <line x1="38" y1="70" x2="315" y2="70" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+          <line x1="38" y1="100" x2="315" y2="100" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+          <!-- Etiquetas Y -->
+          <text x="34" y="44" text-anchor="end" font-size="9" fill="rgba(255,255,255,.45)">28</text>
+          <text x="34" y="74" text-anchor="end" font-size="9" fill="rgba(255,255,255,.45)">25</text>
+          <text x="34" y="104" text-anchor="end" font-size="9" fill="rgba(255,255,255,.45)">22</text>
+          <!-- Puntos: Lun=22→100, Mar=25→70, Mié=28→40, Jue=24→80, Vie=20→120, Sáb=26→60, Dom=23→90 -->
+          <!-- x positions: 40+45*i+45: 85,130,175,220,265,310 → 6 días, start 85 -->
+          <polyline points="75,100 120,70 165,40 210,80 255,120 300,60" stroke="#f77f00" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Área bajo la curva -->
+          <polygon points="75,100 120,70 165,40 210,80 255,120 300,60 300,130 75,130" fill="rgba(247,127,0,.1)"/>
+          <!-- Puntos -->
+          <circle cx="75"  cy="100" r="4" fill="#f77f00" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="120" cy="70"  r="4" fill="#f77f00" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="165" cy="40"  r="4" fill="#fcbf49" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="210" cy="80"  r="4" fill="#f77f00" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="255" cy="120" r="4" fill="#d62828" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="300" cy="60"  r="4" fill="#f77f00" stroke="#fff" stroke-width="1.5"/>
+          <!-- Etiquetas X -->
+          <text x="75"  y="144" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.45)">Lun</text>
+          <text x="120" y="144" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.45)">Mar</text>
+          <text x="165" y="144" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.45)">Mié</text>
+          <text x="210" y="144" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.45)">Jue</text>
+          <text x="255" y="144" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.45)">Vie</text>
+          <text x="300" y="144" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.45)">Sáb</text>
+        </svg>
+        <p style="font-size:.78rem;color:var(--text-muted);text-align:center;">El miércoles fue el día más caluroso (28°C) y el viernes el más frío (20°C). Tendencia: sube al inicio, baja al final.</p>
+      </div>
+    </div>
+
+    <!-- CIRCULAR -->
+    <div id="t-circular" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-circular">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-circular">
+        <h3>¿Qué es un gráfico circular?</h3>
+        <p>Un <strong>gráfico circular</strong> (o de pastel) divide un círculo en sectores proporcionales al valor que representa cada categoría. Muestra <strong>qué parte del total corresponde a cada dato</strong>.</p>
+
+        <h3>¿Cuándo usar el gráfico circular?</h3>
+        <ul>
+          <li>Cuando quieres mostrar partes de un todo (100%).</li>
+          <li>Para ver qué categorías son mayoritarias y cuáles minúsculas.</li>
+          <li>Con pocos datos (idealmente 3–6 categorías).</li>
+        </ul>
+
+        <h3>Cómo calcular cada sector</h3>
+        <p>Para construir un gráfico circular a partir de una tabla de frecuencias:</p>
+        <div class="teoria-formula">Porcentaje = (f ÷ total) × 100 %
+Ángulo del sector = (f ÷ total) × 360°
+
+Ejemplo:
+Fútbol: f = 12, total = 30
+Porcentaje = (12 ÷ 30) × 100 = 40 %
+Ángulo     = (12 ÷ 30) × 360 = 144°</div>
+
+        <h3>Cómo leer un gráfico circular</h3>
+        <ul>
+          <li>El sector más grande = la categoría más frecuente.</li>
+          <li>La suma de todos los porcentajes siempre debe ser <strong>100 %</strong>.</li>
+          <li>La suma de todos los ángulos siempre debe ser <strong>360°</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIMULADOR 1: GRÁFICO DE BARRAS -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📈 Simulador 1</div>
+    <h2 class="v2-sec-title">Gráfico de barras interactivo</h2>
+    <p class="v2-sec-desc">Selecciona un conjunto de datos y observa el gráfico de barras y la tabla de frecuencias generados automáticamente.</p>
+  </div>
+  <div class="sim-card anim-scroll">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Gráfico de barras en tiempo real</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:8px;">Selecciona un conjunto de datos</div>
+        <div class="ds-selector" id="barDsSelector">
+          <button class="ds-btn active" data-ds="0">⚽ Deportes</button>
+          <button class="ds-btn" data-ds="1">📚 Materias</button>
+          <button class="ds-btn" data-ds="2">📅 Libros por mes</button>
+        </div>
+      </div>
+      <div class="ds-title" id="barDsTitle"></div>
+      <div class="chart-outer" id="barChart"></div>
+      <div class="chart-x-row" id="barLabels"></div>
+      <div class="data-table-wrap">
+        <table class="data-table" id="barTable">
+          <thead><tr><th>Categoría</th><th>Frecuencia (f)</th><th>Porcentaje (%)</th><th>Proporción visual</th></tr></thead>
+          <tbody id="barTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULADOR 2: GRÁFICO CIRCULAR -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim-2">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🥧 Simulador 2</div>
+    <h2 class="v2-sec-title">Gráfico circular y tabla de frecuencias</h2>
+    <p class="v2-sec-desc">Observa cómo el mismo conjunto de datos se representa como gráfico circular, con el cálculo de porcentaje y ángulo de cada sector.</p>
+  </div>
+  <div class="sim-card anim-scroll">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Gráfico circular en tiempo real</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:8px;">Selecciona un conjunto de datos</div>
+        <div class="ds-selector" id="pieDsSelector">
+          <button class="ds-btn active" data-ds="0">⚽ Deportes</button>
+          <button class="ds-btn" data-ds="1">📚 Materias</button>
+          <button class="ds-btn" data-ds="2">📅 Libros por mes</button>
+        </div>
+      </div>
+      <div class="ds-title" id="pieDsTitle"></div>
+      <div class="pie-layout">
+        <div class="pie-svg-wrap">
+          <svg id="pieSvg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="pie-legend" id="pieLegend"></div>
+      </div>
+      <div class="data-table-wrap">
+        <table class="freq-table" id="freqTable">
+          <thead><tr><th>Categoría</th><th>f</th><th>Porcentaje (%)</th><th>Ángulo (°)</th></tr></thead>
+          <tbody id="freqTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video del docente</div>
+    <h2 class="v2-sec-title">Explicación en video</h2>
+  </div>
+  <div class="yt-player-wrap">
+    <div class="yt-thumb-card" id="ytThumb" onclick="playVideo()">
+      <img class="yt-thumb-img" src="https://img.youtube.com/vi/aD_EZUH1xnQ/hqdefault.jpg"
+           onerror="this.src='https://img.youtube.com/vi/aD_EZUH1xnQ/mqdefault.jpg'" alt="Tablas y gráficos">
+      <div class="yt-thumb-overlay">
+        <button class="yt-big-play" aria-label="Reproducir">▶</button>
+      </div>
+      <div class="yt-info-bar">
+        <span class="yt-title-bar">Tablas y Gráficos — Docente Luis Miguel Cabrera</span>
+        <a class="yt-ext-btn" href="https://youtu.be/aD_EZUH1xnQ" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytFrame">
+      <iframe src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINI-JUEGOS -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Minijuegos</div>
+    <h2 class="v2-sec-title">Practica lo aprendido</h2>
+    <p class="v2-sec-desc">Dos retos para dominar las tablas y los gráficos. 5 rondas cada uno.</p>
+  </div>
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: ¿Qué gráfico usar? -->
+    <div class="game-card">
+      <div class="game-tb">
+        <span style="font-weight:800;font-size:.9rem;">📊 ¿Qué gráfico elegirías?</span>
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g1Score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g1Round">1/5</div><div class="g-stat-lbl">Ronda</div></div>
+        </div>
+      </div>
+      <div id="g1Play">
+        <div class="game-body">
+          <div class="game-q-lbl">Elige el tipo de gráfico más adecuado para:</div>
+          <div class="game-scenario" id="g1Q"></div>
+          <div class="game-opts" id="g1Opts"></div>
+          <div class="game-fb" id="g1Fb"></div>
+          <button class="game-next-btn" id="g1Next" style="display:none">Siguiente →</button>
+        </div>
+      </div>
+      <div class="game-result" id="g1Result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g1ResScore">0/5</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g1ResMsg"></div>
+        <button class="game-restart-btn" id="g1Restart">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Lee la tabla -->
+    <div class="game-card">
+      <div class="game-tb">
+        <span style="font-weight:800;font-size:.9rem;">📉 Lee la tabla y responde</span>
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g2Score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g2Round">1/5</div><div class="g-stat-lbl">Ronda</div></div>
+        </div>
+      </div>
+      <div id="g2Play">
+        <div class="game-body">
+          <div class="game-q-lbl" id="g2Lbl">Observa la tabla y responde:</div>
+          <div id="g2Table"></div>
+          <div style="font-size:.88rem;font-weight:700;color:var(--text);text-align:center" id="g2Q"></div>
+          <div class="game-opts" id="g2Opts"></div>
+          <div class="game-fb" id="g2Fb"></div>
+          <button class="game-next-btn" id="g2Next" style="display:none">Siguiente →</button>
+        </div>
+      </div>
+      <div class="game-result" id="g2Result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g2ResScore">0/5</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g2ResMsg"></div>
+        <button class="game-restart-btn" id="g2Restart">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🏷️</div>
+      <h4>Todo gráfico necesita título</h4>
+      <p>Un gráfico sin título no comunica nada. El título debe explicar qué se está midiendo, quiénes participaron y cuándo o dónde se recolectó la información.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🗂️</div>
+      <h4>Elige el gráfico correcto</h4>
+      <p><strong>Barras:</strong> comparar categorías. <strong>Líneas:</strong> mostrar evolución en el tiempo. <strong>Circular:</strong> mostrar partes de un todo (porcentajes).</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">➕</div>
+      <h4>El circular suma siempre 360°</h4>
+      <p>La suma de todos los ángulos en un gráfico circular siempre es 360°. Si tu suma da diferente, hay un error en el cálculo de algún sector.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📏</div>
+      <h4>Etiqueta siempre los ejes</h4>
+      <p>En gráficos de barras y de líneas, los ejes X e Y deben indicar qué variable representan y en qué unidad (°C, estudiantes, kg, meses…).</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Usar gráfico circular con datos que NO suman un total claro (ej. temperaturas)</div><div class="err-cell err-good">El circular solo se usa cuando los datos representan partes de un mismo todo (100%)</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Confundir frecuencia absoluta con relativa: "8 estudiantes = 8%"</div><div class="err-cell err-good">Frecuencia relativa = (f ÷ total) × 100. Si total = 30, entonces f=8 → 26.7%, no 8%</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Dibujar barras de distinto ancho para comparar valores</div><div class="err-cell err-good">Todas las barras deben tener el mismo ancho; solo la altura varía según el valor</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Conectar puntos en un gráfico de líneas cuando los datos son categorías sin orden</div><div class="err-cell err-good">Las líneas solo tienen sentido cuando el eje X tiene continuidad (tiempo, distancia, secuencia)</div></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas para evaluar tus conocimientos. Sin límite de tiempo.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- NAVEGACIÓN -->
+<div class="v2-wrap" style="display:flex;justify-content:space-between;gap:1rem;padding-bottom:2rem;flex-wrap:wrap;">
+  <a class="v2-btn v2-btn-ghost" href="../matematicas/mcm-y-mcd.html">← MCM y MCD</a>
+  <a class="v2-btn v2-btn-primary" href="index.html#etapa-1">Leer y organizar datos →</a>
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="introduccion-a-la-estadistica.html"><small>← Tema anterior</small>Introducción a la Estadística</a><a href="media-mediana-y-moda.html"><small>Siguiente tema →</small>Media, mediana y moda</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI · Huila, Colombia · Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">⚛️ VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── DATOS ── */
+const DATASETS = [
+  {
+    title: 'Deportes favoritos — 30 estudiantes de 6°',
+    labels: ['Fútbol', 'Baloncesto', 'Natación', 'Atletismo', 'Voleibol'],
+    values: [12, 8, 5, 3, 2]
+  },
+  {
+    title: 'Promedio de calificaciones por materia (sobre 100)',
+    labels: ['Matemáticas', 'Español', 'Ciencias', 'Historia', 'Arte'],
+    values: [85, 92, 78, 88, 75]
+  },
+  {
+    title: 'Libros leídos por mes — primer semestre',
+    labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'],
+    values: [3, 5, 4, 7, 6]
+  }
+];
+const COLS = ['#f77f00', '#d62828', '#fcbf49', '#06d6a0', '#4cc9f0'];
+
+/* ── PÁGINA ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (total > 0 ? (window.scrollY / total) * 100 : 0) + '%';
+  }, { passive: true });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.anim-scroll').forEach(el => io.observe(el));
+})();
+
+/* ── TABS ── */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = btn.dataset.tab;
+      btn.closest('section').querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      btn.closest('section').querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panel).classList.add('active');
+    });
+  });
+})();
+
+/* ── COPIAR APUNTES ── */
+(function () {
+  document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById(btn.dataset.target);
+      navigator.clipboard.writeText(el.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ Copiado';
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    });
+  });
+})();
+
+/* ── VIDEO ── */
+function playVideo() {
+  document.getElementById('ytThumb').style.display = 'none';
+  const frame = document.getElementById('ytFrame');
+  frame.classList.add('visible');
+  frame.querySelector('iframe').src = 'https://www.youtube.com/embed/aD_EZUH1xnQ?autoplay=1';
+}
+
+/* ── HERO PARTÍCULAS ── */
+(function () {
+  const container = document.getElementById('heroParticles');
+  if (!container) return;
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'hero-particle';
+    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;animation-delay:${Math.random()*6}s;animation-duration:${6+Math.random()*8}s`;
+    container.appendChild(p);
+  }
+})();
+
+/* ── SIMULADOR 1: GRÁFICO DE BARRAS ── */
+(function () {
+  let curDs = 0;
+
+  function render(idx) {
+    const ds = DATASETS[idx];
+    const total = ds.values.reduce((a, b) => a + b, 0);
+    const max = Math.max(...ds.values);
+    document.getElementById('barDsTitle').textContent = ds.title;
+
+    const barHtml = ds.values.map((v, i) =>
+      `<div class="chart-col">
+        <div class="chart-bar" data-val="${v}" style="height:${Math.round(v / max * 180)}px;background:${COLS[i]};box-shadow:0 0 14px ${COLS[i]}55"></div>
+      </div>`
+    ).join('');
+    document.getElementById('barChart').innerHTML = barHtml;
+    document.getElementById('barLabels').innerHTML = ds.labels.map(l =>
+      `<div class="chart-x-lbl">${l}</div>`
+    ).join('');
+
+    const tbody = document.getElementById('barTableBody');
+    tbody.innerHTML = ds.values.map((v, i) => {
+      const pct = (v / total * 100).toFixed(1);
+      const barW = Math.round(v / max * 100);
+      return `<tr>
+        <td style="color:${COLS[i]}">${ds.labels[i]}</td>
+        <td>${v}</td>
+        <td>${pct}%</td>
+        <td><div class="td-bar" style="width:${barW}%;background:${COLS[i]}55;border:1px solid ${COLS[i]}88"></div></td>
+      </tr>`;
+    }).join('') + `<tr><td style="font-weight:900;color:#fcbf49">Total</td><td style="font-weight:900;color:#fcbf49">${total}</td><td style="font-weight:900;color:#fcbf49">100%</td><td></td></tr>`;
+  }
+
+  document.querySelectorAll('#barDsSelector .ds-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#barDsSelector .ds-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curDs = +btn.dataset.ds;
+      render(curDs);
+    });
+  });
+  render(0);
+})();
+
+/* ── SIMULADOR 2: GRÁFICO CIRCULAR ── */
+(function () {
+  function polar(cx, cy, r, deg) {
+    const rad = deg * Math.PI / 180;
+    return { x: +(cx + r * Math.cos(rad)).toFixed(2), y: +(cy + r * Math.sin(rad)).toFixed(2) };
+  }
+  function arcPath(cx, cy, r, startDeg, endDeg) {
+    const s = polar(cx, cy, r, startDeg);
+    const e = polar(cx, cy, r, endDeg);
+    const large = (endDeg - startDeg) > 180 ? 1 : 0;
+    return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${large} 1 ${e.x} ${e.y} Z`;
+  }
+
+  function render(idx) {
+    const ds = DATASETS[idx];
+    const total = ds.values.reduce((a, b) => a + b, 0);
+    document.getElementById('pieDsTitle').textContent = ds.title;
+
+    const cx = 120, cy = 120, r = 105;
+    let angle = -90;
+    let paths = '';
+    ds.values.forEach((v, i) => {
+      const sweep = (v / total) * 360;
+      paths += `<path d="${arcPath(cx, cy, r, angle, angle + sweep)}" fill="${COLS[i]}" stroke="rgba(0,0,0,.35)" stroke-width="1.5" opacity=".92"/>`;
+      angle += sweep;
+    });
+    document.getElementById('pieSvg').innerHTML = paths;
+
+    document.getElementById('pieLegend').innerHTML = ds.values.map((v, i) => {
+      const pct = (v / total * 100).toFixed(1);
+      return `<div class="pie-leg-item">
+        <div class="pie-leg-dot" style="background:${COLS[i]}"></div>
+        <span class="pie-leg-label">${ds.labels[i]}</span>
+        <span class="pie-leg-pct">${pct}%</span>
+      </div>`;
+    }).join('');
+
+    document.getElementById('freqTableBody').innerHTML = ds.values.map((v, i) => {
+      const pct = (v / total * 100).toFixed(1);
+      const ang = (v / total * 360).toFixed(1);
+      return `<tr>
+        <td style="color:${COLS[i]}">${ds.labels[i]}</td>
+        <td>${v}</td>
+        <td>${pct}%</td>
+        <td>${ang}°</td>
+      </tr>`;
+    }).join('') + `<tr>
+      <td class="freq-total">Total</td>
+      <td class="freq-total">${total}</td>
+      <td class="freq-total">100%</td>
+      <td class="freq-total">360°</td>
+    </tr>`;
+  }
+
+  document.querySelectorAll('#pieDsSelector .ds-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#pieDsSelector .ds-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(+btn.dataset.ds);
+    });
+  });
+  render(0);
+})();
+
+/* ── JUEGO 1: ¿QUÉ GRÁFICO USAR? ── */
+(function () {
+  const POOL = [
+    { q: '"Comparar las notas de 5 estudiantes en el examen de matemáticas"', c: '📈 Barras', w: ['📉 Líneas', '🥧 Circular', '📊 Tabla'], exp: 'Se comparan categorías → Gráfico de barras.' },
+    { q: '"Mostrar cómo cambió la temperatura durante los 7 días de la semana"', c: '📉 Líneas', w: ['📈 Barras', '🥧 Circular', '📊 Tabla'], exp: 'Datos en el tiempo → Gráfico de líneas.' },
+    { q: '"Mostrar qué porcentaje del presupuesto se usa en cada gasto del hogar"', c: '🥧 Circular', w: ['📈 Barras', '📉 Líneas', '📊 Tabla'], exp: 'Partes de un todo → Gráfico circular.' },
+    { q: '"Registrar el nombre, edad y calificación de cada estudiante del salón"', c: '📊 Tabla', w: ['📈 Barras', '📉 Líneas', '🥧 Circular'], exp: 'Varios datos por persona → Tabla de datos.' },
+    { q: '"Comparar cuántos goles marcó cada equipo en el torneo interclases"', c: '📈 Barras', w: ['📉 Líneas', '🥧 Circular', '📊 Tabla'], exp: 'Comparar equipos (categorías) → Barras.' },
+    { q: '"Ver si las ventas de la tienda aumentaron o bajaron en los últimos 6 meses"', c: '📉 Líneas', w: ['📈 Barras', '🥧 Circular', '📊 Tabla'], exp: 'Tendencia en el tiempo → Líneas.' },
+    { q: '"Mostrar qué deporte practica cada porcentaje de los estudiantes de 6°"', c: '🥧 Circular', w: ['📈 Barras', '📉 Líneas', '📊 Tabla'], exp: 'Proporciones del total → Circular.' },
+    { q: '"Comparar el número de estudiantes que hay en cada salón del colegio"', c: '📈 Barras', w: ['📉 Líneas', '🥧 Circular', '📊 Tabla'], exp: 'Comparar cantidades entre salones → Barras.' },
+    { q: '"Ver la evolución del precio de los cuadernos en los últimos 5 años"', c: '📉 Líneas', w: ['📈 Barras', '🥧 Circular', '📊 Tabla'], exp: 'Cambio a lo largo del tiempo → Líneas.' },
+    { q: '"Mostrar qué parte del día dedican los estudiantes a estudiar, jugar y dormir"', c: '🥧 Circular', w: ['📈 Barras', '📉 Líneas', '📊 Tabla'], exp: 'División de un todo (24 horas) → Circular.' },
+    { q: '"Listar los libros leídos por cada estudiante con su nombre y la fecha"', c: '📊 Tabla', w: ['📈 Barras', '📉 Líneas', '🥧 Circular'], exp: 'Registro detallado de varios datos → Tabla.' },
+    { q: '"Comparar cuántos libros leyó cada grado durante el mes de la lectura"', c: '📈 Barras', w: ['📉 Líneas', '🥧 Circular', '📊 Tabla'], exp: 'Comparar entre grados (categorías) → Barras.' },
+    { q: '"Mostrar el crecimiento en altura de una planta día a día durante un mes"', c: '📉 Líneas', w: ['📈 Barras', '🥧 Circular', '📊 Tabla'], exp: 'Crecimiento continuo en el tiempo → Líneas.' },
+    { q: '"Visualizar qué fracción del área del salón ocupan los pupitres, el tablero y los pasillos"', c: '🥧 Circular', w: ['📈 Barras', '📉 Líneas', '📊 Tabla'], exp: 'Partes de un área total → Circular.' },
+    { q: '"Anotar los resultados de cada partido del torneo: equipos, goles y fecha"', c: '📊 Tabla', w: ['📈 Barras', '📉 Líneas', '🥧 Circular'], exp: 'Múltiples datos por evento → Tabla.' },
+  ];
+  const ROUNDS = 5;
+  let score = 0, round = 0, items = [], answered = false;
+
+  function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+  function init() {
+    score = 0; round = 0; answered = false;
+    items = shuffle(POOL).slice(0, ROUNDS);
+    document.getElementById('g1Play').style.display = '';
+    document.getElementById('g1Result').classList.remove('show');
+    renderRound();
+  }
+  function renderRound() {
+    if (round >= ROUNDS) { showResult(); return; }
+    answered = false;
+    const it = items[round];
+    document.getElementById('g1Q').textContent = it.q;
+    document.getElementById('g1Score').textContent = score;
+    document.getElementById('g1Round').textContent = `${round + 1}/${ROUNDS}`;
+    document.getElementById('g1Fb').textContent = '';
+    document.getElementById('g1Fb').className = 'game-fb';
+    document.getElementById('g1Next').style.display = 'none';
+    const opts = shuffle([it.c, ...it.w]);
+    const el = document.getElementById('g1Opts');
+    el.innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.onclick = () => check(btn, opt, it.c, it.exp);
+      el.appendChild(btn);
+    });
+  }
+  function check(btn, chosen, correct, exp) {
+    if (answered) return; answered = true;
+    document.querySelectorAll('#g1Opts .game-btn').forEach(b => b.disabled = true);
+    if (chosen === correct) {
+      btn.classList.add('correct'); score++;
+      document.getElementById('g1Fb').className = 'game-fb ok';
+      document.getElementById('g1Fb').textContent = `✓ ¡Correcto! ${exp}`;
+    } else {
+      btn.classList.add('wrong');
+      document.querySelectorAll('#g1Opts .game-btn').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+      document.getElementById('g1Fb').className = 'game-fb err';
+      document.getElementById('g1Fb').textContent = `✗ Era ${correct}. ${exp}`;
+    }
+    document.getElementById('g1Score').textContent = score;
+    round++;
+    if (round >= ROUNDS) setTimeout(showResult, 1100);
+    else document.getElementById('g1Next').style.display = 'block';
+  }
+  function showResult() {
+    const msgs = ['¡Perfecto! Sabes elegir el gráfico correcto 🏆', '¡Muy bien! Casi perfecto 🎯', '¡Sigue practicando! 💪', '¡Repasa los tipos de gráficos! 📚'];
+    const idx = score === ROUNDS ? 0 : score >= ROUNDS - 1 ? 1 : score >= Math.ceil(ROUNDS / 2) ? 2 : 3;
+    document.getElementById('g1ResScore').textContent = `${score}/${ROUNDS}`;
+    document.getElementById('g1ResMsg').textContent = msgs[idx];
+    document.getElementById('g1Play').style.display = 'none';
+    document.getElementById('g1Result').classList.add('show');
+  }
+  document.getElementById('g1Next').onclick = renderRound;
+  document.getElementById('g1Restart').onclick = init;
+  init();
+})();
+
+/* ── JUEGO 2: LEE LA TABLA ── */
+(function () {
+  function tbl(rows) {
+    const header = `<tr>${rows[0].map(h => `<th>${h}</th>`).join('')}</tr>`;
+    const body = rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+    return `<table class="mini-table"><thead>${header}</thead><tbody>${body}</tbody></table>`;
+  }
+
+  const POOL = [
+    {
+      table: tbl([['Fruta','Cantidad'],['Manzana','15'],['Pera','8'],['Uva','20'],['Fresa','12']]),
+      q: '¿Cuántas frutas hay en total?',
+      c: '55', w: ['45','35','60'],
+      exp: '15 + 8 + 20 + 12 = 55 frutas en total.'
+    },
+    {
+      table: tbl([['Fruta','Cantidad'],['Manzana','15'],['Pera','8'],['Uva','20'],['Fresa','12']]),
+      q: '¿Qué fruta tiene la mayor cantidad?',
+      c: 'Uva', w: ['Manzana','Pera','Fresa'],
+      exp: 'La Uva tiene 20, el valor más alto de la tabla.'
+    },
+    {
+      table: tbl([['Día','Temp. (°C)'],['Lunes','22'],['Martes','25'],['Miércoles','28'],['Jueves','24'],['Viernes','20']]),
+      q: '¿Cuál fue el día más caluroso?',
+      c: 'Miércoles', w: ['Martes','Jueves','Lunes'],
+      exp: 'Miércoles tiene 28°C, la temperatura más alta.'
+    },
+    {
+      table: tbl([['Día','Temp. (°C)'],['Lunes','22'],['Martes','25'],['Miércoles','28'],['Jueves','24'],['Viernes','20']]),
+      q: '¿Cuál es la temperatura promedio de la semana?',
+      c: '23.8°C', w: ['25°C','22°C','26°C'],
+      exp: '(22+25+28+24+20) ÷ 5 = 119 ÷ 5 = 23.8°C.'
+    },
+    {
+      table: tbl([['Salón','Estudiantes'],['6A','32'],['6B','28'],['6C','30'],['6D','35']]),
+      q: '¿Cuántos estudiantes hay en total?',
+      c: '125', w: ['120','130','115'],
+      exp: '32 + 28 + 30 + 35 = 125 estudiantes.'
+    },
+    {
+      table: tbl([['Salón','Estudiantes'],['6A','32'],['6B','28'],['6C','30'],['6D','35']]),
+      q: '¿Qué salón tiene más estudiantes?',
+      c: '6D', w: ['6A','6B','6C'],
+      exp: '6D tiene 35 estudiantes, el mayor valor.'
+    },
+    {
+      table: tbl([['Color','Votos'],['Azul','10'],['Rojo','7'],['Verde','5'],['Amarillo','3']]),
+      q: '¿Cuántos votos se registraron en total?',
+      c: '25', w: ['20','30','22'],
+      exp: '10 + 7 + 5 + 3 = 25 votos en total.'
+    },
+    {
+      table: tbl([['Color','Votos'],['Azul','10'],['Rojo','7'],['Verde','5'],['Amarillo','3']]),
+      q: '¿Cuál es el color menos votado?',
+      c: 'Amarillo', w: ['Verde','Rojo','Azul'],
+      exp: 'Amarillo tiene solo 3 votos, el menor de todos.'
+    },
+    {
+      table: tbl([['Mes','Libros'],['Enero','3'],['Febrero','5'],['Marzo','4'],['Abril','7'],['Mayo','6']]),
+      q: '¿En qué mes se leyeron más libros?',
+      c: 'Abril', w: ['Mayo','Febrero','Marzo'],
+      exp: 'Abril tiene 7 libros, el valor más alto.'
+    },
+    {
+      table: tbl([['Mes','Ventas ($)'],['Enero','50'],['Febrero','65'],['Marzo','45'],['Abril','70']]),
+      q: '¿En qué mes hubo menos ventas?',
+      c: 'Marzo', w: ['Enero','Febrero','Abril'],
+      exp: 'Marzo tiene $45, el valor más bajo de la tabla.'
+    },
+    {
+      table: tbl([['Deporte','Estudiantes'],['Fútbol','12'],['Baloncesto','8'],['Natación','5'],['Atletismo','3'],['Voleibol','2']]),
+      q: '¿Qué porcentaje eligió Fútbol? (total = 30)',
+      c: '40%', w: ['12%','30%','48%'],
+      exp: '(12 ÷ 30) × 100 = 40%.'
+    },
+    {
+      table: tbl([['Deporte','Estudiantes'],['Fútbol','12'],['Baloncesto','8'],['Natación','5'],['Atletismo','3'],['Voleibol','2']]),
+      q: '¿Cuántos grados tiene el sector de Baloncesto en el gráfico circular? (total = 30)',
+      c: '96°', w: ['80°','72°','120°'],
+      exp: '(8 ÷ 30) × 360 = 96°.'
+    },
+  ];
+  const ROUNDS = 5;
+  let score = 0, round = 0, items = [], answered = false;
+
+  function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+  function init() {
+    score = 0; round = 0; answered = false;
+    items = shuffle(POOL).slice(0, ROUNDS);
+    document.getElementById('g2Play').style.display = '';
+    document.getElementById('g2Result').classList.remove('show');
+    renderRound();
+  }
+  function renderRound() {
+    if (round >= ROUNDS) { showResult(); return; }
+    answered = false;
+    const it = items[round];
+    document.getElementById('g2Table').innerHTML = it.table;
+    document.getElementById('g2Q').textContent = it.q;
+    document.getElementById('g2Score').textContent = score;
+    document.getElementById('g2Round').textContent = `${round + 1}/${ROUNDS}`;
+    document.getElementById('g2Fb').textContent = '';
+    document.getElementById('g2Fb').className = 'game-fb';
+    document.getElementById('g2Next').style.display = 'none';
+    const opts = shuffle([it.c, ...it.w.slice(0, 3)]);
+    const el = document.getElementById('g2Opts');
+    el.innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.onclick = () => check(btn, opt, it.c, it.exp);
+      el.appendChild(btn);
+    });
+  }
+  function check(btn, chosen, correct, exp) {
+    if (answered) return; answered = true;
+    document.querySelectorAll('#g2Opts .game-btn').forEach(b => b.disabled = true);
+    if (chosen === correct) {
+      btn.classList.add('correct'); score++;
+      document.getElementById('g2Fb').className = 'game-fb ok';
+      document.getElementById('g2Fb').textContent = `✓ ¡Correcto! ${exp}`;
+    } else {
+      btn.classList.add('wrong');
+      document.querySelectorAll('#g2Opts .game-btn').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+      document.getElementById('g2Fb').className = 'game-fb err';
+      document.getElementById('g2Fb').textContent = `✗ Era ${correct}. ${exp}`;
+    }
+    document.getElementById('g2Score').textContent = score;
+    round++;
+    if (round >= ROUNDS) setTimeout(showResult, 1100);
+    else document.getElementById('g2Next').style.display = 'block';
+  }
+  function showResult() {
+    const msgs = ['¡Perfecto! Lees tablas como un experto 🏆', '¡Muy bien! Solo un error 🎯', '¡Sigue practicando! 💪', '¡Repasa cómo leer tablas! 📚'];
+    const idx = score === ROUNDS ? 0 : score >= ROUNDS - 1 ? 1 : score >= Math.ceil(ROUNDS / 2) ? 2 : 3;
+    document.getElementById('g2ResScore').textContent = `${score}/${ROUNDS}`;
+    document.getElementById('g2ResMsg').textContent = msgs[idx];
+    document.getElementById('g2Play').style.display = 'none';
+    document.getElementById('g2Result').classList.add('show');
+  }
+  document.getElementById('g2Next').onclick = renderRound;
+  document.getElementById('g2Restart').onclick = init;
+  init();
+})();
+
+/* ── QUIZ ── */
+(function () {
+  const QS = [
+    {
+      q: '¿Qué tipo de gráfico es más adecuado para mostrar cómo cambió la temperatura de una ciudad durante una semana?',
+      opts: ['Gráfico circular', 'Gráfico de barras', 'Gráfico de líneas', 'Tabla solamente'],
+      ans: 2,
+      exp: 'El <b>gráfico de líneas</b> muestra la evolución de un valor a lo largo del tiempo, ideal para ver tendencias día a día.'
+    },
+    {
+      q: 'En una tabla, 8 estudiantes de 40 eligieron matemáticas como su materia favorita. ¿Qué porcentaje representa?',
+      opts: ['8%', '40%', '20%', '32%'],
+      ans: 2,
+      exp: 'Frecuencia relativa = (8 ÷ 40) × 100 = <b>20%</b>. No es 8% porque ese sería el valor absoluto, no el porcentaje.'
+    },
+    {
+      q: 'En un gráfico circular, un sector representa el 25% del total. ¿Cuántos grados tiene ese sector?',
+      opts: ['25°', '45°', '90°', '180°'],
+      ans: 2,
+      exp: 'Ángulo = (25 ÷ 100) × 360° = <b>90°</b>. El 25% del círculo completo equivale a una cuarta parte = 90°.'
+    },
+    {
+      q: 'La siguiente tabla muestra frutas vendidas: Manzana=15, Pera=10, Uva=5. ¿Cuál es el total de frutas?',
+      opts: ['25', '30', '20', '35'],
+      ans: 1,
+      exp: '15 + 10 + 5 = <b>30</b> frutas en total.'
+    },
+    {
+      q: '¿Qué tipo de gráfico usarías para comparar la cantidad de estudiantes que hay en cada uno de los 4 salones de sexto grado?',
+      opts: ['Gráfico circular', 'Gráfico de barras', 'Gráfico de líneas', 'Solo una tabla numérica'],
+      ans: 1,
+      exp: 'El <b>gráfico de barras</b> es ideal para comparar cantidades entre categorías (en este caso, los salones 6A, 6B, 6C y 6D).'
+    }
+  ];
+
+  let cur = 0, answered = false, correct = 0;
+  const letters = ['A', 'B', 'C', 'D'];
+  const fill    = document.getElementById('quizFill');
+  const cnt     = document.getElementById('quizCnt');
+  const qText   = document.getElementById('qText');
+  const qOpts   = document.getElementById('qOpts');
+  const qFb     = document.getElementById('qFb');
+  const qNext   = document.getElementById('qNext');
+  const qResult = document.getElementById('quizResult');
+
+  function renderQ() {
+    answered = false;
+    const q = QS[cur];
+    fill.style.width = (cur / QS.length * 100) + '%';
+    cnt.textContent = `Pregunta ${cur + 1} de ${QS.length}`;
+    qText.innerHTML = q.q;
+    qFb.innerHTML = ''; qFb.className = 'quiz-fb';
+    qNext.style.display = 'none';
+    qOpts.innerHTML = '';
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.innerHTML = `<span class="opt-ltr">${letters[i]}</span>${opt}`;
+      btn.onclick = () => answer(btn, i, q);
+      qOpts.appendChild(btn);
+    });
+  }
+
+  function answer(btn, idx, q) {
+    if (answered) return; answered = true;
+    document.querySelectorAll('.quiz-opt').forEach(b => b.classList.add('answered'));
+    document.querySelectorAll('.quiz-opt').forEach((b, i) => { if (i === q.ans) b.classList.add('correct'); });
+    if (idx === q.ans) {
+      btn.classList.add('correct'); correct++;
+      qFb.className = 'quiz-fb fb-ok'; qFb.innerHTML = `✓ ¡Correcto! ${q.exp}`;
+    } else {
+      btn.classList.add('wrong');
+      qFb.className = 'quiz-fb fb-err'; qFb.innerHTML = `✗ Incorrecto. ${q.exp}`;
+    }
+    fill.style.width = ((cur + 1) / QS.length * 100) + '%';
+    cur++;
+    if (cur >= QS.length) setTimeout(showResult, 1200);
+    else qNext.style.display = 'block';
+  }
+
+  function showResult() {
+    document.getElementById('quizBody').style.display = 'none';
+    document.querySelector('.quiz-top').style.display = 'none';
+    document.querySelector('.quiz-foot').style.display = 'none';
+    qResult.style.display = 'flex';
+    document.getElementById('scoreBig').textContent = `${correct}/${QS.length}`;
+    const msgs = [
+      ['¡Perfecto! Dominas las tablas y los gráficos. 🏆', ''],
+      ['¡Muy bien! Solo un pequeño desliz. 🎯', 'Revisa el cálculo de porcentajes y ángulos en el gráfico circular.'],
+      ['¡Buen intento! Puedes mejorar. 💪', 'Repasa cuándo usar cada tipo de gráfico y cómo calcular la frecuencia relativa.'],
+      ['Sigue estudiando. 📚', 'Lee de nuevo la teoría de cada tipo de gráfico y usa los simuladores para practicar.'],
+    ];
+    const [msg, hint] = correct === 5 ? msgs[0] : correct >= 4 ? msgs[1] : correct >= 3 ? msgs[2] : msgs[3];
+    document.getElementById('scoreMsg').textContent = msg;
+    document.getElementById('scoreHint').textContent = hint;
+  }
+
+  qNext.onclick = renderQ;
+  document.getElementById('qRestart').onclick = () => {
+    cur = 0; correct = 0;
+    document.getElementById('quizBody').style.display = '';
+    document.querySelector('.quiz-top').style.display = '';
+    document.querySelector('.quiz-foot').style.display = '';
+    qResult.style.display = 'none';
+    renderQ();
+  };
+  renderQ();
+})();
+</script>
+</body>
+</html>

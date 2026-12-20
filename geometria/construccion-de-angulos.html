@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="geometria6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construcción de ángulos | Geometría · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #0096c7;
+      --accent-b: #0077b6;
+      --accent-c: #48cae4;
+      --accent-grad: linear-gradient(135deg, #0096c7 0%, #48cae4 100%);
+      --hero-c1: #48cae4;
+      --hero-c2: #0096c7;
+    }
+    .v2-badge      { background:rgba(0,150,199,.12); border-color:rgba(0,150,199,.35); color:#bae6fd; }
+    .badge-dot     { background:#48cae4; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(0,150,199,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(0,150,199,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#0096c7;box-shadow:0 0 14px #0096c7; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(72,202,228,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#48cae4;box-shadow:0 0 14px #48cae4; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(0,119,182,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#0077b6;box-shadow:0 0 14px #0077b6;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(0,150,199,.18) !important; border-color:#0096c7 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#0096c7,#0077b6) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(0,150,199,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+
+    /* SIMULADORES */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag  { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot  { width:8px;height:8px;border-radius:50%;background:#0096c7;box-shadow:0 0 8px #0096c7;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:16px; }
+    .sn-label { font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px; }
+    .sn-slider { width:100%;accent-color:#0096c7;cursor:pointer; }
+    .sn-hint  { display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-dim);margin-top:2px; }
+
+    .geo-canvas { background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden; }
+    .geo-canvas svg { display:block;width:100%;height:auto; }
+    .geo-info-box { background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:12px 16px;font-size:.84rem;color:var(--text);line-height:1.55;min-height:56px; }
+    .sim-controls { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-btn { padding:8px 18px;border-radius:50px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--text);font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s; }
+    .sim-btn:hover:not(:disabled) { border-color:rgba(0,150,199,.5);color:#48cae4;background:rgba(0,150,199,.1); }
+    .sim-btn.primary { background:var(--accent-grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(0,150,199,.35); }
+    .sim-btn.primary:hover { box-shadow:0 6px 20px rgba(0,150,199,.5); }
+    .sim-btn:disabled { opacity:.35;cursor:default; }
+    .sim-step-cnt { font-size:.74rem;color:var(--text-dim);margin-left:auto; }
+
+    /* MINI-JUEGOS */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#48cae4;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.78rem;color:var(--text-muted);text-align:center;margin-bottom:2px; }
+    .game-q-txt { font-size:.9rem;color:var(--text);text-align:center;padding:0 8px;line-height:1.5;min-height:48px;display:flex;align-items:center;justify-content:center; }
+    .game-svg-wrap { width:100%;max-width:340px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden; }
+    .game-svg-wrap svg { display:block;width:100%;height:auto; }
+    .game-opts   { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-opts-3 { display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:13px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.88rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(0,150,199,.15);border-color:rgba(0,150,199,.4);color:#48cae4;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,150,199,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,150,199,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    .suma-display { display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center; }
+    .suma-val { font-size:2rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1; }
+    .suma-lbl { font-size:.72rem;color:var(--text-dim);margin-top:2px; }
+
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(0,150,199,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(0,150,199,.12);border:1px solid rgba(0,150,199,.28);font-size:.73rem;font-weight:700;color:#48cae4; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+    @media(max-width:600px) { .footer-role { display:none; } .game-opts-3 { grid-template-columns:1fr; } }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Geometría</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Explorar las formas</a>
+        &nbsp;·&nbsp; Tema 2
+      </div>
+      <h1>Construcción de ángulos</h1>
+      <p class="hero-sub">
+        Aprende a medir y trazar ángulos con transportador, a construir la bisectriz de un ángulo con compás paso a paso, y a calcular la suma y diferencia de ángulos.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">📏 Transportador</span>
+        <span class="h-tag">✂️ Bisectriz</span>
+        <span class="h-tag">📐 Construcción</span>
+        <span class="h-tag">🔵 Compás</span>
+        <span class="h-tag">🎮 2 Minijuegos</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-trans">📏 Transportador</button>
+    <button class="v2-tab"        data-tab="t-bis">✂️ Bisectriz</button>
+    <button class="v2-tab"        data-tab="t-suma">📐 Suma y diferencia</button>
+    <button class="v2-tab"        data-tab="t-inst">🔵 Instrumentos</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- Transportador -->
+    <div id="t-trans" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-trans">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-trans">
+        <h3>El transportador y sus partes</h3>
+        <p>El <strong>transportador</strong> es el instrumento de geometría diseñado para medir y trazar ángulos. El más común es semicircular (0° a 180°), aunque también los hay circulares (0° a 360°).</p>
+        <div class="key-box">📏 <strong>Partes del transportador:</strong>
+          <ul style="margin-top:.4rem;padding-left:1.1rem;">
+            <li><strong>Centro (mira):</strong> pequeña muesca o punto en la base. Se coloca sobre el vértice del ángulo.</li>
+            <li><strong>Línea de base:</strong> el diámetro recto inferior. Se alinea con uno de los lados del ángulo.</li>
+            <li><strong>Escala graduada:</strong> dos filas de números, de 0° a 180° en ambas direcciones.</li>
+          </ul>
+        </div>
+        <h3>Cómo medir un ángulo</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Coloca el <strong>centro</strong> del transportador exactamente sobre el <strong>vértice</strong> del ángulo.</li>
+          <li><strong>Paso 2:</strong> Gira el transportador hasta que la <strong>línea de base</strong> quede alineada con uno de los lados del ángulo. Lee desde el <strong>0°</strong> de ese lado.</li>
+          <li><strong>Paso 3:</strong> Lee el número donde pasa el <strong>otro lado</strong> del ángulo. Ese número (en la misma escala donde empezaste desde 0°) es la medida del ángulo.</li>
+        </ul>
+        <h3>Cómo trazar un ángulo de medida dada</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Traza un punto (vértice) y desde allí dibuja un segmento (primer lado).</li>
+          <li><strong>Paso 2:</strong> Coloca el centro del transportador en el vértice y alinea la base con el primer lado.</li>
+          <li><strong>Paso 3:</strong> Marca un punto en la escala en el número de grados deseado.</li>
+          <li><strong>Paso 4:</strong> Une el vértice con ese punto. Esa es la dirección del segundo lado del ángulo.</li>
+        </ul>
+        <h3>Cuidado con las dos escalas</h3>
+        <p>El transportador semicircular tiene dos escalas que se leen en sentidos opuestos. <strong>Regla sencilla:</strong> si el ángulo parece agudo (menos de 90°), lee el número menor de los dos que señala el segundo lado. Si parece obtuso (más de 90°), lee el mayor.</p>
+      </div>
+    </div>
+
+    <!-- Bisectriz -->
+    <div id="t-bis" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-bis">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-bis">
+        <h3>¿Qué es la bisectriz de un ángulo?</h3>
+        <p>La <strong>bisectriz</strong> de un ángulo es la semirrecta que parte del vértice y divide al ángulo en <strong>dos partes iguales</strong>. Si el ángulo mide α, la bisectriz forma dos ángulos de α/2 con cada lado.</p>
+        <div class="key-box">✂️ <strong>Propiedad fundamental:</strong> todo punto sobre la bisectriz de un ángulo está a la <em>misma distancia perpendicular</em> de los dos lados del ángulo. Esa propiedad es la base de la construcción con compás.</div>
+        <h3>Construcción con compás — paso a paso</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Con el compás centrado en el <strong>vértice A</strong>, traza un arco que corte los dos lados del ángulo. Llama <strong>P</strong> al punto de corte en un lado y <strong>Q</strong> al del otro.</li>
+          <li><strong>Paso 2:</strong> Sin cambiar la abertura del compás (o con una abertura mayor), centra en <strong>P</strong> y traza un arco hacia el interior del ángulo.</li>
+          <li><strong>Paso 3:</strong> Con la misma abertura, centra en <strong>Q</strong> y traza un arco que se cruce con el del paso 2. El punto de cruce se llama <strong>R</strong>.</li>
+          <li><strong>Paso 4:</strong> Traza la semirrecta desde <strong>A</strong> que pasa por <strong>R</strong>. Esa es la bisectriz.</li>
+        </ul>
+        <h3>¿Por qué funciona?</h3>
+        <p>P y Q están a la misma distancia de A (mismo radio). R está a la misma distancia de P y de Q (mismo radio en los pasos 2 y 3). Por congruencia de triángulos (LLL), los triángulos APR y AQR son iguales, lo que garantiza que ∠PAR = ∠QAR: la bisectriz divide el ángulo exactamente a la mitad.</p>
+        <h3>Aplicaciones</h3>
+        <ul>
+          <li>Trazar ángulos de <strong>45°</strong> (bisectriz de 90°), <strong>30°</strong> (bisectriz de 60°), <strong>22.5°</strong> (bisectriz de 45°).</li>
+          <li>Construir el <strong>incentro</strong> de un triángulo (las tres bisectrices se cortan en un punto).</li>
+          <li>Resolver problemas de equidistancia entre dos rectas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Suma y diferencia -->
+    <div id="t-suma" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-suma">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-suma">
+        <h3>Suma de ángulos</h3>
+        <p>Sumar dos ángulos α y β significa <strong>colocarlos uno a continuación del otro</strong>, compartiendo el vértice y un lado, de modo que la apertura total sea α + β.</p>
+        <div class="key-box">📐 <strong>Regla:</strong> α + β = ángulo total resultante. El resultado puede ser agudo, recto, obtuso, llano, cóncavo o completo dependiendo de los sumandos. La suma de ángulos siempre da un ángulo entre 0° y 360° si los sumandos están en ese rango.</div>
+        <h3>Cómo sumar ángulos con transportador</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Traza el ángulo α desde el lado inicial.</li>
+          <li><strong>Paso 2:</strong> Desde el lado final de α (sin mover el vértice), traza el ángulo β.</li>
+          <li><strong>Paso 3:</strong> El ángulo formado entre el lado inicial y el lado final de β es α + β.</li>
+        </ul>
+        <h3>Diferencia de ángulos</h3>
+        <p>La <strong>diferencia</strong> α − β (con α > β) es el ángulo que falta para ir de β a α. Para trazarla con transportador, marca α y luego "resta" β desde su lado final hacia atrás.</p>
+        <ul>
+          <li>Si α = 110° y β = 40°, entonces α − β = 70°.</li>
+          <li>La diferencia siempre es positiva: si β > α, restamos al revés (β − α).</li>
+        </ul>
+        <h3>Ángulos notables y sus sumas</h3>
+        <ul>
+          <li>30° + 60° = 90° (ángulo recto)</li>
+          <li>45° + 45° = 90° (ángulo recto)</li>
+          <li>60° + 120° = 180° (ángulo llano)</li>
+          <li>90° + 90° = 180° (ángulo llano)</li>
+          <li>180° + 180° = 360° (ángulo completo)</li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>En el diseño de figuras para los carnavales de Pasto o los sombreros vueltiaos de la Costa, los artesanos suman y restan ángulos para lograr patrones simétricos. Las esquinas de cuadriláteros irregulares en los tejidos indígenas nasa son ángulos que suman exactamente 360°.</p>
+      </div>
+    </div>
+
+    <!-- Instrumentos -->
+    <div id="t-inst" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-inst">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-inst">
+        <h3>Instrumentos de construcción geométrica</h3>
+        <p>Cada instrumento tiene un propósito específico. Usarlos correctamente es fundamental para obtener resultados precisos en geometría.</p>
+        <div class="key-box">🔵 <strong>Regla de oro:</strong> El compás nunca pierde su abertura entre los pasos de una misma construcción. Si cambias la abertura a mitad de una construcción de bisectriz o mediatriz, el resultado será incorrecto.</div>
+        <h3>El compás</h3>
+        <ul>
+          <li><strong>Función:</strong> trazar arcos y circunferencias; transportar longitudes exactas.</li>
+          <li><strong>Partes:</strong> dos brazos articulados — uno con punta metálica (centro) y otro con lápiz o mina.</li>
+          <li><strong>Uso en ángulos:</strong> construcción de bisectriz, transporte de ángulos, construcción de ángulos de 60° (triángulo equilátero) y sus múltiplos.</li>
+        </ul>
+        <h3>El transportador</h3>
+        <ul>
+          <li><strong>Función:</strong> medir y trazar ángulos con precisión en grados.</li>
+          <li><strong>Semicircular:</strong> mide de 0° a 180°. Es el más usado en primaria y bachillerato.</li>
+          <li><strong>Circular:</strong> mide de 0° a 360°. Permite medir ángulos cóncavos directamente.</li>
+        </ul>
+        <h3>La escuadra</h3>
+        <ul>
+          <li><strong>Escuadra de 90°-45°-45°:</strong> traza ángulos rectos y ángulos de 45° directamente.</li>
+          <li><strong>Cartabón (30°-60°-90°):</strong> traza ángulos de 30° y 60° directamente.</li>
+          <li>Combinando las dos escuadras se pueden trazar ángulos de 15°, 75°, 105°, 120°, 135°, 150°.</li>
+        </ul>
+        <h3>La regla</h3>
+        <ul>
+          <li>Trazar segmentos y rectas.</li>
+          <li>Prolongar los lados del ángulo para facilitar la medición con transportador.</li>
+          <li>En construcción geométrica pura con compás y regla, la regla solo traza líneas (no mide).</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Construye paso a paso</h2>
+    <p class="v2-sec-desc">Sigue la construcción de la bisectriz con compás y explora la suma de ángulos.</p>
+  </div>
+
+  <!-- Simulador 1: Bisectriz paso a paso -->
+  <div class="sim-card" style="margin-bottom:24px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Construcción de la bisectriz de un ángulo con compás</div>
+    </div>
+    <div class="sim-body">
+      <div class="geo-canvas">
+        <svg id="bisSvg" viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="geo-info-box" id="bisInfo">Tenemos el ángulo ∠BAC de 60°. Vamos a construir su bisectriz con compás y regla, dividiéndolo en dos ángulos iguales de 30° cada uno. Pulsa <strong>Siguiente →</strong> para comenzar.</div>
+      <div class="sim-controls">
+        <button class="sim-btn" id="bisPrev" disabled>← Anterior</button>
+        <button class="sim-btn primary" id="bisNext">Siguiente →</button>
+        <button class="sim-btn" id="bisReset">↺ Reiniciar</button>
+        <span class="sim-step-cnt" id="bisCnt">Paso 0 / 4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulador 2: Suma de ángulos -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Suma y diferencia de ángulos — desliza para explorar</div>
+    </div>
+    <div class="sim-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div class="sn-label">Ángulo α: <span id="sumaA_lbl">50°</span></div>
+          <input type="range" class="sn-slider" id="slSumaA" min="5" max="170" value="50">
+          <div class="sn-hint"><span>5°</span><span>90°</span><span>170°</span></div>
+        </div>
+        <div>
+          <div class="sn-label">Ángulo β: <span id="sumaB_lbl">40°</span></div>
+          <input type="range" class="sn-slider" id="slSumaB" min="5" max="170" value="40">
+          <div class="sn-hint"><span>5°</span><span>90°</span><span>170°</span></div>
+        </div>
+      </div>
+      <div class="geo-canvas">
+        <svg id="sumaSvg" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="suma-display">
+        <div><div class="suma-val" id="sumaAval">50°</div><div class="suma-lbl">Ángulo α</div></div>
+        <div><div class="suma-val" id="sumaBval">40°</div><div class="suma-lbl">Ángulo β</div></div>
+        <div><div class="suma-val" id="sumaTval">90°</div><div class="suma-lbl">α + β</div></div>
+      </div>
+      <div class="geo-info-box" id="sumaInfo"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Video del docente sobre construcción de ángulos con transportador y compás.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytWrap" style="position:relative;cursor:pointer;" onclick="document.getElementById('ytWrap').innerHTML='<iframe width=\'100%\' style=\'aspect-ratio:16/9;border:none;display:block;\' src=\'https://www.youtube.com/embed/DL9kGtfWMIg?autoplay=1\' allow=\'autoplay;encrypted-media\' allowfullscreen></iframe>'">
+    <img src="https://i.ytimg.com/vi/DL9kGtfWMIg/hqdefault.jpg" alt="Video: Construcción de ángulos"
+         style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"
+         onerror="this.src='https://i.ytimg.com/vi/DL9kGtfWMIg/mqdefault.jpg'">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+      <div style="width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.65);border:3px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI-JUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Identifica pasos de construcción y calcula sumas de ángulos. 10 rondas cada juego.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: ¿A qué construcción pertenece este paso? -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — ¿A qué construcción pertenece?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="cGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="cGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="cGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="cGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="cGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div class="game-q-lbl">Lee el paso y elige la construcción a la que pertenece:</div>
+        <div class="game-q-txt" id="cGame_q"></div>
+        <div class="game-opts" id="cGame_opts"></div>
+        <div class="game-fb" id="cGame_fb"></div>
+        <button class="game-next-btn" id="cGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="cGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="cGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="cGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="cGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Suma y diferencia -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Suma o diferencia de ángulos</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="sGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="sGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="sGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="sGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="sGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div class="game-q-txt" id="sGame_q"></div>
+        <div class="game-opts-3" id="sGame_opts"></div>
+        <div class="game-fb" id="sGame_fb"></div>
+        <button class="game-next-btn" id="sGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="sGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="sGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="sGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="sGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🔵</div>
+      <h4>No cambies la abertura del compás entre pasos</h4>
+      <p>En la construcción de la bisectriz, la <strong>abertura del compás debe permanecer igual</strong> entre los pasos 2 y 3 (arcos desde P y desde Q). Cambiarla rompe la simetría de la construcción y el resultado ya no es la bisectriz exacta.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📏</div>
+      <h4>Identifica el ángulo antes de leer la escala</h4>
+      <p>El transportador tiene <strong>dos escalas</strong>. Antes de leer, clasifica el ángulo a ojo: ¿es agudo o obtuso? Si es agudo, el valor correcto es menor de 90°. Si es obtuso, mayor de 90°. Eso te dice cuál de los dos números mostrados es el correcto.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">✂️</div>
+      <h4>La bisectriz divide el ángulo, no los lados</h4>
+      <p>La bisectriz divide el <strong>ángulo en dos ángulos iguales</strong>, pero no necesariamente divide los lados en partes iguales. Si los lados tienen distinta longitud, los segmentos AP y AQ pueden ser iguales (mismo radio del compás), pero los lados del ángulo siguen siendo distintos.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📐</div>
+      <h4>La suma de ángulos puede superar 180°</h4>
+      <p>Al sumar dos ángulos la suma puede ser mayor de 180° y llegar hasta 360°. Un ángulo de 130° + otro de 80° = 210°, que es un ángulo cóncavo. Siempre verifica el tipo de ángulo que resulta de la suma antes de dar la respuesta.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Leer el valor complementario (la otra escala) en el transportador.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Siempre parte desde el 0° que está alineado con el lado inicial del ángulo. Ambas escalas muestran números que suman 180°; la correcta es la que empieza desde tu lado inicial.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir bisectriz con mediatriz.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La <strong>bisectriz</strong> divide un <em>ángulo</em> en dos partes iguales. La <strong>mediatriz</strong> divide un <em>segmento</em> en dos partes iguales y es perpendicular a él. Son construcciones distintas con compás.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que trazar la bisectriz "a ojo" es suficiente.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La bisectriz trazada a ojo solo es una aproximación visual. La construcción con compás es el método <strong>exacto y riguroso</strong> que garantiza dividir el ángulo exactamente a la mitad. En geometría formal solo vale el método con compás y regla.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Al sumar ángulos, olvidar clasificar el resultado.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Después de calcular α + β, siempre indica qué tipo de ángulo resulta: si da 90° es recto, si da 180° es llano, si supera 180° es cóncavo. Ese dato suele pedirse en los ejercicios.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="conceptos-y-clasificacion-de-angulos.html"><small>← Tema anterior</small>Conceptos y clasificación de ángulos</a><a href="plano-cartesiano.html"><small>Siguiente tema →</small>Plano Cartesiano</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">📐 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── PARTÍCULAS ── */
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#0096c7','#48cae4','#0077b6','rgba(72,202,228,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};`;
+    layer.appendChild(d);
+  }
+})();
+
+/* ── SCROLL ANIMATIONS ── */
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* ── TABS ── */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   SIMULADOR 1 — BISECTRIZ PASO A PASO
+   A=(80,240) ángulo 60°
+   Ray1 horizontal → B=(530,240)
+   Ray2 a 60° → C=(360,87)
+   r1=130: P=(210,240) Q=(145,127)
+   r2=100: R=(270,170)  bisector→45°
+══════════════════════════════════════ */
+(function () {
+  const svg    = document.getElementById('bisSvg');
+  const infoEl = document.getElementById('bisInfo');
+  const cntEl  = document.getElementById('bisCnt');
+  const btnP   = document.getElementById('bisPrev');
+  const btnN   = document.getElementById('bisNext');
+  const btnR   = document.getElementById('bisReset');
+  const ns = 'http://www.w3.org/2000/svg';
+
+  const AX=80, AY=240;
+  const ANGLE = 60;
+  const LEN = 440;
+  const R1 = 130, R2 = 100;
+  const BX = AX + LEN, BY = AY;
+  const rad60 = -ANGLE * Math.PI / 180;
+  const CX = AX + Math.cos(rad60)*LEN, CY = AY + Math.sin(rad60)*LEN;
+  const PX = AX + R1, PY = AY;
+  const QX = AX + Math.cos(rad60)*R1, QY = AY + Math.sin(rad60)*R1;
+
+  // R: intersection of arcs from P and Q with radius R2
+  // Midpoint of PQ
+  const MX = (PX+QX)/2, MY = (PY+QY)/2;
+  const dPQ = Math.sqrt((PX-QX)**2+(PY-QY)**2);
+  const h = Math.sqrt(R2**2 - (dPQ/2)**2);
+  const perpX = -(PY-QY)/dPQ, perpY = (PX-QX)/dPQ;
+  const RX = MX + h*perpX, RY = MY + h*perpY;
+
+  // bisector direction
+  const bisRad = -ANGLE/2 * Math.PI / 180;
+  const EX = AX + Math.cos(bisRad)*LEN, EY = AY + Math.sin(bisRad)*LEN;
+
+  const TOTAL = 4;
+  let step = 0;
+
+  function mk(tag, attrs) {
+    const el = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+    svg.appendChild(el); return el;
+  }
+  function dot(cx,cy,r,fill) { mk('circle',{cx,cy,r:r||5,fill:fill||'#fff',opacity:.9}); }
+  function lbl(x,y,txt,color,anchor) {
+    const t = mk('text',{x,y,fill:color||'#bae6fd','font-size':13,'font-weight':700,'font-family':'system-ui','text-anchor':anchor||'middle'});
+    t.textContent = txt;
+  }
+  function seg(x1,y1,x2,y2,c,w,dash) {
+    const el = mk('line',{x1,y1,x2,y2,stroke:c||'#0096c7','stroke-width':w||2.5,'stroke-linecap':'round'});
+    if (dash) el.setAttribute('stroke-dasharray', dash);
+  }
+  function arc(cx,cy,r,c) {
+    mk('circle',{cx,cy,r,stroke:c||'rgba(0,150,199,.55)','stroke-width':1.8,fill:'none','stroke-dasharray':'7,4'});
+  }
+
+  const INFO = [
+    'Tenemos el ángulo ∠BAC de 60°. Vamos a construir su bisectriz con compás y regla, dividiéndolo en dos ángulos iguales de <strong>30° cada uno</strong>. Pulsa <strong>Siguiente →</strong> para comenzar.',
+    'Paso 1: Centro en el vértice <strong>A</strong>, traza un arco que corte los dos lados del ángulo. El punto de corte en el lado horizontal es <strong>P</strong> y en el lado inclinado es <strong>Q</strong>. Ambos están a la misma distancia de A.',
+    'Paso 2 y 3: Sin cambiar la abertura, centra en <strong>P</strong> y traza un arco hacia el interior. Luego centra en <strong>Q</strong> con la misma abertura. Los dos arcos se cruzan en el punto <strong>R</strong>.',
+    'Paso 4: Traza la semirrecta desde <strong>A</strong> que pasa por <strong>R</strong>. <strong>¡Esa es la bisectriz!</strong> Divide el ángulo de 60° exactamente en dos ángulos de 30°.',
+    '✓ ¡Construcción completa! La bisectriz parte del vértice A y pasa por R, dividiendo el ángulo de 60° en dos ángulos iguales de <strong>30° cada uno</strong>. La propiedad clave: R equidista de los dos lados del ángulo.'
+  ];
+
+  function draw() {
+    svg.innerHTML = '';
+    // Background rays
+    seg(AX,AY,BX,BY,'rgba(255,255,255,.06)',1);
+    seg(AX,AY,CX,CY,'rgba(255,255,255,.06)',1);
+    // Angle rays
+    seg(AX,AY,BX,BY,'#0096c7',2.5);
+    seg(AX,AY,CX,CY,'#0096c7',2.5);
+    dot(AX,AY,7,'#0096c7');
+    lbl(AX-16,AY+4,'A','#bae6fd','end');
+    lbl(BX+14,BY+4,'B','rgba(186,230,253,.65)','start');
+    lbl(CX+10,CY-8,'C','rgba(186,230,253,.65)','start');
+
+    if (step >= 1) {
+      arc(AX,AY,R1,'rgba(0,150,199,.6)');
+      dot(PX,PY,5,'#fcbf49');
+      dot(QX,QY,5,'#fcbf49');
+      lbl(PX,PY+18,'P','#fcbf49');
+      lbl(QX-14,QY,'Q','#fcbf49','end');
+    }
+    if (step >= 2) {
+      arc(PX,PY,R2,'rgba(72,202,228,.5)');
+      arc(QX,QY,R2,'rgba(72,202,228,.5)');
+      dot(RX,RY,5.5,'#e8f4fd');
+      lbl(RX+14,RY,'R','rgba(232,244,253,.9)','start');
+    }
+    if (step >= 3) {
+      seg(AX,AY,EX,EY,'#06d6a0',2.8);
+      dot(RX,RY,5.5,'#06d6a0');
+    }
+    if (step >= 4) {
+      lbl(AX+68,AY-22,'30°','rgba(6,214,160,.85)');
+      lbl(AX+62,AY-60,'30°','rgba(6,214,160,.85)');
+    }
+
+    infoEl.innerHTML = INFO[step];
+    cntEl.textContent = `Paso ${step} / ${TOTAL}`;
+    btnP.disabled = step === 0;
+    btnN.disabled = step === TOTAL;
+  }
+
+  btnN.addEventListener('click', () => { if (step < TOTAL) { step++; draw(); } });
+  btnP.addEventListener('click', () => { if (step > 0)    { step--; draw(); } });
+  btnR.addEventListener('click', () => { step = 0; draw(); });
+  draw();
+})();
+
+/* ══════════════════════════════════════
+   SIMULADOR 2 — SUMA DE ÁNGULOS
+══════════════════════════════════════ */
+(function () {
+  const slA  = document.getElementById('slSumaA');
+  const slB  = document.getElementById('slSumaB');
+  const lblA = document.getElementById('sumaA_lbl');
+  const lblB = document.getElementById('sumaB_lbl');
+  const svgEl= document.getElementById('sumaSvg');
+  const valA = document.getElementById('sumaAval');
+  const valB = document.getElementById('sumaBval');
+  const valT = document.getElementById('sumaTval');
+  const info = document.getElementById('sumaInfo');
+  const ns = 'http://www.w3.org/2000/svg';
+  const W=560, H=220, cx=130, cy=170, len=160;
+
+  function mk(tag,attrs) {
+    const el=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    svgEl.appendChild(el); return el;
+  }
+
+  function classifyAngle(a) {
+    if (a === 0)           return 'nulo';
+    if (a < 90)            return 'agudo';
+    if (a === 90)          return 'recto';
+    if (a < 180)           return 'obtuso';
+    if (a === 180)         return 'llano';
+    if (a < 360)           return 'cóncavo';
+    return 'completo';
+  }
+
+  function draw() {
+    const a = +slA.value, b = +slB.value;
+    const total = Math.min(a + b, 360);
+    lblA.textContent = a+'°'; lblB.textContent = b+'°';
+    valA.textContent = a+'°'; valB.textContent = b+'°'; valT.textContent = total+'°';
+    svgEl.innerHTML = '';
+
+    const radA = -a * Math.PI/180;
+    const radT = -(total) * Math.PI/180;
+
+    // Base ray
+    mk('line',{x1:cx,y1:cy,x2:cx+len,y2:cy,stroke:'#0096c7','stroke-width':3,'stroke-linecap':'round'});
+    mk('text',{x:cx+len+12,y:cy+5,fill:'rgba(186,230,253,.7)','font-size':12,'font-weight':700,'font-family':'system-ui','text-anchor':'start'}).textContent='Lado inicial';
+
+    // Ray after α
+    const mx=cx+Math.cos(radA)*len, my=cy+Math.sin(radA)*len;
+    mk('line',{x1:cx,y1:cy,x2:mx,y2:my,stroke:'#48cae4','stroke-width':3,'stroke-linecap':'round'});
+
+    // Ray after α+β (final)
+    if (total < 360) {
+      const tx=cx+Math.cos(radT)*len, ty=cy+Math.sin(radT)*len;
+      mk('line',{x1:cx,y1:cy,x2:tx,y2:ty,stroke:'#06d6a0','stroke-width':3,'stroke-linecap':'round'});
+    } else {
+      mk('circle',{cx,cy,r:len/4,stroke:'#06d6a0','stroke-width':2,fill:'rgba(6,214,160,.06)'});
+    }
+
+    // Arc α (blue)
+    const arcR1=44, largeA=a>180?1:0;
+    const ax1=cx+Math.cos(radA)*arcR1, ay1=cy+Math.sin(radA)*arcR1;
+    mk('path',{d:`M ${cx+arcR1} ${cy} A ${arcR1} ${arcR1} 0 ${largeA} 0 ${ax1} ${ay1}`,stroke:'#48cae4','stroke-width':2,fill:'rgba(0,150,199,.08)'});
+    // Label α
+    const midA=-a/2*Math.PI/180;
+    mk('text',{x:cx+Math.cos(midA)*62,y:cy+Math.sin(midA)*62,fill:'#48cae4','font-size':12,'font-weight':900,'font-family':'system-ui','text-anchor':'middle'}).textContent=`α=${a}°`;
+
+    // Arc β (yellow, from ray α to final ray)
+    const arcR2=68, largeB=b>180?1:0;
+    const bx1=cx+Math.cos(radA)*arcR2, by1=cy+Math.sin(radA)*arcR2;
+    const bx2=cx+Math.cos(radT)*arcR2, by2=cy+Math.sin(radT)*arcR2;
+    if (b > 0 && total < 360) {
+      mk('path',{d:`M ${bx1} ${by1} A ${arcR2} ${arcR2} 0 ${largeB} 0 ${bx2} ${by2}`,stroke:'#fcbf49','stroke-width':2,fill:'rgba(252,191,73,.07)'});
+      const midB=-(a+b/2)*Math.PI/180;
+      mk('text',{x:cx+Math.cos(midB)*88,y:cy+Math.sin(midB)*88,fill:'#fcbf49','font-size':12,'font-weight':900,'font-family':'system-ui','text-anchor':'middle'}).textContent=`β=${b}°`;
+    }
+
+    mk('circle',{cx,cy,r:5,fill:'#fff',opacity:.9});
+
+    const tipo = classifyAngle(total);
+    const msgs = {
+      nulo:'El resultado es un ángulo nulo (0°): los lados coinciden.',
+      agudo:`La suma ${a}° + ${b}° = ${total}° es un ángulo AGUDO (menor de 90°).`,
+      recto:`La suma ${a}° + ${b}° = 90°. ¡Resultado: ángulo RECTO! Los lados finales son perpendiculares.`,
+      obtuso:`La suma ${a}° + ${b}° = ${total}° es un ángulo OBTUSO (entre 90° y 180°).`,
+      llano:`La suma ${a}° + ${b}° = 180°. ¡Resultado: ángulo LLANO! Los lados forman una línea recta.`,
+      'cóncavo':`La suma ${a}° + ${b}° = ${total}° es un ángulo CÓNCAVO (mayor de 180°, menor de 360°).`,
+      completo:`La suma ${a}° + ${b}° = 360°. ¡Vuelta completa! Los lados vuelven a coincidir.`
+    };
+    info.textContent = msgs[tipo];
+  }
+
+  slA.addEventListener('input', draw);
+  slB.addEventListener('input', draw);
+  draw();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1 — ¿A QUÉ CONSTRUCCIÓN PERTENECE?
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  const POOL = [
+    { q:'Coloco el centro del transportador sobre el vértice del ángulo y alinea la base con uno de sus lados.', ans:'Medir con transportador' },
+    { q:'Marco en la escala graduada del transportador el número de grados del ángulo que quiero trazar.', ans:'Trazar con transportador' },
+    { q:'Leo el número en la escala donde pasa el segundo lado del ángulo, partiendo siempre desde el cero alineado.', ans:'Medir con transportador' },
+    { q:'Centro el compás en el vértice A y trazo un arco que corta los dos lados del ángulo, obteniendo P y Q.', ans:'Bisectriz con compás' },
+    { q:'Centro en P y trazo un arco hacia el interior del ángulo; luego con la misma abertura centro en Q y trazo otro arco.', ans:'Bisectriz con compás' },
+    { q:'Trazo la semirrecta desde el vértice hasta el punto R donde se cruzaron los dos arcos interiores.', ans:'Bisectriz con compás' },
+    { q:'El punto R donde se cruzan los arcos desde P y Q está a igual distancia de los dos lados del ángulo.', ans:'Bisectriz con compás' },
+    { q:'Coloco el primer ángulo α y desde su lado final trazo el ángulo β en la misma dirección de giro.', ans:'Suma de ángulos' },
+    { q:'El ángulo total entre el lado inicial de α y el lado final de β es la suma α + β.', ans:'Suma de ángulos' },
+    { q:'Desde el lado final del ángulo mayor, retrocedo β grados para encontrar el resultado de α − β.', ans:'Diferencia de ángulos' },
+    { q:'Combino una escuadra de 45° con un cartabón de 30° para trazar un ángulo de 75° sin transportador.', ans:'Escuadras combinadas' },
+    { q:'Une el vértice con el punto marcado en la escala del transportador para completar el segundo lado del ángulo.', ans:'Trazar con transportador' },
+    { q:'La abertura del compás en los pasos 2 y 3 debe ser idéntica para que los arcos se crucen simétricamente.', ans:'Bisectriz con compás' },
+    { q:'Verifico que α + β da exactamente 90° y concluyo que los dos ángulos son complementarios.', ans:'Suma de ángulos' },
+  ];
+
+  const OPTS = ['Bisectriz con compás','Medir con transportador','Trazar con transportador','Suma de ángulos','Diferencia de ángulos','Escuadras combinadas'];
+  const DISPLAY_OPTS = ['Bisectriz','Medir','Trazar','Suma','Diferencia','Escuadras'];
+
+  let round=0,score=0,misses=0,answered=false;
+  let seq=[];
+  const $=id=>document.getElementById(id);
+
+  function buildSeq() { seq=[...POOL].sort(()=>Math.random()-.5).slice(0,TOTAL); }
+
+  function renderRound() {
+    answered=false;
+    if(!seq.length) buildSeq();
+    const item=seq.pop();
+
+    $('cGame_lbl').textContent=`Ronda ${round+1}/10`;
+    $('cGame_round').textContent=round+1;
+    $('cGame_q').textContent='"'+item.q+'"';
+    $('cGame_fb').textContent=''; $('cGame_fb').className='game-fb';
+    $('cGame_next').style.display='none';
+    $('cGame_opts').innerHTML='';
+
+    // Pick 3 wrong opts + the correct one
+    const correctIdx = OPTS.indexOf(item.ans);
+    let wrongIdxs = [...Array(OPTS.length).keys()].filter(i=>i!==correctIdx).sort(()=>Math.random()-.5).slice(0,3);
+    let choices = [correctIdx,...wrongIdxs].sort(()=>Math.random()-.5);
+
+    choices.forEach(idx=>{
+      const btn=document.createElement('button');
+      btn.className='game-btn'; btn.textContent=DISPLAY_OPTS[idx];
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('cGame_opts').querySelectorAll('.game-btn').forEach(b=>b.disabled=true);
+        if(OPTS[idx]===item.ans){
+          btn.classList.add('correct'); score++;
+          $('cGame_score').textContent=score;
+          $('cGame_fb').textContent=`✓ ¡Correcto! Ese paso pertenece a: ${item.ans}.`;
+          $('cGame_fb').className='game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('cGame_miss').textContent=misses;
+          const correctBtn=[...$('cGame_opts').querySelectorAll('.game-btn')].find(b=>OPTS[choices[choices.indexOf(idx)]===idx?choices.findIndex(c=>OPTS[c]===item.ans):choices.findIndex(c=>OPTS[c]===item.ans)]===b);
+          $('cGame_opts').querySelectorAll('.game-btn').forEach(b=>{ if(b.textContent===DISPLAY_OPTS[correctIdx]) b.classList.add('correct'); });
+          $('cGame_fb').textContent=`✗ Era: ${item.ans}.`;
+          $('cGame_fb').className='game-fb err';
+        }
+        round++;
+        if(round>=TOTAL) setTimeout(showResult,1100);
+        else $('cGame_next').style.display='inline-block';
+      });
+      $('cGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult(){
+    $('cGame_body').style.display='none'; $('cGame_result').classList.add('show');
+    $('cGame_resScore').textContent=score+'/10';
+    const p=score/TOTAL;
+    $('cGame_resMsg').textContent = p===1?'🏆 ¡Perfecto! Identificas cada paso con precisión.':
+      p>=.7?'👍 ¡Muy bien! Repasa los pasos de la bisectriz y el transportador.':
+      p>=.5?'📖 Buen inicio. Lee cada ficha de teoría con atención.':
+      '💪 Estudia los pasos de cada construcción y vuelve a intentarlo.';
+  }
+
+  window.cGameRestart=()=>{
+    round=0;score=0;misses=0;buildSeq();
+    $('cGame_score').textContent=0;$('cGame_miss').textContent=0;
+    $('cGame_result').classList.remove('show');$('cGame_body').style.display='';
+    renderRound();
+  };
+  $('cGame_next').addEventListener('click',()=>{$('cGame_next').style.display='none';renderRound();});
+  buildSeq(); renderRound();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 2 — SUMA Y DIFERENCIA
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  let round=0,score=0,misses=0,answered=false,correctAns;
+  const $=id=>document.getElementById(id);
+
+  function renderRound() {
+    answered=false;
+    const isSuma = Math.random()>.5;
+
+    let a, b, result, question;
+    if (isSuma) {
+      a = [20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,110,120][Math.floor(Math.random()*19)];
+      b = [15,20,25,30,35,40,45,50,55,60,65,70,80][Math.floor(Math.random()*13)];
+      result = a + b;
+      question = `α = ${a}° y β = ${b}°. ¿Cuánto mide α + β?`;
+    } else {
+      const big = [60,70,80,90,100,110,120,130,140,150,160,170][Math.floor(Math.random()*12)];
+      const small = [10,15,20,25,30,35,40,45][Math.floor(Math.random()*8)];
+      a = big; b = small < big ? small : 10;
+      result = a - b;
+      question = `α = ${a}° y β = ${b}°. ¿Cuánto mide α − β?`;
+    }
+    correctAns = result;
+    $('sGame_q').textContent = question;
+    $('sGame_lbl').textContent=`Ronda ${round+1}/10`;
+    $('sGame_round').textContent=round+1;
+    $('sGame_fb').textContent=''; $('sGame_fb').className='game-fb';
+    $('sGame_next').style.display='none';
+    $('sGame_opts').innerHTML='';
+
+    let opts=[correctAns];
+    const deltas=[10,15,20,25,30];
+    while(opts.length<3){
+      const d=deltas[Math.floor(Math.random()*deltas.length)]*(Math.random()>.5?1:-1);
+      const bad=correctAns+d;
+      if(bad>0 && bad<=360 && !opts.includes(bad)) opts.push(bad);
+    }
+    opts.sort(()=>Math.random()-.5);
+
+    opts.forEach(val=>{
+      const btn=document.createElement('button');
+      btn.className='game-btn'; btn.textContent=val+'°';
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('sGame_opts').querySelectorAll('.game-btn').forEach(b=>b.disabled=true);
+        if(val===correctAns){
+          btn.classList.add('correct'); score++;
+          $('sGame_score').textContent=score;
+          $('sGame_fb').textContent=`✓ ¡Correcto! El resultado es ${correctAns}°.`;
+          $('sGame_fb').className='game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('sGame_miss').textContent=misses;
+          $('sGame_opts').querySelectorAll('.game-btn').forEach(b=>{if(b.textContent===correctAns+'°')b.classList.add('correct');});
+          $('sGame_fb').textContent=`✗ La respuesta era ${correctAns}°.`;
+          $('sGame_fb').className='game-fb err';
+        }
+        round++;
+        if(round>=TOTAL) setTimeout(showResult,1100);
+        else $('sGame_next').style.display='inline-block';
+      });
+      $('sGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult(){
+    $('sGame_body').style.display='none'; $('sGame_result').classList.add('show');
+    $('sGame_resScore').textContent=score+'/10';
+    const p=score/TOTAL;
+    $('sGame_resMsg').textContent = p===1?'🏆 ¡Perfecto! Sumas y restas ángulos sin dudar.':
+      p>=.7?'👍 ¡Muy bien! Practica un poco más las restas de ángulos.':
+      p>=.5?'📖 Buen inicio. Suma y resta los valores en grados como números normales.':
+      '💪 Lee la ficha de suma y diferencia y vuelve a intentarlo.';
+  }
+
+  window.sGameRestart=()=>{
+    round=0;score=0;misses=0;
+    $('sGame_score').textContent=0;$('sGame_miss').textContent=0;
+    $('sGame_result').classList.remove('show');$('sGame_body').style.display='';
+    renderRound();
+  };
+  $('sGame_next').addEventListener('click',()=>{$('sGame_next').style.display='none';renderRound();});
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+(function () {
+  const preguntas = [
+    {
+      q: '¿Cuántas veces se usa el compás para construir la bisectriz de un ángulo?',
+      opts: ['A) 1 vez (solo desde el vértice)','B) 2 veces (desde el vértice y desde P)','C) 3 veces (vértice, P y Q)','D) 4 veces'],
+      ans: 2,
+      fb: '✓ Correcto. El compás se usa 3 veces: (1) desde el vértice A para marcar P y Q, (2) desde P hacia el interior, (3) desde Q para cruzar el arco anterior. El cruce da el punto R por el que pasa la bisectriz.'
+    },
+    {
+      q: 'Si un ángulo mide 80°, ¿cuánto mide cada parte después de trazar su bisectriz?',
+      opts: ['A) 80°','B) 160°','C) 40°','D) 20°'],
+      ans: 2,
+      fb: '✓ Correcto. La bisectriz divide el ángulo en dos partes iguales: 80° ÷ 2 = 40° cada una.'
+    },
+    {
+      q: '¿Qué parte del transportador se coloca exactamente sobre el vértice del ángulo?',
+      opts: ['A) El extremo izquierdo','B) La escala de 90°','C) El centro (mira o muesca)','D) El extremo derecho'],
+      ans: 2,
+      fb: '✓ Correcto. El centro del transportador (la pequeña muesca o punto en la base) debe quedar justo encima del vértice del ángulo para que la medición sea correcta.'
+    },
+    {
+      q: 'Si α = 70° y β = 80°, ¿qué tipo de ángulo resulta de α + β?',
+      opts: ['A) Agudo (menor de 90°)','B) Recto (90°)','C) Obtuso (entre 90° y 180°)','D) Llano (180°)'],
+      ans: 2,
+      fb: '✓ Correcto. 70° + 80° = 150°, que es un ángulo obtuso (mayor de 90° y menor de 180°).'
+    },
+    {
+      q: '¿Cuál es la diferencia entre la bisectriz y la mediatriz?',
+      opts: ['A) Son el mismo concepto aplicado a figuras distintas','B) La bisectriz divide un ángulo; la mediatriz divide un segmento perpendicularmente','C) La mediatriz divide un ángulo y la bisectriz un segmento','D) Ambas se construyen con los mismos pasos exactos'],
+      ans: 1,
+      fb: '✓ Correcto. La bisectriz divide un ángulo en dos partes iguales (semirrecta). La mediatriz divide un segmento en dos partes iguales y es perpendicular a él (recta). Son construcciones distintas con compás.'
+    }
+  ];
+
+  let current=0,score=0,answered=false;
+  const $=id=>document.getElementById(id);
+  const letters=['A','B','C','D'];
+
+  function render(){
+    answered=false;
+    const p=preguntas[current];
+    $('qText').textContent=p.q;
+    $('quizCnt').textContent=`Pregunta ${current+1} de ${preguntas.length}`;
+    $('quizFill').style.width=(current/preguntas.length*100)+'%';
+    $('qFb').className='quiz-fb'; $('qFb').textContent='';
+    $('qNext').style.display='none';
+    $('qOpts').innerHTML='';
+    p.opts.forEach((opt,i)=>{
+      const btn=document.createElement('button'); btn.className='quiz-opt';
+      btn.style.cssText='display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;color:#fff;text-align:left;min-height:54px;transition:all .2s;';
+      const ltr=document.createElement('span'); ltr.className='opt-ltr'; ltr.textContent=letters[i];
+      ltr.style.cssText='display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#0096c7,#0077b6);color:#fff;font-weight:900;font-size:.9rem;box-shadow:0 0 12px rgba(0,150,199,.5);';
+      btn.appendChild(ltr); btn.appendChild(document.createTextNode(opt.replace(/^[ABCD]\) /,'')));
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('qOpts').querySelectorAll('.quiz-opt').forEach(b=>b.classList.add('answered'));
+        if(i===p.ans){
+          btn.classList.add('correct'); btn.style.background='rgba(6,214,160,.18)'; btn.style.borderColor='#06d6a0'; ltr.style.background='linear-gradient(135deg,#06d6a0,#048a68)';
+          score++; $('qFb').textContent=p.fb; $('qFb').className='quiz-fb ok-fb show';
+        } else {
+          btn.classList.add('wrong'); btn.style.background='rgba(230,57,70,.18)'; btn.style.borderColor='#e63946'; ltr.style.background='linear-gradient(135deg,#e63946,#9b2226)';
+          const cb=$('qOpts').querySelectorAll('.quiz-opt')[p.ans];
+          cb.classList.add('correct'); cb.style.background='rgba(6,214,160,.18)'; cb.style.borderColor='#06d6a0';
+          const cl=cb.querySelector('.opt-ltr'); if(cl) cl.style.background='linear-gradient(135deg,#06d6a0,#048a68)';
+          $('qFb').textContent='✗ Incorrecto. '+p.fb; $('qFb').className='quiz-fb err-fb show';
+        }
+        $('qNext').style.display='inline-flex';
+      });
+      $('qOpts').appendChild(btn);
+    });
+  }
+
+  $('qNext').addEventListener('click',()=>{ current++; if(current>=preguntas.length) showResult(); else render(); });
+
+  function showResult(){
+    $('quizFill').style.width='100%'; $('quizBody').style.display='none';
+    document.querySelector('.quiz-foot').style.display='none'; $('quizResult').classList.add('show');
+    $('scoreBig').textContent=score+'/'+preguntas.length;
+    const p=score/preguntas.length;
+    if(p===1){ $('scoreMsg').textContent='🏆 ¡Perfecto! Dominas la construcción de ángulos.'; $('scoreHint').textContent='Estás listo para el Explorar las formas: Plano cartesiano y polígonos.'; }
+    else if(p>=.6){ $('scoreMsg').textContent='👍 ¡Bien! Vas por buen camino.'; $('scoreHint').textContent='Repasa los pasos de la bisectriz y el uso del transportador.'; }
+    else { $('scoreMsg').textContent='📖 Necesitas repasar más.'; $('scoreHint').textContent='Usa el simulador paso a paso de la bisectriz antes del quiz. ¡Tú puedes!'; }
+  }
+
+  $('qRestart').addEventListener('click',()=>{ current=0; score=0; $('quizBody').style.display=''; document.querySelector('.quiz-foot').style.display=''; $('quizResult').classList.remove('show'); render(); });
+  render();
+})();
+</script>
+
+</body>
+</html>

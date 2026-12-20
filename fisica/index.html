@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Física · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/portada.css">
+    <link rel="stylesheet" href="../css/indices.css">
+    <link rel="stylesheet" href="../css/fisica-indice.css">
+    <link rel="stylesheet" href="../css/cuadernillos.css">
+    <link rel="stylesheet" href="../css/entrada.css">
+    <script defer src="../js/rutas.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html">Matemáticas</a>
+        <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <div class="vl-start start-fisica vl-subject">
+        <a class="index-back" href="../ciencias/index.html">← Área de Ciencias</a>
+        <section class="start-hero index-route-hero fi-hero">
+          <div class="start-copy">
+            <p class="fi-kicker">Laboratorio de Física</p>
+            <h1>Física</h1>
+            <p class="start-intro">De observar y medir a explicar el movimiento, la energía y la materia.</p>
+            <nav class="start-science-nav" aria-label="Navegación de la materia">
+              <a class="index-primary" href="#index-stages-title">Elegir mi grado <span aria-hidden="true">↓</span></a>
+              <a href="#temas">Buscar un tema</a>
+              <a href="#cuadernillos-decimo-fisica">Cuadernillos de Décimo</a>
+              <a href="#cuadernillos-undecimo-fisica">Cuadernillos de Undécimo</a>
+            </nav>
+          </div>
+          <figure class="fi-hero-figure">
+            <svg viewBox="0 0 440 370" role="img" aria-labelledby="fis-hero-title fis-hero-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="fis-hero-title">Cuaderno de laboratorio de Física</title>
+              <desc id="fis-hero-desc">Gráfica de una trayectoria curva con vectores y una onda periódica con su longitud de onda.</desc>
+              <defs>
+                <pattern id="fis-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <path d="M22 0H0V22" fill="none" stroke="#7ecbff" stroke-opacity=".13" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="4" y="4" width="432" height="362" rx="24" fill="#0a1628"/>
+              <rect x="4" y="4" width="432" height="362" rx="24" fill="url(#fis-grid)"/>
+              <rect x="4" y="4" width="432" height="362" rx="24" fill="none" stroke="#7ecbff" stroke-opacity=".35" stroke-width="2"/>
+              <text x="32" y="42" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#8fb4d6">CUADERNO DE LABORATORIO</text>
+              <line x1="32" y1="54" x2="408" y2="54" stroke="#8fb4d6" stroke-opacity=".3"/>
+              <!-- Ejes de la trayectoria -->
+              <line x1="46" y1="206" x2="404" y2="206" stroke="#a9c3dc" stroke-width="2"/>
+              <line x1="64" y1="210" x2="64" y2="78" stroke="#a9c3dc" stroke-width="2"/>
+              <text x="392" y="224" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#a9c3dc" text-anchor="end">x</text>
+              <text x="74" y="86" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#a9c3dc">y</text>
+              <!-- Trayectoria parabólica -->
+              <path d="M64 202 Q224 26 384 202" fill="none" stroke="#ffbe6b" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="64" cy="202" r="8" fill="#ffbe6b" stroke="#7a4d17" stroke-width="2"/>
+              <circle cx="224" cy="114" r="8" fill="#ffbe6b" stroke="#7a4d17" stroke-width="2"/>
+              <circle cx="384" cy="202" r="8" fill="#ffbe6b" stroke="#7a4d17" stroke-width="2"/>
+              <line x1="232" y1="114" x2="290" y2="114" stroke="#ff8f7d" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="300,114 288,108 288,120" fill="#ff8f7d"/>
+              <text x="304" y="105" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#ff8f7d">v</text>
+              <line x1="224" y1="122" x2="224" y2="206" stroke="#7fe3b0" stroke-width="2" stroke-dasharray="5 5"/>
+              <text x="74" y="222" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#a9c3dc">t = 0</text>
+              <!-- Onda y longitud de onda -->
+              <line x1="40" y1="286" x2="404" y2="286" stroke="#8fb4d6" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <path d="M40 286 Q63 246 86 286 T132 286 T178 286 T224 286 T270 286 T316 286 T362 286 T404 286" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M86 322 H178" fill="none" stroke="#ff9d7a" stroke-width="2.5"/>
+              <path d="M86 322 l8 -5 v10 z M178 322 l-8 -5 v10 z" fill="#ff9d7a"/>
+              <text x="132" y="342" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ff9d7a" text-anchor="middle">λ</text>
+              <line x1="86" y1="286" x2="86" y2="316" stroke="#ff9d7a" stroke-opacity=".45" stroke-dasharray="3 4"/>
+              <line x1="178" y1="286" x2="178" y2="316" stroke="#ff9d7a" stroke-opacity=".45" stroke-dasharray="3 4"/>
+              <text x="382" y="270" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#8fb4d6" text-anchor="middle">onda</text>
+            </svg>
+            <figcaption>De la observación a la fórmula: mide, grafica y comprueba.</figcaption>
+          </figure>
+        </section>
+
+        <nav class="start-science-summary index-stages fi-stages" aria-labelledby="index-stages-title">
+          <div>
+            <h2 id="index-stages-title">Elige tu grado</h2>
+            <p>Décimo y undécimo tienen un cuadernillo de Física por período.</p>
+          </div>
+          <ul>
+              <li><a href="#sexto">Sexto <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#septimo">Séptimo <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#octavo">Octavo <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#noveno">Noveno <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#decimo">Décimo <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#undecimo">Undécimo <span aria-hidden="true">↓</span></a></li>
+          </ul>
+        </nav>
+
+        <section class="start-areas index-route-topics fi-topics" id="temas" aria-labelledby="subject-units">
+          <div class="fi-topics-head">
+            <h2 id="subject-units">Temas por grado</h2>
+            <p class="fi-topics-note">Busca por grado o por tema. Las lecciones de décimo y undécimo incluyen ejercicios propuestos.</p>
+          </div>
+          <div class="vl-search">
+            <label for="buscar">Busca un tema</label>
+            <input type="search" id="buscar" placeholder="Prueba con séptimo, movimiento o electricidad…" autocomplete="off">
+            <p id="resultados" role="status" aria-live="polite"></p>
+          </div>
+          <section class="vl-block" id="sexto" aria-labelledby="sexto-titulo">
+            <span id="etapa-1" class="index-route-anchor" aria-hidden="true"></span><span id="etapa-4" class="index-route-anchor" aria-hidden="true"></span><div class="vl-block-title"><h2 id="sexto-titulo">Sexto</h2></div>
+            <div class="vl-topic-list">
+              <a class="vl-topic science-topic fisica" id="sexto-la-fisica-en-la-vida-cotidiana" href="../fisica/la-fisica-en-la-vida-cotidiana.html" data-search="Sexto La física en la vida cotidiana Reconocer fenómenos físicos y formular preguntas observables. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>La física en la vida cotidiana</h3>
+                <p>Reconocer fenómenos físicos y formular preguntas observables.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="sexto-medir-longitud-masa-y-tiempo" href="../fisica/medir-longitud-masa-y-tiempo.html" data-search="Sexto Medir: longitud, masa y tiempo Expresar una medida con número y unidad. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Medir: longitud, masa y tiempo</h3>
+                <p>Expresar una medida con número y unidad.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="sexto-luz-sonido-y-circuitos-primeros-pasos" href="../fisica/luz-sonido-y-circuitos-primeros-pasos.html" data-search="Sexto Luz, sonido y circuitos: primeros pasos Diferenciar fenómenos ondulatorios y reconocer un circuito cerrado. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Luz, sonido y circuitos: primeros pasos</h3>
+                <p>Diferenciar fenómenos ondulatorios y reconocer un circuito cerrado.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+          <section class="vl-block" id="septimo" aria-labelledby="septimo-titulo">
+            <span id="etapa-2" class="index-route-anchor" aria-hidden="true"></span><div class="vl-block-title"><h2 id="septimo-titulo">Séptimo</h2></div>
+            <div class="vl-topic-list">
+              <a class="vl-topic science-topic fisica" id="septimo-describir-el-movimiento" href="../fisica/describir-el-movimiento.html" data-search="Séptimo Describir el movimiento Diferenciar posición, distancia, desplazamiento y rapidez. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Describir el movimiento</h3>
+                <p>Diferenciar posición, distancia, desplazamiento y rapidez.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="septimo-fuerzas-y-energia-primeros-pasos" href="../fisica/fuerzas-y-energia-primeros-pasos.html" data-search="Séptimo Fuerzas y energía: primeros pasos Reconocer interacciones y transformaciones de energía. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Fuerzas y energía: primeros pasos</h3>
+                <p>Reconocer interacciones y transformaciones de energía.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="septimo-trabajo-y-energia" href="../fisica/trabajo-y-energia.html" data-search="Séptimo Trabajo y Energía Calcula trabajo, potencia y conservación de la energía mecánica. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Trabajo y Energía</h3>
+                <p>Calcula trabajo, potencia y conservación de la energía mecánica.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="septimo-magnetismo" href="../fisica/magnetismo.html" data-search="Séptimo Magnetismo Interpreta campos y fuerzas magnéticas. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Magnetismo</h3>
+                <p>Interpreta campos y fuerzas magnéticas.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="septimo-luz-sonido-y-circuitos-primeros-pasos" href="../fisica/luz-sonido-y-circuitos-primeros-pasos.html" data-search="Séptimo Luz, sonido y circuitos: primeros pasos Diferenciar fenómenos ondulatorios y reconocer un circuito cerrado. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Luz, sonido y circuitos: primeros pasos</h3>
+                <p>Diferenciar fenómenos ondulatorios y reconocer un circuito cerrado.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+          <section class="vl-block" id="octavo" aria-labelledby="octavo-titulo">
+            <span id="etapa-3" class="index-route-anchor" aria-hidden="true"></span><div class="vl-block-title"><h2 id="octavo-titulo">Octavo</h2></div>
+            <div class="vl-topic-list">
+              <a class="vl-topic science-topic fisica" id="octavo-magnetismo" href="../fisica/magnetismo.html" data-search="Octavo Magnetismo Interpreta campos y fuerzas magnéticas. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Magnetismo</h3>
+                <p>Interpreta campos y fuerzas magnéticas.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="octavo-electromagnetismo" href="../fisica/electromagnetismo.html" data-search="Octavo Electromagnetismo Relaciona cambios de flujo magnético e inducción. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Electromagnetismo</h3>
+                <p>Relaciona cambios de flujo magnético e inducción.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="octavo-materia-volumen-y-densidad" href="../fisica/materia-volumen-y-densidad.html" data-search="Octavo Materia, volumen y densidad Comparar materiales mediante masa por unidad de volumen. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Materia, volumen y densidad</h3>
+                <p>Comparar materiales mediante masa por unidad de volumen.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="octavo-hidrostatica" href="../fisica/hidrostatica.html" data-search="Octavo Hidrostática Explica presión, profundidad, principio de Pascal y empuje. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Hidrostática</h3>
+                <p>Explica presión, profundidad, principio de Pascal y empuje.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="octavo-hidrodinamica" href="../fisica/hidrodinamica.html" data-search="Octavo Hidrodinámica Relaciona caudal, área y rapidez en fluidos ideales. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Hidrodinámica</h3>
+                <p>Relaciona caudal, área y rapidez en fluidos ideales.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="octavo-temperatura-y-calor" href="../fisica/temperatura-y-calor.html" data-search="Octavo Temperatura y Calor Diferencia temperatura, calor y formas de transferencia. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Temperatura y Calor</h3>
+                <p>Diferencia temperatura, calor y formas de transferencia.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="octavo-termodinamica" href="../fisica/termodinamica.html" data-search="Octavo Termodinámica Interpreta procesos con trabajo, calor y energía interna. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Termodinámica</h3>
+                <p>Interpreta procesos con trabajo, calor y energía interna.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+          <section class="vl-block" id="noveno" aria-labelledby="noveno-titulo">
+            <div class="vl-block-title"><h2 id="noveno-titulo">Noveno</h2></div>
+            <p class="science-group-note"><a href="../noveno/index.html">Ver la ruta completa de Noveno →</a></p>
+            <div class="vl-topic-list">
+              <a class="vl-topic science-topic fisica" id="noveno-medir-longitud-masa-y-tiempo" href="../fisica/medir-longitud-masa-y-tiempo.html" data-search="Noveno Medir: longitud, masa y tiempo Expresar una medida con número y unidad. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Medir: longitud, masa y tiempo</h3>
+                <p>Expresar una medida con número y unidad.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="noveno-magnitudes-unidades-y-vectores" href="../fisica/magnitudes-unidades-y-vectores.html" data-search="Noveno Magnitudes, Unidades y Vectores Convierte unidades al SI y opera con vectores y componentes. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Magnitudes, Unidades y Vectores</h3>
+                <p>Convierte unidades al SI y opera con vectores y componentes.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="noveno-describir-el-movimiento" href="../fisica/describir-el-movimiento.html" data-search="Noveno Describir el movimiento Diferenciar posición, distancia, desplazamiento y rapidez. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Describir el movimiento</h3>
+                <p>Diferenciar posición, distancia, desplazamiento y rapidez.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="noveno-cinematica" href="../fisica/cinematica.html" data-search="Noveno Cinemática Relaciona posición, velocidad y aceleración con gráficas y ecuaciones. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Cinemática</h3>
+                <p>Relaciona posición, velocidad y aceleración con gráficas y ecuaciones.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="noveno-dinamica-y-equilibrio" href="../fisica/dinamica-y-equilibrio.html" data-search="Noveno Dinámica y Equilibrio Aplica las leyes de Newton y analiza equilibrio y rozamiento. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Dinámica y Equilibrio</h3>
+                <p>Aplica las leyes de Newton y analiza equilibrio y rozamiento.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="noveno-impulso-y-gravitacion" href="../fisica/impulso-y-gravitacion.html" data-search="Noveno Impulso y Gravitación Estudia cantidad de movimiento, colisiones y gravitación. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Impulso y Gravitación</h3>
+                <p>Estudia cantidad de movimiento, colisiones y gravitación.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+          <section class="vl-block" id="decimo" aria-labelledby="decimo-titulo">
+            <div class="vl-block-title"><h2 id="decimo-titulo">Décimo</h2></div>
+            <section class="vl-cuadernillos" id="cuadernillos-decimo-fisica" aria-labelledby="cuadernillos-decimo-fisica-titulo">
+              <h3 id="cuadernillos-decimo-fisica-titulo">Cuadernillos para imprimir</h3>
+              <ul>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-10-periodo-1.pdf" download><span>Período 1 · Medición, vectores y cinemática<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-10-periodo-2.pdf" download><span>Período 2 · Fuerzas, energía y movimiento<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-10-periodo-3.pdf" download><span>Período 3 · Mecánica de fluidos<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-10-periodo-4.pdf" download><span>Período 4 · Termodinámica<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+              </ul>
+            </section>
+            <div class="vl-topic-list">
+              <a class="vl-topic science-topic fisica" id="decimo-introduccion-a-la-fisica" href="../fisica/introduccion-a-la-fisica.html" data-search="Décimo Introducción a la Física Distingue medición, modelo y error con ejemplos del entorno. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Introducción a la Física</h3>
+                <p>Distingue medición, modelo y error con ejemplos del entorno.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-magnitudes-unidades-y-vectores" href="../fisica/magnitudes-unidades-y-vectores.html" data-search="Décimo Magnitudes, Unidades y Vectores Convierte unidades al SI y opera con vectores y componentes. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Magnitudes, Unidades y Vectores</h3>
+                <p>Convierte unidades al SI y opera con vectores y componentes.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-cinematica" href="../fisica/cinematica.html" data-search="Décimo Cinemática Relaciona posición, velocidad y aceleración con gráficas y ecuaciones. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Cinemática</h3>
+                <p>Relaciona posición, velocidad y aceleración con gráficas y ecuaciones.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-dinamica-y-equilibrio" href="../fisica/dinamica-y-equilibrio.html" data-search="Décimo Dinámica y Equilibrio Aplica las leyes de Newton y analiza equilibrio y rozamiento. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Dinámica y Equilibrio</h3>
+                <p>Aplica las leyes de Newton y analiza equilibrio y rozamiento.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-trabajo-y-energia" href="../fisica/trabajo-y-energia.html" data-search="Décimo Trabajo y Energía Calcula trabajo, potencia y conservación de la energía mecánica. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Trabajo y Energía</h3>
+                <p>Calcula trabajo, potencia y conservación de la energía mecánica.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-impulso-y-gravitacion" href="../fisica/impulso-y-gravitacion.html" data-search="Décimo Impulso y Gravitación Estudia cantidad de movimiento, colisiones y gravitación. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Impulso y Gravitación</h3>
+                <p>Estudia cantidad de movimiento, colisiones y gravitación.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-hidrostatica" href="../fisica/hidrostatica.html" data-search="Décimo Hidrostática Explica presión, profundidad, principio de Pascal y empuje. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Hidrostática</h3>
+                <p>Explica presión, profundidad, principio de Pascal y empuje.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-hidrodinamica" href="../fisica/hidrodinamica.html" data-search="Décimo Hidrodinámica Relaciona caudal, área y rapidez en fluidos ideales. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Hidrodinámica</h3>
+                <p>Relaciona caudal, área y rapidez en fluidos ideales.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-ecuacion-de-bernoulli" href="../fisica/ecuacion-de-bernoulli.html" data-search="Décimo Ecuación de Bernoulli Aplica conservación de energía en fluidos en movimiento. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Ecuación de Bernoulli</h3>
+                <p>Aplica conservación de energía en fluidos en movimiento.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-temperatura-y-calor" href="../fisica/temperatura-y-calor.html" data-search="Décimo Temperatura y Calor Diferencia temperatura, calor y formas de transferencia. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Temperatura y Calor</h3>
+                <p>Diferencia temperatura, calor y formas de transferencia.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-calorimetria-y-cambios-de-fase" href="../fisica/calorimetria-y-cambios-de-fase.html" data-search="Décimo Calorimetría y cambios de fase Resuelve balances térmicos y cambios de estado con calor latente. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Calorimetría y cambios de fase</h3>
+                <p>Resuelve balances térmicos y cambios de estado con calor latente.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-termodinamica" href="../fisica/termodinamica.html" data-search="Décimo Termodinámica Interpreta procesos con trabajo, calor y energía interna. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Termodinámica</h3>
+                <p>Interpreta procesos con trabajo, calor y energía interna.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="decimo-proyecto-calor-y-energia" href="../fisica/proyecto-calor-y-energia.html" data-search="Décimo Proyecto: calor y energía Diseña una investigación sobre aislamiento y transferencia de calor. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Proyecto: calor y energía</h3>
+                <p>Diseña una investigación sobre aislamiento y transferencia de calor.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+          <section class="vl-block" id="undecimo" aria-labelledby="undecimo-titulo">
+            <div class="vl-block-title"><h2 id="undecimo-titulo">Undécimo</h2></div>
+            <section class="vl-cuadernillos" id="cuadernillos-undecimo-fisica" aria-labelledby="cuadernillos-undecimo-fisica-titulo">
+              <h3 id="cuadernillos-undecimo-fisica-titulo">Cuadernillos para imprimir</h3>
+              <ul>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-11-periodo-1.pdf" download><span>Período 1 · Movimiento armónico, ondas y sonido<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-11-periodo-2.pdf" download><span>Período 2 · Óptica geométrica y física<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-11-periodo-3.pdf" download><span>Período 3 · Electrostática y circuitos<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+                <li><a class="vl-cuadernillo-enlace" href="../assets/cuadernillos/fisica-11-periodo-4.pdf" download><span>Período 4 · Magnetismo, inducción y física moderna<small>Descargar PDF</small></span><span class="vl-cuadernillo-flecha" aria-hidden="true">↓</span></a></li>
+              </ul>
+            </section>
+            <div class="vl-topic-list">
+              <a class="vl-topic science-topic fisica" id="undecimo-movimiento-armonico-simple" href="../fisica/movimiento-armonico-simple.html" data-search="Undécimo Movimiento Armónico Simple Modela oscilaciones con período, amplitud y energía. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Movimiento Armónico Simple</h3>
+                <p>Modela oscilaciones con período, amplitud y energía.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-ondas-y-sonido" href="../fisica/ondas-y-sonido.html" data-search="Undécimo Ondas y Sonido Relaciona frecuencia, longitud de onda y rapidez del sonido. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Ondas y Sonido</h3>
+                <p>Relaciona frecuencia, longitud de onda y rapidez del sonido.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-sismica-y-ondas-sismicas" href="../fisica/sismica-y-ondas-sismicas.html" data-search="Undécimo Sísmica y Ondas Sísmicas Usa ondas P y S para interpretar sismos y el interior terrestre. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Sísmica y Ondas Sísmicas</h3>
+                <p>Usa ondas P y S para interpretar sismos y el interior terrestre.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-naturaleza-de-la-luz" href="../fisica/naturaleza-de-la-luz.html" data-search="Undécimo Naturaleza de la Luz Explica reflexión, propagación y formación de imágenes. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Naturaleza de la Luz</h3>
+                <p>Explica reflexión, propagación y formación de imágenes.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-refraccion-e-instrumentos-opticos" href="../fisica/refraccion-e-instrumentos-opticos.html" data-search="Undécimo Refracción e Instrumentos Ópticos Analiza refracción, lentes y dispositivos ópticos. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Refracción e Instrumentos Ópticos</h3>
+                <p>Analiza refracción, lentes y dispositivos ópticos.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-electrostatica" href="../fisica/electrostatica.html" data-search="Undécimo Electrostática Calcula fuerzas y campos con cargas eléctricas. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Electrostática</h3>
+                <p>Calcula fuerzas y campos con cargas eléctricas.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-electrodinamica" href="../fisica/electrodinamica.html" data-search="Undécimo Electrodinámica Resuelve circuitos con corriente, voltaje, resistencia y potencia. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Electrodinámica</h3>
+                <p>Resuelve circuitos con corriente, voltaje, resistencia y potencia.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-magnetismo" href="../fisica/magnetismo.html" data-search="Undécimo Magnetismo Interpreta campos y fuerzas magnéticas. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Magnetismo</h3>
+                <p>Interpreta campos y fuerzas magnéticas.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-electromagnetismo" href="../fisica/electromagnetismo.html" data-search="Undécimo Electromagnetismo Relaciona cambios de flujo magnético e inducción. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Electromagnetismo</h3>
+                <p>Relaciona cambios de flujo magnético e inducción.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-materia-y-fisica-moderna" href="../fisica/materia-y-fisica-moderna.html" data-search="Undécimo Materia y física moderna Compara modelos atómicos y explica la semivida. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Materia y física moderna</h3>
+                <p>Compara modelos atómicos y explica la semivida.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="vl-topic science-topic fisica" id="undecimo-proyecto-ondas-y-campos" href="../fisica/proyecto-ondas-y-campos.html" data-search="Undécimo Proyecto: ondas y campos Planea una investigación sobre ondas, luz o campos. Lección interactiva Abrir el tema">
+                <small class="science-topic-status">Lección interactiva</small>
+                <h3>Proyecto: ondas y campos</h3>
+                <p>Planea una investigación sobre ondas, luz o campos.</p>
+                <span class="science-topic-action">Abrir el tema <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+          <p class="start-empty" id="sin-resultados" hidden>No encontramos ese tema en esta materia. Prueba con otra palabra.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

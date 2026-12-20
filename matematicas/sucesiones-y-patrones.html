@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Sucesiones y patrones · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="matematicas">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Matemáticas</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Cuarto período · Sucesiones y series</p>
+            <h1>Sucesiones y patrones</h1>
+            <p class="n9-deck">Describe una lista ordenada mediante su término general, estudia su crecimiento y comprueba cotas.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Término general</p>
+            <strong class="n9-hero-formula">aₙ = a₁ + (n − 1)d</strong>
+            <figcaption>El término inicial se escribe con n = 1.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>Si las primeras figuras tienen 4, 7, 10 y 13 fichas, ¿cuántas tendrá la figura 20?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Cada figura añade 3 fichas. La regla es aₙ = 4 + 3(n − 1). Para n = 20 necesita 61 fichas.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Índice y términos</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Aritmética y geométrica</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Monotonía y cotas</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Operar término a término</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Índice y términos</h3><p>Una sucesión asigna un valor a cada índice natural. En aₙ = 2n + 1, a₁ = 3 y a₂ = 5. El índice determina la posición.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Aritmética y geométrica</h3><p>La sucesión aritmética añade una diferencia d. La geométrica multiplica por una razón r y puede escribirse aₙ = a₁rⁿ⁻¹.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Monotonía y cotas</h3><p>Una sucesión creciente mantiene o aumenta sus términos; si siempre suben, es estrictamente creciente. Una cota superior queda por encima de todos los términos. Por ejemplo 1 − 1/n crece y está acotada superiormente por 1.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Operar término a término</h3><p>Con aₙ = n y bₙ = 2n, la suma en el índice n vale 3n. Para formar un cociente, el término divisor debe ser distinto de cero.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>Término general de 6, 11, 16, 21…</h2><p>La diferencia es 5. aₙ = 6 + 5(n − 1) = 5n + 1. Con n = 12 obtienes 61.</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>¿Qué patrón mantiene la lista?</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Cantidad fija</option>
+            <option value="1">Factor fijo</option>
+            <option value="2">Una cota visible</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Cantidad fija</h3>
+              <p>Compara 8, 12, 16, 20. Predice el término 6.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Se suman 4. Los siguientes son 24 y 28.</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Factor fijo</h3>
+              <p>Compara 81, 27, 9, 3. Predice el término 6.</p>
+              <details><summary>Comprobar mi predicción</summary><p>Se multiplica por 1/3. Los siguientes son 1 y 1/3.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Una cota visible</h3>
+              <p>Observa 1/2, 2/3, 3/4, 4/5. ¿Puede un término llegar a 1?</p>
+              <details><summary>Comprobar mi predicción</summary><p>El término n/(n + 1) siempre es menor que 1. Se aproxima a 1 sin alcanzarlo.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="u01">
+              <form class="n9-question" data-written-answer aria-labelledby="u01-titulo">
+                <span class="n9-bank-code">U01</span>
+                <h3 id="u01-titulo">Calcula a₈ si aₙ = 3n − 2.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="22"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Reemplaza n por 8.</p></details>
+                <details><summary>Solución razonada</summary><p>3 × 8 − 2 = 22.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="u02">
+              <form class="n9-question" data-written-answer aria-labelledby="u02-titulo">
+                <span class="n9-bank-code">U02</span>
+                <h3 id="u02-titulo">¿Cuál es la diferencia de 10, 7, 4, 1…?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="-3"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Resta el primer término al segundo.</p></details>
+                <details><summary>Solución razonada</summary><p>7 − 10 = −3.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="u03">
+              <form class="n9-question" data-written-answer aria-labelledby="u03-titulo">
+                <span class="n9-bank-code">U03</span>
+                <h3 id="u03-titulo">¿Qué término sigue a 2, 6, 18, 54…?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="162"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Identifica el factor de paso.</p></details>
+                <details><summary>Solución razonada</summary><p>Se multiplica por 3. 54 × 3 = 162.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="u04">
+              <form class="n9-question" data-written-answer aria-labelledby="u04-titulo">
+                <span class="n9-bank-code">U04</span>
+                <h3 id="u04-titulo">Halla el término 6 si a₁ = 7 y d = 4.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="27"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Del primero al sexto hay cinco pasos.</p></details>
+                <details><summary>Solución razonada</summary><p>a₆ = 7 + 5 × 4 = 27.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="u05">
+              <form class="n9-question" data-choice aria-labelledby="u05-titulo">
+                <span class="n9-bank-code">U05</span>
+                <h3 id="u05-titulo">¿Cómo se comporta aₙ = 1/n para n ≥ 1?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Compara 1, 1/2, 1/3."> Crece sin cota superior.</label>
+                <label><input type="radio" name="opcion" data-reason="Compara 1, 1/2, 1/3."> Es constante desde n = 2.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Decrece y está acotada inferiormente por 0.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Compara 1, 1/2, 1/3.</p></details>
+                <details><summary>Solución razonada</summary><p>Al crecer el denominador, disminuye el valor. Todos los términos son positivos.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="u06">
+              <form class="n9-question" data-written-answer aria-labelledby="u06-titulo">
+                <span class="n9-bank-code">U06</span>
+                <h3 id="u06-titulo">Si aₙ = n + 2 y bₙ = 3n, calcula (a + b)₄.</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="18"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Evalúa cada sucesión en el mismo índice.</p></details>
+                <details><summary>Solución razonada</summary><p>a₄ = 6 y b₄ = 12. La suma es 18.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../matematicas/funciones-exponenciales-y-logaritmos.html">← Funciones exponenciales y logaritmos</a>
+          <a href="../matematicas/sumas-y-series.html">Sumas y series →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

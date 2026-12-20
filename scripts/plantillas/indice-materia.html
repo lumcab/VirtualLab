@@ -1,0 +1,25 @@
+<div class="vl-start start-ciencias">
+  <a class="index-back" href="{parent_url}">← {parent_name}</a>
+  <section class="start-hero index-route-hero">
+    <div class="start-copy">
+      <h1>{name}</h1>
+      <p class="start-intro">{description}</p>
+      <nav class="start-science-nav" aria-label="Navegación de la materia">
+        <a class="index-primary" href="{first_url}">Empezar la ruta <span aria-hidden="true">→</span></a>
+        <a href="#temas">Buscar un tema</a>
+      </nav>
+    </div>
+    <nav class="start-science-summary index-stages" aria-labelledby="index-stages-title">
+      <h2 id="index-stages-title">Etapas de {name}</h2>
+      <ul>
+{stages}
+      </ul>
+    </nav>
+  </section>
+  <section class="start-areas index-route-topics" id="temas" aria-labelledby="index-topics-title">
+    <h2 id="index-topics-title">Temas de {name}</h2>
+{search}
+{blocks}
+    <p class="start-empty" id="sin-resultados" hidden>No encontramos ese tema en esta materia. Prueba con otra palabra.</p>
+  </section>
+</div>

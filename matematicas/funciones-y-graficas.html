@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Funciones y gráficas · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-year-lesson" data-n9-subject="matematicas">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="../noveno/index.html">Noveno</a><span>Matemáticas</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Segundo período · Funciones y sistemas</p>
+            <h1>Funciones y gráficas</h1>
+            <p class="n9-deck">Reconoce cuándo una regla asigna una salida única y conecta lenguaje verbal, tabla, gráfica y fórmula.</p>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure n9-year-figure">
+            <p class="n9-kicker">Entrada y salida</p>
+            <strong class="n9-hero-formula">x → f(x)</strong>
+            <figcaption>Cada entrada del dominio tiene exactamente una salida.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
+          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Pueden dos entradas tener la misma salida?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Sí. En f(x) = x², tanto −2 como 2 producen 4. Lo que impide ser función es que una misma entrada tenga dos salidas diferentes.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Dominio y rango</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Regla y tabla</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Lectura gráfica</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Datos discretos y continuos</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1"><h3>Dominio y rango</h3><p>El dominio es el conjunto de entradas admitidas. El rango reúne las salidas obtenidas. Si x cuenta personas, el dominio no incluye fracciones de persona.</p></section>
+            <section class="n9-card" id="idea-2"><h3>Regla y tabla</h3><p>La regla f(x) = 2x + 1 asigna 1, 3 y 5 a x = 0, 1 y 2. La tabla registra esos pares; para describir una función completa importan su regla y su dominio.</p></section>
+            <section class="n9-card" id="idea-3"><h3>Lectura gráfica</h3><p>Cada punto (x; y) expresa que f(x) = y en una gráfica funcional. Una vertical que corta la gráfica en más de un punto revela dos salidas para una misma entrada.</p></section>
+            <section class="n9-card" id="idea-4"><h3>Datos discretos y continuos</h3><p>Si x incluye solo conteos, los puntos válidos se muestran separados. Si x representa una magnitud continua en un intervalo, unir con la curva del modelo puede describir entradas intermedias.</p></section>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="ejemplo">
+          <p class="n9-kicker">Paso a paso</p><h2>De una descripción a una función</h2><p>Una tarifa hipotética de 2 unidades fijas más 3 por paso se escribe C(x) = 3x + 2. Para 0, 1 y 2 pasos hay costos de 2, 5 y 8 unidades. Los puntos son (0; 2), (1; 5) y (2; 8).</p>
+          
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio de casos</p>
+            <h2>Lee una regla en tres representaciones</h2>
+            <p>Elige un caso, formula tu predicción y abre el resultado. Cambia el caso y explica qué variable cambió.</p>
+          </div>
+          <div class="n9-panel" data-n9-case-lab>
+            <div class="n9-control" data-case-controls hidden>
+              <label for="caso">Caso de estudio</label>
+              <select id="caso">
+            <option value="0">Una regla</option>
+            <option value="1">Una tabla</option>
+            <option value="2">Una relación que falla</option>
+              </select>
+            </div>
+            <section data-case-panel="0">
+              <h3>Una regla</h3>
+              <p>Si g(x) = 3x − 2, predice la salida de x = 4.</p>
+              <details><summary>Comprobar mi predicción</summary><p>g(4) = 3 × 4 − 2 = 10. El punto correspondiente es (4; 10).</p></details>
+            </section>
+            <section data-case-panel="1">
+              <h3>Una tabla</h3>
+              <p>Una tabla muestra (0; 1), (1; 3), (2; 5). ¿Qué regla afín coincide?</p>
+              <details><summary>Comprobar mi predicción</summary><p>La salida aumenta 2 cada vez y empieza en 1. La regla afín es f(x) = 2x + 1.</p></details>
+            </section>
+            <section data-case-panel="2">
+              <h3>Una relación que falla</h3>
+              <p>La tabla registra (2; 3) y (2; 5) al mismo tiempo. ¿Define y como función de x?</p>
+              <details><summary>Comprobar mi predicción</summary><p>No. La entrada 2 tiene dos salidas distintas.</p></details>
+            </section>
+          </div>
+        </section>
+
+        <section class="n9-section" id="ejercicios-propuestos">
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
+          <div class="n9-grid">
+            <article class="n9-bank-item" id="y01">
+              <form class="n9-question" data-written-answer aria-labelledby="y01-titulo">
+                <span class="n9-bank-code">Y01</span>
+                <h3 id="y01-titulo">Si f(x) = 3x − 2, calcula f(4).</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="10"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Sustituye 4 en la regla.</p></details>
+                <details><summary>Solución razonada</summary><p>3 × 4 − 2 = 10.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="y02">
+              <form class="n9-question" data-written-answer aria-labelledby="y02-titulo">
+                <span class="n9-bank-code">Y02</span>
+                <h3 id="y02-titulo">Si f(x) = x² + 1, calcula f(−3).</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="10"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Eleva −3 al cuadrado antes de sumar.</p></details>
+                <details><summary>Solución razonada</summary><p>(−3)² + 1 = 10.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="y03">
+              <form class="n9-question" data-choice aria-labelledby="y03-titulo">
+                <span class="n9-bank-code">Y03</span>
+                <h3 id="y03-titulo">¿Cuál tabla no define y como función de x?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Revisa si una misma x aparece con salidas distintas."> (1; 2), (2; 4)</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> (1; 2), (1; 4)</label>
+                <label><input type="radio" name="opcion" data-reason="Revisa si una misma x aparece con salidas distintas."> (1; 2), (2; 2)</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Revisa si una misma x aparece con salidas distintas.</p></details>
+                <details><summary>Solución razonada</summary><p>El primer caso repite la entrada 1 con salidas 2 y 4.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="y04">
+              <form class="n9-question" data-choice aria-labelledby="y04-titulo">
+                <span class="n9-bank-code">Y04</span>
+                <h3 id="y04-titulo">¿Cuál es el rango de f(x)=2x sobre el dominio {0, 1, 2}?</h3>
+                <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> {0, 2, 4}</label>
+                <label><input type="radio" name="opcion" data-reason="Calcula las tres salidas."> {0, 1, 2}</label>
+                <label><input type="radio" name="opcion" data-reason="Calcula las tres salidas."> {2}</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Calcula las tres salidas.</p></details>
+                <details><summary>Solución razonada</summary><p>f(0)=0, f(1)=2 y f(2)=4.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="y05">
+              <form class="n9-question" data-written-answer aria-labelledby="y05-titulo">
+                <span class="n9-bank-code">Y05</span>
+                <h3 id="y05-titulo">El punto (3; 7) está en la gráfica de f. ¿Cuánto vale f(3)?</h3>
+                <label>Tu respuesta<input type="text" autocomplete="off" required data-expected="7"></label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>El primer valor es la entrada.</p></details>
+                <details><summary>Solución razonada</summary><p>El segundo valor es la salida: 7.</p></details>
+              </form>
+            </article>
+            <article class="n9-bank-item" id="y06">
+              <form class="n9-question" data-choice aria-labelledby="y06-titulo">
+                <span class="n9-bank-code">Y06</span>
+                <h3 id="y06-titulo">Se cobra por empacar cajas completas y x es la cantidad. ¿Cómo debe verse la gráfica para las entradas permitidas?</h3>
+                <label><input type="radio" name="opcion" required data-reason="Las entradas son cantidades enteras."> Solo la recta vertical x = 1.</label>
+                <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Puntos separados en los enteros permitidos.</label>
+                <label><input type="radio" name="opcion" data-reason="Las entradas son cantidades enteras."> Una recta válida para todas las entradas negativas.</label>
+                <button type="submit">Comprobar</button>
+                <p class="vl-feedback" role="status"></p>
+                <details><summary>Pista</summary><p>Las entradas son cantidades enteras.</p></details>
+                <details><summary>Solución razonada</summary><p>Aunque la fórmula se pueda calcular en fracciones, el contexto de cajas completas solo admite los conteos.</p></details>
+              </form>
+            </article>
+          </div>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
+          <a href="../matematicas/numeros-imaginarios-y-complejos.html">← Números imaginarios y complejos</a>
+          <a href="../matematicas/funcion-lineal-y-pendiente.html">Función lineal y pendiente →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

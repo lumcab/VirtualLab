@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="fisica11">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materia y física moderna | Física · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root { --accent-a: #7209b7; --accent-b: #560bad; --accent-c: #f72585; --accent-grad: linear-gradient(135deg, #7209b7 0%, #f72585 100%); }
+    .per-hero { min-height: 44vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding: 5rem 1.5rem 3rem; gap: 1.1rem; }
+    .per-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 20%, rgba(114,9,183,.2) 0%, transparent 70%), radial-gradient(ellipse 45% 40% at 85% 80%, rgba(247,37,133,.12) 0%, transparent 65%); pointer-events: none; }
+    .particle { position: absolute; border-radius: 50%; animation: particle-rise var(--dur,8s) ease-in-out infinite; animation-delay: var(--delay,0s); opacity: .35; }
+    .p1{width:5px;height:5px;background:#7209b7;left:8%;top:80%;--dur:9s;--delay:0s} .p2{width:4px;height:4px;background:#f72585;left:25%;top:88%;--dur:7s;--delay:1s} .p3{width:7px;height:7px;background:#560bad;left:52%;top:84%;--dur:11s;--delay:.5s} .p4{width:4px;height:4px;background:#f72585;left:72%;top:91%;--dur:8s;--delay:2s} .p5{width:6px;height:6px;background:#7209b7;left:88%;top:82%;--dur:10s;--delay:.8s}
+    .per-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(114,9,183,.13); border: 1px solid rgba(114,9,183,.35); color: #e9d5ff; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .36rem 1.1rem; border-radius: 50px; animation: fadeInUp .5s ease both; }
+    .per-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #f72585; position: relative; }
+    .per-badge-dot::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: rgba(247,37,133,.4); animation: ping 1.8s ease infinite; }
+    .per-title { font-size: clamp(1.9rem, 6vw, 3.5rem); font-weight: 900; line-height: 1.05; background: linear-gradient(135deg, #e9d5ff 0%, #f72585 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: fadeInUp .6s .08s ease both; }
+    .per-sub { font-size: clamp(.88rem, 2.5vw, 1.05rem); color: var(--text-muted); max-width: 480px; line-height: 1.6; animation: fadeInUp .6s .16s ease both; }
+    .topics-wrap { max-width: 860px; margin: 0 auto; padding: 3.5rem 1.2rem; }
+    .sec-label { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #e9d5ff; margin-bottom: .5rem; }
+    .sec-title { font-size: clamp(1.4rem,3.5vw,1.9rem); font-weight: 900; margin-bottom: .4rem; }
+    .sec-desc { color: var(--text-muted); font-size: .92rem; margin-bottom: 2rem; }
+    .topics-list { display: flex; flex-direction: column; gap: 1rem; }
+    .topic-card { display: flex; align-items: center; gap: 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.4rem 1.6rem; text-decoration: none; color: var(--text); transition: border-color .25s, transform .25s, box-shadow .25s; position: relative; overflow: hidden; }
+    .topic-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent-grad); }
+    .topic-card:hover { border-color: rgba(114,9,183,.5); transform: translateX(4px); box-shadow: 0 8px 32px rgba(114,9,183,.18); }
+    .topic-num { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, #7209b7, #560bad); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.05rem; color: #fff; box-shadow: 0 0 14px rgba(114,9,183,.4); }
+    .topic-info { flex: 1; min-width: 0; }
+    .topic-name { font-weight: 800; font-size: 1.05rem; margin-bottom: .25rem; }
+    .topic-desc { font-size: .83rem; color: var(--text-muted); line-height: 1.45; }
+    .topic-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+    .topic-tag { font-size: .7rem; background: rgba(114,9,183,.1); border: 1px solid rgba(114,9,183,.2); color: #e9d5ff; padding: .18rem .6rem; border-radius: 50px; }
+    .topic-go { color: #f72585; font-size: 1.3rem; flex-shrink: 0; transition: transform .2s; }
+    .topic-card:hover .topic-go { transform: translateX(4px); }
+    .topic-soon { font-size: .68rem; font-weight: 700; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--text-dim); padding: .15rem .55rem; border-radius: 50px; margin-left: .6rem; flex-shrink: 0; }
+    .period-nav { max-width: 860px; margin: 0 auto; padding: 0 1.2rem 3.5rem; display: flex; gap: 1rem; justify-content: space-between; flex-wrap: wrap; }
+    .period-nav-card { flex: 1; min-width: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 1.1rem 1.3rem; text-decoration: none; color: var(--text); display: flex; align-items: center; gap: .8rem; transition: border-color .2s, transform .2s; }
+    .period-nav-card:hover { border-color: rgba(114,9,183,.45); transform: translateY(-2px); }
+    .pnc-arr { font-size: 1.3rem; color: #f72585; flex-shrink: 0; }
+    .pnc-label { font-size: .7rem; color: var(--text-dim); }
+    .pnc-name { font-weight: 700; font-size: .9rem; }
+    .v2-footer { background: rgba(0,0,0,.4); border-top: 1px solid var(--border); padding: 1.8rem 0 2.2rem; margin-top: 2rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: .9rem; }
+    .footer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 900; color: #fff; box-shadow: 0 0 18px rgba(114,9,183,.5); flex-shrink: 0; }
+    .footer-name { font-weight: 800; font-size: .96rem; color: var(--text); }
+    .footer-role { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .footer-right { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .footer-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border-radius: 100px; background: rgba(114,9,183,.12); border: 1px solid rgba(114,9,183,.28); font-size: .73rem; font-weight: 700; color: #f72585; }
+    .footer-tag { font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+    @media(max-width:600px){ .topic-card{flex-wrap:wrap;} .footer-role{display:none;} }
+  </style>
+<link rel="stylesheet" href="../css/periodo4.css">
+<script src="../js/periodo4.js" defer></script>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+<link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
+<script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/fisica-practica.js"></script></head>
+<body class="vl-migrated ph-legacy">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+<header class="vl-header">
+  <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+  <nav aria-label="Áreas de aprendizaje">
+    <a href="../areas/matematicas/index.html">Matemáticas</a>
+    <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+  </nav>
+</header>
+<a class="vl-route-return" href="index.html#etapa-4">← Física · Ondas, campos y materia</a><main id="contenido">
+<header class="p4-hero"><div class="ph-hero-copy"><p class="p4-eyebrow">Física</p><h1>Materia y física moderna</h1><p>De los modelos atómicos a la semivida: usa evidencias, compara representaciones y aprende a explicar sus límites.</p><nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#modelo-semivida">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav></div><!-- PHYSICS-COVER --><div class="ph-hero-visual" data-ph-family="moderna"><svg class="ph-cover-svg" viewBox="0 0 480 360" role="img" aria-label="Átomo con núcleo y electrones en órbitas, junto a una curva de decaimiento con marcas de semivida" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="478" height="358" rx="22" fill="#0b1526"/><line x1="40" y1="16" x2="40" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="120" y1="16" x2="120" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="160" y1="16" x2="160" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="200" y1="16" x2="200" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="240" y1="16" x2="240" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="280" y1="16" x2="280" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="320" y1="16" x2="320" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="400" y1="16" x2="400" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="440" y1="16" x2="440" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="40" x2="464" y2="40" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="80" x2="464" y2="80" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="120" x2="464" y2="120" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="160" x2="464" y2="160" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="200" x2="464" y2="200" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="240" x2="464" y2="240" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="280" x2="464" y2="280" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="320" x2="464" y2="320" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><rect x="1" y="1" width="478" height="358" rx="22" fill="none" stroke="#9ec8ff" stroke-opacity=".28" stroke-width="1.5"/><circle cx="150" cy="182" r="17" fill="#ff8b8b" fill-opacity=".55" stroke="#ff8b8b" stroke-width="2"/><circle cx="143" cy="177" r="5" fill="#ffe0e0"/><circle cx="157" cy="184" r="5" fill="#ffd0d0"/><circle cx="148" cy="190" r="4" fill="#ffb8b8"/><ellipse cx="150" cy="182" rx="78" ry="30" fill="none" stroke="#c0a2ff" stroke-width="2.5" transform="rotate(0 150 182)"/><ellipse cx="150" cy="182" rx="78" ry="30" fill="none" stroke="#7de8c2" stroke-width="2.5" transform="rotate(60 150 182)"/><ellipse cx="150" cy="182" rx="78" ry="30" fill="none" stroke="#ffcf6e" stroke-opacity=".8" stroke-width="2.5" transform="rotate(-60 150 182)"/><circle cx="228" cy="182" r="7" fill="#c0a2ff"/><circle cx="111" cy="114" r="7" fill="#7de8c2"/><circle cx="189" cy="250" r="7" fill="#ffcf6e"/><text x="150" y="108" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="middle" letter-spacing="0">modelo atómico</text><line x1="282.0" y1="300.0" x2="450.4" y2="300.0" stroke="#9fb8d4" stroke-width="2" stroke-linecap="round"/><polygon points="458.0,300.0 450.4,303.8 450.4,296.2" fill="#9fb8d4"/><line x1="292.0" y1="300.0" x2="292.0" y2="95.7" stroke="#9fb8d4" stroke-width="2" stroke-linecap="round"/><polygon points="292.0,88.0 295.8,95.7 288.2,95.7" fill="#9fb8d4"/><path d="M292 108 C 344 108 338 194 350 194 C 366 194 358 248 376 248 C 400 248 420 280 450 294" fill="none" stroke="#7de8c2" stroke-width="4" stroke-linecap="round"/><line x1="350" y1="194" x2="350" y2="300" stroke="#ffcf6e" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><line x1="376" y1="248" x2="376" y2="300" stroke="#ffcf6e" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><text x="350" y="320" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#ffcf6e" text-anchor="middle" letter-spacing="0">T½</text><text x="376" y="320" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#ffcf6e" text-anchor="middle" letter-spacing="0">2T½</text><text x="456" y="320" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="end" letter-spacing="0">t</text><text x="284" y="86" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="start" letter-spacing="0">semivida</text><text x="372" y="60" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#eaf6ff" text-anchor="middle" letter-spacing="0">N = N₀ / 2ⁿ</text></svg></div><!-- /PHYSICS-COVER -->
+</header><nav class="p4-route" id="p4-ruta" aria-label="Temas relacionados"><a href="index.html#etapa-4">Ver etapa de Física</a><a href="magnetismo.html">Magnetismo</a><a href="electromagnetismo.html">Electromagnetismo</a><a href="materia-y-fisica-moderna.html" aria-current="page">Materia y física moderna</a><a href="../ciencias/aplicaciones/index.html?materia=fisica#temas">🛠️ Proyectos e investigación</a></nav><!-- PHYSICS-ENTRY -->
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#modelos">Comprende</a><a href="#modelo-semivida">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#comprueba">Ponlo en práctica</a><a href="#proyectos-aplicaciones">Proyectos</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<section class="ph-entry" id="mision">
+  <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
+  <h2>¿Una mitad de vida significa que todos los átomos tienen un reloj idéntico?</h2>
+  <p>Distingue predicción estadística y comportamiento de un núcleo individual.</p>
+  <p><strong>Antes de seguir:</strong> Después de una semivida, ¿puedes saber exactamente cuál núcleo habrá decaído?</p>
+  <details>
+    <summary>Piensa tu respuesta y abre la explicación</summary>
+    <p>No. La semivida describe el comportamiento estadístico de un conjunto grande. No predice el instante de desintegración de cada núcleo.</p>
+  </details>
+  <p class="ph-go">Tu misión: Compara la tendencia de muchas partículas con las fluctuaciones de una muestra pequeña.</p>
+</section>
+<!-- /PHYSICS-ENTRY -->
+<section class="p4-section" id="modelos"><p class="p4-eyebrow">Explora y comprende</p><h2>Los modelos cambian cuando cambia la evidencia</h2><p>Un modelo científico representa ciertos aspectos de la realidad y permite predecir. No es una fotografía del átomo. Comparar lo que explica con lo que deja pendiente ayuda a entender por qué los modelos se revisan.</p><div class="p4-table-wrap" tabindex="0" role="region" aria-label="Tabla: Modelo"><table><thead><tr><th scope="col">Modelo</th><th scope="col">Idea central</th><th scope="col">Alcance y límite</th></tr></thead><tbody><tr><td>Dalton</td><td>Átomos como unidades de los elementos que se combinan.</td><td>Útil para relaciones químicas; no describe estructura subatómica.</td></tr><tr><td>Thomson</td><td>Electrones dentro de una distribución de carga positiva.</td><td>Incluye partículas cargadas; no explica concentración de carga en un núcleo pequeño.</td></tr><tr><td>Rutherford</td><td>Núcleo pequeño, denso y positivo; gran parte del volumen no contiene núcleo.</td><td>Interpreta grandes desviaciones de partículas alfa; no explica por sí solo estabilidad y espectros.</td></tr><tr><td>Bohr</td><td>Estados de energía permitidos y transiciones entre ellos.</td><td>Describe aspectos del hidrógeno; tiene límites para átomos de varios electrones.</td></tr><tr><td>Modelo cuántico</td><td>Estados y orbitales describen probabilidades de encontrar electrones.</td><td>No representa electrones como planetas con trayectorias clásicas definidas.</td></tr></tbody></table></div><div class="p4-callout"><strong>Evidencia e inferencia:</strong> en la dispersión de partículas alfa, la mayoría atravesaba la lámina con poca desviación y unas pocas se desviaban mucho. La concentración de carga positiva en un núcleo permite explicar esa combinación. Una caja con obstáculos y bolitas es una analogía para inferir estructuras, no una reproducción del experimento nuclear.</div></section><section class="p4-section" id="estructura"><p class="p4-eyebrow">Explora y comprende</p><h2>Protones, neutrones e isótopos</h2><div class="p4-table-wrap" tabindex="0" role="region" aria-label="Tabla: Partícula"><table><thead><tr><th scope="col">Partícula</th><th scope="col">Carga relativa</th><th scope="col">Ubicación</th></tr></thead><tbody><tr><td>Protón</td><td>+1</td><td>Núcleo</td></tr><tr><td>Neutrón</td><td>0</td><td>Núcleo</td></tr><tr><td>Electrón</td><td>−1</td><td>Región extranuclear; orbitales en el modelo cuántico</td></tr></tbody></table></div><p class="p4-equation">A = Z + N<sub>n</sub></p><p><strong>Z</strong> es el número atómico: cuenta protones y determina el elemento. <strong>A</strong> es el número másico: suma protones y neutrones. <strong>Nₙ</strong> cuenta neutrones. Son conteos sin unidad, no masas en kilogramos. En un átomo neutro hay tantos electrones como protones.</p><p>Los <strong>isótopos</strong> tienen el mismo Z y diferente número de neutrones. Un <strong>ion</strong> tiene distinto número de electrones y protones. Cambiar electrones no convierte por sí solo el elemento en otro.</p><div class="p4-table-wrap" tabindex="0" role="region" aria-label="Tabla: Caso"><table><thead><tr><th scope="col">Caso</th><th scope="col">Protones</th><th scope="col">Neutrones</th><th scope="col">Electrones si es neutro</th></tr></thead><tbody><tr><td>Carbono-12</td><td>6</td><td>12 − 6 = 6</td><td>6</td></tr><tr><td>Carbono-13</td><td>6</td><td>13 − 6 = 7</td><td>6</td></tr><tr><td>Carbono-14</td><td>6</td><td>14 − 6 = 8</td><td>6</td></tr></tbody></table></div><p>El carbono-12 y el carbono-13 son estables; el carbono-14 es radiactivo. No confundas A con la masa atómica promedio que aparece en una tabla periódica.</p></section><section class="p4-section" id="radiacion"><p class="p4-eyebrow">Explora y comprende</p><h2>Radiactividad: el núcleo se transforma</h2><p>Un núcleo inestable puede emitir partículas o radiación electromagnética. El núcleo resultante puede seguir siendo inestable. La radiactividad no es una reacción química y no depende de que el material esté caliente o brille.</p><div class="p4-table-wrap" tabindex="0" role="region" aria-label="Tabla: Emisión"><table><thead><tr><th scope="col">Emisión</th><th scope="col">Qué es</th><th scope="col">Cambios en el núcleo emisor</th></tr></thead><tbody><tr><td>Alfa, α</td><td>Núcleo de helio: dos protones y dos neutrones.</td><td>A disminuye en 4 y Z en 2.</td></tr><tr><td>Beta menos, β⁻</td><td>Electrón emitido en una transformación nuclear, acompañado de un antineutrino.</td><td>Un neutrón se transforma en protón: A no cambia y Z aumenta en 1.</td></tr><tr><td>Beta más, β⁺</td><td>Positrón emitido en una transformación nuclear, acompañado de un neutrino.</td><td>Un protón se transforma en neutrón: A no cambia y Z disminuye en 1.</td></tr><tr><td>Gamma, γ</td><td>Fotón emitido por una transición nuclear.</td><td>A y Z no cambian; disminuye la energía del núcleo.</td></tr></tbody></table></div><p>Alfa y beta son partículas cargadas; gamma es radiación electromagnética. Su penetración y atenuación dependen de la energía y del material. Un esquema de papel, plástico y concreto es una comparación conceptual, no un diseño de protección.</p><div class="p4-callout"><strong>En clase usamos modelos y simulaciones.</strong> No busques fuentes radiactivas, no abras detectores de humo ni manipules materiales desconocidos. Una maqueta no necesita radiación real.</div><p class="p4-note">Consulta adicional: <a href="https://openstax.org/books/physics/pages/22-2-nuclear-forces-and-radioactivity" target="_blank" rel="noopener">OpenStax: fuerzas nucleares y radiactividad</a>.</p></section><section class="p4-section" id="semivida"><p class="p4-eyebrow">Explora y comprende</p><h2>Semivida: azar individual, tendencia colectiva</h2><p>La semivida T<sub>1/2</sub> caracteriza el tiempo en el que la población esperada de núcleos padres sin desintegrarse se reduce a la mitad. No permite predecir cuándo se transformará un núcleo concreto. Para una población grande, el comportamiento colectivo se aproxima a:</p><p class="p4-equation">N(t) = N₀ · (1/2)<sup>t / T<sub>1/2</sub></sup></p><p>N₀ es la población inicial y N(t) la esperada después del tiempo t; ambos son conteos. t y T<sub>1/2</sub> deben usar la misma unidad, segundos en el SI. También puede modelarse la masa del isótopo padre, sin confundirla con toda la masa de la muestra.</p><div class="p4-table-wrap" tabindex="0" role="region" aria-label="Tabla: Paso"><table><thead><tr><th scope="col">Paso</th><th scope="col">Acción</th><th scope="col">Ejemplo hipotético</th></tr></thead><tbody><tr><td>Identificar</td><td>80 g del isótopo padre; semivida de 5 años; transcurren 15 años</td><td>t / T = 3 semividas</td></tr><tr><td>Aplicar</td><td>80 × (1/2)³</td><td>10 g de isótopo padre restantes</td></tr><tr><td>Interpretar</td><td>La población restante se reduce exponencialmente</td><td>No desaparecen 40 g en cada intervalo.</td></tr></tbody></table></div><p>En un modelo con monedas, retira una cara tras cada lanzamiento y vuelve a lanzar solo las restantes. Una ronda representa una semivida del modelo. Repite la serie: no deben salir exactamente las mismas cantidades.</p></section><section class="p4-section" id="modelo-semivida"><p class="p4-eyebrow">Explora y comprende</p><h2>Explora la curva esperada</h2><p>Modelo matemático: la curva muestra valores esperados, no una serie aleatoria de monedas ni una medición radiactiva.</p><div class="p4-card p4-sim"><label for="decayInitial">Población inicial: <span id="decayInitialLabel">80</span></label><input id="decayInitial" type="range" min="20" max="200" step="20" value="80"><label for="decayHalf">Semividas transcurridas: <span id="decayHalfLabel">2</span></label><input id="decayHalf" type="range" min="0" max="6" step="1" value="2"><output id="decayResult" class="p4-output" aria-live="polite"></output><svg id="decayChart" class="p4-chart" viewBox="0 0 600 300" role="img" aria-labelledby="decayChartTitle decayChartDesc"><title id="decayChartTitle">Decaimiento exponencial esperado</title><desc id="decayChartDesc">Cantidad esperada frente a semividas transcurridas.</desc><path class="p4-axis" d="M60 25 V245 H565"/><path id="decayPath" class="p4-line"/><circle id="decayPoint" r="6" fill="currentColor"/><text x="180" y="289">Semividas transcurridas</text><text x="65" y="20">Cantidad esperada</text><g id="decayTicks"></g></svg></div><p><strong>Pregunta:</strong> si duplicas la población inicial, ¿cambia la fracción restante después de dos semividas? Compara esta curva con los conteos de tres series de monedas y explica sus fluctuaciones.</p></section><section class="p4-section" id="patrimonio"><p class="p4-eyebrow">Explora y comprende</p><h2>Una pregunta sobre el patrimonio del Huila</h2><p>El carbono-14 permite estudiar restos orgánicos asociados con un contexto arqueológico, como carbón vegetal o semillas. No fecha directamente la piedra de una estatua ni la parte mineral de una vasija.</p><p>Para el modelo escolar, si un resto conserva una cuarta parte de la proporción inicial, han transcurrido dos semividas. Con 5730 años por semivida, la estimación ideal es 11 460 años. <strong>Es un ejemplo hipotético:</strong> no es una edad atribuida a una pieza de San Agustín. Una datación real necesita calibración, incertidumbre y control de contaminación.</p><p><strong>Para tu museo:</strong> separa observación, interpretación y limitación en cada tarjeta. Explica por qué una ilustración atractiva puede ser científicamente engañosa si no aclara su escala o sus supuestos.</p></section><section class="ph-section ph-video-section" id="sec-video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>De Dalton al modelo cuántico</h2>
+  <p class="ph-lead">Compara qué aspecto del átomo explica cada modelo. Después usa la simulación para estudiar la semivida.</p>
+  <p class="ph-video-credit"><strong>Elena Profe Física</strong></p>
+  <div class="ph-video-wrap" data-video-id="mbq1-QKtIYs">
+    <button type="button" class="ph-video-card" aria-label="Reproducir: De Dalton al modelo cuántico" hidden>
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/mbq1-QKtIYs/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ph-video-overlay">
+        <span class="ph-video-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="ph-video-bar">
+        <strong>De Dalton al modelo cuántico</strong>
+        <small>Pulsa para reproducir</small>
+      </span>
+    </button>
+    <div class="ph-video-frame" hidden>
+      <iframe title="De Dalton al modelo cuántico" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=mbq1-QKtIYs" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+  <div class="ph-video-closing">
+    <p><strong>Después del video:</strong> ¿Qué observación llevó a proponer que la carga positiva se concentra en un núcleo?</p>
+  </div></section>
+<section class="p4-section" id="comprueba"><p class="p4-eyebrow">Explora y comprende</p><h2>Antes de explicar a otros</h2><details class="p4-check"><summary>Un átomo tiene 6 protones y 8 neutrones. ¿Cuál es su número másico?</summary><p>A = 6 + 8 = 14. Es carbono porque tiene 6 protones. Si es neutro, posee 6 electrones.</p></details><details class="p4-check"><summary>¿Queda exactamente la mitad de las monedas en cada ronda?</summary><p>No. Es un valor esperado. Cada lanzamiento es aleatorio; las fluctuaciones relativas se hacen más visibles con poblaciones pequeñas.</p></details><details class="p4-check"><summary>¿El electrón beta menos estaba orbitando el núcleo y simplemente salió?</summary><p>No. Se emite en una transformación nuclear: un neutrón se transforma en protón, electrón y antineutrino.</p></details><a class="p4-button primary" href="proyecto-ondas-y-campos.html">Diseñar un museo o un modelo de semivida →</a></section><!-- PHYSICS-PROJECT-LINKS -->
+<section class="ph-entry ph-project-links" id="proyectos-aplicaciones">
+  <h2>Proyectos e investigación</h2>
+  <p>Consulta el montaje, el paso a paso y lo que debe entregar tu equipo.</p>
+  <ul>
+    <li><a href="../ciencias/aplicaciones/semivida-con-fichas.html">Un reloj de semividas con fichas <span aria-hidden="true">→</span></a></li>
+  </ul>
+  <a href="../ciencias/aplicaciones/index.html?materia=fisica#temas">Ver el catálogo de proyectos de Física →</a>
+</section>
+<!-- /PHYSICS-PROJECT-LINKS -->
+</main><!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
+  <h2>Tres semividas</h2>
+  <p>Una muestra grande tiene una cantidad inicial representada por 800 unidades. ¿Qué cantidad se espera que quede sin desintegrar después de tres semividas?</p>
+  <form data-ph-answer="100" data-ph-tolerance="0.001">
+    <label for="ph-respuesta">Tu respuesta en unidades</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>Reduce a la mitad una vez por cada semivida.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>Después de una semivida: 800/2 = 400.</li>
+      <li>Después de dos: 400/2 = 200. Después de tres: 200/2 = 100.</li>
+      <li>Es la tendencia esperada del modelo estadístico, no una garantía sobre cada núcleo.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <p class="ph-kicker">PRACTICA A TU RITMO</p>
+  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
+  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1101-P4-C2-Q3" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">El experimento de la lámina de oro de Rutherford aportó evidencia de que el átomo:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q3-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Es una esfera maciza e indivisible.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q3-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Tiene la carga positiva distribuida uniformemente en todo su volumen.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q3-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Posee un núcleo muy pequeño, denso y positivo, y es mayormente espacio vacío.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q3-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Tiene electrones en trayectorias clásicas cuya posición exacta siempre se conoce.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) Posee un núcleo muy pequeño, denso y positivo, y es mayormente espacio vacío.</p>
+        <p>La mayoría de las partículas alfa atravesaban la lámina sin desviarse y unas pocas se desviaban mucho: el átomo es casi vacío con un núcleo pequeño, denso y positivo.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P4-C2-Q4" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 2</p>
+      <p class="ph-ej-enunciado">Sobre el riesgo de las radiaciones alfa (α) y gamma (γ), la afirmación más completa es:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q4-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">La radiación alfa atraviesa con facilidad el cuerpo desde una fuente externa.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q4-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">La radiación gamma suele exigir mayor blindaje externo, mientras un emisor alfa puede ser muy peligroso si entra al organismo.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q4-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">La radiación gamma está formada por partículas con carga positiva.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P4-C2-Q4-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Ambas radiaciones son inofensivas cuando la actividad de la fuente es alta.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) La radiación gamma suele exigir mayor blindaje externo, mientras un emisor alfa puede ser muy peligroso si entra al organismo.</p>
+        <p>Las partículas alfa tienen poco poder de penetración (se detienen por ropa o piel), pero son muy ionizantes si se inhalan o ingieren. Los rayos gamma penetran mucho y requieren blindaje denso (plomo, concreto).</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P4-C2-Q6" data-ph-ejercicio data-tipo="numerica" data-respuesta="20" data-unidad="mg" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 3</p>
+      <p class="ph-ej-enunciado">Una muestra pura de un radioisótopo tiene inicialmente 160 mg y una semivida de 8 días. Calcula la masa del radioisótopo padre que permanece sin desintegrarse después de 24 días.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P4-C2-Q6-respuesta">Tu respuesta en mg</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P4-C2-Q6-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P4-C2-Q6-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P4-C2-Q6-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Cuenta cuántas semividas hay en 24 días y reduce la masa a la mitad cada vez.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 20 mg</p>
+        <p>Número de semividas: n = 24/8 = 3. Masa final: m = m₀·(1/2)ⁿ = 160 mg × (1/2)³ = 160/8 = 20 mg.</p>
+        <ol class="ph-ej-pasos">
+          <li>Semividas transcurridas: n = t/T½ = 24 días / 8 días = 3.</li>
+          <li>Fracción restante: (1/2)³ = 1/8.</li>
+          <li>Masa restante: 160 mg / 8 = 20 mg.</li>
+        </ol>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="electromagnetismo.html"><small>← Tema anterior</small>Electromagnetismo</a><a href="proyecto-ondas-y-campos.html"><small>Siguiente tema →</small>Proyecto: ondas y campos</a></nav>
+<footer class="vl-footer">
+  <div>
+    <strong>VirtualLab</strong>
+    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+  </div>
+  <a href="../index.html">Explorar las dos áreas ↑</a>
+</footer></body></html>

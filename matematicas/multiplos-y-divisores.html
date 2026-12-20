@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Múltiplos y Divisores | Matemáticas · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-tab.active { background: var(--accent-a); }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring    { background: var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.09); border-radius:22px; overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07); border-bottom:1px solid rgba(255,255,255,.06); padding:12px 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .sim-tag { display:flex; align-items:center; gap:8px; font-size:.82rem; font-weight:700; color:var(--text-muted); }
+    .sim-dot { width:8px; height:8px; border-radius:50%; background:#f77f00; box-shadow:0 0 8px #f77f00; animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px; display:flex; flex-direction:column; gap:18px; }
+    .sn-label { font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--text-muted); margin-bottom:6px; }
+    .sn-slider { width:100%; accent-color:#f77f00; cursor:pointer; }
+    .sn-hint   { display:flex; justify-content:space-between; font-size:.68rem; color:var(--text-dim); margin-top:2px; }
+    .sn-big    { text-align:center; font-size:3rem; font-weight:900; font-family:'Consolas',monospace; background:var(--accent-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.1; padding:4px 0; }
+    .decomp-box { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:13px; padding:14px 16px; }
+    .decomp-ttl { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--text-muted); margin-bottom:12px; }
+
+    /* ── CUADRÍCULA DE MÚLTIPLOS ── */
+    .mult-grid { display:grid; grid-template-columns:repeat(10,1fr); gap:4px; }
+    .mg-cell { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:7px; font-size:.72rem; font-weight:700; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); color:var(--text-dim); transition:all .18s; font-family:'Consolas',monospace; }
+    .mg-cell.active { background:var(--accent-grad); color:#fff; border-color:transparent; box-shadow:0 0 10px rgba(247,127,0,.4); transform:scale(1.06); }
+    .mult-seq { display:flex; flex-wrap:wrap; gap:7px; margin-top:4px; }
+    .mult-pill { padding:5px 13px; border-radius:50px; background:rgba(247,127,0,.1); border:1px solid rgba(247,127,0,.25); color:#fcbf49; font-family:'Consolas',monospace; font-size:.85rem; font-weight:700; }
+
+    /* ── DIVISORES ── */
+    .div-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+    .div-chip { padding:7px 16px; border-radius:50px; background:rgba(247,127,0,.12); border:1px solid rgba(247,127,0,.3); color:#fcbf49; font-family:'Consolas',monospace; font-size:.9rem; font-weight:700; transition:all .2s; }
+    .div-chip:hover { background:rgba(247,127,0,.25); transform:translateY(-2px); }
+    .div-info { text-align:center; font-size:.82rem; color:var(--text-muted); padding:6px 0; }
+    .div-pairs { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
+    .div-pair { font-size:.75rem; color:var(--text-muted); font-family:'Consolas',monospace; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); padding:4px 10px; border-radius:8px; }
+    .prime-badge { display:inline-flex; align-items:center; gap:5px; padding:5px 14px; border-radius:50px; font-size:.78rem; font-weight:700; }
+    .prime-badge.prime { background:rgba(6,214,160,.15); border:1px solid #06d6a0; color:#06d6a0; }
+    .prime-badge.composite { background:rgba(247,127,0,.12); border:1px solid rgba(247,127,0,.3); color:#fcbf49; }
+
+    /* ── CRITERIOS ── */
+    .crit-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-top:4px; }
+    .crit-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 16px; border-left:3px solid #f77f00; }
+    .crit-num { font-size:1.5rem; font-weight:900; color:#fcbf49; font-family:'Consolas',monospace; }
+    .crit-rule { font-size:.82rem; color:var(--text); margin:5px 0 3px; font-weight:600; line-height:1.4; }
+    .crit-ex { font-size:.74rem; color:var(--text-muted); font-family:'Consolas',monospace; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.09); border-radius:22px; overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07); border-bottom:1px solid rgba(255,255,255,.06); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .game-body { padding:24px 20px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+    .game-stats { display:flex; gap:28px; }
+    .g-stat-val { font-size:1.9rem; font-weight:900; color:#fcbf49; font-family:'Consolas',monospace; text-align:center; }
+    .g-stat-lbl { font-size:.66rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; text-align:center; }
+    .game-q-lbl { font-size:.78rem; color:var(--text-muted); text-align:center; margin-bottom:4px; }
+    .game-number { font-size:4rem; font-weight:900; font-family:'Consolas',monospace; background:var(--accent-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; text-align:center; }
+    .game-base-lbl { font-size:.72rem; color:var(--text-dim); text-align:center; margin-top:3px; }
+    .game-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:480px; }
+    .game-btn { padding:14px 10px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:12px; cursor:pointer; font-family:'Consolas','Courier New',monospace; font-size:.97rem; font-weight:700; color:var(--text); transition:all .18s; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15); border-color:rgba(247,127,0,.4); color:#fcbf49; transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important; border-color:#06d6a0 !important; color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important; border-color:#e63946 !important; color:#e63946 !important; }
+    .game-btn:disabled { cursor:default; transform:none !important; }
+    .game-fb { font-size:.87rem; color:var(--text-muted); text-align:center; min-height:22px; }
+    .game-fb.ok  { color:#06d6a0; font-weight:700; }
+    .game-fb.err { color:#e63946; font-weight:700; }
+    .game-next-btn { padding:10px 32px; border-radius:50px; border:none; cursor:pointer; background:var(--accent-grad); color:#fff; font-size:.9rem; font-weight:800; font-family:inherit; box-shadow:0 4px 18px rgba(247,127,0,.35); transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none; flex-direction:column; align-items:center; gap:16px; padding:28px 20px; text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px; height:115px; border-radius:50%; background:var(--accent-grad); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem; font-weight:900; color:#fff; }
+    .game-result-sub   { font-size:.64rem; color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem; font-weight:700; color:var(--text); max-width:300px; }
+    .game-restart-btn  { padding:10px 32px; border-radius:50px; border:none; cursor:pointer; background:var(--accent-grad); color:#fff; font-size:.9rem; font-weight:800; font-family:inherit; box-shadow:0 4px 18px rgba(247,127,0,.35); transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4); border-top:1px solid var(--border); padding:1.8rem 0 2.2rem; margin-top:2rem; }
+    .footer-inner { max-width:1120px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .footer-brand { display:flex; align-items:center; gap:.9rem; }
+    .footer-avatar { width:44px; height:44px; border-radius:50%; background:var(--accent-grad); display:flex; align-items:center; justify-content:center; font-size:1.05rem; font-weight:900; color:#fff; box-shadow:0 0 18px rgba(247,127,0,.5); flex-shrink:0; }
+    .footer-name  { font-weight:800; font-size:.96rem; color:var(--text); }
+    .footer-role  { font-size:.75rem; color:var(--text-muted); margin-top:.1rem; }
+    .footer-right { display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+    .footer-badge { display:inline-flex; align-items:center; gap:.35rem; padding:.28rem .75rem; border-radius:100px; background:rgba(247,127,0,.12); border:1px solid rgba(247,127,0,.28); font-size:.73rem; font-weight:700; color:#fcbf49; }
+    .footer-tag   { font-size:.73rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .mg-cell { font-size:.6rem; border-radius:5px; }
+      .game-number { font-size:3rem; }
+      .sn-big { font-size:2.2rem; }
+      .yt-big-play { width:60px; height:60px; font-size:1.3rem; }
+      .footer-role { display:none; }
+    }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+  <link rel="stylesheet" href="../css/contar-comparar-y-operar.css">
+  <link rel="stylesheet" href="../css/multiplos-y-divisores.css">
+  <script defer src="../js/pestanas-leccion.js"></script>
+  <script defer src="../js/fisica-video.js"></script>
+</head>
+<body class="vl-migrated md-page">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Matemáticas · Números y operaciones</a>
+
+<!-- HERO -->
+<main id="contenido">
+<div class="vl-lesson nl md-intro">
+  <header class="nl-hero md-hero">
+    <div class="nl-hero-copy">
+      <h1>Múltiplos y Divisores</h1>
+      <p>Organiza fichas en filas iguales para descubrir divisores, reconoce múltiplos en la cuadrícula y comprueba cuándo una división es exacta.</p>
+      <a class="nl-action" href="#sec-sim">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="nl-hero-art md-seed-art" role="img" aria-label="Cuatro filas de seis fichas forman un rectángulo de 24 fichas.">
+      <div class="md-seed-grid" aria-hidden="true">
+        <span class="md-seed-row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="md-seed-row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="md-seed-row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="md-seed-row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="nl-equation" aria-hidden="true"><strong>4 × 6</strong> <span>=</span> <strong>24</strong></div>
+    </div>
+  </header>
+  <nav class="nl-jump" aria-label="Secciones de la lección">
+    <a href="#sec-teoria">Comprende</a>
+    <a href="#sec-sim">Explora</a>
+    <a href="#sec-video">Mira el video</a>
+    <a href="#sec-juegos">Juega</a>
+    <a href="#sec-quiz">Practica</a>
+  </nav>
+  <section class="md-mission" aria-labelledby="md-mission-title">
+    <h2 id="md-mission-title">¿De cuántas formas puedes organizar 24 fichas?</h2>
+    <p>La portada muestra 4 filas de 6. Intenta proponer otra forma en la que todas las filas tengan el mismo número de fichas. Usa el buscador de divisores para comprobarla.</p>
+    <details>
+      <summary>Ver las cuatro formas</summary>
+      <p>Si cuentas cada rectángulo una sola vez, puedes formar 1 fila de 24, 2 de 12, 3 de 8 o 4 de 6. Como 24 = 4 × 6, tanto 4 como 6 son divisores de 24 y 24 es múltiplo de ambos.</p>
+    </details>
+  </section>
+</div>
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs" data-lesson-tabs="Conceptos de múltiplos y divisores">
+    <button class="v2-tab active" data-tab="t-mult">✖️ Múltiplos</button>
+    <button class="v2-tab"        data-tab="t-div">➗ Divisores</button>
+    <button class="v2-tab"        data-tab="t-crit">🔢 Divisibilidad</button>
+    <button class="v2-tab"        data-tab="t-rel">🔗 Relación</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- ── Múltiplos (más importante, más detallado) ── -->
+    <div id="t-mult" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-mult">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-mult">
+        <h3>¿Qué es un múltiplo?</h3>
+        <p>Los <strong>múltiplos de un número N</strong> son todos los resultados de multiplicar N por los números naturales 0, 1, 2, 3, 4, 5, … Es decir, si N es positivo, cada múltiplo se puede agrupar de N en N sin que sobre nada.</p>
+        <div class="key-box">💡 <strong>Fórmula clave:</strong> Los múltiplos de N son: N×0, N×1, N×2, N×3, … → 0, N, 2N, 3N, … Cada número positivo tiene <strong>infinitos múltiplos</strong>. El único múltiplo de 0 es 0.</div>
+        <h3>¿Cómo se encuentran los múltiplos?</h3>
+        <p>Multiplica el número por 0, 1, 2, 3, 4, 5, …</p>
+        <ul>
+          <li><strong>Múltiplos de 3:</strong> 0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, … (infinitos)</li>
+          <li><strong>Múltiplos de 7:</strong> 0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, …</li>
+          <li><strong>Múltiplos de 12:</strong> 0, 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, …</li>
+        </ul>
+        <h3>Propiedades importantes</h3>
+        <ul>
+          <li>Si N es positivo, el <strong>0 es múltiplo de N</strong> porque N × 0 = 0. El 0 no se usa como divisor.</li>
+          <li>El número <strong>mismo siempre es su propio múltiplo</strong> (N×1 = N).</li>
+          <li>Un número positivo tiene <strong>infinitos múltiplos</strong> y una cantidad finita de divisores positivos.</li>
+          <li>Si N es positivo, M es múltiplo de N cuando al dividir M entre N el resultado es <strong>exacto</strong> (sin residuo).</li>
+        </ul>
+        <h3>¿Cómo verificar si M es múltiplo de N?</h3>
+        <p>Divide M entre un número positivo N. Si el residuo es 0, entonces M es múltiplo de N:</p>
+        <ul>
+          <li>¿Es 56 múltiplo de 8? → 56 ÷ 8 = 7 (residuo 0) → <strong>Sí ✓</strong></li>
+          <li>¿Es 45 múltiplo de 6? → 45 = 6 × 7 + 3 (residuo 3) → <strong>No ✗</strong></li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>Imagina que en el mercado de Neiva venden aguacates en cajas de 12 unidades. Para saber cuántos aguacates hay en varias cajas, usas los <strong>múltiplos de 12</strong>: 12, 24, 36, 48, 60… Si un bus sale de una terminal en Pitalito cada <strong>15 minutos</strong>, las siguientes salidas desde un momento de referencia serán a los 15, 30, 45 y 60 minutos.</p>
+      </div>
+    </div>
+
+    <!-- ── Divisores ── -->
+    <div id="t-div" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-div">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-div">
+        <h3>¿Qué es un divisor?</h3>
+        <p>Un número positivo <strong>a es divisor de N</strong> si al dividir N entre a el residuo es 0. En esta lección buscamos los divisores positivos de números positivos. También se dice que N es <em>divisible</em> entre a.</p>
+        <div class="key-box">💡 <strong>Diferencia clave:</strong> Todo número positivo tiene una cantidad <strong>finita</strong> de divisores positivos y una cantidad <strong>infinita</strong> de múltiplos. Por ejemplo, el 12 tiene exactamente 6 divisores pero infinitos múltiplos.</div>
+        <h3>¿Cómo encontrar TODOS los divisores?</h3>
+        <p>Prueba dividir el número entre 1, 2, 3, 4, … hasta llegar al mismo número. Cada división exacta te da un divisor:</p>
+        <ul>
+          <li>Divisores de <strong>12</strong>: 12÷1=12✓ · 12÷2=6✓ · 12÷3=4✓ · 12÷4=3✓ · 12÷5=2,4✗ · 12÷6=2✓ · 12÷12=1✓ → {1, 2, 3, 4, 6, 12} → 6 divisores</li>
+          <li>Divisores de <strong>18</strong>: {1, 2, 3, 6, 9, 18} → 6 divisores</li>
+          <li>Divisores de <strong>7</strong>: 7÷1=7✓ · 7÷7=1✓ → {1, 7} → solo 2 divisores (¡es primo!)</li>
+        </ul>
+        <h3>Pares de divisores (truco)</h3>
+        <p>Los divisores siempre vienen en <strong>pares</strong> cuyo producto es N. Por ejemplo, para 24: 1×24, 2×12, 3×8, 4×6. Esto significa que solo necesitas buscar divisores hasta √N:</p>
+        <ul>
+          <li>√24 ≈ 4,9 → prueba hasta 4: encuentras 1, 2, 3, 4 → sus pares son 24, 12, 8, 6. Si el par tiene dos números iguales, como 6 × 6 = 36, anota el 6 una sola vez.</li>
+          <li>Divisores de 24: {1, 2, 3, 4, 6, 8, 12, 24} → 8 divisores</li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>Imagina un curso de la I.E. Paulo VI con <strong>24 estudiantes</strong>. ¿En cuántos grupos iguales se pueden organizar? En grupos de 1, 2, 3, 4, 6, 8, 12 o 24. Los divisores de 24 te dicen exactamente todas las opciones posibles. Si el salón tiene <strong>36 pupitres</strong>, los posibles arreglos en filas iguales son: 1×36, 2×18, 3×12, 4×9, 6×6 — todos los pares de divisores de 36.</p>
+      </div>
+    </div>
+
+    <!-- ── Criterios de divisibilidad ── -->
+    <div id="t-crit" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-crit">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-crit">
+        <h3>¿Qué son los criterios de divisibilidad?</h3>
+        <p>Son reglas rápidas que te permiten saber si un número es divisible por 2, 3, 4, 5, 6, 9 o 10 <strong>sin necesidad de dividir</strong>. Son atajos mentales que ahorran mucho tiempo en los exámenes.</p>
+        <div class="crit-grid">
+          <div class="crit-card">
+            <div class="crit-num">÷ 2</div>
+            <div class="crit-rule">El último dígito es par (0, 2, 4, 6 u 8).</div>
+            <div class="crit-ex">348 → termina en 8 ✓<br>573 → termina en 3 ✗</div>
+          </div>
+          <div class="crit-card">
+            <div class="crit-num">÷ 3</div>
+            <div class="crit-rule">La suma de todos sus dígitos es múltiplo de 3.</div>
+            <div class="crit-ex">2.346 → 2+3+4+6=15, 15÷3=5 ✓<br>571 → 5+7+1=13 ✗</div>
+          </div>
+          <div class="crit-card">
+            <div class="crit-num">÷ 4</div>
+            <div class="crit-rule">Los dos últimos dígitos forman un número divisible entre 4.</div>
+            <div class="crit-ex">1.348 → 48÷4=12 ✓<br>1.346 → 46÷4=11,5 ✗</div>
+          </div>
+          <div class="crit-card">
+            <div class="crit-num">÷ 5</div>
+            <div class="crit-rule">El último dígito es 0 o 5.</div>
+            <div class="crit-ex">345 → termina en 5 ✓<br>3.450 → termina en 0 ✓<br>347 → termina en 7 ✗</div>
+          </div>
+          <div class="crit-card">
+            <div class="crit-num">÷ 6</div>
+            <div class="crit-rule">Es divisible entre 2 Y entre 3 al mismo tiempo.</div>
+            <div class="crit-ex">348 → par ✓ y 3+4+8=15÷3 ✓ → ÷6 ✓<br>345 → impar ✗ → ÷6 ✗</div>
+          </div>
+          <div class="crit-card">
+            <div class="crit-num">÷ 9</div>
+            <div class="crit-rule">La suma de todos sus dígitos es múltiplo de 9.</div>
+            <div class="crit-ex">2.349 → 2+3+4+9=18, 18÷9=2 ✓<br>2.346 → suma=15 ✗</div>
+          </div>
+          <div class="crit-card">
+            <div class="crit-num">÷ 10</div>
+            <div class="crit-rule">El último dígito es 0.</div>
+            <div class="crit-ex">3.450 → termina en 0 ✓<br>3.455 → termina en 5 ✗</div>
+          </div>
+        </div>
+        <h3>Contexto colombiano</h3>
+        <p>En una tienda del mercado de La Plata, el precio total es <strong>$4.536</strong>. Sin calculadora: ¿es divisible entre 3? → 4+5+3+6=18 → 18÷3=6 ✓. ¿Entre 9? → 18÷9=2 ✓. ¿Entre 4? → 36÷4=9 ✓. ¡Los criterios permiten hacer estas verificaciones en segundos mentalmente!</p>
+      </div>
+    </div>
+
+    <!-- ── Relación múltiplos-divisores ── -->
+    <div id="t-rel" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-rel">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-rel">
+        <h3>La relación bidireccional</h3>
+        <p>Múltiplos y divisores son las dos caras de la misma moneda. Existe una relación perfectamente simétrica entre ellos:</p>
+        <div class="key-box">🔗 <strong>a es divisor de b</strong> &nbsp;↔&nbsp; <strong>b es múltiplo de a</strong><br><br>Si 4 es divisor de 24 → 24 es múltiplo de 4<br>Si 24 es múltiplo de 4 → 4 es divisor de 24</div>
+        <h3>¿Por qué son equivalentes?</h3>
+        <p>Porque ambas frases describen la misma relación matemática: <strong>24 = 4 × 6</strong>. Esto significa simultáneamente que 4 divide a 24 exactamente (4 es divisor) y que 24 es seis veces el número 4 (24 es múltiplo).</p>
+        <h3>Ejemplos para fijar la idea</h3>
+        <ul>
+          <li>¿Es 7 divisor de 56? Sí, porque 56 = 7 × 8. → 56 es múltiplo de 7.</li>
+          <li>¿Es 84 múltiplo de 12? Sí, porque 84 = 12 × 7. → 12 es divisor de 84.</li>
+          <li>¿Es 9 divisor de 50? 50 ÷ 9 = 5,55… → No exacto. → 50 NO es múltiplo de 9.</li>
+        </ul>
+        <h3>Aplicaciones en problemas reales</h3>
+        <ul>
+          <li><strong>Reparto:</strong> ¿Pueden 8 estudiantes repartirse 64 fichas en partes iguales? 64÷8=8 ✓ → 8 es divisor de 64 → sí, 8 fichas cada uno.</li>
+          <li><strong>Eventos:</strong> ¿Cada cuántos días coinciden dos vendedores que van al mercado cada 6 y cada 9 días? Múltiplos de 6: 6,12,18,24,30… Múltiplos de 9: 9,18,27… → Coinciden cada 18 días.</li>
+          <li><strong>Patrones:</strong> En el tablero numérico, los múltiplos de N forman siempre un patrón regular y predecible.</li>
+        </ul>
+        <h3>Resumen visual</h3>
+        <p><strong>24 = 4 × 6</strong> → permite leer cuatro afirmaciones: 4 es divisor de 24 · 6 es divisor de 24 · 24 es múltiplo de 4 · 24 es múltiplo de 6.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Explora los números en vivo</h2>
+    <p class="v2-sec-desc">Mueve los controles y observa cómo cambian los múltiplos y divisores en tiempo real.</p>
+  </div>
+
+  <!-- Simulador 1: Cuadrícula de múltiplos -->
+  <div class="sim-card" style="margin-bottom:24px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Cuadrícula de Múltiplos (1 – 100)</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <label class="sn-label" for="slMult">Número base (N)</label>
+        <input type="range" class="sn-slider" id="slMult" min="1" max="20" value="3">
+        <div class="sn-hint" aria-hidden="true"><span>1</span><span>10</span><span>20</span></div>
+        <div class="sn-big" id="multN">3</div>
+      </div>
+      <div class="decomp-box">
+        <div class="decomp-ttl">📊 Múltiplos de <span id="multN2">3</span> del 1 al 100</div>
+        <div class="mult-grid" id="multGrid" aria-hidden="true"></div>
+        <p class="md-multiple-text" id="multText"></p>
+        <p class="md-grid-zero">El 0 también es múltiplo del número base. Este tablero empieza en 1.</p>
+      </div>
+      <div class="decomp-box">
+        <div class="decomp-ttl">Primeros 15 múltiplos positivos</div>
+        <div class="mult-seq" id="multSeq"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulador 2: Buscador de divisores -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Buscador de Divisores</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <label class="sn-label" for="slDiv">Número a analizar (1 a 200)</label>
+        <input type="range" class="sn-slider" id="slDiv" min="1" max="200" value="24">
+        <div class="sn-hint" aria-hidden="true"><span>1</span><span>100</span><span>200</span></div>
+        <div class="sn-big" id="divN">24</div>
+      </div>
+      <div class="decomp-box">
+        <div class="decomp-ttl" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span>🔑 Divisores de <span id="divN2">24</span></span>
+          <span id="divPrimeEl"></span>
+        </div>
+        <div class="div-chips" id="divChips" style="margin-bottom:10px;"></div>
+        <div class="div-info" id="divCount" role="status"></div>
+      </div>
+      <div class="decomp-box">
+        <div class="decomp-ttl">🔗 Pares de divisores (a × b = N)</div>
+        <div class="div-pairs" id="divPairs"></div>
+      </div>
+      <div class="decomp-box md-arrange">
+        <label class="md-layout-label" for="divLayout">Elige cuántas filas formar</label>
+        <select id="divLayout"></select>
+        <p id="divLayoutText" role="status"></p>
+        <div class="md-array" id="divArray" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<section class="v2-section v2-wrap" id="sec-video">
+  <div class="nl md-video-wrap">
+    <div class="nl-video">
+      <div class="nl-video-copy">
+        <h2>Trucos Matemáticos</h2>
+        <p>En esta clase del docente Luis Miguel Cabrera, busca un criterio que te ayude a decidir si una división será exacta. Después, pruébalo con 42.</p>
+        <a href="https://www.youtube.com/watch?v=pGTyI-aSwMI" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+        <p class="nl-video-help" data-video-help></p>
+        <details>
+          <summary>Repasar las pistas por escrito</summary>
+          <p>42 es divisible entre 2 porque termina en cifra par, y entre 3 porque 4 + 2 = 6. Como cumple ambos criterios, también es divisible entre 6: 42 ÷ 6 = 7.</p>
+        </details>
+      </div>
+      <div class="nl-video-art">
+        <div class="nl-video-symbols" aria-hidden="true"><span>2</span><span>3</span><span>5</span><span>10</span></div>
+        <div class="nl-player" data-video-id="pGTyI-aSwMI">
+          <button type="button" aria-label="Reproducir Trucos Matemáticos" hidden>▶</button>
+          <div class="ph-video-frame" hidden>
+            <iframe title="Trucos Matemáticos, de Luis Miguel Cabrera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Dos minijuegos: múltiplos y divisores. 10 rondas cada uno. ¿Cuántas aciertas?</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: Múltiplos -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — ¿Múltiplo de N?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="mGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="mGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="mGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="mGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="mGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Cuál de estas opciones es múltiplo de…?</div>
+          <div class="game-number" id="mGame_n">6</div>
+          <div class="game-base-lbl">Selecciona el múltiplo correcto</div>
+        </div>
+        <div class="game-opts" id="mGame_opts"></div>
+        <div class="game-fb"      id="mGame_fb" role="status"></div>
+        <button class="game-next-btn" id="mGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="mGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="mGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="mGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="mGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Divisores -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — ¿Divisor de M?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="dGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="dGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="dGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="dGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="dGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Cuál de estas opciones es divisor de…?</div>
+          <div class="game-number" id="dGame_m">48</div>
+          <div class="game-base-lbl">Selecciona el divisor exacto</div>
+        </div>
+        <div class="game-opts" id="dGame_opts"></div>
+        <div class="game-fb"      id="dGame_fb" role="status"></div>
+        <button class="game-next-btn" id="dGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="dGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="dGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="dGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="dGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">♾️</div>
+      <h4>Múltiplos infinitos, divisores finitos</h4>
+      <p>Cada número positivo tiene una cantidad <strong>infinita</strong> de múltiplos y una cantidad <strong>finita</strong> de divisores positivos. El 12 tiene solo 6 divisores, pero tiene infinitos múltiplos: 12, 24, 36, 48…</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">1️⃣</div>
+      <h4>El 1 y el número mismo, siempre divisores</h4>
+      <p>Cualquier número positivo N tiene como divisores al <strong>1</strong> (porque N÷1=N) y a sí <strong>mismo</strong> (N÷N=1). Nunca te olvides de incluirlos al listar todos los divisores de un número.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🧮</div>
+      <h4>Criterios: verifica la suma de dígitos primero</h4>
+      <p>Los criterios de divisibilidad por <strong>3 y 9</strong> dependen de la <strong>suma de dígitos</strong>. Para 4.536: 4+5+3+6=18. Como 18÷3=6 ✓ es divisible entre 3. Como 18÷9=2 ✓ también entre 9. Un mismo cálculo sirve para ambos.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔗</div>
+      <h4>La relación es siempre recíproca</h4>
+      <p>Cuando ves que <strong>M es múltiplo de N</strong>, inmediatamente sabes que <strong>N es divisor de M</strong>. Nunca digas "48 es divisor de 6" — el número mayor nunca puede ser divisor del menor (a menos que sean iguales).</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir "múltiplo" con "divisor": decir que 3 es múltiplo de 12.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>3 es <strong>divisor</strong> de 12 (12÷3=4 exacto). 12 es <strong>múltiplo</strong> de 3. Los múltiplos positivos de 3 empiezan en 3.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Olvidar incluir el 1 y el propio número en la lista de divisores.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Los divisores de 18 son {1, 2, 3, 6, 9, <strong>18</strong>} — siempre incluye al 1 y al 18. Son 6 divisores, no 4.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Aplicar el criterio de 3 multiplicando los dígitos en vez de sumarlos.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Para divisibilidad entre 3: debes <strong>sumar</strong> los dígitos (no multiplicar). 2.346 → 2+3+4+6 = 15. Si 15 es divisible entre 3, entonces 2.346 también lo es.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que 0 no es múltiplo de ningún número.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>El <strong>0 es múltiplo de todo número positivo</strong> porque N × 0 = 0. Al listar los múltiplos positivos, empezamos en N × 1 = N.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb" role="status"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="enteros-y-recta-numerica.html"><small>← Tema anterior</small>Enteros y recta numérica</a><a href="factores-primos.html"><small>Siguiente tema →</small>Factores Primos</a></nav>
+</main>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">🔢 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    if (!navigator.clipboard) {
+      btn.textContent = 'Copia manualmente el texto';
+      return;
+    }
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   SIMULADOR 1: CUADRÍCULA DE MÚLTIPLOS
+══════════════════════════════════════ */
+(function () {
+  const sl = document.getElementById('slMult');
+  const gridEl = document.getElementById('multGrid');
+  const seqEl = document.getElementById('multSeq');
+  const nEl = document.getElementById('multN');
+  const n2El = document.getElementById('multN2');
+  const multText = document.getElementById('multText');
+
+  for (let i = 1; i <= 100; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'mg-cell';
+    cell.id = 'mc' + i;
+    cell.textContent = i;
+    gridEl.appendChild(cell);
+  }
+
+  function update() {
+    const n = +sl.value;
+    nEl.textContent = n;
+    n2El.textContent = n;
+    for (let i = 1; i <= 100; i++) {
+      document.getElementById('mc' + i).classList.toggle('active', i % n === 0);
+    }
+    const values = Array.from({ length: Math.floor(100 / n) }, (_, index) => n * (index + 1));
+    multText.textContent = 'Múltiplos marcados: ' + values.join(', ') + '.';
+    let pills = '';
+    for (let k = 1; k <= 15; k++) pills += `<span class="mult-pill">${n * k}</span>`;
+    seqEl.innerHTML = pills;
+  }
+
+  sl.addEventListener('input', update);
+  update();
+})();
+
+/* ══════════════════════════════════════
+   SIMULADOR 2: BUSCADOR DE DIVISORES
+══════════════════════════════════════ */
+(function () {
+  const sl = document.getElementById('slDiv');
+  const chipsEl = document.getElementById('divChips');
+  const pairsEl = document.getElementById('divPairs');
+  const countEl = document.getElementById('divCount');
+  const primeEl = document.getElementById('divPrimeEl');
+  const nEl  = document.getElementById('divN');
+  const n2El = document.getElementById('divN2');
+  const layout = document.getElementById('divLayout');
+  const layoutText = document.getElementById('divLayoutText');
+  const array = document.getElementById('divArray');
+
+  function showLayout() {
+    const rows = Number(layout.value);
+    const n = Number(sl.value);
+    const columns = n / rows;
+    const rowLabel = rows === 1 ? ' fila' : ' filas';
+    const itemLabel = columns === 1 ? ' ficha' : ' fichas';
+    layoutText.textContent = rows + rowLabel + ' de ' + columns + itemLabel + ': '
+      + rows + ' × ' + columns + ' = ' + n + '. No sobra ninguna ficha.';
+    array.replaceChildren();
+    // Los arreglos grandes conservan su descripción, sin encoger las fichas hasta hacerlas ilegibles.
+    if (rows > 12 || columns > 16 || n > 96) return;
+    array.style.setProperty('--md-cols', String(columns));
+    const tiles = Array.from({ length: n }, () => document.createElement('i'));
+    array.append(...tiles);
+  }
+  layout.addEventListener('change', showLayout);
+
+  function getDivisors(n) {
+    const d = [];
+    for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i);
+    return d;
+  }
+
+  function update() {
+    const n = +sl.value;
+    nEl.textContent = n;
+    n2El.textContent = n;
+    const divs = getDivisors(n);
+    chipsEl.innerHTML = divs.map(d => `<span class="div-chip">${d}</span>`).join('');
+    countEl.textContent = `${n} tiene ${divs.length} divisor${divs.length > 1 ? 'es' : ''}`;
+    const pairs = [];
+    for (let i = 0; i < Math.ceil(divs.length / 2); i++) {
+      const a = divs[i], b = divs[divs.length - 1 - i];
+      pairs.push(a === b ? `${a} × ${a} = ${n}` : `${a} × ${b} = ${n}`);
+    }
+    pairsEl.innerHTML = pairs.map(p => `<span class="div-pair">${p}</span>`).join('');
+    if (n === 1) primeEl.innerHTML = '<span class="prime-badge unit">Ni primo ni compuesto</span>';
+    else if (divs.length === 2) primeEl.innerHTML = '<span class="prime-badge prime">Número primo</span>';
+    else primeEl.innerHTML = '<span class="prime-badge composite">Número compuesto</span>';
+
+    const preferred = Number(layout.value);
+    layout.replaceChildren(...divs.map(rows => {
+      const label = rows === 1 ? ' fila' : ' filas';
+      return new Option(rows + label + ' × ' + n / rows, String(rows));
+    }));
+    const closest = divs.filter(d => d * d <= n).at(-1);
+    layout.value = String(divs.includes(preferred) ? preferred : closest);
+    showLayout();
+  }
+
+  sl.addEventListener('input', update);
+  update();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1: ¿MÚLTIPLO DE N?
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  let round = 0, score = 0, misses = 0, answered = false;
+  let currentN, correct;
+
+  const $ = id => document.getElementById(id);
+  function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+  function wrongMult(n, c) {
+    const set = new Set();
+    const tries = [-3,-2,-1,1,2,3,-5,5,-7,7,-4,4,-6,6];
+    for (const d of tries.sort(() => Math.random() - .5)) {
+      const w = c + d;
+      if (w > 0 && w % n !== 0) { set.add(w); if (set.size === 3) break; }
+    }
+    while (set.size < 3) {
+      const w = rnd(2, c + 15);
+      if (w % n !== 0 && w !== c) set.add(w);
+    }
+    return [...set].slice(0, 3);
+  }
+
+  function renderRound() {
+    answered = false;
+    currentN = rnd(2, 12);
+    correct = currentN * rnd(2, 15);
+    const opts = [correct, ...wrongMult(currentN, correct)].sort(() => Math.random() - .5);
+    $('mGame_n').textContent = currentN;
+    $('mGame_lbl').textContent = `Ronda ${round + 1}/10`;
+    $('mGame_round').textContent = round + 1;
+    $('mGame_fb').textContent = ''; $('mGame_fb').className = 'game-fb';
+    $('mGame_next').style.display = 'none';
+    $('mGame_opts').innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('mGame_opts').querySelectorAll('.game-btn').forEach(b => b.disabled = true);
+        if (opt === correct) {
+          btn.classList.add('correct'); score++;
+          $('mGame_score').textContent = score;
+          $('mGame_fb').textContent = `✓ ¡Correcto! ${correct} = ${currentN} × ${correct / currentN}`;
+          $('mGame_fb').className = 'game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('mGame_miss').textContent = misses;
+          $('mGame_opts').querySelectorAll('.game-btn').forEach(b => { if (+b.textContent === correct) b.classList.add('correct'); });
+          $('mGame_fb').textContent = `✗ Era ${correct} = ${currentN} × ${correct / currentN}`;
+          $('mGame_fb').className = 'game-fb err';
+        }
+        round++;
+        if (round >= TOTAL) setTimeout(showResult, 1100);
+        else $('mGame_next').style.display = 'inline-block';
+      });
+      $('mGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    $('mGame_body').style.display = 'none';
+    $('mGame_result').classList.add('show');
+    $('mGame_resScore').textContent = score + '/10';
+    const p = score / TOTAL;
+    $('mGame_resMsg').textContent = p === 1 ? '🏆 ¡Perfecto! Dominas los múltiplos.' :
+      p >= .7 ? '👍 ¡Muy bien! Sigue así.' :
+      p >= .5 ? '📖 Buen inicio, repasa la tabla de multiplicar.' :
+      '💪 Usa la cuadrícula de múltiplos y vuelve a intentarlo.';
+  }
+
+  window.mGameRestart = () => {
+    round = 0; score = 0; misses = 0;
+    $('mGame_score').textContent = 0; $('mGame_miss').textContent = 0;
+    $('mGame_result').classList.remove('show');
+    $('mGame_body').style.display = '';
+    renderRound();
+  };
+  $('mGame_next').addEventListener('click', () => { $('mGame_next').style.display = 'none'; renderRound(); });
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 2: ¿DIVISOR DE M?
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  const NUMS = [12,18,20,24,28,30,36,40,42,48,56,60,70,72,80,84,90,96,100,120,144,150,180,200];
+  let round = 0, score = 0, misses = 0, answered = false;
+  let currentM, correct;
+
+  const $ = id => document.getElementById(id);
+  function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+  function getDivs(n) {
+    const d = [];
+    for (let i = 2; i < n; i++) if (n % i === 0) d.push(i);
+    return d;
+  }
+
+  function renderRound() {
+    answered = false;
+    currentM = NUMS[rnd(0, NUMS.length - 1)];
+    const divs = getDivs(currentM);
+    correct = divs[rnd(0, divs.length - 1)];
+    const wrongs = new Set();
+    while (wrongs.size < 3) {
+      const w = rnd(2, currentM - 1);
+      if (currentM % w !== 0 && w !== correct) wrongs.add(w);
+    }
+    const opts = [correct, ...wrongs].sort(() => Math.random() - .5);
+    $('dGame_m').textContent = currentM;
+    $('dGame_lbl').textContent = `Ronda ${round + 1}/10`;
+    $('dGame_round').textContent = round + 1;
+    $('dGame_fb').textContent = ''; $('dGame_fb').className = 'game-fb';
+    $('dGame_next').style.display = 'none';
+    $('dGame_opts').innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('dGame_opts').querySelectorAll('.game-btn').forEach(b => b.disabled = true);
+        if (opt === correct) {
+          btn.classList.add('correct'); score++;
+          $('dGame_score').textContent = score;
+          $('dGame_fb').textContent = `✓ ¡Correcto! ${currentM} ÷ ${correct} = ${currentM / correct}`;
+          $('dGame_fb').className = 'game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('dGame_miss').textContent = misses;
+          $('dGame_opts').querySelectorAll('.game-btn').forEach(b => { if (+b.textContent === correct) b.classList.add('correct'); });
+          $('dGame_fb').textContent = `✗ Era ${correct}. Porque ${currentM} ÷ ${correct} = ${currentM / correct}`;
+          $('dGame_fb').className = 'game-fb err';
+        }
+        round++;
+        if (round >= TOTAL) setTimeout(showResult, 1100);
+        else $('dGame_next').style.display = 'inline-block';
+      });
+      $('dGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    $('dGame_body').style.display = 'none';
+    $('dGame_result').classList.add('show');
+    $('dGame_resScore').textContent = score + '/10';
+    const p = score / TOTAL;
+    $('dGame_resMsg').textContent = p === 1 ? '🏆 ¡Perfecto! Eres un experto en divisores.' :
+      p >= .7 ? '👍 ¡Muy bien! Casi lo dominas.' :
+      p >= .5 ? '📖 Buen inicio, usa el buscador de divisores.' :
+      '💪 Repasa los criterios de divisibilidad e inténtalo de nuevo.';
+  }
+
+  window.dGameRestart = () => {
+    round = 0; score = 0; misses = 0;
+    $('dGame_score').textContent = 0; $('dGame_miss').textContent = 0;
+    $('dGame_result').classList.remove('show');
+    $('dGame_body').style.display = '';
+    renderRound();
+  };
+  $('dGame_next').addEventListener('click', () => { $('dGame_next').style.display = 'none'; renderRound(); });
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+(function () {
+  const preguntas = [
+    {
+      q: '¿Cuáles son los primeros cuatro múltiplos de 8 (sin contar el cero)?',
+      opts: ['A) 2, 4, 6, 8','B) 8, 16, 24, 32','C) 8, 18, 28, 38','D) 4, 8, 12, 16'],
+      ans: 1,
+      fb: 'Múltiplos de 8: 8×1=8, 8×2=16, 8×3=24, 8×4=32. La A son divisores de 8; la C agrega 10 en vez de 8; la D son múltiplos de 4.'
+    },
+    {
+      q: '¿Cuántos divisores tiene el número 18?',
+      opts: ['A) 3','B) 4','C) 5','D) 6'],
+      ans: 3,
+      fb: 'Divisores de 18: 18÷1=18✓, 18÷2=9✓, 18÷3=6✓, 18÷6=3✓, 18÷9=2✓, 18÷18=1✓ → son {1, 2, 3, 6, 9, 18} = 6 divisores en total.'
+    },
+    {
+      q: '¿Por qué el número 2.346 es divisible entre 3?',
+      opts: ['A) Termina en dígito par','B) La suma de sus dígitos (2+3+4+6=15) es divisible entre 3','C) La suma de sus dígitos es 15, que es divisible entre 9','D) Porque es un número par'],
+      ans: 1,
+      fb: 'El criterio para 3: suma de dígitos divisible entre 3. 2+3+4+6=15 y 15÷3=5 ✓. Para el 9 necesitaríamos que 15 fuera múltiplo de 9, pero 15÷9 no es exacto.'
+    },
+    {
+      q: 'Si 6 es divisor de 48, entonces es correcto afirmar que…',
+      opts: ['A) 48 es divisor de 6','B) 6 es múltiplo de 48','C) 48 es múltiplo de 6','D) 6 y 48 no tienen ninguna relación especial'],
+      ans: 2,
+      fb: 'La relación es bidireccional: "a es divisor de b" equivale a "b es múltiplo de a". Como 6 es divisor de 48 (48÷6=8), entonces 48 es múltiplo de 6 (48=6×8).'
+    },
+    {
+      q: '¿Cuál de estos números NO es divisor de 36?',
+      opts: ['A) 4','B) 6','C) 8','D) 9'],
+      ans: 2,
+      fb: 'Divisores de 36: {1, 2, 3, 4, 6, 9, 12, 18, 36}. El 8 no está: 36÷8 = 4,5 (no exacto). Verificación: 36÷4=9✓, 36÷6=6✓, 36÷9=4✓.'
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+  const $ = id => document.getElementById(id);
+  const letters = ['A','B','C','D'];
+
+  function render() {
+    answered = false;
+    const p = preguntas[current];
+    $('qText').textContent = p.q;
+    $('quizCnt').textContent = `Pregunta ${current + 1} de ${preguntas.length}`;
+    $('quizFill').style.width = (current / preguntas.length * 100) + '%';
+    $('qFb').className = 'quiz-fb'; $('qFb').textContent = '';
+    $('qNext').style.display = 'none';
+    $('qOpts').innerHTML = '';
+    p.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.style.cssText = 'display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;color:#fff;text-align:left;min-height:54px;transition:all .2s;';
+      const ltr = document.createElement('span'); ltr.className = 'opt-ltr'; ltr.textContent = letters[i];
+      ltr.style.cssText = 'display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#f77f00,#d62828);color:#fff;font-weight:900;font-size:.9rem;box-shadow:0 0 12px rgba(247,127,0,.5);';
+      btn.appendChild(ltr); btn.appendChild(document.createTextNode(opt.replace(/^[ABCD]\) /, '')));
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('qOpts').querySelectorAll('.quiz-opt').forEach(b => b.classList.add('answered'));
+        if (i === p.ans) {
+          btn.classList.add('correct'); btn.style.background = 'rgba(6,214,160,.18)'; btn.style.borderColor = '#06d6a0'; ltr.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          score++; $('qFb').textContent = '✓ Correcto. ' + p.fb; $('qFb').className = 'quiz-fb ok-fb show';
+        } else {
+          btn.classList.add('wrong'); btn.style.background = 'rgba(230,57,70,.18)'; btn.style.borderColor = '#e63946'; ltr.style.background = 'linear-gradient(135deg,#e63946,#9b2226)';
+          const cb = $('qOpts').querySelectorAll('.quiz-opt')[p.ans];
+          cb.classList.add('correct'); cb.style.background = 'rgba(6,214,160,.18)'; cb.style.borderColor = '#06d6a0';
+          const cl = cb.querySelector('.opt-ltr'); if (cl) cl.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          $('qFb').textContent = '✗ Incorrecto. ' + p.fb; $('qFb').className = 'quiz-fb err-fb show';
+        }
+        $('qNext').style.display = 'inline-flex';
+      });
+      $('qOpts').appendChild(btn);
+    });
+  }
+
+  $('qNext').addEventListener('click', () => { current++; if (current >= preguntas.length) showResult(); else render(); });
+
+  function showResult() {
+    $('quizFill').style.width = '100%'; $('quizBody').style.display = 'none';
+    document.querySelector('.quiz-foot').style.display = 'none'; $('quizResult').classList.add('show');
+    $('scoreBig').textContent = score + '/' + preguntas.length;
+    const p = score / preguntas.length;
+    if (p === 1) { $('scoreMsg').textContent = '🏆 ¡Perfecto! Dominaste múltiplos y divisores.'; $('scoreHint').textContent = 'Excelente. Estás listo para factores primos.'; }
+    else if (p >= .6) { $('scoreMsg').textContent = '👍 ¡Bien! Vas por buen camino.'; $('scoreHint').textContent = 'Repasa los criterios de divisibilidad y vuelve a intentarlo.'; }
+    else { $('scoreMsg').textContent = '📖 Necesitas repasar más.'; $('scoreHint').textContent = 'Usa los simuladores y los juegos antes del quiz. ¡Tú puedes!'; }
+  }
+
+  $('qRestart').addEventListener('click', () => { current = 0; score = 0; $('quizBody').style.display = ''; document.querySelector('.quiz-foot').style.display = ''; $('quizResult').classList.remove('show'); render(); });
+  render();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Números imaginarios y complejos · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-complex">
+        <nav class="n9-breadcrumb" aria-label="Ubicación">
+          <a href="index.html#noveno">Matemáticas · Noveno</a>
+          <span>Primer período</span>
+        </nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Primer período · Clases 9 a 16</p>
+            <h1>Números imaginarios y complejos</h1>
+            <p class="n9-deck">¿Qué número elevado al cuadrado da −9? Usa una nueva unidad, representa las soluciones en el plano y aprende a operar con ellas.</p>
+            <ul class="n9-hero-topics" aria-label="Temas de la lección">
+            <li>Unidad i</li>
+            <li>Plano complejo</li>
+            <li>Operaciones</li>
+          </ul>
+          <nav class="n9-hero-actions" aria-label="Empezar el tema">
+            <a class="n9-cta" href="#laboratorio">Explorar el plano ↓</a>
+            <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+          </nav>
+          </div>
+          <figure class="n9-hero-figure">
+            <strong class="n9-hero-formula">z = 3 + 4i</strong>
+            <div class="n9-plane" aria-hidden="true">
+              <span class="n9-axis n9-axis-real">Real</span>
+              <span class="n9-axis n9-axis-imag">Imaginario</span>
+              <span class="n9-vector" style="--angle: -53.13deg; --length: 41.667%"></span>
+              <span class="n9-dot" style="--x: 75%; --y: 16.667%"><span>z</span></span>
+              <span class="n9-dot n9-dot-conj" style="--x: 75%; --y: 83.333%"></span>
+            </div>
+            <figcaption>3 + 4i corresponde al punto (3; 4). Su distancia al origen es 5. El rombo marca el conjugado, 3 − 4i.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a>
+          <a href="#conceptos">Comprende</a>
+          <a href="#formulas">Consulta las fórmulas</a>
+          <a href="#laboratorio">Experimenta</a>
+          <a href="#demostracion">Demostración</a>
+          <a href="#practica">Ponlo en práctica</a>
+          <a href="#cierre">Reto en contexto</a>
+          <a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Qué punto representa una solución de x² = −9?</h2>
+          <p>Un compañero dice que x = −3. Prueba su propuesta y decide qué condición tendría que cumplir una nueva unidad para resolver la ecuación.</p>
+          <details>
+            <summary>Piensa tu respuesta y abre la explicación</summary>
+            <p>El cuadrado de −3 es 9. Si i² = −1, entonces (3i)² = (−3i)² = −9. En el plano se ubican sobre el eje imaginario, a tres unidades de distancia del origen.</p>
+          </details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>De la recta a un plano</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Imaginarios</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Plano y módulo</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Suma y producto</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">División</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1">
+              <h3>1. La unidad imaginaria</h3>
+              <p>En los reales, el cuadrado de cualquier número es mayor o igual que cero. En los complejos se introduce la unidad <span class="n9-formula"><var>i</var>² = −1</span>.</p>
+              <p>Así, <span class="n9-formula">(3i)² = 9i² = −9</span>. También <span class="n9-formula">(−3i)² = −9</span>, de modo que <span class="n9-formula"><var>x</var>² = −9</span> tiene dos soluciones.</p>
+              <p>Las potencias repiten un ciclo de cuatro: <span class="n9-formula">i, −1, −i, 1</span>. Por ejemplo, <span class="n9-formula">i⁷ = i⁴ × i³ = −i</span>.</p>
+            </section>
+            <section class="n9-card" id="idea-2">
+              <h3>2. Partes, módulo y conjugado</h3>
+              <p>Un complejo se escribe <span class="n9-formula"><var>a</var> + <var>b</var>i</span> y se representa en el punto <span class="n9-formula">(<var>a</var>; <var>b</var>)</span>. El coeficiente <var>a</var> es la parte real y <var>b</var> es la parte imaginaria.</p>
+              <p>Si <var>b</var> = 0, el número es real. Si <var>a</var> = 0 y <var>b</var> es distinto de cero, es imaginario puro.</p>
+              <p>El módulo o norma es la distancia al origen, <span class="n9-formula">√(<var>a</var>² + <var>b</var>²)</span>. El conjugado, <span class="n9-formula"><var>a</var> − <var>b</var>i</span>, refleja el punto respecto al eje real y conserva esa distancia.</p>
+            </section>
+            <section class="n9-card" id="idea-3">
+              <h3>3. Suma, resta y multiplica</h3>
+              <p><strong>Suma.</strong> Combina las partes del mismo tipo: <span class="n9-formula">(2 + 3i) + (−5 + i) = −3 + 4i</span>.</p>
+              <p><strong>Resta.</strong> Cambia el signo de las dos partes del segundo número: <span class="n9-formula">(2 + 3i) − (−5 + i) = 7 + 2i</span>.</p>
+              <p><strong>Producto.</strong> Distribuye y sustituye <span class="n9-formula">i²</span> por <span class="n9-formula">−1</span>: <span class="n9-formula">(3 + 2i)(1 − 4i) = 3 − 12i + 2i − 8i² = 11 − 10i</span>.</p>
+            </section>
+            <section class="n9-card" id="idea-4">
+              <h3>4. Divide con el conjugado</h3>
+              <p>Para dividir por 1 − i, amplifica la fracción por su conjugado, 1 + i. El denominador queda real.</p>
+              <ol>
+                <li><span class="n9-formula">(1 − i)(1 + i) = 1 − i² = 2</span>.</li>
+                <li><span class="n9-formula">(3 + 2i)(1 + i) = 3 + 5i + 2i² = 1 + 5i</span>.</li>
+                <li><span class="n9-formula">(3 + 2i)/(1 − i) = 1/2 + (5/2)i</span>.</li>
+              </ol>
+              <p>En general, el producto de un complejo y su conjugado es <span class="n9-formula"><var>a</var>² + <var>b</var>²</span>. La división requiere un denominador distinto de cero.</p>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section" id="formulas">
+          <h2>Fórmulas para consultar</h2>
+          <div class="n9-formula-grid">
+            <div class="n9-card">
+              <h3>Unidad y potencias</h3>
+              <p class="n9-formula">i² = −1, i³ = −i, i⁴ = 1</p>
+              <p>El ciclo se repite cada cuatro potencias.</p>
+            </div>
+            <div class="n9-card">
+              <h3>Distancia y reflejo</h3>
+              <p class="n9-formula">|a + bi| = √(a² + b²)</p>
+              <p>El conjugado a − bi cambia el signo de la parte imaginaria y conserva el módulo.</p>
+            </div>
+            <div class="n9-card">
+              <h3>Producto y división</h3>
+              <p class="n9-formula">(a + bi)(c + di) = (ac − bd) + (ad + bc)i</p>
+              <p>Si el divisor es c + di, usa su conjugado para obtener el denominador real c² + d².</p>
+            </div>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio · Plano complejo</p>
+            <h2>Mueve un punto; predice su reflejo</h2>
+            <p>Usa los controles para cambiar <var>a</var> y <var>b</var>. Cada cuadrícula vale una unidad. El círculo marca el complejo y el rombo, su conjugado. El segmento muestra la distancia desde el origen.</p>
+            <p><strong>Reto:</strong> empieza en 3 + 4i y cambia solo el signo de la parte imaginaria. ¿Qué pasa con la distancia? ¿Cuándo coinciden los dos puntos?</p>
+            <details>
+              <summary>Ver la explicación</summary>
+              <p>Ambos puntos conservan el módulo porque 4² = (−4)². Se superponen sobre el eje real cuando <var>b</var> = 0.</p>
+            </details>
+          </div>
+          <div class="n9-panel" data-complex-plane hidden>
+            <div class="n9-plane" aria-hidden="true">
+              <span class="n9-axis n9-axis-real">Real</span>
+              <span class="n9-axis n9-axis-imag">Imaginario</span>
+              <span class="n9-vector"></span>
+              <span class="n9-dot n9-dot-conj" data-conjugate></span>
+              <span class="n9-dot" data-point><span>z</span></span>
+            </div>
+            <div class="n9-control">
+              <label for="n9-real">Parte real <var>a</var> = <output for="n9-real" data-real-value></output></label>
+              <input id="n9-real" name="real" type="range" min="-5" max="5" step="1" value="3">
+            </div>
+            <div class="n9-control">
+              <label for="n9-imaginary">Parte imaginaria <var>b</var> = <output for="n9-imaginary" data-imaginary-value></output></label>
+              <input id="n9-imaginary" name="imaginaria" type="range" min="-5" max="5" step="1" value="4">
+            </div>
+            <div class="n9-live" role="status" aria-atomic="true">
+              <p data-coordinate></p>
+              <p data-properties></p>
+            </div>
+          </div>
+        </section>
+        <section class="n9-card n9-demo" id="demostracion" data-n9-demo="giro">
+          <div>
+            <p class="n9-kicker">Demostración animada</p>
+            <h2>Gira 90° al multiplicar por i</h2>
+            <p>Empieza en 1, sobre el eje real. Cada avance multiplica por i y gira el punto un cuarto de vuelta en sentido antihorario.</p>
+            <div class="n9-demo-controls" hidden>
+              <button type="button" data-back>Paso anterior</button>
+              <button type="button" data-next>Siguiente paso</button>
+              <output></output>
+            </div>
+            <div class="n9-demo-text" role="status" aria-atomic="true">
+              <p data-demo-step>Inicio: i⁰ = 1. El punto está una unidad a la derecha del origen.</p>
+              <p data-demo-step>Primer giro: i¹ = i. El punto queda una unidad por encima del origen.</p>
+              <p data-demo-step>Segundo giro: i² = −1. El punto queda a la izquierda.</p>
+              <p data-demo-step>Tercer giro: i³ = −i. El punto queda debajo del origen.</p>
+              <p data-demo-step>Cuarto giro: i⁴ = 1. La vuelta completa devuelve el punto al inicio.</p>
+            </div>
+          </div>
+          <div class="n9-plane n9-rotation-demo" aria-hidden="true">
+            <span class="n9-axis n9-axis-real">Real</span>
+            <span class="n9-axis n9-axis-imag">Imaginario</span>
+            <span class="n9-vector"></span>
+          </div>
+        </section>
+        <section class="n9-section" id="practica">
+          <h2>Practica y comprueba</h2>
+          <div class="n9-grid">
+            <form class="n9-question" data-choice aria-labelledby="complejos-potencias">
+              <h3 id="complejos-potencias">Resuelve <var>x</var>² = −16</h3>
+              <label><input type="radio" name="opcion" required data-reason="El cuadrado de 4 y el de −4 dan 16, un número positivo."> 4 y −4</label>
+              <label><input type="radio" name="opcion" data-reason="4i sí funciona. Comprueba también el cuadrado de −4i."> Solo 4i</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="(4i)² y (−4i)² son 16i² = −16."> 4i y −4i</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-answer="5" data-explanation="|−4 + 3i| = √(16 + 9) = 5." data-hint="Eleva al cuadrado cada coordenada, suma y toma la raíz cuadrada." aria-labelledby="complejos-modulo">
+              <h3 id="complejos-modulo">Módulo de −4 + 3i</h3>
+              <label for="complejos-distancia">¿A qué distancia queda del origen?</label>
+              <input id="complejos-distancia" name="respuesta" inputmode="decimal" autocomplete="off" required>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="complejos-producto">
+              <h3 id="complejos-producto">Multiplica (2 + i)(3 − i)</h3>
+              <label><input type="radio" name="opcion" required data-correct data-reason="Al distribuir obtienes 6 − 2i + 3i − i². Como −i² = 1, resulta 7 + i."> 7 + i</label>
+              <label><input type="radio" name="opcion" data-reason="El último término es −i². Como i² = −1, ese término vale +1."> 5 + i</label>
+              <label><input type="radio" name="opcion" data-reason="Los términos imaginarios son −2i y +3i. Su suma es +i."> 7 − i</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="complejos-division">
+              <h3 id="complejos-division">Divide (2 + 2i)/(1 − i)</h3>
+              <label><input type="radio" name="opcion" required data-reason="Al multiplicar (2 + 2i)(1 + i), la parte real se cancela: 2 + 2i² = 0."> 2</label>
+              <label><input type="radio" name="opcion" data-reason="1 + i es el conjugado usado para amplificar la fracción. Aún debes dividir el nuevo numerador entre 2."> 1 + i</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="Al amplificar por (1 + i)/(1 + i), obtienes 4i/2 = 2i."> 2i</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="cierre">
+          <p class="n9-kicker">Cierre · 5 minutos</p>
+          <h2>Dos puntos, la misma distancia</h2>
+          <p>En papel cuadriculado, ubica <span class="n9-formula">z = −3 + 4i</span> y su conjugado. Calcula su suma, su producto y su módulo. Explica qué dato puedes obtener del dibujo usando un triángulo rectángulo.</p>
+          <details>
+            <summary>Consultar la solución</summary>
+            <p>Son los puntos (−3; 4) y (−3; −4). Su suma es −6 y su producto es (−3)² + 4² = 25. El módulo de ambos es 5, la hipotenusa del triángulo con catetos de longitudes 3 y 4.</p>
+          </details>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+          <p class="n9-kicker">Banco de práctica</p>
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en el cuaderno y luego comprueba tu respuesta. En los ejercicios de cálculo puedes escribir una fracción como −3/4 o un decimal exacto. Abre la solución para comparar el procedimiento.</p>
+          <details class="n9-bank-group" open>
+            <summary>Unidad imaginaria y plano · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="c01">
+                <form class="n9-question" data-choice aria-labelledby="c01-prompt">
+                  <span class="n9-bank-code">C01</span>
+                  <h3 id="c01-prompt">Simplifica i¹⁴.</h3>
+                  <label><input type="radio" name="opcion" required data-correct data-reason="Abre la solución para comprobar el porqué."> −1</label>
+                  <label><input type="radio" name="opcion" data-reason="Divide 14 por 4 y observa el resto."> −i</label>
+                  <label><input type="radio" name="opcion" data-reason="Divide 14 por 4 y observa el resto."> 1</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Divide 14 por 4 y observa el resto.</p></details>
+                  <details><summary>Solución razonada</summary><p>14 = 3 × 4 + 2. Como i⁴ = 1, i¹⁴ = i² = −1.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c02">
+                <form class="n9-question" data-choice aria-labelledby="c02-prompt">
+                  <span class="n9-bank-code">C02</span>
+                  <h3 id="c02-prompt">Simplifica i²⁷.</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Reduce el exponente a su resto al dividir entre 4."> i</label>
+                  <label><input type="radio" name="opcion" data-reason="Reduce el exponente a su resto al dividir entre 4."> −1</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> −i</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Reduce el exponente a su resto al dividir entre 4.</p></details>
+                  <details><summary>Solución razonada</summary><p>27 = 6 × 4 + 3. Entonces i²⁷ = i³ = −i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c03">
+                <form class="n9-question" data-written-answer aria-labelledby="c03-prompt">
+                  <span class="n9-bank-code">C03</span>
+                  <h3 id="c03-prompt">Para z = −5 + 2i, escribe las coordenadas del punto z.</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-5"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="2"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>La coordenada horizontal es el término real y la vertical es el coeficiente de i.</p></details>
+                  <details><summary>Solución razonada</summary><p>El término real es −5 y la parte imaginaria es 2. El punto queda en el segundo cuadrante.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c04">
+                <form class="n9-question" data-written-answer aria-labelledby="c04-prompt">
+                  <span class="n9-bank-code">C04</span>
+                  <h3 id="c04-prompt">Escribe las partes del conjugado de −2 − 7i.</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-2"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="7"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>El conjugado refleja el punto respecto al eje real.</p></details>
+                  <details><summary>Solución razonada</summary><p>La parte real permanece en −2 y la imaginaria cambia a 7. El conjugado es −2 + 7i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c05">
+                <form class="n9-question" data-written-answer aria-labelledby="c05-prompt">
+                  <span class="n9-bank-code">C05</span>
+                  <h3 id="c05-prompt">Calcula el módulo de 5 − 12i.</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="13"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Calcula la raíz de 5² + (−12)².</p></details>
+                  <details><summary>Solución razonada</summary><p>El módulo es √(25 + 144) = √169 = 13.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c06">
+                <form class="n9-question" data-choice aria-labelledby="c06-prompt">
+                  <span class="n9-bank-code">C06</span>
+                  <h3 id="c06-prompt">Resuelve x² = −49.</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Busca dos números que al cuadrado den el mismo valor."> Solo −7i</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> 7i y −7i</label>
+                  <label><input type="radio" name="opcion" data-reason="Busca dos números que al cuadrado den el mismo valor."> 7 y −7</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Busca dos números que al cuadrado den el mismo valor.</p></details>
+                  <details><summary>Solución razonada</summary><p>(7i)² = 49i² = −49 y (−7i)² = 49i² = −49. Son las dos raíces complejas.</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+          <details class="n9-bank-group">
+            <summary>Suma, resta y cambios de posición · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="c07">
+                <form class="n9-question" data-written-answer aria-labelledby="c07-prompt">
+                  <span class="n9-bank-code">C07</span>
+                  <h3 id="c07-prompt">Suma (4 − 3i) + (−7 + 5i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-3"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="2"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Agrupa por separado reales e imaginarios.</p></details>
+                  <details><summary>Solución razonada</summary><p>Las partes reales suman 4 − 7 = −3 y las imaginarias suman −3 + 5 = 2. Queda −3 + 2i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c08">
+                <form class="n9-question" data-written-answer aria-labelledby="c08-prompt">
+                  <span class="n9-bank-code">C08</span>
+                  <h3 id="c08-prompt">Resta (−2 + 6i) − (3 − 4i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-5"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="10"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Distribuye el signo menos a los dos términos del segundo paréntesis.</p></details>
+                  <details><summary>Solución razonada</summary><p>−2 − 3 = −5 y 6 − (−4) = 10. El resultado es −5 + 10i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c09">
+                <form class="n9-question" data-written-answer aria-labelledby="c09-prompt">
+                  <span class="n9-bank-code">C09</span>
+                  <h3 id="c09-prompt">Calcula (1/2 + 3i) + (−3/4 − 5i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-1/4"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-2"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Reduce 1/2 y −3/4 a cuartos.</p></details>
+                  <details><summary>Solución razonada</summary><p>1/2 − 3/4 = −1/4 y 3 − 5 = −2. La suma es −1/4 − 2i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c10">
+                <form class="n9-question" data-written-answer aria-labelledby="c10-prompt">
+                  <span class="n9-bank-code">C10</span>
+                  <h3 id="c10-prompt">Calcula (−3 + 2i) − (−3 + 8i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="0"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-6"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Comprueba si se cancelan las partes reales.</p></details>
+                  <details><summary>Solución razonada</summary><p>−3 − (−3) = 0 y 2 − 8 = −6. La diferencia es −6i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c11">
+                <form class="n9-question" data-written-answer aria-labelledby="c11-prompt">
+                  <span class="n9-bank-code">C11</span>
+                  <h3 id="c11-prompt">Halla z si z + (2 − 4i) = −1 + 6i.</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-3"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="10"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Resta 2 − 4i a ambos lados.</p></details>
+                  <details><summary>Solución razonada</summary><p>z = (−1 + 6i) − (2 − 4i) = −3 + 10i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c12">
+                <form class="n9-question" data-written-answer aria-labelledby="c12-prompt">
+                  <span class="n9-bank-code">C12</span>
+                  <h3 id="c12-prompt">Desde el punto −4 + i avanzas 6 unidades a la derecha y 3 hacia abajo. ¿Qué número complejo representa el destino?</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="2"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-2"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>El desplazamiento es 6 − 3i.</p></details>
+                  <details><summary>Solución razonada</summary><p>(−4 + i) + (6 − 3i) = 2 − 2i. El destino es el punto (2; −2).</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+          <details class="n9-bank-group">
+            <summary>Producto, división y conjugado · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="c13">
+                <form class="n9-question" data-written-answer aria-labelledby="c13-prompt">
+                  <span class="n9-bank-code">C13</span>
+                  <h3 id="c13-prompt">Calcula (2 − 3i)(−1 + 2i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="4"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="7"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Distribuye en cuatro productos y usa i² = −1.</p></details>
+                  <details><summary>Solución razonada</summary><p>−2 + 4i + 3i − 6i² = −2 + 7i + 6 = 4 + 7i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c14">
+                <form class="n9-question" data-written-answer aria-labelledby="c14-prompt">
+                  <span class="n9-bank-code">C14</span>
+                  <h3 id="c14-prompt">Eleva al cuadrado 1 − 4i.</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-15"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-8"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Incluye dos veces el producto entre 1 y −4i.</p></details>
+                  <details><summary>Solución razonada</summary><p>(1 − 4i)² = 1 − 8i + 16i² = −15 − 8i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c15">
+                <form class="n9-question" data-written-answer aria-labelledby="c15-prompt">
+                  <span class="n9-bank-code">C15</span>
+                  <h3 id="c15-prompt">Multiplica 7 − 2i por su conjugado y escribe el resultado real.</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="53"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Multiplicar por el conjugado da a² + b².</p></details>
+                  <details><summary>Solución razonada</summary><p>El conjugado es 7 + 2i. El producto es 7² + (−2)² = 49 + 4 = 53.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c16">
+                <form class="n9-question" data-written-answer aria-labelledby="c16-prompt">
+                  <span class="n9-bank-code">C16</span>
+                  <h3 id="c16-prompt">Divide (5 + i)/(2 + i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="11/5"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-3/5"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Amplifica por (2 − i)/(2 − i).</p></details>
+                  <details><summary>Solución razonada</summary><p>Arriba queda 10 − 5i + 2i − i² = 11 − 3i. Abajo queda 4 + 1 = 5. El cociente es 11/5 − (3/5)i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c17">
+                <form class="n9-question" data-written-answer aria-labelledby="c17-prompt">
+                  <span class="n9-bank-code">C17</span>
+                  <h3 id="c17-prompt">Divide (3 − i)/(1 + i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="1"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-2"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Multiplica arriba y abajo por 1 − i.</p></details>
+                  <details><summary>Solución razonada</summary><p>Arriba queda 3 − 4i + i² = 2 − 4i y abajo queda 2. El resultado es 1 − 2i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c18">
+                <form class="n9-question" data-written-answer aria-labelledby="c18-prompt">
+                  <span class="n9-bank-code">C18</span>
+                  <h3 id="c18-prompt">Divide 4i/(−2i).</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-2"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="0"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>El factor i es distinto de cero y aparece en numerador y denominador.</p></details>
+                  <details><summary>Solución razonada</summary><p>Puedes cancelar i, así que 4i/(−2i) = 4/(−2) = −2. Su parte imaginaria es 0.</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+          <details class="n9-bank-group">
+            <summary>Problemas de aplicación · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="c19">
+                <form class="n9-question" data-written-answer aria-labelledby="c19-prompt">
+                  <span class="n9-bank-code">C19</span>
+                  <h3 id="c19-prompt">Un punto parte de 3 − 2i y gira 90° en sentido antihorario alrededor del origen. Escribe su nueva posición.</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="2"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="3"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Multiplica 3 − 2i por i.</p></details>
+                  <details><summary>Solución razonada</summary><p>(3 − 2i)i = 3i − 2i² = 2 + 3i. Se conserva la distancia al origen.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c20">
+                <form class="n9-question" data-written-answer aria-labelledby="c20-prompt">
+                  <span class="n9-bank-code">C20</span>
+                  <h3 id="c20-prompt">El punto 2 + 5i gira 180° alrededor del origen. ¿Dónde termina?</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="-2"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-5"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Equivale a multiplicar dos veces por i.</p></details>
+                  <details><summary>Solución razonada</summary><p>i² = −1. Por tanto, (2 + 5i)(−1) = −2 − 5i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c21">
+                <form class="n9-question" data-written-answer aria-labelledby="c21-prompt">
+                  <span class="n9-bank-code">C21</span>
+                  <h3 id="c21-prompt">Un punto está en 3 + 4i y otro en su conjugado. ¿Cuántas unidades los separan?</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="8"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Las dos ubicaciones tienen la misma coordenada real.</p></details>
+                  <details><summary>Solución razonada</summary><p>Están en (3; 4) y (3; −4). La separación vertical es |4 − (−4)| = 8.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c22">
+                <form class="n9-question" data-written-answer aria-labelledby="c22-prompt">
+                  <span class="n9-bank-code">C22</span>
+                  <h3 id="c22-prompt">En un modelo de un dron, la primera maniobra es 3 + 2i y la segunda, −6 + 2i. ¿A qué distancia del inicio termina?</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="5"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Suma las maniobras y calcula el módulo del resultado.</p></details>
+                  <details><summary>Solución razonada</summary><p>El desplazamiento total es −3 + 4i. Su módulo es √(9 + 16) = 5.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c23">
+                <form class="n9-question" data-written-answer aria-labelledby="c23-prompt">
+                  <span class="n9-bank-code">C23</span>
+                  <h3 id="c23-prompt">Buscas z tal que z × (1 + i) = 4 + 2i. Encuentra z.</h3>
+                  <div class="n9-answer-pair">
+                    <label>Parte real<input type="text" inputmode="text" autocomplete="off" required data-expected="3"></label>
+                    <label>Parte imaginaria<input type="text" inputmode="text" autocomplete="off" required data-expected="-1"></label>
+                  </div>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Divide 4 + 2i entre 1 + i y amplifica por el conjugado.</p></details>
+                  <details><summary>Solución razonada</summary><p>(4 + 2i)(1 − i) = 6 − 2i, y (1 + i)(1 − i) = 2. Por tanto, z = 3 − i.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="c24">
+                <form class="n9-question" data-choice aria-labelledby="c24-prompt">
+                  <span class="n9-bank-code">C24</span>
+                  <h3 id="c24-prompt">Dos puntos se representan por z y por i×z. ¿Qué ocurre con su módulo?</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Escribe z = a + bi e i×z = −b + ai. Compara las sumas de cuadrados."> Se vuelve cero cada vez que z tiene parte real.</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> Se conserva, porque el giro mantiene la distancia al origen.</label>
+                  <label><input type="radio" name="opcion" data-reason="Escribe z = a + bi e i×z = −b + ai. Compara las sumas de cuadrados."> Se duplica, porque se introduce una parte imaginaria.</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Escribe z = a + bi e i×z = −b + ai. Compara las sumas de cuadrados.</p></details>
+                  <details><summary>Solución razonada</summary><p>El primer módulo es √(a² + b²) y el segundo es √(b² + a²). Son iguales para cualquier z.</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar el período">
+          <a href="numeros-reales-y-racionalizacion.html">← Números reales y racionalización</a>
+          <a href="index.html#noveno">Volver a Matemáticas de Noveno →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

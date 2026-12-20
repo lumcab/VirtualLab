@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Enteros y recta numérica · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/contar-comparar-y-operar.css">
+    <link rel="stylesheet" href="../css/laboratorios-numeros.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/laboratorios-numeros.js"></script>
+    <script defer src="../js/fisica-video.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-lesson nl">
+        <a class="nl-back" href="index.html#etapa-1">← Números y operaciones</a>
+        <header class="nl-hero">
+          <div class="nl-hero-copy">
+            <h1>Enteros y recta numérica</h1>
+            <p>Ubica números negativos y positivos, compara sus posiciones y representa cambios en la recta numérica.</p>
+            <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="nl-hero-art nv-hero-line" role="img" aria-label="El ascensor sube cuatro pisos desde menos tres hasta uno.">
+            <div class="nv-hero-axis" aria-hidden="true"><span>−3</span><span>0</span><span>+1</span><i></i></div>
+            <div class="nl-equation" aria-hidden="true"><strong>−3 + 4</strong> <span>=</span> <strong>1</strong></div>
+          </div>
+        </header>
+
+        <nav class="nl-jump" aria-label="Secciones de la lección">
+          <a href="#laboratorio">Explora</a>
+          <a href="#conceptos">Comprende</a>
+          <a href="#video">Mira el video</a>
+          <a href="#practica">Practica</a>
+        </nav>
+
+        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+          <div class="nl-lab-copy">
+            <h2 id="nl-lab-title">¿Dónde termina el ascensor?</h2>
+            <p>En este edificio, el piso 0 está al nivel de la calle. Los sótanos tienen números negativos. El ascensor sale del piso −3 y sube 4 pisos. Predice en qué piso termina y compruébalo con la recta.</p>
+            <details>
+              <summary>Ver un ejemplo resuelto</summary>
+              <p>La temperatura pasa de −3 °C a 5 °C: el aumento es 5 − (−3) = 8 °C.</p>
+            </details>
+          </div>
+          <div class="nl-console nv-console" data-number-lab="line" hidden>
+            <div class="nl-control">
+              <label for="nl-start">Piso inicial</label>
+              <output for="nl-start">−3</output>
+            </div>
+            <input id="nl-start" type="range" min="-4" max="4" value="-3">
+            <div class="nl-control">
+              <label for="nl-change">Cambio en pisos</label>
+              <output for="nl-change">+4</output>
+            </div>
+            <input id="nl-change" type="range" min="-4" max="4" value="4" aria-describedby="nl-prediction">
+            <p id="nl-prediction">Un cambio positivo sube. Uno negativo baja. Predice el piso final.</p>
+            <div class="nv-number-line" aria-hidden="true"></div>
+            <p class="nv-legend">I: inicio. F: final.</p>
+            <button class="vl-button nv-check" type="button">Ver el piso final</button>
+            <div class="nl-result" role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+
+        <section class="nl-concepts" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <p>Los números enteros son los negativos, el cero y los positivos. Para interpretar un número en una situación real, identifica primero qué representa el cero.</p>
+          <div class="nl-concept-grid">
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">−3  &lt;  −1  &lt;  +2</span>
+              <h3>Posición y orden</h3>
+              <p>Cada marca de la recta está a una unidad de la siguiente. Hacia la derecha los números aumentan. Como −1 está a la derecha de −3, −1 es mayor, aunque quede más cerca del cero.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">|−4| = |+4|</span>
+              <h3>Distancia al cero y opuestos</h3>
+              <p>El valor absoluto es la distancia desde un número hasta el cero. Por eso |−4| y |4| valen 4. Los números −4 y 4 son opuestos porque están a la misma distancia del cero en lados distintos. El 0 es su propio opuesto.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">−3 + 5 = 2</span>
+              <h3>Sumar y restar en la recta</h3>
+              <p>Para sumar un número positivo, avanza a la derecha. Para sumar un número negativo, avanza a la izquierda. Restar equivale a sumar el opuesto. Por ejemplo, −2 − (−3) es −2 + 3 y da 1.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">(−3) × (−2) = +6</span>
+              <h3>Multiplicar y dividir con signos</h3>
+              <p>En un producto o cociente de dos enteros distintos de cero, signos iguales dan un resultado positivo y signos distintos dan uno negativo. Esta regla no se usa para sumar. Multiplicar por cero da cero. Dividir entre cero no está definido y una división de enteros puede dar un número que no sea entero.</p>
+            </div>
+          </div>
+          <div class="nl-example">
+            <h3>Ejemplos explicados</h3>
+            <details>
+              <summary>Una deuda que se reduce</summary>
+              <p>Una cuenta registra un saldo de −$4.500 por una deuda. Al abonar $7.000, el saldo queda en −4.500 + 7.000 = $2.500 a favor.</p>
+            </details>
+            <details>
+              <summary>Productos y cocientes con signo</summary>
+              <p>Multiplicar dos negativos da positivo: (−6) × (−3) = 18. Dividir con signos distintos da negativo: (−20) ÷ 4 = −5.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="nl-video" id="video">
+          <div class="nl-video-copy">
+            <h2>Recorre la recta numérica</h2>
+            <p>Mientras miras el video, fíjate dónde se ubican el cero, los negativos y los positivos. Luego explica por qué −2 es mayor que −5.</p>
+            <a href="https://www.youtube.com/watch?v=NEAl5KeyIuQ" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+            <p class="nl-video-help" data-video-help></p>
+            <details>
+              <summary>Repasar por escrito</summary>
+              <ul>
+                <li>El cero es la referencia y separa los positivos de los negativos.</li>
+                <li>Los números aumentan hacia la derecha: −5 &lt; −2 &lt; 0.</li>
+                <li>La distancia al cero de −5 es 5 unidades.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="nl-video-art">
+            <div class="nl-video-symbols" aria-hidden="true"><span>−</span><span>0</span><span>+</span><span>→</span></div>
+            <div class="nl-player" data-video-id="NEAl5KeyIuQ">
+              <button type="button" aria-label="Reproducir Números enteros en la recta numérica (Sexto Primaria)" hidden>▶</button>
+              <div class="ph-video-frame" hidden>
+                <iframe title="Números enteros en la recta numérica (Sexto Primaria)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="nl-practice" id="practica">
+            <!-- Práctica con comprobación -->
+            <section class="vl-practice">
+              <h2>Ahora prueba tú</h2>
+              <form data-answer="5" data-explanation="Desde −7 avanzas 12 unidades a la derecha y llegas a 5.">
+                <label for="respuesta">Calcula −7 + 12.</label>
+                <div class="vl-answer">
+                  <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                  <button class="vl-button" type="submit">Comprobar</button>
+                </div>
+                <p class="vl-feedback" role="status" aria-live="polite"></p>
+              </form>
+              <details>
+                <summary>Ver la solución razonada</summary>
+                <p>Desde −7 avanzas 12 unidades a la derecha y llegas a 5.</p>
+              </details>
+            </section>
+          <section class="vl-practice">
+            <p class="vl-eyebrow">PRÁCTICA GRADUADA</p>
+            <h2>Ejercicios para avanzar</h2>
+            <p>Resuelve cada ejercicio y comprueba tu respuesta. Intenta resolverlo antes de abrir la solución razonada.</p>
+          <div class="vl-example">
+            <h3>Orden en la recta</h3>
+            <form data-answer="-3" data-explanation="−3 está más a la derecha y es mayor que −8." data-hint="Busca el número más a la derecha entre los dos negativos.">
+              <label for="enteros-y-recta-numerica-ejercicio-1">¿Cuál es mayor, −8 o −3? Escribe ese número.</label>
+              <div class="vl-answer">
+                <input id="enteros-y-recta-numerica-ejercicio-1" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>−3 está más a la derecha y es mayor que −8.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Distancia al cero</h3>
+            <form data-answer="6" data-explanation="La distancia es 6 unidades. El signo de la posición no cambia la distancia." data-hint="Cuenta las unidades desde −6 hasta 0.">
+              <label for="enteros-y-recta-numerica-ejercicio-2">¿Cuántas unidades separan a −6 del cero?</label>
+              <div class="vl-answer">
+                <input id="enteros-y-recta-numerica-ejercicio-2" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>La distancia es 6 unidades. El signo de la posición no cambia la distancia.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Suma en la recta</h3>
+            <form data-answer="-5" data-explanation="Desde −9 avanzas 4 unidades a la derecha: −8, −7, −6 y −5." data-hint="El 4 es positivo. Muévete cuatro marcas hacia la derecha.">
+              <label for="enteros-y-recta-numerica-ejercicio-3">Calcula −9 + 4.</label>
+              <div class="vl-answer">
+                <input id="enteros-y-recta-numerica-ejercicio-3" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>Desde −9 avanzas 4 unidades a la derecha: −8, −7, −6 y −5.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Resta de negativos</h3>
+            <form data-answer="14" data-explanation="Restar −8 equivale a sumar su opuesto: 6 + 8 = 14." data-hint="Cambia la resta por una suma con el opuesto del segundo número.">
+              <label for="enteros-y-recta-numerica-ejercicio-4">Calcula 6 − (−8).</label>
+              <div class="vl-answer">
+                <input id="enteros-y-recta-numerica-ejercicio-4" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>Restar −8 equivale a sumar su opuesto: 6 + 8 = 14.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Signos en productos</h3>
+            <form data-answer="-12" data-explanation="4 × 3 = 12. Los factores tienen signos distintos, por eso el producto es −12." data-hint="Multiplica las magnitudes y revisa si los signos coinciden.">
+              <label for="enteros-y-recta-numerica-ejercicio-5">Calcula (−4) × 3.</label>
+              <div class="vl-answer">
+                <input id="enteros-y-recta-numerica-ejercicio-5" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>4 × 3 = 12. Los factores tienen signos distintos, por eso el producto es −12.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>El recorrido del buzo</h3>
+            <form data-answer="-10" data-explanation="−12 + 5 − 3 = −10. El buzo termina a 10 m bajo la superficie." data-hint="La subida suma 5. El descenso resta 3. Indica el signo de la posición final.">
+              <label for="enteros-y-recta-numerica-ejercicio-6">Un buzo está a −12 m respecto a la superficie, sube 5 m y desciende 3 m. ¿Cuál es su posición final en metros?</label>
+              <div class="vl-answer">
+                <input id="enteros-y-recta-numerica-ejercicio-6" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>−12 + 5 − 3 = −10. El buzo termina a 10 m bajo la superficie.</p>
+            </details>
+          </div>
+          </section>
+        </div>
+
+        <section class="vl-note">
+          <h2>Error frecuente</h2>
+          <p>Escribir 6 − (−8) = −2 porque se restan los valores absolutos. Restar un negativo es sumar su opuesto: 6 − (−8) = 6 + 8 = 14.</p>
+        </section>
+        <section class="vl-note">
+          <h2>Actividad contextualizada</h2>
+          <p>Registra las temperaturas mínimas de tres días: −2 °C, 3 °C y −5 °C. Ordénalas de menor a mayor en una recta numérica y calcula la diferencia entre la mayor y la menor. Explica el desplazamiento que hiciste.</p>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>De menor a mayor quedan −5 °C, −2 °C y 3 °C. Desde −5 hasta 0 hay 5 unidades y de 0 a 3 hay 3. La diferencia es 8 °C.</p>
+          </details>
+        </section>
+        <p class="nl-ending">En cada problema, distingue el lugar de partida, el cambio con su signo y la posición final. Si te preguntan por una distancia, cuenta unidades sin signo.</p>
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="sistemas-de-numeracion.html"><small>← Tema anterior</small>Sistemas de Numeración</a>
+          <a href="multiplos-y-divisores.html"><small>Siguiente tema →</small>Múltiplos y Divisores</a>
+        </nav>
+      </article>
+
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

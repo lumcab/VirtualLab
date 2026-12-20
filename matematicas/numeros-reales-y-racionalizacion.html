@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Números reales y racionalización · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9">
+        <nav class="n9-breadcrumb" aria-label="Ubicación">
+          <a href="index.html#noveno">Matemáticas · Noveno</a>
+          <span>Primer período</span>
+        </nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Primer período · Clases 1 a 8</p>
+            <h1>Números reales y racionalización</h1>
+            <p class="n9-deck">Una diagonal puede medir √2 metros. Aprende a ubicar esa medida en la recta, operar con racionales y reescribir una fracción que tiene raíces en el denominador.</p>
+            <ul class="n9-hero-topics" aria-label="Temas de la lección">
+            <li>Racionales</li>
+            <li>Irracionales</li>
+            <li>Radicales</li>
+          </ul>
+          <nav class="n9-hero-actions" aria-label="Empezar el tema">
+            <a class="n9-cta" href="#laboratorio">Explorar la recta ↓</a>
+            <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+          </nav>
+          </div>
+          <figure class="n9-hero-figure">
+            <strong class="n9-hero-formula">1² &lt; 2 &lt; 1,5²</strong>
+            <div class="n9-scale" aria-hidden="true">
+              <span class="n9-tick" style="--at: 0%">1</span>
+              <span class="n9-tick" style="--at: 50%">1,25</span>
+              <span class="n9-tick" style="--at: 100%">1,5</span>
+              <span class="n9-marker" style="--at: 82.84%"><strong>√2</strong></span>
+            </div>
+            <figcaption>La diagonal de un cuadrado de lado 1 mide √2, un número entre 1 y 1,5.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a>
+          <a href="#conceptos">Comprende</a>
+          <a href="#formulas">Consulta las fórmulas</a>
+          <a href="#laboratorio">Experimenta</a>
+          <a href="#demostracion">Demostración</a>
+          <a href="#practica">Ponlo en práctica</a>
+          <a href="#cierre">Reto en contexto</a>
+          <a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Se puede medir la diagonal exacta con una fracción?</h2>
+          <p>En un piso cuadrado de un metro por lado quieres cortar una tira que vaya de una esquina a la opuesta. Una persona propone 1,4 m y otra, 1,5 m. Decide cuál queda corta y cuál sobra.</p>
+          <details>
+            <summary>Piensa tu respuesta y abre la explicación</summary>
+            <p>1,4² = 1,96 y 1,5² = 2,25. El cuadrado de la diagonal mide 2 m². Por eso la diagonal está entre las dos medidas y su valor exacto es √2 m.</p>
+          </details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>De las fracciones a los números reales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Conjuntos</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Operaciones</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Raíz sola</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Conjugado</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1">
+              <h3>1. Clasifica antes de calcular</h3>
+              <p>Un racional se puede escribir como <span class="n9-formula">a/b</span>, con <var>a</var> y <var>b</var> enteros y <var>b</var> distinto de cero. En decimal, termina o repite un bloque.</p>
+              <p>Por ejemplo, −3/4 = −0,75 y 1/3 = 0,333… son racionales. √2 y π son irracionales: su expansión decimal es infinita y carece de un bloque que se repita desde alguna posición.</p>
+              <p>La unión de los racionales y los irracionales forma los <strong>números reales</strong>. Todo número real ocupa un punto en la recta.</p>
+            </section>
+            <section class="n9-card" id="idea-2">
+              <h3>2. Opera con racionales</h3>
+              <ol>
+                <li><strong>Suma o resta.</strong> Busca un denominador común. <span class="n9-formula">3/4 − 2/3 = 9/12 − 8/12 = 1/12</span>.</li>
+                <li><strong>Multiplica.</strong> Multiplica numeradores y denominadores y simplifica. <span class="n9-formula">(−2/3) × (9/4) = −18/12 = −3/2</span>.</li>
+                <li><strong>Divide.</strong> Multiplica por el recíproco de la segunda fracción, que debe ser distinta de cero. <span class="n9-formula">(3/5) ÷ (9/10) = (3/5) × (10/9) = 2/3</span>.</li>
+              </ol>
+              <p class="n9-note">Si sumas 1/2 + 1/3, los sextos permiten contar 3/6 + 2/6 = 5/6.</p>
+            </section>
+            <section class="n9-card" id="idea-3">
+              <h3>3. Racionaliza una raíz sola</h3>
+              <p>Racionalizar consiste en obtener una fracción equivalente con denominador racional. Si el denominador es √3, multiplica arriba y abajo por √3.</p>
+              <p class="n9-formula">6/√3 = (6 × √3)/(√3 × √3) = 6√3/3 = 2√3.</p>
+              <p>La igualdad se conserva porque multiplicaste por √3/√3, que vale 1.</p>
+            </section>
+            <section class="n9-card" id="idea-4">
+              <h3>4. Usa el conjugado cuando hay dos términos</h3>
+              <p>El conjugado de √3 − 1 es √3 + 1. Al multiplicarlos se cancelan los términos cruzados: <span class="n9-formula">(√3 − 1)(√3 + 1) = 3 − 1 = 2</span>.</p>
+              <p class="n9-formula">2/(√3 − 1) = [2(√3 + 1)]/2 = √3 + 1.</p>
+              <p>Comprueba siempre que el denominador original y el factor por el que amplificas sean distintos de cero.</p>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section" id="formulas">
+          <h2>Fórmulas para consultar</h2>
+          <div class="n9-formula-grid">
+            <div class="n9-card">
+              <h3>Denominador común</h3>
+              <p class="n9-formula">a/b ± c/d = (ad ± bc)/(bd)</p>
+              <p>Usa b y d distintos de cero. Si conoces un múltiplo común menor, también sirve.</p>
+            </div>
+            <div class="n9-card">
+              <h3>Producto y recíproco</h3>
+              <p class="n9-formula">(a/b) × (c/d) = ac/bd</p>
+              <p>Para dividir por c/d, multiplica por d/c. En la división, c también debe ser distinto de cero.</p>
+            </div>
+            <div class="n9-card">
+              <h3>Racionalización</h3>
+              <p class="n9-formula">(√m − n)(√m + n) = m − n²</p>
+              <p>Con una raíz sola, amplifica por esa raíz. Con dos términos, usa el conjugado cuando el factor sea distinto de cero.</p>
+            </div>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio · Recta real</p>
+            <h2>¿Dónde cae la raíz?</h2>
+            <p>Elige una raíz y mueve la estimación naranja con el dedo o con las flechas del teclado. Compara el cuadrado de tu estimación con el número que está bajo la raíz.</p>
+            <p><strong>Para discutir:</strong> ¿por qué 1,41 queda por debajo de √2 aunque una calculadora redondee √2 a 1,41?</p>
+            <details>
+              <summary>Ver la explicación</summary>
+              <p>1,41² = 1,9881, que es menor que 2. Como ambos números son positivos, 1,41 &lt; √2. El redondeo aproxima un número sin cambiar su valor exacto.</p>
+            </details>
+          </div>
+          <div class="n9-panel" data-number-line hidden>
+            <div class="n9-control">
+              <label for="n9-radicand">Raíz para explorar</label>
+              <select id="n9-radicand">
+                <option value="2">√2</option>
+                <option value="1.5">√1,5</option>
+                <option value="1.21">√1,21</option>
+              </select>
+            </div>
+            <div class="n9-scale" aria-hidden="true">
+              <span class="n9-tick" style="--at: 0%">1</span>
+              <span class="n9-tick" style="--at: 50%">1,25</span>
+              <span class="n9-tick" style="--at: 100%">1,5</span>
+              <span class="n9-marker" data-exact><strong></strong></span>
+              <span class="n9-marker n9-probe" data-target></span>
+            </div>
+            <div class="n9-control">
+              <label for="n9-estimate">Tu estimación <output for="n9-estimate" data-estimate></output></label>
+              <input id="n9-estimate" type="range" min="1" max="1.5" step="0.01" value="1.41">
+            </div>
+            <p class="n9-live" data-scale-result role="status"></p>
+          </div>
+        </section>
+        <section class="n9-card n9-demo" id="demostracion" data-n9-demo="fracciones">
+          <div>
+            <p class="n9-kicker">Demostración animada</p>
+            <h2>De cuartos y tercios a doceavos</h2>
+            <p>Sigue la resta 3/4 − 2/3 con dos barras de la misma longitud. Mira qué se conserva cuando aumenta el número de divisiones.</p>
+            <div class="n9-demo-controls" hidden>
+              <button type="button" data-back>Paso anterior</button>
+              <button type="button" data-next>Siguiente paso</button>
+              <output></output>
+            </div>
+            <div class="n9-demo-text" role="status" aria-atomic="true">
+              <p data-demo-step>3/4 y 2/3 representan porciones de dos unidades iguales. Los tamaños de una cuarta parte y una tercera parte son distintos.</p>
+              <p data-demo-step>Divide cada cuarto en tres y cada tercio en cuatro. Las longitudes coloreadas se conservan: 3/4 = 9/12 y 2/3 = 8/12.</p>
+              <p data-demo-step>Ahora las piezas tienen el mismo tamaño. La diferencia entre nueve y ocho piezas es 1/12 de la unidad.</p>
+            </div>
+          </div>
+          <div class="n9-panel n9-fraction-demo" aria-hidden="true">
+            <div class="n9-fraction-row"><span>3/4</span><span class="n9-bar" style="--parts: 4; --amount: 75%"></span></div>
+            <div class="n9-fraction-row"><span>2/3</span><span class="n9-bar" style="--parts: 3; --amount: 66.6667%"></span></div>
+            <div class="n9-fraction-row"><span>1/12</span><span class="n9-bar" style="--parts: 12; --amount: 8.3333%"></span></div>
+          </div>
+        </section>
+        <section class="n9-section" id="practica">
+          <h2>Practica y comprueba</h2>
+          <div class="n9-grid">
+            <form class="n9-question" data-choice aria-labelledby="reales-clasifica">
+              <h3 id="reales-clasifica">¿Cuál número es irracional?</h3>
+              <label><input type="radio" name="opcion" required data-reason="√49 = 7, que es un entero."> √49</label>
+              <label><input type="radio" name="opcion" data-reason="0,272727… repite el bloque 27 y equivale a 3/11."> 0,272727…</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="√5 es la raíz de un entero que no es cuadrado perfecto."> √5</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="reales-suma">
+              <h3 id="reales-suma">Calcula 5/6 + 1/4</h3>
+              <label><input type="radio" name="opcion" required data-reason="Usa un denominador común antes de sumar."> 6/10</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="5/6 = 10/12 y 1/4 = 3/12. Al sumar se obtiene 13/12."> 13/12</label>
+              <label><input type="radio" name="opcion" data-reason="Con denominador 12 necesitas convertir también 1/4 en 3/12."> 11/12</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="reales-division">
+              <h3 id="reales-division">Calcula (−3/4) ÷ (3/2)</h3>
+              <label><input type="radio" name="opcion" required data-correct data-reason="Multiplica −3/4 por 2/3 y simplifica −6/12 a −1/2."> −1/2</label>
+              <label><input type="radio" name="opcion" data-reason="−9/8 sale al multiplicar por 3/2. Para dividir, invierte la segunda fracción."> −9/8</label>
+              <label><input type="radio" name="opcion" data-reason="Un número negativo dividido por uno positivo da un resultado negativo."> 1/2</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="reales-racionaliza">
+              <h3 id="reales-racionaliza">Racionaliza 4/(√5 + 1)</h3>
+              <label><input type="radio" name="opcion" required data-reason="El conjugado de √5 + 1 cambia el signo del segundo término."> √5 + 1</label>
+              <label><input type="radio" name="opcion" data-reason="Multiplica por (√5 − 1)/(√5 − 1) y calcula 5 − 1 en el denominador."> 4√5 − 4</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="El producto en el denominador vale 4 y se cancela con el 4 del numerador."> √5 − 1</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="cierre">
+          <p class="n9-kicker">Cierre · 5 minutos</p>
+          <h2>La diagonal del patio</h2>
+          <p>En un modelo del patio escolar, cada baldosa cuadrada mide 1 m de lado. Justifica sin calculadora que su diagonal está entre 1,4 m y 1,5 m. Luego escribe 1/√2 con denominador racional y explica por qué conserva su valor.</p>
+          <details>
+            <summary>Consultar la solución</summary>
+            <p>1,4² = 1,96 &lt; 2 &lt; 2,25 = 1,5². Por tanto 1,4 &lt; √2 &lt; 1,5. Además, 1/√2 = √2/2 porque multiplicas numerador y denominador por √2.</p>
+          </details>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+          <p class="n9-kicker">Banco de práctica</p>
+          <h2>Ejercicios propuestos</h2>
+          <p>Resuelve en el cuaderno y luego comprueba tu respuesta. En los ejercicios de cálculo puedes escribir una fracción como −3/4 o un decimal exacto. Abre la solución para comparar el procedimiento.</p>
+          <details class="n9-bank-group" open>
+            <summary>Clasificación y orden · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="r01">
+                <form class="n9-question" data-choice aria-labelledby="r01-prompt">
+                  <span class="n9-bank-code">R01</span>
+                  <h3 id="r01-prompt">Clasifica −9/4 en el conjunto más específico entre estas opciones.</h3>
+                  <label><input type="radio" name="opcion" required data-correct data-reason="Abre la solución para comprobar el porqué."> Racional</label>
+                  <label><input type="radio" name="opcion" data-reason="Divide 9 entre 4 y observa el cociente."> Entero</label>
+                  <label><input type="radio" name="opcion" data-reason="Divide 9 entre 4 y observa el cociente."> Irracional</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Divide 9 entre 4 y observa el cociente.</p></details>
+                  <details><summary>Solución razonada</summary><p>−9/4 = −2,25. Es una razón entre enteros y queda entre −3 y −2.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r02">
+                <form class="n9-question" data-choice aria-labelledby="r02-prompt">
+                  <span class="n9-bank-code">R02</span>
+                  <h3 id="r02-prompt">¿Cuál número es irracional?</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Determina si 18 y 36 son cuadrados perfectos."> √36</label>
+                  <label><input type="radio" name="opcion" data-reason="Determina si 18 y 36 son cuadrados perfectos."> 0,121212…</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> √18</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Determina si 18 y 36 son cuadrados perfectos.</p></details>
+                  <details><summary>Solución razonada</summary><p>√18 = 3√2 es irracional. √36 = 6 y 0,121212… = 12/99 son racionales.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r03">
+                <form class="n9-question" data-written-answer aria-labelledby="r03-prompt">
+                  <span class="n9-bank-code">R03</span>
+                  <h3 id="r03-prompt">Convierte 0,444… en una fracción.</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="4/9"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Si x = 0,444…, ¿qué queda al restar x de 10x?</p></details>
+                  <details><summary>Solución razonada</summary><p>10x = 4,444…; al restar x se obtiene 9x = 4, y por eso x = 4/9.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r04">
+                <form class="n9-question" data-choice aria-labelledby="r04-prompt">
+                  <span class="n9-bank-code">R04</span>
+                  <h3 id="r04-prompt">Ordena √2, 7/5 y 3/2 de menor a mayor.</h3>
+                  <label><input type="radio" name="opcion" required data-correct data-reason="Abre la solución para comprobar el porqué."> 7/5 &lt; √2 &lt; 3/2</label>
+                  <label><input type="radio" name="opcion" data-reason="Los tres son positivos. Compara sus cuadrados."> √2 &lt; 7/5 &lt; 3/2</label>
+                  <label><input type="radio" name="opcion" data-reason="Los tres son positivos. Compara sus cuadrados."> 7/5 &lt; 3/2 &lt; √2</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Los tres son positivos. Compara sus cuadrados.</p></details>
+                  <details><summary>Solución razonada</summary><p>(7/5)² = 1,96 y (3/2)² = 2,25. Como 1,96 &lt; 2 &lt; 2,25, se cumple 7/5 &lt; √2 &lt; 3/2.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r05">
+                <form class="n9-question" data-choice aria-labelledby="r05-prompt">
+                  <span class="n9-bank-code">R05</span>
+                  <h3 id="r05-prompt">¿Entre qué centésimas consecutivas se encuentra √7?</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Eleva al cuadrado los dos límites que elijas."> 2,63 y 2,64</label>
+                  <label><input type="radio" name="opcion" data-reason="Eleva al cuadrado los dos límites que elijas."> 2,65 y 2,66</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> 2,64 y 2,65</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Eleva al cuadrado los dos límites que elijas.</p></details>
+                  <details><summary>Solución razonada</summary><p>2,64² = 6,9696 y 2,65² = 7,0225. Como ambos límites son positivos, sus cuadrados establecen el intervalo.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r06">
+                <form class="n9-question" data-written-answer aria-labelledby="r06-prompt">
+                  <span class="n9-bank-code">R06</span>
+                  <h3 id="r06-prompt">Escribe el punto medio entre −3/4 y 1/2.</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="-1/8"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Suma los dos extremos y divide por dos.</p></details>
+                  <details><summary>Solución razonada</summary><p>−3/4 + 1/2 = −1/4. Al dividir ese valor por 2 se obtiene −1/8.</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+          <details class="n9-bank-group">
+            <summary>Operaciones con racionales · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="r07">
+                <form class="n9-question" data-written-answer aria-labelledby="r07-prompt">
+                  <span class="n9-bank-code">R07</span>
+                  <h3 id="r07-prompt">Calcula 7/10 + 1/6.</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="13/15"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Convierte las dos fracciones a treintavos.</p></details>
+                  <details><summary>Solución razonada</summary><p>7/10 = 21/30 y 1/6 = 5/30. Sumadas dan 26/30 = 13/15.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r08">
+                <form class="n9-question" data-written-answer aria-labelledby="r08-prompt">
+                  <span class="n9-bank-code">R08</span>
+                  <h3 id="r08-prompt">Calcula −5/12 − 3/8.</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="-19/24"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Usa 24 como denominador común y conserva los signos.</p></details>
+                  <details><summary>Solución razonada</summary><p>−5/12 = −10/24 y 3/8 = 9/24. La diferencia es −19/24.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r09">
+                <form class="n9-question" data-written-answer aria-labelledby="r09-prompt">
+                  <span class="n9-bank-code">R09</span>
+                  <h3 id="r09-prompt">Calcula (−8/15) × (25/12).</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="-10/9"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Simplifica 8 con 12 y 25 con 15 antes de multiplicar.</p></details>
+                  <details><summary>Solución razonada</summary><p>−8/15 × 25/12 = −(2 × 5)/(3 × 3) = −10/9.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r10">
+                <form class="n9-question" data-written-answer aria-labelledby="r10-prompt">
+                  <span class="n9-bank-code">R10</span>
+                  <h3 id="r10-prompt">Calcula (7/9) ÷ (−14/15).</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="-5/6"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Invierte solamente −14/15 y multiplica.</p></details>
+                  <details><summary>Solución razonada</summary><p>7/9 × (−15/14) = −5/6 después de simplificar.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r11">
+                <form class="n9-question" data-written-answer aria-labelledby="r11-prompt">
+                  <span class="n9-bank-code">R11</span>
+                  <h3 id="r11-prompt">Calcula 3/5 − (2/3 × 9/10).</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="0"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Resuelve primero el producto entre paréntesis.</p></details>
+                  <details><summary>Solución razonada</summary><p>2/3 × 9/10 = 18/30 = 3/5. Al restarlo de 3/5, el resultado es 0.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r12">
+                <form class="n9-question" data-written-answer aria-labelledby="r12-prompt">
+                  <span class="n9-bank-code">R12</span>
+                  <h3 id="r12-prompt">Calcula (1/2 − 2/5) ÷ (3/4).</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="2/15"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Resta en décimos y después multiplica por 4/3.</p></details>
+                  <details><summary>Solución razonada</summary><p>1/2 − 2/5 = 5/10 − 4/10 = 1/10; 1/10 × 4/3 = 2/15.</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+          <details class="n9-bank-group">
+            <summary>Raíces y racionalización · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="r13">
+                <form class="n9-question" data-choice aria-labelledby="r13-prompt">
+                  <span class="n9-bank-code">R13</span>
+                  <h3 id="r13-prompt">Simplifica √72.</h3>
+                  <label><input type="radio" name="opcion" required data-correct data-reason="Abre la solución para comprobar el porqué."> 6√2</label>
+                  <label><input type="radio" name="opcion" data-reason="Separa un factor de 72 que sea cuadrado perfecto."> 12√2</label>
+                  <label><input type="radio" name="opcion" data-reason="Separa un factor de 72 que sea cuadrado perfecto."> 8√2</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Separa un factor de 72 que sea cuadrado perfecto.</p></details>
+                  <details><summary>Solución razonada</summary><p>72 = 36 × 2. La raíz de 36 es 6 y el factor √2 permanece.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r14">
+                <form class="n9-question" data-choice aria-labelledby="r14-prompt">
+                  <span class="n9-bank-code">R14</span>
+                  <h3 id="r14-prompt">Racionaliza 5/√7.</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Amplifica la fracción por √7/√7."> √7/5</label>
+                  <label><input type="radio" name="opcion" data-reason="Amplifica la fracción por √7/√7."> 5√7</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> 5√7/7</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Amplifica la fracción por √7/√7.</p></details>
+                  <details><summary>Solución razonada</summary><p>El numerador queda 5√7 y el denominador queda (√7)² = 7.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r15">
+                <form class="n9-question" data-choice aria-labelledby="r15-prompt">
+                  <span class="n9-bank-code">R15</span>
+                  <h3 id="r15-prompt">Racionaliza y simplifica 8/(2√2).</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Reduce 8/(2√2) a 4/√2 antes de amplificar."> √2/2</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> 2√2</label>
+                  <label><input type="radio" name="opcion" data-reason="Reduce 8/(2√2) a 4/√2 antes de amplificar."> 4√2</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Reduce 8/(2√2) a 4/√2 antes de amplificar.</p></details>
+                  <details><summary>Solución razonada</summary><p>4/√2 = 4√2/2 = 2√2.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r16">
+                <form class="n9-question" data-choice aria-labelledby="r16-prompt">
+                  <span class="n9-bank-code">R16</span>
+                  <h3 id="r16-prompt">Racionaliza 3/(√7 + 2).</h3>
+                  <label><input type="radio" name="opcion" required data-correct data-reason="Abre la solución para comprobar el porqué."> √7 − 2</label>
+                  <label><input type="radio" name="opcion" data-reason="El conjugado usa la resta. Calcula 7 − 4."> √7 + 2</label>
+                  <label><input type="radio" name="opcion" data-reason="El conjugado usa la resta. Calcula 7 − 4."> 3√7 − 6</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>El conjugado usa la resta. Calcula 7 − 4.</p></details>
+                  <details><summary>Solución razonada</summary><p>El producto (√7 + 2)(√7 − 2) es 3. Ese 3 se cancela con el numerador original.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r17">
+                <form class="n9-question" data-choice aria-labelledby="r17-prompt">
+                  <span class="n9-bank-code">R17</span>
+                  <h3 id="r17-prompt">Racionaliza 4/(3 − √5).</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Multiplica numerador y denominador por 3 + √5."> 3 − √5</label>
+                  <label><input type="radio" name="opcion" data-reason="Multiplica numerador y denominador por 3 + √5."> (3 + √5)/4</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> 3 + √5</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Multiplica numerador y denominador por 3 + √5.</p></details>
+                  <details><summary>Solución razonada</summary><p>El denominador se convierte en 3² − 5 = 4. Se cancela con el 4 del numerador.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r18">
+                <form class="n9-question" data-choice aria-labelledby="r18-prompt">
+                  <span class="n9-bank-code">R18</span>
+                  <h3 id="r18-prompt">Racionaliza 1/(√2 + √3).</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Usa √3 − √2 como factor común arriba y abajo."> √3 + √2</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> √3 − √2</label>
+                  <label><input type="radio" name="opcion" data-reason="Usa √3 − √2 como factor común arriba y abajo."> √2 − √3</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Usa √3 − √2 como factor común arriba y abajo.</p></details>
+                  <details><summary>Solución razonada</summary><p>(√3 + √2)(√3 − √2) = 3 − 2 = 1. Queda √3 − √2.</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+          <details class="n9-bank-group">
+            <summary>Problemas de aplicación · 6 problemas</summary>
+            <div class="n9-grid">
+              <article class="n9-bank-item" id="r19">
+                <form class="n9-question" data-written-answer aria-labelledby="r19-prompt">
+                  <span class="n9-bank-code">R19</span>
+                  <h3 id="r19-prompt">Para una maqueta se usaron 3/8 m de cinta roja y 5/12 m de cinta azul. ¿Cuántos metros se usaron en total?</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="19/24"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Exprésalas como fracciones de veinticuatroavos de metro.</p></details>
+                  <details><summary>Solución razonada</summary><p>3/8 m + 5/12 m = 9/24 m + 10/24 m = 19/24 m.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r20">
+                <form class="n9-question" data-written-answer aria-labelledby="r20-prompt">
+                  <span class="n9-bank-code">R20</span>
+                  <h3 id="r20-prompt">Hay 9/2 L de jugo. Si cada recipiente contiene exactamente 3/8 L, ¿cuántos recipientes completos se llenan?</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="12"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Divide la cantidad total por la capacidad de un recipiente.</p></details>
+                  <details><summary>Solución razonada</summary><p>9/2 ÷ 3/8 = 9/2 × 8/3 = 12. Se llenan 12 recipientes completos.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r21">
+                <form class="n9-question" data-written-answer aria-labelledby="r21-prompt">
+                  <span class="n9-bank-code">R21</span>
+                  <h3 id="r21-prompt">De una cuerda de 5/2 m se cortan tres tiras de 7/12 m. ¿Cuántos metros de cuerda quedan?</h3>
+                  <label>Tu respuesta<input type="text" inputmode="text" autocomplete="off" required data-expected="3/4"></label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Calcula primero la longitud total de las tres tiras.</p></details>
+                  <details><summary>Solución razonada</summary><p>Tres tiras consumen 21/12 m = 7/4 m. Quedan 10/4 m − 7/4 m = 3/4 m.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r22">
+                <form class="n9-question" data-choice aria-labelledby="r22-prompt">
+                  <span class="n9-bank-code">R22</span>
+                  <h3 id="r22-prompt">Una huerta cuadrada tiene 5 m². ¿Cuál es el intervalo de una décima que contiene la longitud del lado?</h3>
+                  <label><input type="radio" name="opcion" required data-correct data-reason="Abre la solución para comprobar el porqué."> Entre 2,2 m y 2,3 m</label>
+                  <label><input type="radio" name="opcion" data-reason="El área es el cuadrado del lado. Calcula 2,2² y 2,3²."> Entre 2,1 m y 2,2 m</label>
+                  <label><input type="radio" name="opcion" data-reason="El área es el cuadrado del lado. Calcula 2,2² y 2,3²."> Entre 2,3 m y 2,4 m</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>El área es el cuadrado del lado. Calcula 2,2² y 2,3².</p></details>
+                  <details><summary>Solución razonada</summary><p>El lado mide √5 m. Como 4,84 &lt; 5 &lt; 5,29, se ubica entre 2,2 m y 2,3 m.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r23">
+                <form class="n9-question" data-choice aria-labelledby="r23-prompt">
+                  <span class="n9-bank-code">R23</span>
+                  <h3 id="r23-prompt">Un plano cuadrado tiene diagonal de 6 m a escala real. ¿Cuál es la longitud exacta de su lado con denominador racional?</h3>
+                  <label><input type="radio" name="opcion" required data-reason="La diagonal de un cuadrado vale lado × √2."> 6√2 m</label>
+                  <label><input type="radio" name="opcion" data-reason="La diagonal de un cuadrado vale lado × √2."> 3 m</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> 3√2 m</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>La diagonal de un cuadrado vale lado × √2.</p></details>
+                  <details><summary>Solución razonada</summary><p>El lado es 6/√2 m. Multiplica arriba y abajo por √2 para obtener 6√2/2 m = 3√2 m.</p></details>
+                </form>
+              </article>
+              <article class="n9-bank-item" id="r24">
+                <form class="n9-question" data-choice aria-labelledby="r24-prompt">
+                  <span class="n9-bank-code">R24</span>
+                  <h3 id="r24-prompt">Un listón mide √13 m. Para un diseño necesitas 3,6 m. ¿Alcanza y cómo lo sabes?</h3>
+                  <label><input type="radio" name="opcion" required data-reason="Compara las longitudes mediante sus cuadrados positivos."> Alcanza justo, porque 3,6² = 13.</label>
+                  <label><input type="radio" name="opcion" data-correct data-reason="Abre la solución para comprobar el porqué."> Sí, porque 3,6² = 12,96 &lt; 13.</label>
+                  <label><input type="radio" name="opcion" data-reason="Compara las longitudes mediante sus cuadrados positivos."> No, porque √13 &lt; 3,6.</label>
+                  <button type="submit">Comprobar</button>
+                  <p class="vl-feedback" role="status"></p>
+                  <details><summary>Pista</summary><p>Compara las longitudes mediante sus cuadrados positivos.</p></details>
+                  <details><summary>Solución razonada</summary><p>El listón alcanza: 3,6² = 12,96 &lt; 13, así que √13 es un poco mayor que 3,6.</p></details>
+                </form>
+              </article>
+            </div>
+          </details>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar el período">
+          <a href="index.html#noveno">← Matemáticas de Noveno</a>
+          <a href="numeros-imaginarios-y-complejos.html">Siguiente · Números imaginarios y complejos →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

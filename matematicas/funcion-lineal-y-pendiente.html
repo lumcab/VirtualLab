@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Función lineal y pendiente · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-1.css">
+    <link rel="stylesheet" href="../css/noveno-periodo-2.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+    <script defer src="../js/noveno-periodo-1.js"></script>
+    <script defer src="../js/noveno-periodo-2.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="n9 n9-functions">
+        <nav class="n9-breadcrumb" aria-label="Ubicación"><a href="index.html#noveno">Matemáticas · Noveno</a><span>Segundo período</span></nav>
+        <header class="n9-hero">
+          <div>
+            <p class="n9-kicker">Noveno · Segundo período · Clases 1 a 8</p>
+            <h1>Función lineal y pendiente</h1>
+            <p class="n9-deck">Relaciona tabla, regla y gráfica. Distingue una función lineal de una afín e interpreta cómo cambian una tarifa o una distancia.</p>
+            <ul class="n9-hero-topics" aria-label="Temas de la lección"><li>Tabla y gráfica</li><li>Pendiente</li><li>Punto-pendiente</li></ul>
+            <nav class="n9-hero-actions" aria-label="Empezar el tema">
+              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
+              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+            </nav>
+          </div>
+          <figure class="n9-hero-figure">
+            <strong class="n9-hero-formula">y = 2x + 1</strong>
+            <div class="n9-plane n9-p2-plot" aria-hidden="true">
+              <span class="n9-axis n9-axis-real">x</span>
+              <span class="n9-axis n9-axis-imag">y</span>
+              <span class="n9-p2-line" style="--top: 41.6667%; --angle: -63.435deg"></span>
+              <span class="n9-p2-guide" style="--left: 50%; --top: 25%; --width: 8.3333%; --height: 16.6667%"></span>
+              <span class="n9-dot n9-p2-dot" style="--x: 50%; --y: 41.6667%"><b>(0; 1)</b></span>
+              <span class="n9-dot n9-p2-dot" style="--x: 58.3333%; --y: 25%"><b>(1; 3)</b></span>
+            </div>
+            <figcaption>La recta pasa por (0; 1). Al avanzar una unidad en x, la altura sube dos unidades.</figcaption>
+          </figure>
+        </header>
+        <nav class="n9-jump" aria-label="Secciones de la lección">
+          <a href="#mision">Pregunta inicial</a>
+          <a href="#conceptos">Comprende</a>
+          <a href="#formulas">Consulta las fórmulas</a>
+          <a href="#laboratorio">Experimenta</a>
+          <a href="#demostracion">Demostración</a>
+          <a href="#cierre">Reto en contexto</a>
+          <a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+        </nav>
+        <section class="n9-section n9-card n9-entry" id="mision">
+          <p class="n9-kicker">Una pregunta para empezar</p>
+          <h2>¿Qué tarifa empieza más barata y cuál conviene después?</h2>
+          <p>Dos transportes escolares hipotéticos cobran por kilómetro. A cobra $3.000 fijos y $2.000 por kilómetro. B cobra $5.000 fijos y $1.500 por kilómetro. Predice a qué distancia cuestan lo mismo.</p>
+          <details><summary>Piensa tu respuesta y abre la explicación</summary><p>Iguala 3.000 + 2.000x con 5.000 + 1.500x. Obtienes 500x = 2.000, así que a los 4 km ambos cuestan $11.000. Antes de 4 km A cuesta menos. Después de 4 km B cuesta menos.</p></details>
+        </section>
+        <section class="n9-section" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
+            <button type="button" class="v2-tab active" data-tab="idea-1">Funciones</button>
+            <button type="button" class="v2-tab" data-tab="idea-2">Lineal y afín</button>
+            <button type="button" class="v2-tab" data-tab="idea-3">Pendiente</button>
+            <button type="button" class="v2-tab" data-tab="idea-4">Punto-pendiente</button>
+          </div>
+          <div class="n9-tab-panels">
+            <section class="n9-card" id="idea-1">
+              <h3>1. De la entrada a la salida</h3>
+              <p>Una función asigna exactamente una salida a cada entrada del dominio. Una salida puede repetirse para distintas entradas. El rango recoge las salidas que se obtienen.</p>
+              <p>En y = 2x + 1, si x vale 0, 1 o 2, las salidas son 1, 3 y 5. Puedes escribir esos valores en una tabla y ubicar los pares (0; 1), (1; 3) y (2; 5).</p>
+              <p>Si una recta vertical corta la gráfica en dos puntos, una entrada tendría dos salidas. En un contexto, el dominio también depende de las unidades: si se cuentan paquetes, las entradas son enteros no negativos.</p>
+            </section>
+            <section class="n9-card" id="idea-2">
+              <h3>2. El papel de m y b</h3>
+              <p>En la convención de esta lección, <strong>lineal</strong> significa y = mx y pasa por el origen. Usamos <strong>afín</strong> para y = mx + b, que incluye la lineal cuando b = 0.</p>
+              <p>En C(x) = 2.000x + 3.000, el cargo fijo es $3.000 y la tasa es $2.000 por kilómetro. Si x = 5 km, C(5) = $13.000. La pendiente lleva unidades de vertical sobre horizontal.</p>
+            </section>
+            <section class="n9-card" id="idea-3">
+              <h3>3. El cambio por unidad</h3>
+              <p>Entre dos puntos con x distintas, divide el cambio vertical entre el horizontal en el mismo orden. De (1; 3) a (3; 7) la pendiente es (7 − 3)/(3 − 1) = 2.</p>
+              <p>Una pendiente positiva indica que y aumenta al avanzar en x. Una negativa indica que disminuye. Una recta horizontal tiene pendiente 0. Una vertical tiene pendiente indefinida porque Δx = 0.</p>
+            </section>
+            <section class="n9-card" id="idea-4">
+              <h3>4. Construye la ecuación</h3>
+              <p>Con un punto (x₁; y₁) y una pendiente m, la ecuación se escribe y − y₁ = m(x − x₁). Por (−1; 4) con m = −3/2 queda y − 4 = (−3/2)(x + 1).</p>
+              <p>Al despejar, y = (−3/2)x + 5/2. Sustituye x = 3 para obtener y = −2 y comprueba los dos puntos.</p>
+            </section>
+          </div>
+        </section>
+        <section class="n9-section" id="formulas">
+          <h2>Fórmulas para consultar</h2>
+          <div class="n9-formula-grid">
+            <div class="n9-card"><h3>Regla de la recta</h3><p class="n9-formula">y = mx + b</p><p>b es el valor de y cuando x vale cero.</p></div>
+            <div class="n9-card"><h3>Pendiente entre puntos</h3><p class="n9-formula">m = (y₂ − y₁)/(x₂ − x₁)</p><p>Requiere x₂ distinto de x₁.</p></div>
+            <div class="n9-card"><h3>Forma punto-pendiente</h3><p class="n9-formula">y − y₁ = m(x − x₁)</p><p>Usa las coordenadas de un punto de la recta.</p></div>
+          </div>
+        </section>
+        <section class="n9-section n9-lab" id="laboratorio">
+          <div class="n9-lab-copy">
+            <p class="n9-kicker">Laboratorio gráfico</p>
+            <h2>¿Qué mueve la recta y qué la inclina?</h2>
+            <p>Mueve una variable a la vez. El segmento de referencia avanza una unidad horizontal y muestra el cambio vertical. Comprueba la misma variación en la tabla.</p>
+            <p><strong>Predice:</strong> Deja m = 2 y cambia b. ¿Qué cambia en la gráfica? Luego fija b = 1 y pon m = 0. ¿Cuál es la nueva regla?</p>
+            <details><summary>Ver la explicación</summary><p>Al cambiar b con m fijo, la recta se desplaza sin cambiar de inclinación. Con m = 0 y b = 1, la regla es y = 1: una recta horizontal.</p></details>
+          </div>
+          <div class="n9-panel" data-p2-graph="funcion" hidden>
+        
+            <div class="n9-plane n9-p2-plot" aria-hidden="true">
+              <span class="n9-axis n9-axis-real">x</span>
+              <span class="n9-axis n9-axis-imag">y</span>
+              <span class="n9-p2-line"></span>
+              <span class="n9-p2-guide" data-rise></span>
+              <span class="n9-dot n9-p2-dot" data-origin><b>b</b></span>
+              <span class="n9-dot n9-p2-dot" data-unit></span>
+            </div>
+            <div class="n9-p2-controls">
+              <div class="n9-control">
+                <label for="p2-m">Pendiente <var>m</var> = <output for="p2-m" data-m-label></output></label>
+                <input id="p2-m" name="pendiente" type="range" min="-3" max="3" value="2">
+              </div>
+              <div class="n9-control">
+                <label for="p2-b">Intercepto <var>b</var> = <output for="p2-b" data-b-label></output></label>
+                <input id="p2-b" name="intercepto" type="range" min="-3" max="3" value="1">
+              </div>
+            </div>
+            <div class="n9-p2-presets">
+              <button type="button" data-preset-m="2" data-preset-b="0">Lineal</button>
+              <button type="button" data-preset-m="-2" data-preset-b="2">Decreciente</button>
+              <button type="button" data-preset-m="0" data-preset-b="2">Constante</button>
+            </div>
+            <div class="n9-live" role="status" aria-atomic="true">
+              <p class="n9-formula" data-expression></p>
+              <p data-result></p>
+            </div>
+            <table class="n9-p2-table">
+              <caption>Tabla de valores de la recta</caption>
+              <tr><th scope="row">x</th><td>−1</td><td>0</td><td>1</td><td>2</td></tr>
+              <tr><th scope="row">y</th><td data-table-x="-1"></td><td data-table-x="0"></td><td data-table-x="1"></td><td data-table-x="2"></td></tr>
+            </table>
+          </div>
+        </section>
+        <section class="n9-card n9-demo" id="demostracion" data-n9-demo="pasos">
+          <div>
+            <p class="n9-kicker">Demostración por pasos</p>
+            <h2>De dos puntos a una ecuación</h2>
+            <p>Calcula primero la tasa de cambio y luego usa uno de los puntos. Cambiar el orden de ambos puntos conserva la misma pendiente.</p>
+            <div class="n9-demo-controls" hidden>
+              <button type="button" data-back>Paso anterior</button>
+              <button type="button" data-next>Siguiente paso</button>
+              <output></output>
+            </div>
+            <div class="n9-demo-text" role="status" aria-atomic="true">
+              <p data-demo-step>Identifica los dos puntos. De P a Q, x cambia de −1 a 3 y avanza 4 unidades.</p>
+              <p data-demo-step>y cambia de 4 a −2, es decir, Δy = −6. Por tanto, m = −6/4 = −3/2.</p>
+              <p data-demo-step>Sustituye P en la forma punto-pendiente: y − 4 = (−3/2)(x + 1). Despeja y comprueba que Q también cumple la ecuación.</p>
+            </div>
+          </div>
+          <div class="n9-p2-demo-example">
+            <p>P = (−1; 4)</p><p>Q = (3; −2)</p><p class="n9-formula">m = Δy/Δx</p>
+          </div>
+        </section>
+        <section class="n9-section n9-card" id="cierre">
+          <p class="n9-kicker">Reto en contexto · 5 minutos</p>
+          <h2>¿Cuándo se vacía el tanque?</h2>
+          <p>Un tanque tiene 36 L y pierde 3 L por minuto a velocidad constante. Escribe la función, calcula cuándo se vacía e indica qué entradas tienen sentido.</p>
+          <details><summary>Consultar la solución</summary><p>V(t) = 36 − 3t. Se vacía cuando 36 − 3t = 0, en el minuto 12. El modelo físico solo se usa desde t = 0 hasta t = 12.</p></details>
+        </section>
+        <section class="n9-section" id="ejercicios-propuestos">
+        <p class="n9-kicker">Banco de práctica</p><h2>Ejercicios propuestos</h2>
+        <p>Resuelve en el cuaderno. Luego comprueba tu respuesta y compárala con la solución. Puedes usar fracciones equivalentes o decimales exactos.</p>
+        <details class="n9-bank-group" open><summary>Funciones y representaciones · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="f01">
+        <form class="n9-question" data-choice aria-labelledby="f01-p">
+        <span class="n9-bank-code">F01</span><h3 id="f01-p">¿Cuál conjunto de pares representa una función de x?</h3>
+        <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> {(0; 2), (1; 2), (2; 4)}</label>
+        <label><input type="radio" name="opcion" data-reason="Busca una entrada repetida con dos salidas distintas."> {(0; 2), (0; 3), (2; 4)}</label>
+        <label><input type="radio" name="opcion" data-reason="Busca una entrada repetida con dos salidas distintas."> {(1; 2), (1; 3), (2; 4)}</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Busca una entrada repetida con dos salidas distintas.</p></details>
+        <details><summary>Solución razonada</summary><p>Una misma salida puede repetirse. La primera relación asigna solo un valor a cada entrada.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f02">
+        <form class="n9-question" data-written-answer aria-labelledby="f02-p">
+        <span class="n9-bank-code">F02</span><h3 id="f02-p">Si f(x) = 3x − 2, ¿cuánto vale f(4)?</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="10"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Sustituye x por 4.</p></details>
+        <details><summary>Solución razonada</summary><p>3 × 4 − 2 = 10.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f03">
+        <form class="n9-question" data-written-answer aria-labelledby="f03-p">
+        <span class="n9-bank-code">F03</span><h3 id="f03-p">Si f(x) = −2x + 5, ¿con qué entrada se obtiene f(x) = 1?</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="2"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Iguala −2x + 5 a 1.</p></details>
+        <details><summary>Solución razonada</summary><p>−2x = −4, así que x = 2.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f04">
+        <form class="n9-question" data-choice aria-labelledby="f04-p">
+        <span class="n9-bank-code">F04</span><h3 id="f04-p">Una tabla tiene entradas 0, 1 y 2 y salidas 3, 5 y 7. ¿Qué regla afín la genera?</h3>
+        <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> y = 2x + 3</label>
+        <label><input type="radio" name="opcion" data-reason="Mira la salida para x = 0 y cuánto aumenta en cada paso."> y = 3x + 2</label>
+        <label><input type="radio" name="opcion" data-reason="Mira la salida para x = 0 y cuánto aumenta en cada paso."> y = 2x</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Mira la salida para x = 0 y cuánto aumenta en cada paso.</p></details>
+        <details><summary>Solución razonada</summary><p>El inicio es 3 y el cambio por unidad es 2.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f05">
+        <form class="n9-question" data-choice aria-labelledby="f05-p">
+        <span class="n9-bank-code">F05</span><h3 id="f05-p">¿Cuál dominio tiene sentido si x es el número de macetas completas que se compran?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Considera si puedes comprar una cantidad negativa o media maceta completa."> Todos los números reales</label>
+        <label><input type="radio" name="opcion" data-reason="Considera si puedes comprar una cantidad negativa o media maceta completa."> Solo los enteros negativos</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Enteros mayores o iguales que cero</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Considera si puedes comprar una cantidad negativa o media maceta completa.</p></details>
+        <details><summary>Solución razonada</summary><p>Contar macetas completas da 0, 1, 2 y los demás enteros no negativos.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f06">
+        <form class="n9-question" data-choice aria-labelledby="f06-p">
+        <span class="n9-bank-code">F06</span><h3 id="f06-p">¿Cuál recta no es gráfica de una función y = f(x)?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Usa la prueba de una recta vertical."> y = −x + 3</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> x = 3</label>
+        <label><input type="radio" name="opcion" data-reason="Usa la prueba de una recta vertical."> y = 3</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Usa la prueba de una recta vertical.</p></details>
+        <details><summary>Solución razonada</summary><p>Para x = 3 hay múltiples valores de y en la recta x = 3.</p></details>
+        </form></article>
+        </div></details>
+        <details class="n9-bank-group"><summary>Pendiente e intercepto · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="f07">
+        <form class="n9-question" data-written-answer aria-labelledby="f07-p">
+        <span class="n9-bank-code">F07</span><h3 id="f07-p">Halla la pendiente de la recta que pasa por (1; 3) y (3; 7).</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="2"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Divide el cambio en y por el cambio en x.</p></details>
+        <details><summary>Solución razonada</summary><p>m = (7 − 3)/(3 − 1) = 4/2 = 2.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f08">
+        <form class="n9-question" data-written-answer aria-labelledby="f08-p">
+        <span class="n9-bank-code">F08</span><h3 id="f08-p">Halla la pendiente de la recta que pasa por (−2; 7) y (4; −2).</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="-3/2"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Usa el mismo orden para las dos diferencias.</p></details>
+        <details><summary>Solución razonada</summary><p>Δy = −9 y Δx = 6. La pendiente es −3/2.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f09">
+        <form class="n9-question" data-written-answer aria-labelledby="f09-p">
+        <span class="n9-bank-code">F09</span><h3 id="f09-p">¿Dónde corta al eje y la recta y = −4x + 6? Escribe la ordenada.</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="6"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>En el eje y, x es 0.</p></details>
+        <details><summary>Solución razonada</summary><p>Con x = 0 queda y = 6.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f10">
+        <form class="n9-question" data-choice aria-labelledby="f10-p">
+        <span class="n9-bank-code">F10</span><h3 id="f10-p">De y = 2x − 1 a y = 2x + 3, ¿cómo cambia la recta?</h3>
+        <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> Sube 4 unidades y conserva la pendiente.</label>
+        <label><input type="radio" name="opcion" data-reason="Compara b y después m."> Gira y conserva el intercepto.</label>
+        <label><input type="radio" name="opcion" data-reason="Compara b y después m."> Baja 4 unidades y conserva la pendiente.</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Compara b y después m.</p></details>
+        <details><summary>Solución razonada</summary><p>La pendiente sigue en 2 y b cambia de −1 a 3, cuatro unidades hacia arriba.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f11">
+        <form class="n9-question" data-choice aria-labelledby="f11-p">
+        <span class="n9-bank-code">F11</span><h3 id="f11-p">¿Cuál regla representa una función lineal que pasa por el origen?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Evalúa las opciones con x = 0."> y = −3x + 2</label>
+        <label><input type="radio" name="opcion" data-reason="Evalúa las opciones con x = 0."> y = 3</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> y = −3x</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Evalúa las opciones con x = 0.</p></details>
+        <details><summary>Solución razonada</summary><p>y = −3x produce y = 0 cuando x = 0.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f12">
+        <form class="n9-question" data-written-answer aria-labelledby="f12-p">
+        <span class="n9-bank-code">F12</span><h3 id="f12-p">La recta horizontal pasa por (−3; 5) y (2; 5). Calcula su pendiente.</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="0"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Calcula primero cuánto cambia y.</p></details>
+        <details><summary>Solución razonada</summary><p>Δy vale 0 y Δx vale 5. Por tanto, m = 0.</p></details>
+        </form></article>
+        </div></details>
+        <details class="n9-bank-group"><summary>Punto-pendiente y construcción de reglas · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="f13">
+        <form class="n9-question" data-choice aria-labelledby="f13-p">
+        <span class="n9-bank-code">F13</span><h3 id="f13-p">Escribe la forma punto-pendiente para m = 3 y P = (2; −1).</h3>
+        <label><input type="radio" name="opcion" required data-correct data-reason="Compara tu razonamiento con la solución."> y + 1 = 3(x − 2)</label>
+        <label><input type="radio" name="opcion" data-reason="Sustituye las coordenadas en y − y₁ = m(x − x₁)."> y − 1 = 3(x + 2)</label>
+        <label><input type="radio" name="opcion" data-reason="Sustituye las coordenadas en y − y₁ = m(x − x₁)."> y = 3x − 1</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Sustituye las coordenadas en y − y₁ = m(x − x₁).</p></details>
+        <details><summary>Solución razonada</summary><p>y − (−1) = 3(x − 2), por lo que y + 1 = 3(x − 2).</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f14">
+        <form class="n9-question" data-written-answer aria-labelledby="f14-p">
+        <span class="n9-bank-code">F14</span><h3 id="f14-p">Encuentra m y b de la recta que pasa por (−1; 4) y (3; −2).</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="-3/2"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="5/2"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Calcula m. Luego sustituye uno de los puntos en y = mx + b.</p></details>
+        <details><summary>Solución razonada</summary><p>m = −6/4 = −3/2. Al usar (−1; 4), queda 4 = 3/2 + b y b = 5/2.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f15">
+        <form class="n9-question" data-written-answer aria-labelledby="f15-p">
+        <span class="n9-bank-code">F15</span><h3 id="f15-p">Escribe m y b para la recta de pendiente −2 que pasa por (3; 1).</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="-2"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="7"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Reemplaza x = 3 y y = 1 en y = −2x + b.</p></details>
+        <details><summary>Solución razonada</summary><p>1 = −6 + b, así que b = 7.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f16">
+        <form class="n9-question" data-written-answer aria-labelledby="f16-p">
+        <span class="n9-bank-code">F16</span><h3 id="f16-p">La recta y − 5 = 2(x − 1) pasa por un punto con x = 4. ¿Cuál es su ordenada?</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="11"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Calcula primero 2(4 − 1).</p></details>
+        <details><summary>Solución razonada</summary><p>y − 5 = 6; y = 11.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f17">
+        <form class="n9-question" data-written-answer aria-labelledby="f17-p">
+        <span class="n9-bank-code">F17</span><h3 id="f17-p">Halla m y b de la recta que pasa por (0; −4) y (3; 2).</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="2"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="-4"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>El punto con x = 0 da b directamente.</p></details>
+        <details><summary>Solución razonada</summary><p>La pendiente es (2 − (−4))/3 = 2 y b = −4.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f18">
+        <form class="n9-question" data-choice aria-labelledby="f18-p">
+        <span class="n9-bank-code">F18</span><h3 id="f18-p">¿Qué regla describe la paralela a y = −3x + 4 que pasa por (0; −2)?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Conserva la pendiente y usa el nuevo intercepto."> y = −3x + 4</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> y = −3x − 2</label>
+        <label><input type="radio" name="opcion" data-reason="Conserva la pendiente y usa el nuevo intercepto."> y = 3x − 2</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Conserva la pendiente y usa el nuevo intercepto.</p></details>
+        <details><summary>Solución razonada</summary><p>La pendiente debe ser −3 y el punto (0; −2) da b = −2.</p></details>
+        </form></article>
+        </div></details>
+        <details class="n9-bank-group"><summary>Modelos de clase y evaluación · 6 problemas</summary>
+        <div class="n9-grid">
+        <article class="n9-bank-item" id="f19">
+        <form class="n9-question" data-written-answer aria-labelledby="f19-p">
+        <span class="n9-bank-code">F19</span><h3 id="f19-p">Un transporte hipotético cobra $3.000 fijos más $2.000 por km. ¿Cuántos pesos cuesta un trayecto de 5 km?</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="13000"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Multiplica la tarifa por 5 y luego añade el valor fijo.</p></details>
+        <details><summary>Solución razonada</summary><p>C(5) = 3.000 + 2.000 × 5 = 13.000 pesos.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f20">
+        <form class="n9-question" data-written-answer aria-labelledby="f20-p">
+        <span class="n9-bank-code">F20</span><h3 id="f20-p">Un tanque con 48 L pierde 4 L por minuto. ¿En qué minuto queda vacío?</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="12"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Iguala 48 − 4t a cero.</p></details>
+        <details><summary>Solución razonada</summary><p>4t = 48, de modo que t = 12 minutos.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f21">
+        <form class="n9-question" data-written-answer aria-labelledby="f21-p">
+        <span class="n9-bank-code">F21</span><h3 id="f21-p">El precio de alquilar una bicicleta es $8.000 por 1 hora y $14.000 por 3 horas. Si el precio es afín, escribe la tasa por hora y el costo fijo.</h3>
+        <div class="n9-answer-pair">
+        <label>Primer valor<input type="text" autocomplete="off" required data-expected="3000"></label>
+        <label>Segundo valor<input type="text" autocomplete="off" required data-expected="5000"></label>
+        </div>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Compara el aumento de $6.000 con el aumento de 2 horas.</p></details>
+        <details><summary>Solución razonada</summary><p>La tasa es $3.000/h. Con 1 hora se cumple 8.000 = 3.000 + b, así que b = $5.000.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f22">
+        <form class="n9-question" data-written-answer aria-labelledby="f22-p">
+        <span class="n9-bank-code">F22</span><h3 id="f22-p">Dos recorridos cuestan A(x) = 3.000 + 2.000x y B(x) = 5.000 + 1.500x en pesos, con x en km. ¿A cuántos kilómetros se igualan?</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="4"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Iguala los costos y deja los términos con x en un lado.</p></details>
+        <details><summary>Solución razonada</summary><p>500x = 2.000, así que x = 4 km. Ambos costos son $11.000.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f23">
+        <form class="n9-question" data-written-answer aria-labelledby="f23-p">
+        <span class="n9-bank-code">F23</span><h3 id="f23-p">En un cultivo simulado la altura pasa de 8 cm el día 0 a 20 cm el día 6. Si aumenta a tasa constante, ¿qué altura predice el modelo el día 9?</h3>
+        <label>Respuesta<input type="text" autocomplete="off" required data-expected="26"></label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Calcula primero la tasa en cm por día.</p></details>
+        <details><summary>Solución razonada</summary><p>La tasa es (20 − 8)/6 = 2 cm/día. H(9) = 8 + 2 × 9 = 26 cm.</p></details>
+        </form></article>
+        <article class="n9-bank-item" id="f24">
+        <form class="n9-question" data-choice aria-labelledby="f24-p">
+        <span class="n9-bank-code">F24</span><h3 id="f24-p">Un pago es P(n) = 1200n + 800 para n paquetes completos. ¿Qué interpretación corresponde a 1200?</h3>
+        <label><input type="radio" name="opcion" required data-reason="Compara P(n + 1) con P(n)."> Pago fijo en pesos</label>
+        <label><input type="radio" name="opcion" data-correct data-reason="Compara tu razonamiento con la solución."> Pesos adicionales por cada paquete</label>
+        <label><input type="radio" name="opcion" data-reason="Compara P(n + 1) con P(n)."> Cantidad de paquetes incluidos al comienzo</label>
+        <button type="submit">Comprobar</button><p class="vl-feedback" role="status"></p>
+        <details><summary>Pista</summary><p>Compara P(n + 1) con P(n).</p></details>
+        <details><summary>Solución razonada</summary><p>Al aumentar n en un paquete, el pago se incrementa en 1.200 pesos. El pago fijo es 800 pesos.</p></details>
+        </form></article>
+        </div></details>
+        </section>
+        <nav class="n9-section n9-next" aria-label="Continuar Matemáticas de Noveno">
+          <a href="numeros-imaginarios-y-complejos.html">← Primer período · Números complejos</a>
+          <a href="sistemas-de-ecuaciones.html">Sistemas de ecuaciones →</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

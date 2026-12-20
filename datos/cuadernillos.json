@@ -1,0 +1,100 @@
+[
+  {
+    "grado": "noveno",
+    "materia": "matematicas",
+    "periodo": 1,
+    "titulo": "Reales y complejos",
+    "archivo": "assets/cuadernillos/matematicas-9-periodo-1.pdf"
+  },
+  {
+    "grado": "noveno",
+    "materia": "matematicas",
+    "periodo": 2,
+    "titulo": "Funciones y sistemas",
+    "archivo": "assets/cuadernillos/matematicas-9-periodo-2.pdf"
+  },
+  {
+    "grado": "noveno",
+    "materia": "matematicas",
+    "periodo": 3,
+    "titulo": "Funciones y modelos",
+    "archivo": "assets/cuadernillos/matematicas-9-periodo-3.pdf"
+  },
+  {
+    "grado": "noveno",
+    "materia": "matematicas",
+    "periodo": 4,
+    "titulo": "Sucesiones y series",
+    "archivo": "assets/cuadernillos/matematicas-9-periodo-4.pdf"
+  },
+  {
+    "grado": "decimo",
+    "materia": "fisica",
+    "periodo": 1,
+    "titulo": "Medición, vectores y cinemática",
+    "archivo": "assets/cuadernillos/fisica-10-periodo-1.pdf"
+  },
+  {
+    "grado": "decimo",
+    "materia": "fisica",
+    "periodo": 2,
+    "titulo": "Fuerzas, energía y movimiento",
+    "archivo": "assets/cuadernillos/fisica-10-periodo-2.pdf"
+  },
+  {
+    "grado": "decimo",
+    "materia": "fisica",
+    "periodo": 3,
+    "titulo": "Mecánica de fluidos",
+    "archivo": "assets/cuadernillos/fisica-10-periodo-3.pdf"
+  },
+  {
+    "grado": "decimo",
+    "materia": "fisica",
+    "periodo": 4,
+    "titulo": "Termodinámica",
+    "archivo": "assets/cuadernillos/fisica-10-periodo-4.pdf"
+  },
+  {
+    "grado": "undecimo",
+    "materia": "fisica",
+    "periodo": 1,
+    "titulo": "Movimiento armónico, ondas y sonido",
+    "archivo": "assets/cuadernillos/fisica-11-periodo-1.pdf"
+  },
+  {
+    "grado": "undecimo",
+    "materia": "fisica",
+    "periodo": 2,
+    "titulo": "Óptica geométrica y física",
+    "archivo": "assets/cuadernillos/fisica-11-periodo-2.pdf"
+  },
+  {
+    "grado": "undecimo",
+    "materia": "fisica",
+    "periodo": 3,
+    "titulo": "Electrostática y circuitos",
+    "archivo": "assets/cuadernillos/fisica-11-periodo-3.pdf"
+  },
+  {
+    "grado": "undecimo",
+    "materia": "fisica",
+    "periodo": 4,
+    "titulo": "Magnetismo, inducción y física moderna",
+    "archivo": "assets/cuadernillos/fisica-11-periodo-4.pdf"
+  },
+  {
+    "grado": "noveno",
+    "materia": "geometria",
+    "periodo": null,
+    "titulo": "Geometría de Noveno",
+    "archivo": "assets/cuadernillos/geometria-9.pdf"
+  },
+  {
+    "grado": "noveno",
+    "materia": "estadistica",
+    "periodo": null,
+    "titulo": "Estadística de Noveno",
+    "archivo": "assets/cuadernillos/estadistica-9.pdf"
+  }
+]

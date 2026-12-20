@@ -1,0 +1,52 @@
+.vl-cuadernillos {
+  margin: 14px 0 20px;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--vl-line);
+  border-radius: 14px;
+  background: var(--vl-surface, var(--vl-paper));
+}
+
+.vl-cuadernillos h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  letter-spacing: -.01em;
+}
+
+.vl-cuadernillos ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vl-cuadernillos li { margin: 0; min-width: 0; }
+
+.vl-cuadernillo-enlace {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  gap: 12px;
+  padding: 8px 11px;
+  color: var(--vl-ink);
+  background: var(--vl-paper);
+  border: 1px solid var(--vl-line);
+  border-radius: 8px;
+  font-size: .89rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vl-cuadernillo-enlace small {
+  display: block;
+  color: var(--vl-muted);
+  font-size: .77rem;
+  font-weight: 500;
+}
+
+.vl-cuadernillo-flecha { color: var(--vl-accent); font-size: 1.15rem; }
+.vl-cuadernillo-enlace:hover { border-color: var(--vl-accent); }
+.vl-cuadernillo-enlace:focus-visible { outline: 2px solid var(--vl-accent); outline-offset: 2px; }
+.n9-card > .vl-cuadernillo-enlace { margin-top: 13px; }

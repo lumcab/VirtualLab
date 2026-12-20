@@ -1,0 +1,75 @@
+<article class="vl-lesson nl">
+  <a class="nl-back" href="index.html#etapa-1">← Números y operaciones</a>
+  <header class="nl-hero">
+    <div class="nl-hero-copy">
+      <h1>{title}</h1>
+      <p>{objective}</p>
+      <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+    </div>
+{hero}
+  </header>
+
+  <nav class="nl-jump" aria-label="Secciones de la lección">
+    <a href="#laboratorio">Explora</a>
+    <a href="#conceptos">Comprende</a>
+    <a href="#video">Mira el video</a>
+    <a href="#practica">Practica</a>
+  </nav>
+
+  <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+    <div class="nl-lab-copy">
+      <h2 id="nl-lab-title">{opening_title}</h2>
+      <p>{opening_text}</p>
+      <details>
+        <summary>Ver un ejemplo resuelto</summary>
+        <p>{example}</p>
+      </details>
+    </div>
+{controls}
+  </section>
+
+  <section class="nl-concepts" id="conceptos">
+    <h2>Conceptos esenciales</h2>
+    <p>{theory}</p>
+    <div class="nl-concept-grid">
+{concept_cards}
+    </div>
+    <div class="nl-example">
+      <h3>Ejemplos explicados</h3>
+{examples}
+    </div>
+  </section>
+
+  <section class="nl-video" id="video">
+    <div class="nl-video-copy">
+      <h2>{video_heading}</h2>
+      <p>{video_prompt}</p>
+      <a href="https://www.youtube.com/watch?v={video_id}" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+      <p class="nl-video-help" data-video-help></p>
+      <details>
+        <summary>Repasar por escrito</summary>
+        <ul>
+{video_list}
+        </ul>
+      </details>
+    </div>
+    <div class="nl-video-art">
+      <div class="nl-video-symbols" aria-hidden="true">{video_art}</div>
+      <div class="nl-player" data-video-id="{video_id}">
+        <button type="button" aria-label="Reproducir {video_title}" hidden>▶</button>
+        <div class="ph-video-frame" hidden>
+          <iframe title="{video_title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="nl-practice" id="practica">
+{quick_practice}
+{graded_practice}
+  </div>
+
+{notes}
+  <p class="nl-ending">{end}</p>
+{trail}
+</article>

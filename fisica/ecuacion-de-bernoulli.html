@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="fisica10">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecuación de Bernoulli | Física · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #4361ee;
+      --accent-b: #3a0ca3;
+      --accent-c: #4cc9f0;
+      --accent-grad: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+      --hero-c1: #4cc9f0;
+      --hero-c2: #4361ee;
+    }
+    .v2-badge      { background: rgba(67,97,238,.12); border-color: rgba(67,97,238,.35); color: #4cc9f0; }
+    .badge-dot     { background: #4cc9f0; }
+    .o-core        { background: var(--accent-grad); box-shadow: 0 0 40px rgba(67,97,238,.6); }
+    .o-ring-1      { width: 110px; height: 110px; border-color: rgba(67,97,238,.45); animation-duration: 4s; }
+    .o-ring-1::after { background: #4361ee; box-shadow: 0 0 14px #4361ee; }
+    .o-ring-2      { width: 190px; height: 190px; border-color: rgba(76,201,240,.35); animation-duration: 7s; animation-direction: reverse; }
+    .o-ring-2::after { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; }
+    .o-ring-3      { width: 290px; height: 290px; border-color: rgba(58,12,163,.3); animation-duration: 13s; }
+    .o-ring-3::after { background: #3a0ca3; box-shadow: 0 0 14px #3a0ca3; width: 8px; height: 8px; top:-4px; left: calc(50% - 4px); }
+    .v2-tab.active { background: var(--accent-a); }
+    .f-eq          { color: #4cc9f0; }
+    .f-sym         { color: #ffd166; }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring    { background: var(--accent-grad); }
+
+    #simCanvas { border-radius: 10px; background: rgba(0,0,0,.4); display: block; }
+
+    .quiz-opt {
+      color: #ffffff !important; font-size: 1rem; min-height: 54px;
+      background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.12) !important;
+    }
+    .quiz-opt:hover:not(.answered) { background: rgba(67,97,238,.18) !important; border-color: #4361ee !important; }
+    .opt-ltr {
+      background: linear-gradient(135deg,#4361ee,#3a0ca3) !important; border: none !important;
+      color: #fff !important; font-weight: 900 !important; width: 36px !important; height: 36px !important;
+      font-size: .88rem !important; box-shadow: 0 0 10px rgba(67,97,238,.4);
+    }
+    .quiz-opt.correct           { background: rgba(6,214,160,.15) !important; border-color: #06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr { background: linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background: rgba(230,57,70,.15) !important; border-color: #e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr { background: linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    .yt-player-wrap { border-radius: var(--r-md); overflow: hidden; }
+    .yt-thumb-card  { position: relative; aspect-ratio: 16/9; cursor: pointer; background: #000; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img   { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease, filter .4s ease; filter: brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform: scale(1.04); filter: brightness(.6); }
+    .yt-thumb-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .yt-big-play { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,0,0,.9); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #fff; box-shadow: 0 4px 30px rgba(0,0,0,.5); transition: transform .25s ease, background .25s ease; }
+    .yt-thumb-card:hover .yt-big-play { transform: scale(1.12); background: #ff0000; }
+    .yt-info-bar { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,.85), transparent); padding: 1.5rem 1rem .8rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+    .yt-title-bar { font-size: .88rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-ext-btn { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: .35rem .8rem; border-radius: 6px; font-size: .75rem; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; backdrop-filter: blur(6px); transition: background .2s; }
+    .yt-ext-btn:hover { background: rgba(255,255,255,.3); }
+    .yt-embed-frame { display: none; position: relative; aspect-ratio: 16/9; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .yt-embed-frame.visible { display: block; }
+
+    .phet-wrap { position: relative; width: 100%; padding-bottom: 62%; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+    .phet-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .phet-mobile-note { display: none; background: rgba(255,209,102,.08); border: 1px solid rgba(255,209,102,.25); border-radius: var(--r-sm); padding: .7rem 1rem; margin-top: .8rem; font-size: .82rem; color: #ffd166; }
+
+    .v2-footer { background: rgba(0,0,0,.4); border-top: 1px solid var(--border); padding: 1.8rem 0 2.2rem; margin-top: 2rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: .9rem; }
+    .footer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 900; color: #fff; box-shadow: 0 0 18px rgba(67,97,238,.5); flex-shrink: 0; }
+    .footer-name { font-weight: 800; font-size: .96rem; color: var(--text); }
+    .footer-role { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .footer-right { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .footer-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border-radius: 100px; background: rgba(67,97,238,.12); border: 1px solid rgba(67,97,238,.28); font-size: .73rem; font-weight: 700; color: #4cc9f0; }
+    .footer-tag { font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+
+    .sim-live-row { display: grid; grid-template-columns: repeat(2,1fr); gap: .6rem; margin-bottom: .8rem; }
+    .lv-box { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: .55rem .7rem; text-align: center; }
+    .lv-box .lbl { font-size: .7rem; color: var(--text-muted); margin-bottom: .2rem; }
+    .lv-box .val { font-size: .92rem; font-weight: 800; }
+
+    @media(max-width:700px) {
+      .sim-live-row { grid-template-columns: 1fr; }
+      .phet-mobile-note { display: block; }
+      .phet-wrap { padding-bottom: 80%; }
+      .yt-big-play { width: 60px; height: 60px; font-size: 1.3rem; }
+      .yt-title-bar { font-size: .8rem; }
+      .footer-role { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+<link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
+<script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/fisica-practica.js"></script></head>
+<body class="vl-migrated ph-legacy">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+
+<div id="page-progress" aria-hidden="true"></div>
+
+<header class="vl-header">
+  <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+  <nav aria-label="Áreas de aprendizaje">
+    <a href="../areas/matematicas/index.html">Matemáticas</a>
+    <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+  </nav>
+</header>
+<a class="vl-route-return" href="index.html#etapa-3">← Física · Fluidos y calor</a>
+
+<main id="contenido">
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit; text-decoration:none;">Física</a> &nbsp;·&nbsp; <a href="index.html#etapa-3" style="color:inherit; text-decoration:none;">Fluidos y calor</a> &nbsp;·&nbsp; Tema 3
+      </div>
+      <h1>Ecuación de Bernoulli</h1>
+      <p class="hero-sub">
+        Descubre cómo la presión, la velocidad y la altura de un fluido están conectadas. Entiende por qué vuelan los aviones y cómo funcionan los atomizadores.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">✈️ Sustentación</span>
+        <span class="h-tag">🏎️ Efecto Venturi</span>
+        <span class="h-tag">🌬️ Presión y Velocidad</span>
+        <span class="h-tag">⚡ Conservación de Energía</span>
+      </div>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core" style="background: linear-gradient(135deg, #4cc9f0, #4361ee); box-shadow: 0 0 40px rgba(67,97,238,.6);"></div>
+      <div class="o-ring o-ring-1" style="border-color: rgba(67,97,238,.45);"></div>
+      <div class="o-ring o-ring-2" style="border-color: rgba(76,201,240,.35);"></div>
+      <div class="o-ring o-ring-3" style="border-color: rgba(67,97,238,.3);"></div>
+    </div>
+  </div>
+<!-- PHYSICS-COVER --><div class="ph-hero-visual" data-ph-family="fluidos"><svg class="ph-cover-svg" viewBox="0 0 480 360" role="img" aria-label="Tanque con flechas de presión que crecen con la profundidad y tubo de Venturi con líneas de flujo" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="478" height="358" rx="22" fill="#0b1526"/><line x1="40" y1="16" x2="40" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="120" y1="16" x2="120" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="160" y1="16" x2="160" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="200" y1="16" x2="200" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="240" y1="16" x2="240" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="280" y1="16" x2="280" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="320" y1="16" x2="320" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="400" y1="16" x2="400" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="440" y1="16" x2="440" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="40" x2="464" y2="40" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="80" x2="464" y2="80" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="120" x2="464" y2="120" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="160" x2="464" y2="160" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="200" x2="464" y2="200" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="240" x2="464" y2="240" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="280" x2="464" y2="280" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="320" x2="464" y2="320" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><rect x="1" y="1" width="478" height="358" rx="22" fill="none" stroke="#9ec8ff" stroke-opacity=".28" stroke-width="1.5"/><path d="M58 86 H196 V310 H58 Z" fill="#101e34" stroke="#6ec3ff" stroke-width="4" stroke-linejoin="round"/><rect x="61" y="142" width="132" height="165" fill="#6ec3ff" fill-opacity=".26"/><line x1="60" y1="142" x2="194" y2="142" stroke="#6ee7d0" stroke-width="3"/><line x1="196.0" y1="178.0" x2="227.0" y2="178.0" stroke="#6ee7d0" stroke-width="3" stroke-linecap="round"/><polygon points="235.5,178.0 227.0,182.2 227.0,173.8" fill="#6ee7d0"/><line x1="196.0" y1="222.0" x2="241.1" y2="222.0" stroke="#6ee7d0" stroke-width="3" stroke-linecap="round"/><polygon points="249.6,222.0 241.1,226.2 241.1,217.8" fill="#6ee7d0"/><line x1="196.0" y1="266.0" x2="255.2" y2="266.0" stroke="#6ee7d0" stroke-width="3" stroke-linecap="round"/><polygon points="263.7,266.0 255.2,270.2 255.2,261.8" fill="#6ee7d0"/><text x="130" y="338" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#eaf6ff" text-anchor="middle" letter-spacing="0">p = p₀ + ρgh</text><path d="M248 132 H294 C320 132 334 158 354 158 H458 V224 H354 C334 224 320 250 294 250 H248 Z" fill="#6ec3ff" fill-opacity=".12" stroke="#6ec3ff" stroke-width="3.5" stroke-linejoin="round"/><path d="M256 172 H452" stroke="#ffcf75" stroke-opacity=".8" stroke-width="2" stroke-dasharray="12 8"/><path d="M256 190 H452" stroke="#ffcf75" stroke-opacity=".8" stroke-width="2" stroke-dasharray="12 8"/><path d="M256 208 H452" stroke="#ffcf75" stroke-opacity=".8" stroke-width="2" stroke-dasharray="12 8"/><line x1="300.0" y1="268.0" x2="342.6" y2="268.0" stroke="#6ee7d0" stroke-width="3" stroke-linecap="round"/><polygon points="352.0,268.0 342.6,272.6 342.6,263.4" fill="#6ee7d0"/><line x1="394.0" y1="268.0" x2="446.6" y2="268.0" stroke="#6ee7d0" stroke-width="3" stroke-linecap="round"/><polygon points="456.0,268.0 446.6,272.6 446.6,263.4" fill="#6ee7d0"/><text x="278" y="112" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#eaf6ff" text-anchor="middle" letter-spacing="0">A₁</text><text x="366" y="232" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#ffcf75" text-anchor="middle" letter-spacing="0">A₂ menor</text><text x="410" y="296" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#ffcf75" text-anchor="middle" letter-spacing="0">v₂ mayor · p₂ menor</text><text x="250" y="62" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#eaf6ff" text-anchor="middle" letter-spacing="0">A₁v₁ = A₂v₂</text></svg></div><!-- /PHYSICS-COVER -->
+</section>
+
+<hr class="v2-hr">
+
+<!-- ═══ TEORÍA ═══ -->
+<!-- PHYSICS-ENTRY -->
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#proyectos-aplicaciones">Proyectos</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<section class="ph-entry" id="mision">
+  <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
+  <h2>¿Puede cambiar la presión del agua mientras acelera?</h2>
+  <p>Relaciona presión, altura y rapidez sin olvidar los límites del modelo.</p>
+  <p><strong>Antes de seguir:</strong> En una tubería horizontal ideal, ¿qué pasa con la presión donde el flujo es más rápido?</p>
+  <details>
+    <summary>Piensa tu respuesta y abre la explicación</summary>
+    <p>A lo largo de una línea de corriente, con flujo estacionario, incompresible y sin pérdidas viscosas, mayor rapidez implica menor presión estática. Una bomba o las pérdidas reales requieren otro balance.</p>
+  </details>
+  <p class="ph-go">Tu misión: Compara dos puntos a la misma altura antes de introducir cambios de altura.</p>
+</section>
+<!-- /PHYSICS-ENTRY -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Haz clic en cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-bernoulli">⚡ Principio de Bernoulli</button>
+    <button class="v2-tab" data-tab="t-venturi">🏎️ Efecto Venturi</button>
+    <button class="v2-tab" data-tab="t-torricelli">🚰 Teorema de Torricelli</button>
+    <button class="v2-tab" data-tab="t-aviones">✈️ ¿Por qué vuelan los aviones?</button>
+  </div>
+
+  <div class="v2-card">
+    <div id="t-bernoulli" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-bernoulli">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-bernoulli">
+        <h3>Principio de Bernoulli</h3>
+        <p>El físico suizo Daniel Bernoulli descubrió una relación fundamental: en un fluido ideal en movimiento, <strong>donde la velocidad es mayor, la presión es menor</strong>, y viceversa.</p>
+        <div class="key-box">💡 Se trata simplemente de la <strong>ley de conservación de la energía</strong> aplicada a los fluidos. La suma de la energía cinética (velocidad), la energía potencial (altura) y la energía de presión se mantiene constante.</div>
+        <h3>Ecuación General</h3>
+        <p>La ecuación establece que la suma de tres términos es constante a lo largo de una línea de corriente:</p>
+        <ul>
+          <li><strong>P:</strong> Presión estática.</li>
+          <li><strong>½ ρ v²:</strong> Presión dinámica (energía cinética por unidad de volumen).</li>
+          <li><strong>ρ g h:</strong> Presión hidrostática (energía potencial por unidad de volumen).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="t-venturi" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-venturi">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-venturi">
+        <h3>El Efecto Venturi</h3>
+        <p>Es una consecuencia directa del principio de Bernoulli y de la ecuación de continuidad. Cuando un tubo se estrecha, la velocidad del fluido <strong>aumenta</strong> (para mantener el caudal).</p>
+        <div class="key-box">💡 Según Bernoulli, si la velocidad aumenta en el estrechamiento, ¡la <strong>presión tiene que disminuir</strong> en ese mismo punto!</div>
+        <h3>Aplicaciones</h3>
+        <ul>
+          <li><strong>Carburadores de carros antiguos:</strong> El aire pasa por un estrechamiento rápido, baja su presión y succiona gasolina.</li>
+          <li><strong>Atomizadores de perfume:</strong> Al soplar aire rápido sobre un tubo, la baja presión succiona el líquido hacia arriba y lo pulveriza.</li>
+          <li><strong>Aerodinámica de autos de F1:</strong> Usan túneles bajo el carro para acelerar el aire, reduciendo la presión y "succionando" el auto contra el suelo (Downforce).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="t-torricelli" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-torricelli">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-torricelli">
+        <h3>Teorema de Torricelli</h3>
+        <p>Es un caso especial de la ecuación de Bernoulli para un tanque abierto con un agujero en la parte inferior.</p>
+        <div class="key-box">💡 Establece que la velocidad con la que sale el agua por un agujero es la misma que tendría si cayera en <strong>caída libre</strong> desde la superficie del agua hasta el agujero.</div>
+        <h3>La fórmula</h3>
+        <p><strong>v = √(2·g·h)</strong>, donde h es la profundidad del agujero medida desde la superficie del líquido.</p>
+        <p>Imagina un balde lleno de agua con un hueco abajo. Mientras más lleno esté el balde (mayor h), con más fuerza y velocidad saldrá el chorro por la mayor presión del peso del agua.</p>
+      </div>
+    </div>
+
+    <div id="t-aviones" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-aviones">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-aviones">
+        <h3>¿Cómo vuelan los aviones? (Sustentación)</h3>
+        <p>La forma del ala y su ángulo con el aire influyen en cómo cambia el flujo alrededor. Un ala también puede generar sustentación aunque su perfil sea simétrico.</p>
+        <ul>
+          <li><strong>Arriba:</strong> En muchas condiciones de vuelo, el aire sobre el ala se acelera y la presión en esa zona disminuye. Las dos corrientes de aire pueden llegar al borde de salida en tiempos distintos.</li>
+          <li><strong>Abajo:</strong> La presión suele ser mayor que en la cara superior. Importa la distribución de presión en toda el ala.</li>
+        </ul>
+        <div class="key-box">💡 La fuerza que resulta de esa distribución de presión se llama <strong>sustentación</strong>. El ala desvía el aire hacia abajo. El aire ejerce sobre el ala una fuerza con componente hacia arriba.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FÓRMULAS ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-formulas">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📐 Fórmulas</div>
+    <h2 class="v2-sec-title">Ecuaciones de Bernoulli</h2>
+    <p class="v2-sec-desc">Consulta en cada tarjeta el significado de las variables y sus unidades.</p>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-card">
+      <div class="f-name">Ecuación de Bernoulli</div>
+      <div class="f-eq">P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">P</span><span class="f-desc">presión estática</span><span class="f-unit">Pa</span></div>
+        <div class="f-var"><span class="f-sym">½ρv²</span><span class="f-desc">presión dinámica</span><span class="f-unit">Pa</span></div>
+        <div class="f-var"><span class="f-sym">ρgh</span><span class="f-desc">presión hidrostática</span><span class="f-unit">Pa</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Teorema de Torricelli</div>
+      <div class="f-eq">v = √(2·g·h)</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">v</span><span class="f-desc">velocidad de salida</span><span class="f-unit">m/s</span></div>
+        <div class="f-var"><span class="f-sym">g</span><span class="f-desc">gravedad</span><span class="f-unit">9.8 m/s²</span></div>
+        <div class="f-var"><span class="f-sym">h</span><span class="f-desc">profundidad del agujero</span><span class="f-unit">m</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SIMULADOR ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💧 Simulador Venturi</div>
+    <h2 class="v2-sec-title">Efecto Venturi en Acción</h2>
+    <p class="v2-sec-desc">Reduce el radio de la tubería en la sección central. Observa cómo, al aumentar la velocidad, la presión cae drásticamente.</p>
+  </div>
+
+  <div class="v2-sim">
+    <div class="sim-topbar">
+      <div class="sim-tag"><div class="sim-dot" style="background:#4cc9f0;"></div> Bernoulli y Venturi</div>
+      <div class="sim-ctrl-row">
+        <button class="s-btn" id="btnReset" title="Restaurar a valores de fábrica">↺</button>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-sidebar">
+        <div class="s-label" style="color:#4cc9f0;">Tubo Principal (Ancho)</div>
+        <div class="s-label">Radio 1 (r₁)</div>
+        <input type="range" class="s-range" id="slR1" aria-label="Radio de la primera sección" min="3" max="8" value="6" step="1">
+        <div class="s-val" id="valR1">r₁ = 6 m</div>
+
+        <div style="height:1rem"></div>
+
+        <div class="s-label" style="color:#4361ee;">Estrechamiento Venturi</div>
+        <div class="s-label">Radio 2 (r₂)</div>
+        <input type="range" class="s-range" id="slR2" aria-label="Radio de la segunda sección" min="1" max="6" value="2" step="0.5">
+        <div class="s-val" id="valR2">r₂ = 2 m</div>
+
+        <div style="margin-top:1.5rem; padding:.85rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:12px;">
+          <div style="font-size:.72rem; color:var(--text-muted); margin-bottom:.5rem; font-weight:700; letter-spacing:.05em;">PRESIÓN RELATIVA</div>
+          <div style="display:flex;flex-direction:column;gap:.32rem;">
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:.78rem;color:#4cc9f0;">Presión P₁</span><span id="liveP1" style="font-size:.82rem;font-weight:800;color:#fff;">100 kPa</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:.78rem;color:#4361ee;">Presión P₂ (Venturi)</span><span id="liveP2" style="font-size:.82rem;font-weight:800;color:#fff;">- kPa</span></div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);padding-top:.32rem;margin-top:.1rem;"><span style="font-size:.78rem;color:var(--text-muted);">Velocidad Máxima</span><span id="liveV2" style="font-size:.82rem;font-weight:800;color:#fff;">0 m/s</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-main">
+        <canvas id="simCanvas" height="250" style="width:100%;"></canvas>
+        <p class="text-muted" style="margin-top:1rem; font-size:.8rem; text-align:center;">
+          La caída de presión en el cuello central permite que los líquidos sean "succionados".
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO ═══ -->
+<section class="ph-section ph-video-section" id="sec-video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Bernoulli El Secreto del Vuelo</h2>
+  <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
+  <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
+  <div class="ph-video-wrap" data-video-id="t0dOLZXkpV4">
+    <button type="button" class="ph-video-card" aria-label="Reproducir: Bernoulli El Secreto del Vuelo" hidden>
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/t0dOLZXkpV4/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ph-video-overlay">
+        <span class="ph-video-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="ph-video-bar">
+        <strong>Bernoulli El Secreto del Vuelo</strong>
+        <small>Pulsa para reproducir</small>
+      </span>
+    </button>
+    <div class="ph-video-frame" hidden>
+      <iframe title="Bernoulli El Secreto del Vuelo" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=t0dOLZXkpV4" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+  <div class="ph-video-closing">
+    <p><strong>Después del video:</strong> Relaciona altura, rapidez y presión a lo largo de una línea de corriente.</p>
+  </div></section>
+
+<!-- ═══ PhET ═══ -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-phet">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🧪 Laboratorio PhET</div>
+    <h2 class="v2-sec-title">Presión y Profundidad</h2>
+    <p class="v2-sec-desc">Explora la componente hidrostática de Bernoulli: cómo la presión varía con la profundidad y la densidad del fluido.</p>
+  </div>
+  <div class="phet-wrap">
+    <iframe
+      src="https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_es.html"
+      title="Bajo Presión - PhET"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <p class="text-muted" style="margin-top:.8rem; font-size:.84rem;">
+    💡 <strong>Actividad sugerida:</strong> Activa múltiples medidores de presión y colócalos a diferentes alturas. Verifica que la presión crece con la profundidad (ρgh): ¡eso es exactamente la componente hidrostática de la ecuación de Bernoulli!
+  </p>
+  <p class="text-muted" style="margin-top:.5rem; font-size:.82rem;">
+    🔗 ¿Quieres ver el efecto Venturi en una tubería? <a href="https://phet.colorado.edu/sims/cheerpj/fluid-pressure-and-flow/latest/fluid-pressure-and-flow.html?simulation=fluid-pressure-and-flow&locale=es" target="_blank" rel="noopener" style="color:var(--accent-c);">Abrir simulación de Flujo de Fluidos en PhET →</a> <span style="opacity:.6;">(requiere ~30 MB)</span>
+  </p>
+  <p class="phet-mobile-note">📱 Esta simulación funciona mejor en pantallas grandes o en un computador.</p>
+</section>
+
+<!-- ═══ TIPS ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🏁</div>
+      <h4>Mayor velocidad = Menor presión</h4>
+      <p>Este es el principio de Bernoulli resumido. Es anti-intuitivo porque pensarías que el aire rápido "empuja más fuerte", pero en realidad su presión lateral sobre las paredes disminuye.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🏠</div>
+      <h4>Techos en huracanes</h4>
+      <p>¿Por qué el viento arranca los techos hacia ARRIBA? El viento rápido por encima del techo crea una baja presión externa. El aire lento y calmado dentro de la casa tiene alta presión. Esa alta presión interna empuja el techo hacia arriba y lo arranca.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🚆</div>
+      <h4>La línea amarilla del metro</h4>
+      <p>Si te paras muy cerca de un tren bala, el aire rápido entre ti y el tren crea baja presión. La presión atmosférica de tu espalda te empujará hacia el tren. ¡Por eso hay líneas de seguridad!</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">⚽</div>
+      <h4>Efecto Magnus en el fútbol</h4>
+      <p>Cuando un jugador patea un balón con "chanfle" (girando), el giro hace que el aire viaje más rápido por un lado de la pelota que por el otro. Esto genera diferencias de presión que hacen curvar mágicamente la trayectoria del balón.</p>
+    </div>
+  </div>
+
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes en el ICFES</div>
+  <div class="error-table-card">
+    <div class="err-row">
+      <div class="err-cell err-head err-bad">❌ Error frecuente</div>
+      <div class="err-cell err-head err-good">✅ Lo correcto</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que cuando el agua pasa por un tubo angosto, su presión aumenta porque está "apretada".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Como el agua debe ir MÁS RÁPIDO para pasar por el cuello, su energía se convierte en velocidad, por lo tanto, la <strong>presión disminuye</strong>.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Pensar que Torricelli depende de la masa de agua en el tanque.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La velocidad del chorro <strong>solo depende de la profundidad (h)</strong> y la gravedad. Ni el área del tanque, ni su masa, ni la densidad afectan la velocidad en el teorema de Torricelli.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ ICFES ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas estilo ICFES. Léelas con calma, no hay tiempo límite.</p>
+  </div>
+
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q" id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-big" id="scoreBig">0/5</div>
+        <div class="score-sub">respuestas correctas</div>
+      </div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NAVEGACIÓN ═══ -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
+  <h2>Una tubería horizontal</h2>
+  <p>En un flujo ideal horizontal de agua (ρ = 1.000 kg/m³), la rapidez pasa de 1 a 2 m/s. ¿En cuántos pascales disminuye la presión estática?</p>
+  <form data-ph-answer="1500" data-ph-tolerance="0.01">
+    <label for="ph-respuesta">Tu respuesta en Pa</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>Iguala p + ½ρv² en los dos puntos; se pide la disminución como cantidad positiva.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>A igual altura y sin pérdidas ni bombas: p₁ + ½ρv₁² = p₂ + ½ρv₂².</li>
+      <li>p₁ − p₂ = ½(1.000)(2² − 1²).</li>
+      <li>La disminución es 1.500 Pa. Estas condiciones son esenciales para usar este balance.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <p class="ph-kicker">PRACTICA A TU RITMO</p>
+  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
+  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1001-P3-C2-Q3" data-ph-ejercicio data-tipo="opcion" data-respuesta="0">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">Según el principio de Bernoulli y el efecto Venturi, en las zonas de un conducto horizontal donde la velocidad de un fluido aumenta debido a un estrechamiento:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P3-C2-Q3-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">La presión estática del fluido disminuye.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P3-C2-Q3-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">La presión estática del fluido aumenta.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P3-C2-Q3-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">La densidad del fluido se duplica.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P3-C2-Q3-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">La energía cinética del fluido se anula.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> A) La presión estática del fluido disminuye.</p>
+        <p>En una línea de corriente horizontal de fluido ideal, P + ½ρv² = constante. Si v aumenta, la presión estática P disminuye (efecto Venturi).</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P3-C2-Q7" data-ph-ejercicio data-tipo="numerica" data-respuesta="142" data-unidad="kPa" data-tolerancia="0.1">
+      <p class="ph-ej-num">Ejercicio 2</p>
+      <p class="ph-ej-enunciado">Por un tubo horizontal de Venturi fluye agua (ρ = 1000 kg/m³). En la sección ancha v₁ = 3 m/s y P₁ = 150 kPa; en la estrecha v₂ = 5 m/s. Determina la presión del agua en el estrechamiento, en kPa.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P3-C2-Q7-respuesta">Tu respuesta en kPa</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P3-C2-Q7-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P3-C2-Q7-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P3-C2-Q7-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Despeja P₂ de Bernoulli sin términos de altura, porque el tubo es horizontal.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 142 kPa</p>
+        <p>Bernoulli horizontal: P₁ + ½ρv₁² = P₂ + ½ρv₂². P₂ = 150000 + 500(9 − 25) = 150000 − 8000 = 142000 Pa = 142 kPa.</p>
+        <ol class="ph-ej-pasos">
+          <li>Ecuación simplificada: P₁ + ½ρv₁² = P₂ + ½ρv₂².</li>
+          <li>P₂ = P₁ + ½ρ(v₁² − v₂²) = 150000 Pa + ½(1000)(3² − 5²) Pa.</li>
+          <li>P₂ = 150000 + 500(9 − 25) = 150000 − 8000 = 142000 Pa = 142 kPa.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P3-C2-Q8a" data-ph-ejercicio data-tipo="numerica" data-respuesta="0.002" data-unidad="m³/s" data-tolerancia="1e-05">
+      <p class="ph-ej-num">Ejercicio 3</p>
+      <p class="ph-ej-enunciado">Se bombea guarapo de densidad 1100 kg/m³ desde el punto 1 (h₁ = 0), con A₁ = 10 cm², v₁ = 2 m/s y P₁ = 180 kPa. Calcula el caudal que transporta el sistema en m³/s.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P3-C2-Q8a-respuesta">Tu respuesta en m³/s</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P3-C2-Q8a-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P3-C2-Q8a-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P3-C2-Q8a-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Convierte 10 cm² a m² y multiplica por la velocidad.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 0,002 m³/s</p>
+        <p>A₁ = 10 cm² = 1×10⁻³ m². Q = A₁·v₁ = 1×10⁻³ × 2 = 2×10⁻³ m³/s.</p>
+        <ol class="ph-ej-pasos">
+          <li>Conversión: A₁ = 10 cm² = 1,0×10⁻³ m².</li>
+          <li>Q = A₁·v₁ = (1,0×10⁻³ m²)(2 m/s) = 2,0×10⁻³ m³/s.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P3-C2-Q8b" data-ph-ejercicio data-tipo="numerica" data-respuesta="118400" data-unidad="Pa" data-tolerancia="10">
+      <p class="ph-ej-num">Ejercicio 4</p>
+      <p class="ph-ej-enunciado">Para el mismo sistema de bombeo de guarapo (ρ = 1100 kg/m³): punto 1 en h₁ = 0 con P₁ = 180 kPa y v₁ = 2 m/s; punto 2 en h₂ = 4 m con v₂ = 6 m/s. Calcula la presión estática P₂ en pascales aplicando Bernoulli completo.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P3-C2-Q8b-respuesta">Tu respuesta en Pa</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P3-C2-Q8b-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P3-C2-Q8b-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P3-C2-Q8b-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Incluye el término gravitatorio ρgΔh, además del cambio de velocidad.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 118400 Pa</p>
+        <p>P₂ = P₁ + ½ρ(v₁² − v₂²) − ρg(h₂ − h₁) = 180000 + 550(4 − 36) − 1100×10×4 = 180000 − 17600 − 44000 = 118400 Pa.</p>
+        <ol class="ph-ej-pasos">
+          <li>P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂.</li>
+          <li>P₂ = P₁ + ½ρ(v₁² − v₂²) + ρg(h₁ − h₂).</li>
+          <li>P₂ = 180000 + 550(4 − 36) − 1100(10)(4) = 180000 − 17600 − 44000 = 118400 Pa.</li>
+        </ol>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="hidrodinamica.html"><small>← Tema anterior</small>Hidrodinámica</a><a href="temperatura-y-calor.html"><small>Siguiente tema →</small>Temperatura y Calor</a></nav>
+<!-- PHYSICS-PROJECT-LINKS -->
+<section class="ph-entry ph-project-links" id="proyectos-aplicaciones">
+  <h2>Proyectos e investigación</h2>
+  <p>Consulta el montaje, el paso a paso y lo que debe entregar tu equipo.</p>
+  <ul>
+    <li><a href="../ciencias/aplicaciones/tuberia-estrecha.html">La tubería que se estrecha <span aria-hidden="true">→</span></a></li>
+  </ul>
+  <a href="../ciencias/aplicaciones/index.html?materia=fisica#temas">Ver el catálogo de proyectos de Física →</a>
+</section>
+<!-- /PHYSICS-PROJECT-LINKS -->
+</main>
+<footer class="vl-footer">
+  <div>
+    <strong>VirtualLab</strong>
+    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+  </div>
+  <a href="../index.html">Explorar las dos áreas ↑</a>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* VIDEO */
+
+/* PROGRESS BAR */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (window.scrollY / h * 100) + '%'; }, { passive: true });
+})();
+
+/* SCROLL ANIM */
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* TABS */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const g = btn.closest('section') || btn.parentElement.parentElement;
+      g.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      g.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = g.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* COPIAR */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = document.getElementById(btn.dataset.target); if (!t) return;
+    navigator.clipboard.writeText(t.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ==========================================
+   SIMULADOR DE BERNOULLI / VENTURI
+========================================== */
+(function () {
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  const inputs = {
+    r1: document.getElementById('slR1'),
+    r2: document.getElementById('slR2')
+  };
+  
+  const vals = {
+    r1: document.getElementById('valR1'),
+    r2: document.getElementById('valR2')
+  };
+
+  const lives = {
+    p1: document.getElementById('liveP1'),
+    p2: document.getElementById('liveP2'),
+    v2: document.getElementById('liveV2')
+  };
+
+  const btnReset = document.getElementById('btnReset');
+
+  let raf;
+  let r1, r2;
+  const P1_BASE = 100000; // 100 kPa
+  const Q = 1000; // Caudal constante simulado
+  const RHO = 1000; // Densidad agua
+  
+  // Sistema de partículas
+  const particles = [];
+  const NUM_PARTICLES = 150;
+  
+  for(let i=0; i<NUM_PARTICLES; i++) {
+    particles.push({
+      x: Math.random() * 800,
+      yRel: (Math.random() - 0.5) * 2 
+    });
+  }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.offsetWidth * dpr;
+    canvas.height = 250 * dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); 
+    ctx.scale(dpr, dpr);
+  }
+
+  function readInputs() {
+    r1 = parseFloat(inputs.r1.value);
+    r2 = parseFloat(inputs.r2.value);
+    
+    // Evitar que el cuello sea mayor que el tubo principal
+    if (r2 > r1) {
+      r2 = r1;
+      inputs.r2.value = r1;
+    }
+    
+    vals.r1.textContent = `r₁ = ${r1} m`;
+    vals.r2.textContent = `r₂ = ${r2} m`;
+    
+    // Cálculos de Bernoulli
+    const A1 = Math.PI * r1 * r1;
+    const A2 = Math.PI * r2 * r2;
+    
+    const v1 = Q / A1;
+    const v2 = Q / A2;
+    
+    // P1 + 0.5*rho*v1^2 = P2 + 0.5*rho*v2^2  (Asumiendo alturas iguales)
+    const P2 = P1_BASE + 0.5 * RHO * (v1*v1 - v2*v2);
+    
+    lives.p1.textContent = '100.0 kPa';
+    lives.p2.textContent = `${(P2/1000).toFixed(1)} kPa`;
+    lives.v2.textContent = `${v2.toFixed(1)} m/s`;
+    
+    // Si la presión baja de cero (cavitación o vacío en modelo simple), pintar rojo
+    if (P2 < 0) lives.p2.style.color = '#e63946';
+    else lives.p2.style.color = '#fff';
+    
+    return { v1, v2 };
+  }
+
+  function resetSim() {
+    inputs.r1.value = 6;
+    inputs.r2.value = 2;
+    readInputs();
+  }
+
+  function drawVenturiPipe() {
+    const W = canvas.offsetWidth;
+    const H = 250;
+    const midX = W / 2;
+    const centerY = H / 2;
+    
+    const visualScale = 12; 
+    const h1 = r1 * visualScale;
+    const h2 = r2 * visualScale;
+    
+    const transLen = 60; 
+    
+    // Dibujo del tubo (Fondo)
+    ctx.fillStyle = 'rgba(255,255,255,.05)';
+    ctx.beginPath();
+    ctx.moveTo(0, centerY - h1);
+    ctx.lineTo(midX - transLen, centerY - h1);
+    ctx.lineTo(midX - transLen/3, centerY - h2);
+    ctx.lineTo(midX + transLen/3, centerY - h2);
+    ctx.lineTo(midX + transLen, centerY - h1);
+    ctx.lineTo(W, centerY - h1);
+    
+    ctx.lineTo(W, centerY + h1);
+    ctx.lineTo(midX + transLen, centerY + h1);
+    ctx.lineTo(midX + transLen/3, centerY + h2);
+    ctx.lineTo(midX - transLen/3, centerY + h2);
+    ctx.lineTo(midX - transLen, centerY + h1);
+    ctx.lineTo(0, centerY + h1);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Bordes del tubo
+    ctx.strokeStyle = 'rgba(67,97,238,.6)';
+    ctx.lineWidth = 3;
+    
+    ctx.beginPath();
+    ctx.moveTo(0, centerY - h1);
+    ctx.lineTo(midX - transLen, centerY - h1);
+    ctx.lineTo(midX - transLen/3, centerY - h2);
+    ctx.lineTo(midX + transLen/3, centerY - h2);
+    ctx.lineTo(midX + transLen, centerY - h1);
+    ctx.lineTo(W, centerY - h1);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(0, centerY + h1);
+    ctx.lineTo(midX - transLen, centerY + h1);
+    ctx.lineTo(midX - transLen/3, centerY + h2);
+    ctx.lineTo(midX + transLen/3, centerY + h2);
+    ctx.lineTo(midX + transLen, centerY + h1);
+    ctx.lineTo(W, centerY + h1);
+    ctx.stroke();
+    
+    // Dibujar tubos manométricos
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,.3)';
+    ctx.fillStyle = 'rgba(76,201,240,.4)'; // Color del agua en manometro
+    
+    // Tubo 1 (Antes del Venturi)
+    const m1X = W * 0.2;
+    const p1H = 60; // Nivel de líquido representativo
+    ctx.beginPath(); ctx.rect(m1X - 6, centerY - h1 - 80, 12, 80); ctx.stroke();
+    ctx.fillRect(m1X - 5, centerY - h1 - p1H, 10, p1H);
+    
+    // Tubo 2 (En el Venturi)
+    const m2X = midX;
+    // La altura del manómetro 2 refleja la presión. Si P2 es menor, sube menos.
+    const ratio = Math.max(0, readInputs().v1 / readInputs().v2); // Aproximación visual
+    const p2H = 60 * ratio; 
+    ctx.beginPath(); ctx.rect(m2X - 6, centerY - h2 - 80, 12, 80); ctx.stroke();
+    ctx.fillRect(m2X - 5, centerY - h2 - p2H, 10, p2H);
+    
+    return { h1, h2, transLen, midX, centerY };
+  }
+
+  function renderLoop() {
+    const { v1, v2 } = readInputs();
+    const W = canvas.offsetWidth;
+    const H = 250;
+    ctx.clearRect(0, 0, W, H);
+    
+    const { h1, h2, transLen, midX, centerY } = drawVenturiPipe();
+    
+    const visualVScale = 0.6; 
+    
+    ctx.fillStyle = '#4cc9f0';
+    for(let i=0; i<NUM_PARTICLES; i++) {
+      let p = particles[i];
+      
+      let currentHalfH;
+      let currentV;
+      
+      if (p.x < midX - transLen) {
+        currentHalfH = h1; currentV = v1;
+      } else if (p.x > midX + transLen) {
+        currentHalfH = h1; currentV = v1;
+      } else if (p.x > midX - transLen/3 && p.x < midX + transLen/3) {
+        currentHalfH = h2; currentV = v2; // Centro estrecho
+      } else if (p.x >= midX - transLen && p.x <= midX - transLen/3) {
+        // Contracción
+        let t = (p.x - (midX - transLen)) / (transLen*0.66);
+        currentHalfH = h1 + (h2 - h1) * t;
+        let cR = r1 + (r2 - r1)*t;
+        currentV = Q / (Math.PI * cR * cR);
+      } else {
+        // Expansión
+        let t = (p.x - (midX + transLen/3)) / (transLen*0.66);
+        currentHalfH = h2 + (h1 - h2) * t;
+        let cR = r2 + (r1 - r2)*t;
+        currentV = Q / (Math.PI * cR * cR);
+      }
+      
+      p.x += currentV * visualVScale;
+      
+      if (p.x > W) {
+        p.x = -10;
+        p.yRel = (Math.random() - 0.5) * 2;
+      }
+      
+      const absY = centerY + (p.yRel * currentHalfH * 0.85); 
+      
+      ctx.beginPath();
+      const tail = currentV * 0.7; 
+      ctx.moveTo(p.x, absY);
+      ctx.lineTo(p.x - tail, absY);
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = `rgba(76,201,240,${0.4 + (currentV/v2)*0.6})`;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(p.x, absY, 2.5, 0, Math.PI*2);
+      ctx.fill();
+    }
+    
+    raf = requestAnimationFrame(renderLoop);
+  }
+
+  btnReset.addEventListener('click', resetSim);
+  
+  window.addEventListener('resize', () => { resize(); });
+  resize(); readInputs(); 
+  renderLoop();
+})();
+
+/* ==========================================
+   QUIZ ICFES
+========================================== */
+(function () {
+  const Qs = [
+    {
+      q: 'Según el principio de Bernoulli, al comparar dos secciones de un tubo horizontal con un mismo flujo ideal y estacionario, donde la rapidez es mayor, la presión estática:',
+      opts: ['A) Aumenta proporcionalmente', 'B) Se mantiene igual', 'C) Disminuye', 'D) Se vuelve cero'],
+      ans: 2,
+      fb: '✓ Correcto. A mayor velocidad, menor presión. Es la base del principio de Bernoulli y la conservación de la energía.'
+    },
+    {
+      q: '¿Por qué vuela un avión comercial?',
+      opts: ['A) Porque sus motores lo empujan tan fuerte que la gravedad no importa', 'B) Porque el aire pasa más rápido por debajo del ala, creando presión', 'C) Porque el flujo alrededor del ala produce una distribución de presiones que genera una fuerza hacia arriba', 'D) Por el principio de Arquímedes flotando en el aire'],
+      ans: 2,
+      fb: '✓ Correcto. La forma y el ángulo del ala cambian el flujo. La diferencia de presiones y el desvío del aire hacia abajo describen la misma sustentación.'
+    },
+    {
+      q: 'En un tanque de agua de 5 metros de profundidad se abre un pequeño agujero en el fondo. Si aplicamos el teorema de Torricelli, la velocidad de salida de agua dependerá de:',
+      opts: ['A) La masa total del agua', 'B) El diámetro del tanque', 'C) Únicamente la gravedad y la profundidad (h) de 5 metros', 'D) La densidad del agua'],
+      ans: 2,
+      fb: '✓ Correcto. La fórmula es v = √(2·g·h). Solo influye la gravedad y la altura (profundidad) de la columna de líquido.'
+    },
+    {
+      q: 'En un atomizador de perfume, al apretar la bomba se expulsa aire a gran velocidad sobre un tubo sumergido en el perfume. ¿Qué hace que el perfume suba por el tubo?',
+      opts: ['A) La alta velocidad del aire disminuye la presión arriba del tubo, por lo que la presión atmosférica dentro del frasco empuja el líquido hacia arriba', 'B) El aire arrastra las moléculas de perfume por magnetismo', 'C) La presión aumenta con la velocidad y empuja el líquido', 'D) El perfume se calienta y sube'],
+      ans: 0,
+      fb: '✓ Correcto. Es el efecto Venturi/Bernoulli. Aire rápido = baja presión. La presión atmosférica normal en el interior del frasco gana y empuja el perfume hacia esa baja presión.'
+    },
+    {
+      q: 'Si durante una tormenta la presión sobre un techo es menor que la presión interior, ¿hacia dónde actúa la fuerza neta debida a esa diferencia?',
+      opts: ['A) Hacia abajo', 'B) Hacia arriba', 'C) Hacia ambos lados sin una fuerza vertical', 'D) No hay fuerza aunque las presiones sean distintas'],
+      ans: 1,
+      fb: '✓ Correcto. Con mayor presión abajo que arriba, la fuerza debida a la diferencia de presiones apunta hacia arriba. La respuesta del techo también depende de su peso, uniones y estructura.'
+    }
+  ];
+  let curr=0, score=0, state=0;
+  const els = { q: document.getElementById('qText'), opts: document.getElementById('qOpts'), fb: document.getElementById('qFb'), nxt: document.getElementById('qNext'), fill: document.getElementById('quizFill'), cnt: document.getElementById('quizCnt'), ring: document.getElementById('scoreRing'), big: document.getElementById('scoreBig'), msg: document.getElementById('scoreMsg'), hint: document.getElementById('scoreHint'), res: document.getElementById('quizResult'), bdy: document.getElementById('quizBody'), resBtn: document.getElementById('qRestart') };
+  const L = ['A','B','C','D'];
+
+  function load() {
+    state=0; els.nxt.style.display='none'; els.fb.style.display='none';
+    els.opts.innerHTML=''; els.q.textContent = Qs[curr].q;
+    els.cnt.textContent = `Pregunta ${curr+1} de ${Qs.length}`;
+    els.fill.style.width = `${(curr/Qs.length)*100}%`;
+    Qs[curr].opts.forEach((o,i)=>{
+      const b = document.createElement('button'); b.className='v2-btn quiz-opt';
+      b.innerHTML = `<div class="opt-ltr">${L[i]}</div><div style="text-align:left;flex:1;">${o.substring(3)}</div>`;
+      b.onclick = ()=> pick(i, b);
+      els.opts.appendChild(b);
+    });
+  }
+
+  function pick(idx, btn) {
+    if(state===1) return; state=1;
+    const crt = Qs[curr].ans;
+    const btns = els.opts.children;
+    for(let b of btns) b.classList.add('answered');
+    if(idx===crt) { btn.classList.add('correct'); score++; }
+    else { btn.classList.add('wrong'); btns[crt].classList.add('correct'); }
+    els.fb.textContent = Qs[curr].fb; els.fb.className = 'quiz-fb ' + (idx===crt?'good':'bad');
+    els.fb.style.display = 'block'; els.nxt.style.display = 'inline-flex';
+  }
+
+  function showRes() {
+    els.bdy.style.display='none'; els.nxt.style.display='none';
+    els.res.style.display='flex'; els.cnt.textContent = 'Resultados finales';
+    els.fill.style.width = '100%'; els.big.textContent = `${score}/${Qs.length}`;
+    let m = '¡Excelente trabajo!', h = 'Dominas la Ecuación de Bernoulli.';
+    if(score<3) { m = 'Sigue practicando'; h = 'Repasa la relación entre presión y velocidad.'; els.ring.style.background = '#e63946'; }
+    els.msg.textContent = m; els.hint.textContent = h;
+  }
+
+  els.nxt.onclick = ()=> { curr++; if(curr<Qs.length) load(); else showRes(); };
+  els.resBtn.onclick = ()=> { curr=0; score=0; els.ring.style.background = 'var(--accent-grad)'; els.bdy.style.display='block'; els.res.style.display='none'; load(); };
+  load();
+})();
+</script>
+
+</body>
+</html>

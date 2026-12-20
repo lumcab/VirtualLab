@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="geometria6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construcción de rectas | Geometría · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #0096c7;
+      --accent-b: #0077b6;
+      --accent-c: #48cae4;
+      --accent-grad: linear-gradient(135deg, #0096c7 0%, #48cae4 100%);
+    }
+    .v2-badge      { background:rgba(0,150,199,.12); border-color:rgba(0,150,199,.35); color:#bae6fd; }
+    .badge-dot     { background:#48cae4; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(0,150,199,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(0,150,199,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#0096c7;box-shadow:0 0 14px #0096c7; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(72,202,228,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#48cae4;box-shadow:0 0 14px #48cae4; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(0,119,182,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#0077b6;box-shadow:0 0 14px #0077b6;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(0,150,199,.18) !important; border-color:#0096c7 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#0096c7,#0077b6) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(0,150,199,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    .video-soon { aspect-ratio:16/9; background:rgba(0,150,199,.05); border:2px dashed rgba(0,150,199,.25); border-radius:var(--r-md); display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem; }
+    .video-soon-icon { font-size:3.5rem; }
+    .video-soon-txt  { font-size:1.05rem;font-weight:700;color:var(--text); }
+    .video-soon-sub  { font-size:.85rem;color:var(--text-muted);text-align:center;max-width:320px; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag  { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot  { width:8px;height:8px;border-radius:50%;background:#0096c7;box-shadow:0 0 8px #0096c7;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:16px; }
+
+    .geo-canvas { background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden; }
+    .geo-canvas svg { display:block;width:100%;height:auto; }
+    .geo-info-box { background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:12px 16px;font-size:.84rem;color:var(--text);line-height:1.55;min-height:56px; }
+    .sim-controls { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-btn { padding:8px 18px;border-radius:50px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--text);font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s; }
+    .sim-btn:hover:not(:disabled) { border-color:rgba(0,150,199,.5);color:#48cae4;background:rgba(0,150,199,.1); }
+    .sim-btn.primary { background:var(--accent-grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(0,150,199,.35); }
+    .sim-btn.primary:hover { box-shadow:0 6px 20px rgba(0,150,199,.5); }
+    .sim-btn:disabled { opacity:.35;cursor:default; }
+    .sim-step-cnt { font-size:.74rem;color:var(--text-dim);margin-left:auto; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#48cae4;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.78rem;color:var(--text-muted);text-align:center;margin-bottom:2px; }
+    .game-svg-wrap { width:100%;max-width:340px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden; }
+    .game-svg-wrap svg { display:block;width:100%;height:auto; }
+    .game-q-txt { font-size:.92rem;color:var(--text);text-align:center;padding:0 8px;line-height:1.5;min-height:44px;display:flex;align-items:center;justify-content:center; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:13px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.88rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(0,150,199,.15);border-color:rgba(0,150,199,.4);color:#48cae4;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,150,199,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,150,199,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(0,150,199,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(0,150,199,.12);border:1px solid rgba(0,150,199,.28);font-size:.73rem;font-weight:700;color:#48cae4; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+    @media(max-width:600px) { .footer-role { display:none; } .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Geometría</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Explorar las formas</a>
+        &nbsp;·&nbsp; Tema 2
+      </div>
+      <h1>Construcción de rectas</h1>
+      <p class="hero-sub">
+        Aprende a construir con precisión usando regla y compás: traza rectas paralelas y perpendiculares, halla la mediatriz de un segmento y construye la bisectriz de un ángulo paso a paso.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">📏 Paralelas</span>
+        <span class="h-tag">✂️ Perpendiculares</span>
+        <span class="h-tag">📐 Mediatriz</span>
+        <span class="h-tag">🔵 Bisectriz</span>
+        <span class="h-tag">🧭 Regla y compás</span>
+        <span class="h-tag">🎮 2 Minijuegos</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-paralelas">📏 Paralelas</button>
+    <button class="v2-tab"        data-tab="t-perp">✂️ Perpendiculares</button>
+    <button class="v2-tab"        data-tab="t-mediatriz">📐 Mediatriz</button>
+    <button class="v2-tab"        data-tab="t-bisectriz">🔵 Bisectriz</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- Paralelas -->
+    <div id="t-paralelas" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-paralelas">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-paralelas">
+        <h3>¿Qué son las rectas paralelas?</h3>
+        <p>Dos rectas son <strong>paralelas</strong> cuando están en el mismo plano y nunca se intersectan, sin importar cuánto se prolonguen. Mantienen siempre la misma distancia entre sí. Se nota: r ∥ s.</p>
+        <div class="key-box">📏 <strong>Postulado de Euclides:</strong> Por un punto exterior a una recta pasa <em>exactamente una</em> recta paralela a ella. No puede haber dos paralelas distintas a la misma recta por el mismo punto.</div>
+        <h3>Propiedades de las rectas paralelas</h3>
+        <ul>
+          <li>La distancia entre ellas es <strong>constante</strong> en todos sus puntos.</li>
+          <li>Forman <strong>ángulos iguales</strong> con cualquier transversal que las corte (ángulos alternos internos, correspondientes y co-internos son suplementarios).</li>
+          <li>Si r ∥ s y s ∥ t, entonces r ∥ t (transitividad).</li>
+        </ul>
+        <h3>Construcción con regla y compás (método de la transversal)</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Dada la recta r y el punto P exterior, traza una transversal t que pase por P y corte a r en el punto Q.</li>
+          <li><strong>Paso 2:</strong> Centro en Q, traza un arco que corte a r y a t. Anota los puntos de corte.</li>
+          <li><strong>Paso 3:</strong> Sin cambiar la abertura, centra en P y traza el mismo arco.</li>
+          <li><strong>Paso 4:</strong> Mide con el compás la cuerda del arco en Q y transfiérela al arco de P.</li>
+          <li><strong>Paso 5:</strong> La recta por P y ese nuevo punto es paralela a r, pues los ángulos correspondientes son iguales.</li>
+        </ul>
+        <h3>Construcción con escuadra (método práctico)</h3>
+        <p>Coloca una escuadra apoyada sobre la recta r y deslízala en dirección perpendicular a ella hasta el punto P. La recta trazada a través de P con la escuadra en esa posición es paralela a r.</p>
+        <h3>Contexto colombiano</h3>
+        <p>El trazado de carreteras colombianas como la Troncal del Magdalena usa conceptos de paralelas: las dos calzadas de doble carril son paralelas entre sí. En la cuadrícula de ciudades como Armenia, los bloques de casas están delimitados por pares de calles paralelas.</p>
+      </div>
+    </div>
+
+    <!-- Perpendiculares -->
+    <div id="t-perp" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-perp">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-perp">
+        <h3>¿Qué son las rectas perpendiculares?</h3>
+        <p>Dos rectas son <strong>perpendiculares</strong> cuando se intersectan formando cuatro ángulos rectos de 90°. Se nota: r ⊥ s. El cuadradito □ en el vértice indica el ángulo recto.</p>
+        <div class="key-box">✂️ <strong>Propiedad única:</strong> Por un punto dado (ya sea sobre la recta o exterior) pasa <em>exactamente una</em> recta perpendicular a una recta dada.</div>
+        <h3>Construcción de la perpendicular desde un punto SOBRE la recta</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Centro en el punto P (que está sobre r), traza un arco que corte a r en dos puntos: A y B.</li>
+          <li><strong>Paso 2:</strong> Con la misma abertura (o mayor), centra en A y traza un arco por encima de r.</li>
+          <li><strong>Paso 3:</strong> Con la misma abertura, centra en B y traza un arco. Los dos arcos se cortan en el punto C.</li>
+          <li><strong>Paso 4:</strong> Traza la recta PC. Esa recta es perpendicular a r en P.</li>
+        </ul>
+        <h3>Construcción de la perpendicular desde un punto EXTERIOR</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Desde el punto exterior P, traza un arco que corte a r en dos puntos: A y B.</li>
+          <li><strong>Paso 2:</strong> Centra en A y traza un arco por debajo de r (o entre r y P).</li>
+          <li><strong>Paso 3:</strong> Con la misma abertura, centra en B. Los arcos se cortan en Q.</li>
+          <li><strong>Paso 4:</strong> La recta PQ es perpendicular a r. El punto donde corta a r se llama <strong>pie de la perpendicular</strong>.</li>
+        </ul>
+        <h3>Uso de escuadra</h3>
+        <p>La escuadra de 90° permite trazar perpendiculares directamente: coloca uno de sus catetos sobre la recta r y alinea el vértice recto con el punto P. La otra cara del cateto indica la dirección perpendicular.</p>
+        <h3>Contexto colombiano</h3>
+        <p>En carpintería y construcción, las esquinas de puertas, ventanas y marcos siempre deben ser perpendiculares (90°). Los maestros de obra colombianos usan la "escuadra metálica" para verificar perpendicularidad en columnas y vigas de concreto.</p>
+      </div>
+    </div>
+
+    <!-- Mediatriz -->
+    <div id="t-mediatriz" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-mediatriz">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-mediatriz">
+        <h3>¿Qué es la mediatriz?</h3>
+        <p>La <strong>mediatriz</strong> de un segmento AB es la recta que es simultáneamente <strong>perpendicular al segmento</strong> y <strong>pasa por su punto medio</strong>. Es decir, corta a AB en ángulo recto exactamente en la mitad.</p>
+        <div class="key-box">📐 <strong>Propiedad fundamental:</strong> Un punto P pertenece a la mediatriz de AB si y solo si es <em>equidistante</em> de A y de B: PA = PB. Esta propiedad es la base de la construcción con compás.</div>
+        <h3>Construcción paso a paso con compás</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Centro en A, abre el compás a una distancia <strong>mayor que la mitad de AB</strong>. Traza arcos por encima y por debajo del segmento.</li>
+          <li><strong>Paso 2:</strong> Sin cambiar la abertura, centra en B. Traza arcos que se intersecten con los anteriores. Se forman dos puntos: C (arriba) y D (abajo).</li>
+          <li><strong>Paso 3:</strong> Traza la recta que pasa por C y D con la regla. Esa es la mediatriz.</li>
+          <li><strong>Resultado:</strong> La mediatriz corta a AB en el punto medio M, formando un ángulo de 90°.</li>
+        </ul>
+        <h3>¿Por qué funciona?</h3>
+        <p>Como el compás está abierto al mismo radio desde A y desde B, los puntos C y D están a la misma distancia de A y de B: CA = CB y DA = DB. Por la propiedad de la mediatriz, C y D pertenecen a ella. La recta CD es, por lo tanto, la mediatriz.</p>
+        <h3>Aplicaciones</h3>
+        <ul>
+          <li>Encontrar el <strong>punto medio</strong> de cualquier segmento sin medir.</li>
+          <li>Construir el <strong>circuncentro</strong> de un triángulo (intersección de las tres mediatrices).</li>
+          <li>Resolver el problema clásico: encontrar el punto sobre una recta equidistante de dos puntos dados.</li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>En diseño de canchas deportivas, la línea central de una cancha de fútbol es la mediatriz del segmento que une los dos arcos. El árbitro de línea usa esta referencia para verificar posición de fuera de juego.</p>
+      </div>
+    </div>
+
+    <!-- Bisectriz -->
+    <div id="t-bisectriz" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-bisectriz">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-bisectriz">
+        <h3>¿Qué es la bisectriz?</h3>
+        <p>La <strong>bisectriz</strong> de un ángulo es la <strong>semirrecta</strong> que parte del vértice y divide al ángulo en <strong>dos partes iguales</strong>. Si el ángulo mide α, la bisectriz forma dos ángulos de α/2 con cada lado.</p>
+        <div class="key-box">🔵 <strong>Propiedad fundamental:</strong> Un punto P pertenece a la bisectriz de un ángulo si y solo si está a <em>igual distancia</em> de los dos lados del ángulo (distancia medida perpendicularmente a cada lado).</div>
+        <h3>Construcción paso a paso con compás</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Centro en el vértice A, traza un arco que corte los dos lados del ángulo. Los puntos de corte son P (en un lado) y Q (en el otro).</li>
+          <li><strong>Paso 2:</strong> Centro en P, traza un arco hacia el interior del ángulo.</li>
+          <li><strong>Paso 3:</strong> Con la misma abertura, centra en Q. El arco se intersecta con el anterior en el punto R.</li>
+          <li><strong>Paso 4:</strong> Traza la semirrecta desde A que pasa por R. Esa es la bisectriz del ángulo.</li>
+        </ul>
+        <h3>¿Por qué funciona?</h3>
+        <p>Los puntos P y Q están a la misma distancia del vértice A (mismo radio). El punto R está a la misma distancia de P y de Q (mismo radio en los pasos 2 y 3). Por congruencia de triángulos (LLL), los triángulos APR y AQR son congruentes, lo que garantiza que los ángulos ∠PAR = ∠QAR.</p>
+        <h3>Aplicaciones</h3>
+        <ul>
+          <li>Construir el <strong>incentro</strong> de un triángulo (intersección de las tres bisectrices interiores).</li>
+          <li>Trazar ángulos de 45° (bisectriz de 90°), 30° (bisectriz de 60°), 22.5° (bisectriz de 45°).</li>
+          <li>Resolver problemas de geometría sobre circunferencias inscritas en triángulos.</li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>En el diseño de escudos y emblemas de municipios huilenses, la simetría de los elementos decorativos requiere bisectrices precisas. Los artesanos de Pitalito usan plantillas con bisectrices para crear diseños simétricos en cerámica.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Construye paso a paso</h2>
+    <p class="v2-sec-desc">Sigue cada paso de la construcción con compás y regla. Usa los botones para avanzar o retroceder.</p>
+  </div>
+
+  <!-- Simulador 1: Mediatriz -->
+  <div class="sim-card" style="margin-bottom:24px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Construcción de la mediatriz de un segmento</div>
+    </div>
+    <div class="sim-body">
+      <div class="geo-canvas">
+        <svg id="medSvg" viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="geo-info-box" id="medInfo">Tenemos el segmento AB. Vamos a construir su mediatriz: la recta perpendicular que pasa por el punto medio. Pulsa <strong>Siguiente →</strong> para comenzar.</div>
+      <div class="sim-controls">
+        <button class="sim-btn" id="medPrev" disabled>← Anterior</button>
+        <button class="sim-btn primary" id="medNext">Siguiente →</button>
+        <button class="sim-btn" id="medReset">↺ Reiniciar</button>
+        <span class="sim-step-cnt" id="medCnt">Paso 0 / 4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulador 2: Bisectriz -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Construcción de la bisectriz de un ángulo</div>
+    </div>
+    <div class="sim-body">
+      <div class="geo-canvas">
+        <svg id="bisSvg" viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="geo-info-box" id="bisInfo">Tenemos el ángulo ∠BAC de 45°. Vamos a construir su bisectriz con compás y regla. Pulsa <strong>Siguiente →</strong> para comenzar.</div>
+      <div class="sim-controls">
+        <button class="sim-btn" id="bisPrev" disabled>← Anterior</button>
+        <button class="sim-btn primary" id="bisNext">Siguiente →</button>
+        <button class="sim-btn" id="bisReset">↺ Reiniciar</button>
+        <span class="sim-step-cnt" id="bisCnt">Paso 0 / 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Video del docente sobre construcción de rectas con regla y compás.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytWrap" style="position:relative;cursor:pointer;" onclick="document.getElementById('ytWrap').innerHTML='<iframe width=\'100%\' style=\'aspect-ratio:16/9;border:none;display:block;\' src=\'https://www.youtube.com/embed/85VLwXyuIyE?autoplay=1\' allow=\'autoplay;encrypted-media\' allowfullscreen></iframe>'">
+    <img src="https://i.ytimg.com/vi/85VLwXyuIyE/hqdefault.jpg" alt="Video: Construcción de rectas" loading="lazy"
+         style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"
+         onerror="this.src='https://i.ytimg.com/vi/85VLwXyuIyE/mqdefault.jpg'">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+      <div style="width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.65);border:3px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI-JUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Identifica construcciones y clasifica pasos del compás. 10 rondas cada juego.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: ¿Qué construcción muestra el dibujo? -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — ¿Qué construcción es?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="cGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="cGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="cGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="cGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="cGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div class="game-q-lbl">¿Qué construcción muestra el dibujo?</div>
+        <div class="game-svg-wrap">
+          <svg id="cGame_svg" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="game-opts" id="cGame_opts"></div>
+        <div class="game-fb" id="cGame_fb"></div>
+        <button class="game-next-btn" id="cGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="cGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="cGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="cGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="cGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: ¿A qué construcción pertenece este paso? -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — ¿A qué construcción pertenece?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="sGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="sGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="sGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="sGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="sGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div class="game-q-lbl">Lee el paso del compás y elige la construcción a la que pertenece:</div>
+        <div class="game-q-txt" id="sGame_q"></div>
+        <div class="game-opts" id="sGame_opts"></div>
+        <div class="game-fb" id="sGame_fb"></div>
+        <button class="game-next-btn" id="sGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="sGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="sGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="sGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="sGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🔵</div>
+      <h4>No cambies la abertura del compás entre pasos</h4>
+      <p>En la construcción de la mediatriz y la bisectriz, <strong>mantener la misma abertura del compás</strong> entre los pasos es lo que garantiza que los arcos se crucen simétricamente. Si cambias la abertura, la construcción falla.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📐</div>
+      <h4>La mediatriz siempre pasa por el punto medio</h4>
+      <p>La mediatriz no es simplemente una perpendicular al segmento: debe pasar <strong>exactamente por el punto medio</strong>. Una perpendicular en otro punto no es la mediatriz. La construcción con compás garantiza ambas condiciones a la vez.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">∥</div>
+      <h4>Para paralelas, copia el ángulo exacto</h4>
+      <p>Al construir una recta paralela con compás, el secreto es <strong>reproducir exactamente el mismo ángulo</strong> que forma la transversal con la recta original. Si los ángulos correspondientes son iguales, las rectas son paralelas.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">✂️</div>
+      <h4>La bisectriz divide el ángulo en dos partes iguales, no el arco</h4>
+      <p>La bisectriz divide el <strong>ángulo en dos ángulos iguales</strong>, pero eso no significa que divide el arco en arcos iguales visualmente si los radios son distintos. Lo que importa es la medida angular, no la longitud del arco.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Usar una abertura de compás menor que la mitad del segmento en la mediatriz.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La abertura debe ser <strong>mayor que la mitad</strong> de AB. Si es igual o menor, los arcos desde A y B no se intersectan y la construcción falla.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Trazar la bisectriz solo "a ojo" dividiendo el ángulo visualmente.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La construcción con compás es el método <strong>exacto y riguroso</strong>. A ojo solo se obtiene una aproximación que no es válida en geometría formal. Siempre usa compás para la bisectriz.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir mediatriz con mediana (en triángulos).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La <strong>mediatriz</strong> es perpendicular al lado y pasa por su punto medio (puede no pasar por el vértice opuesto). La <strong>mediana</strong> va del vértice al punto medio del lado opuesto. Son conceptos distintos.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que la perpendicular a una recta y la mediatriz de un segmento son lo mismo.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Toda mediatriz es perpendicular al segmento, pero no toda perpendicular es mediatriz. La mediatriz tiene la condición adicional de <strong>pasar por el punto medio</strong>. Una perpendicular puede pasar por cualquier punto del segmento.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="conceptos-basicos-de-geometria.html"><small>← Tema anterior</small>Conceptos básicos de geometría</a><a href="conceptos-y-clasificacion-de-angulos.html"><small>Siguiente tema →</small>Conceptos y clasificación de ángulos</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">📐 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── UTILIDADES ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#0096c7','#48cae4','#0077b6','rgba(72,202,228,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};`;
+    layer.appendChild(d);
+  }
+})();
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   SIMULADOR 1 — MEDIATRIZ
+   A=(90,140) B=(470,140) r=210
+   C=(280,51) D=(280,229) M=(280,140)
+══════════════════════════════════════ */
+(function () {
+  const svg = document.getElementById('medSvg');
+  const infoEl = document.getElementById('medInfo');
+  const cntEl  = document.getElementById('medCnt');
+  const btnP   = document.getElementById('medPrev');
+  const btnN   = document.getElementById('medNext');
+  const btnR   = document.getElementById('medReset');
+  const ns = 'http://www.w3.org/2000/svg';
+  const AX=90,AY=140,BX=470,BY=140,MX=280,MY=140;
+  const CX=280,CY=51,DX=280,DY=229,R=210;
+  const TOTAL = 4;
+  let step = 0;
+
+  function mk(tag, attrs) {
+    const el = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+    svg.appendChild(el); return el;
+  }
+  function dot(cx,cy,r,fill) { mk('circle',{cx,cy,r:r||5,fill:fill||'#fff',opacity:.9}); }
+  function lbl(x,y,txt,color,anchor) {
+    const t=mk('text',{x,y,fill:color||'#bae6fd','font-size':13,'font-weight':700,'font-family':'system-ui','text-anchor':anchor||'middle'});
+    t.textContent=txt;
+  }
+  function seg(x1,y1,x2,y2,c,w) { mk('line',{x1,y1,x2,y2,stroke:c||'#0096c7','stroke-width':w||2.5,'stroke-linecap':'round'}); }
+  function arcCircle(cx,cy,r,c) {
+    mk('circle',{cx,cy,r,stroke:c||'rgba(0,150,199,.5)','stroke-width':1.8,fill:'none','stroke-dasharray':'7,4'});
+  }
+
+  const STEPS_INFO = [
+    'Tenemos el segmento AB. Vamos a construir su mediatriz: la recta perpendicular que pasa exactamente por el punto medio. Pulsa <strong>Siguiente →</strong> para comenzar.',
+    'Paso 1: Centra el compás en A y ábrete a una distancia <strong>mayor que la mitad de AB</strong>. Traza arcos por encima y por debajo del segmento.',
+    'Paso 2: Sin cambiar la abertura del compás, centra en B y traza otros arcos. Se forman dos puntos de intersección: <strong>C</strong> (arriba) y <strong>D</strong> (abajo).',
+    'Paso 3: Con la regla, traza la recta que pasa por C y D. <strong>¡Esa es la mediatriz!</strong>',
+    '✓ ¡Listo! La mediatriz es perpendicular a AB y pasa por el <strong>punto medio M</strong>. Todo punto sobre la mediatriz está a igual distancia de A y de B: MA = MB.'
+  ];
+
+  function draw() {
+    svg.innerHTML = '';
+    // Grid line
+    seg(AX-40,AY,BX+40,AY,'rgba(255,255,255,.07)',1);
+    // Segment AB
+    seg(AX,AY,BX,BY,'#0096c7',3);
+    dot(AX,AY,7,'#0096c7'); dot(BX,BY,7,'#0077b6');
+    lbl(AX,AY-18,'A','#bae6fd'); lbl(BX,BY-18,'B','#bae6fd');
+
+    if (step >= 1) arcCircle(AX,AY,R,'rgba(0,150,199,.55)');
+    if (step >= 2) {
+      arcCircle(BX,BY,R,'rgba(72,202,228,.55)');
+      dot(CX,CY,5.5,'#fcbf49'); dot(DX,DY,5.5,'#fcbf49');
+      lbl(CX+18,CY+4,'C','#fcbf49','start'); lbl(DX+18,DY+4,'D','#fcbf49','start');
+    }
+    if (step >= 3) seg(CX,CY-10,DX,DY+10,'#06d6a0',2.8);
+    if (step >= 4) {
+      dot(MX,MY,6,'#ffffff');
+      lbl(MX-18,MY+4,'M','rgba(255,255,255,.85)','end');
+      mk('polyline',{points:`${MX-13},${MY} ${MX-13},${MY-13} ${MX},${MY-13}`,stroke:'rgba(6,214,160,.85)','stroke-width':1.8,fill:'none'});
+      lbl(MX,MY+28,'MA = MB','rgba(6,214,160,.8)');
+    }
+
+    infoEl.innerHTML = STEPS_INFO[step];
+    cntEl.textContent = `Paso ${step} / ${TOTAL}`;
+    btnP.disabled = step === 0;
+    btnN.disabled = step === TOTAL;
+  }
+
+  btnN.addEventListener('click', () => { if (step < TOTAL) { step++; draw(); } });
+  btnP.addEventListener('click', () => { if (step > 0)     { step--; draw(); } });
+  btnR.addEventListener('click', () => { step = 0; draw(); });
+  draw();
+})();
+
+/* ══════════════════════════════════════
+   SIMULADOR 2 — BISECTRIZ
+   A=(70,240) Ray1→(530,240) Ray2 45°→(310,0)
+   r1=130: P=(200,240) Q=(162,148)
+   r2=80:  R=(239,170) bisector→(530,49)
+══════════════════════════════════════ */
+(function () {
+  const svg = document.getElementById('bisSvg');
+  const infoEl = document.getElementById('bisInfo');
+  const cntEl  = document.getElementById('bisCnt');
+  const btnP   = document.getElementById('bisPrev');
+  const btnN   = document.getElementById('bisNext');
+  const btnR   = document.getElementById('bisReset');
+  const ns = 'http://www.w3.org/2000/svg';
+  const AX=70,AY=240,PX=200,PY=240,QX=162,QY=148,RX=239,RY=170;
+  const BX=530,BY=240,CX=310,CY=0,EX=530,EY=49;
+  const R1=130,R2=80;
+  const TOTAL=4;
+  let step=0;
+
+  function mk(tag,attrs) {
+    const el=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    svg.appendChild(el); return el;
+  }
+  function dot(cx,cy,r,fill) { mk('circle',{cx,cy,r:r||5,fill:fill||'#fff',opacity:.9}); }
+  function lbl(x,y,txt,color,anchor) {
+    const t=mk('text',{x,y,fill:color||'#bae6fd','font-size':13,'font-weight':700,'font-family':'system-ui','text-anchor':anchor||'middle'});
+    t.textContent=txt;
+  }
+  function seg(x1,y1,x2,y2,c,w) { mk('line',{x1,y1,x2,y2,stroke:c||'#0096c7','stroke-width':w||2.5,'stroke-linecap':'round'}); }
+  function arcFull(cx,cy,r,c) {
+    mk('circle',{cx,cy,r,stroke:c||'rgba(0,150,199,.5)','stroke-width':1.8,fill:'none','stroke-dasharray':'7,4'});
+  }
+
+  const STEPS_INFO = [
+    'Tenemos el ángulo ∠BAC de 45°. Vamos a construir su bisectriz con compás y regla, dividiéndolo en dos ángulos de 22.5° cada uno. Pulsa <strong>Siguiente →</strong> para comenzar.',
+    'Paso 1: Centro en el vértice A, traza un arco que corte los <strong>dos lados del ángulo</strong>. Los puntos de corte son <strong>P</strong> (en el lado horizontal) y <strong>Q</strong> (en el lado inclinado).',
+    'Paso 2: Con la misma abertura (o una mayor), centra en <strong>P</strong> y traza un arco hacia el <strong>interior del ángulo</strong>.',
+    'Paso 3: Con la misma abertura, centra en <strong>Q</strong>. El arco se intersecta con el anterior en el punto <strong>R</strong>.',
+    '✓ ¡Listo! Traza la semirrecta desde A que pasa por R. Esa es la bisectriz: divide el ángulo de 45° en dos ángulos iguales de <strong>22.5° cada uno</strong>.'
+  ];
+
+  function draw() {
+    svg.innerHTML = '';
+    // Background rays (always)
+    seg(AX,AY,BX,BY,'rgba(255,255,255,.08)',1);
+    seg(AX,AY,CX,CY,'rgba(255,255,255,.08)',1);
+    // Rays of the angle
+    seg(AX,AY,BX,BY,'#0096c7',2.5);
+    seg(AX,AY,CX,CY,'#0096c7',2.5);
+    // Vertex
+    dot(AX,AY,7,'#0096c7'); lbl(AX-16,AY,'A','#bae6fd','end');
+    // Labels B and C
+    lbl(BX+14,BY+4,'B','rgba(186,230,253,.7)','start');
+    lbl(CX+14,CY+4,'C','rgba(186,230,253,.7)','start');
+
+    if (step >= 1) {
+      arcFull(AX,AY,R1,'rgba(0,150,199,.55)');
+      dot(PX,PY,5,'#fcbf49'); lbl(PX,PY+18,'P','#fcbf49');
+      dot(QX,QY,5,'#fcbf49'); lbl(QX-16,QY,'Q','#fcbf49','end');
+    }
+    if (step >= 2) arcFull(PX,PY,R2,'rgba(72,202,228,.45)');
+    if (step >= 3) {
+      arcFull(QX,QY,R2,'rgba(72,202,228,.45)');
+      dot(RX,RY,5.5,'#e8f4fd'); lbl(RX+16,RY,'R','rgba(232,244,253,.9)','start');
+    }
+    if (step >= 4) {
+      seg(AX,AY,EX,EY,'#06d6a0',2.8);
+      dot(RX,RY,5.5,'#06d6a0');
+      // Angle labels
+      lbl(AX+60,AY-18,'22.5°','rgba(6,214,160,.8)');
+      lbl(AX+56,AY-52,'22.5°','rgba(6,214,160,.8)');
+    }
+
+    infoEl.innerHTML = STEPS_INFO[step];
+    cntEl.textContent = `Paso ${step} / ${TOTAL}`;
+    btnP.disabled = step === 0;
+    btnN.disabled = step === TOTAL;
+  }
+
+  btnN.addEventListener('click', () => { if (step < TOTAL) { step++; draw(); } });
+  btnP.addEventListener('click', () => { if (step > 0)     { step--; draw(); } });
+  btnR.addEventListener('click', () => { step = 0; draw(); });
+  draw();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1 — ¿QUÉ CONSTRUCCIÓN ES?
+══════════════════════════════════════ */
+(function () {
+  const ns = 'http://www.w3.org/2000/svg';
+  const TOTAL = 10;
+
+  function drawParalelas(svg) {
+    svg.innerHTML = '';
+    function L(x1,y1,x2,y2,c){const l=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:c,'stroke-width':2.2,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));svg.appendChild(l);}
+    function T(x,y,txt,c,a){const t=document.createElementNS(ns,'text');Object.entries({x,y,fill:c,'font-size':12,'font-weight':700,'font-family':'system-ui','text-anchor':a||'middle'}).forEach(([k,v])=>t.setAttribute(k,v));t.textContent=txt;svg.appendChild(t);}
+    L(15,38,265,38,'#0096c7'); L(15,82,265,82,'#48cae4');
+    ['←','→'].forEach((ch,i)=>{[{x:i?262:18,y:42},{x:i?262:18,y:86}].forEach(({x,y})=>{T(x,y,ch,i?'#48cae4':'#0096c7',i?'end':'start');});});
+    T(30,28,'r','#0096c7'); T(30,72,'s','#48cae4');
+    L(140,28,140,92,'rgba(255,255,255,.2)',1); // distance indicator
+  }
+
+  function drawPerpendiculares(svg) {
+    svg.innerHTML = '';
+    function L(x1,y1,x2,y2,c){const l=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:c,'stroke-width':2.2,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));svg.appendChild(l);}
+    function T(x,y,txt,c){const t=document.createElementNS(ns,'text');Object.entries({x,y,fill:c,'font-size':12,'font-weight':700,'font-family':'system-ui','text-anchor':'middle'}).forEach(([k,v])=>t.setAttribute(k,v));t.textContent=txt;svg.appendChild(t);}
+    L(15,60,265,60,'#0096c7'); L(140,10,140,110,'#48cae4');
+    const p=document.createElementNS(ns,'polyline');p.setAttribute('points','140,60 156,60 156,44');p.setAttribute('stroke','rgba(6,214,160,.9)');p.setAttribute('stroke-width',2);p.setAttribute('fill','none');svg.appendChild(p);
+    const c=document.createElementNS(ns,'circle');c.setAttribute('cx',140);c.setAttribute('cy',60);c.setAttribute('r',4);c.setAttribute('fill','#fff');c.setAttribute('opacity',.9);svg.appendChild(c);
+    T(260,56,'r','#0096c7'); T(148,18,'s','#48cae4');
+  }
+
+  function drawMediatriz(svg) {
+    svg.innerHTML = '';
+    function L(x1,y1,x2,y2,c,dash){const l=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:c,'stroke-width':2,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));if(dash)l.setAttribute('stroke-dasharray',dash);svg.appendChild(l);}
+    function C(cx,cy,r,c){const el=document.createElementNS(ns,'circle');Object.entries({cx,cy,r,stroke:c,'stroke-width':1.6,fill:'none','stroke-dasharray':'5,3'}).forEach(([k,v])=>el.setAttribute(k,v));svg.appendChild(el);}
+    function Dot(cx,cy,r,fill){const el=document.createElementNS(ns,'circle');Object.entries({cx,cy,r:r||4,fill:fill||'#fff',opacity:.9}).forEach(([k,v])=>el.setAttribute(k,v));svg.appendChild(el);}
+    function T(x,y,txt,c,a){const t=document.createElementNS(ns,'text');Object.entries({x,y,fill:c,'font-size':11,'font-weight':700,'font-family':'system-ui','text-anchor':a||'middle'}).forEach(([k,v])=>t.setAttribute(k,v));t.textContent=txt;svg.appendChild(t);}
+    L(40,60,240,60,'#0096c7'); Dot(40,60,5,'#0096c7'); Dot(240,60,5,'#0077b6');
+    C(40,60,90,'rgba(0,150,199,.5)'); C(240,60,90,'rgba(72,202,228,.5)');
+    // Intersection approx: mid=140, r=90, (140-40)²+(y-60)²=90²→(y-60)²=8100-10000<0... need r>100
+    // Let me use r=110: (100)²+(y-60)²=110²→(y-60)²=2100→y-60=±45.8
+    // C=(140,14), D=(140,106)
+    L(140,14,140,106,'#06d6a0',null); // mediatriz
+    Dot(140,60,5,'#fff'); // midpoint
+    const sq=document.createElementNS(ns,'polyline');sq.setAttribute('points','140,60 152,60 152,48');sq.setAttribute('stroke','rgba(6,214,160,.8)');sq.setAttribute('stroke-width',1.6);sq.setAttribute('fill','none');svg.appendChild(sq);
+    Dot(140,14,4,'#fcbf49'); Dot(140,106,4,'#fcbf49');
+    T(40,50,'A','#bae6fd'); T(240,50,'B','#bae6fd'); T(148,66,'M','rgba(255,255,255,.8)');
+  }
+
+  function drawBisectriz(svg) {
+    svg.innerHTML = '';
+    function L(x1,y1,x2,y2,c,w){const l=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:c,'stroke-width':w||2,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));svg.appendChild(l);}
+    function C(cx,cy,r,c){const el=document.createElementNS(ns,'circle');Object.entries({cx,cy,r,stroke:c,'stroke-width':1.6,fill:'none','stroke-dasharray':'5,3'}).forEach(([k,v])=>el.setAttribute(k,v));svg.appendChild(el);}
+    function Dot(cx,cy,r,fill){const el=document.createElementNS(ns,'circle');Object.entries({cx,cy,r:r||4,fill:fill||'#fff',opacity:.9}).forEach(([k,v])=>el.setAttribute(k,v));svg.appendChild(el);}
+    function T(x,y,txt,c,a){const t=document.createElementNS(ns,'text');Object.entries({x,y,fill:c,'font-size':11,'font-weight':700,'font-family':'system-ui','text-anchor':a||'middle'}).forEach(([k,v])=>t.setAttribute(k,v));t.textContent=txt;svg.appendChild(t);}
+    // Vertex at (30,100), ray1 horizontal, ray2 at 50°
+    const ax=30,ay=100;
+    L(ax,ay,265,ay,'#0096c7'); // ray 1
+    L(ax,ay,ax+180*Math.cos(50*Math.PI/180),ay-180*Math.sin(50*Math.PI/180),'#0096c7'); // ray 2 ~(146,38)
+    C(ax,ay,80,'rgba(0,150,199,.5)');
+    const px=ax+80,py=ay; // P
+    const qx=ax+80*Math.cos(50*Math.PI/180),qy=ay-80*Math.sin(50*Math.PI/180); // Q
+    C(px,py,60,'rgba(72,202,228,.4)'); C(qx,qy,60,'rgba(72,202,228,.4)');
+    Dot(px,py,4,'#fcbf49'); Dot(qx,qy,4,'#fcbf49');
+    // R: midpoint of PQ + perpendicular
+    const mx2=(px+qx)/2,my2=(py+qy)/2;
+    const pqlen=Math.sqrt((px-qx)**2+(py-qy)**2);
+    const h=Math.sqrt(60**2-(pqlen/2)**2);
+    const rx=mx2+h*(-(py-qy)/pqlen),ry=my2+h*((px-qx)/pqlen);
+    Dot(rx,ry,4,'#06d6a0');
+    L(ax,ay,ax+(rx-ax)*3,ay+(ry-ay)*3,'#06d6a0',2.2); // bisector
+    T(ax-8,ay,'A','#bae6fd','end');
+  }
+
+  const CONSTRUCTIONS = [
+    { name:'Rectas paralelas',       hint:'Dos rectas que nunca se cortan, con flechas en ambos extremos.',           draw: drawParalelas },
+    { name:'Rectas perpendiculares', hint:'Dos rectas que se cortan en ángulo recto (90°). Cuadradito en el vértice.', draw: drawPerpendiculares },
+    { name:'Mediatriz',              hint:'Recta perpendicular a un segmento que pasa por su punto medio. Se ven arcos desde A y B.', draw: drawMediatriz },
+    { name:'Bisectriz',              hint:'Semirrecta que divide un ángulo en dos partes iguales. Se ven arcos desde el vértice y los puntos P y Q.', draw: drawBisectriz }
+  ];
+
+  let round=0,score=0,misses=0,answered=false,correct;
+  const $=id=>document.getElementById(id);
+
+  function renderRound() {
+    answered=false;
+    const idx=Math.floor(Math.random()*CONSTRUCTIONS.length);
+    correct=CONSTRUCTIONS[idx];
+    const others=CONSTRUCTIONS.filter((_,i)=>i!==idx).sort(()=>Math.random()-.5).slice(0,3);
+    const opts=[correct,...others].sort(()=>Math.random()-.5);
+
+    correct.draw(document.getElementById('cGame_svg'));
+    $('cGame_lbl').textContent=`Ronda ${round+1}/10`;
+    $('cGame_round').textContent=round+1;
+    $('cGame_fb').textContent=''; $('cGame_fb').className='game-fb';
+    $('cGame_next').style.display='none';
+    $('cGame_opts').innerHTML='';
+    opts.forEach(c=>{
+      const btn=document.createElement('button'); btn.className='game-btn'; btn.textContent=c.name;
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('cGame_opts').querySelectorAll('.game-btn').forEach(b=>b.disabled=true);
+        if(c.name===correct.name){
+          btn.classList.add('correct'); score++;
+          $('cGame_score').textContent=score;
+          $('cGame_fb').textContent=`✓ ¡Correcto! Es ${correct.name}. ${correct.hint}`;
+          $('cGame_fb').className='game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('cGame_miss').textContent=misses;
+          $('cGame_opts').querySelectorAll('.game-btn').forEach(b=>{if(b.textContent===correct.name)b.classList.add('correct');});
+          $('cGame_fb').textContent=`✗ Era ${correct.name}. ${correct.hint}`;
+          $('cGame_fb').className='game-fb err';
+        }
+        round++;
+        if(round>=TOTAL)setTimeout(showResult,1100);
+        else $('cGame_next').style.display='inline-block';
+      });
+      $('cGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult(){
+    $('cGame_body').style.display='none'; $('cGame_result').classList.add('show');
+    $('cGame_resScore').textContent=score+'/10';
+    const p=score/TOTAL;
+    $('cGame_resMsg').textContent=p===1?'🏆 ¡Perfecto! Reconoces todas las construcciones.':
+      p>=.7?'👍 ¡Muy bien! Observa los arcos y el ángulo recto.':
+      p>=.5?'📖 Buen inicio. Usa los simuladores para practicar.':
+      '💪 Estudia las construcciones en los simuladores y vuelve a intentarlo.';
+  }
+
+  window.cGameRestart=()=>{
+    round=0;score=0;misses=0;
+    $('cGame_score').textContent=0;$('cGame_miss').textContent=0;
+    $('cGame_result').classList.remove('show');$('cGame_body').style.display='';
+    renderRound();
+  };
+  $('cGame_next').addEventListener('click',()=>{$('cGame_next').style.display='none';renderRound();});
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 2 — CLASIFICA EL PASO
+══════════════════════════════════════ */
+(function () {
+  const TOTAL=10;
+  const POOL=[
+    {q:'Centro el compás en el vértice del ángulo y trazo un arco que corta los dos lados.', ans:'Bisectriz'},
+    {q:'Centro en P y en Q (puntos sobre los lados del ángulo) y trazo arcos que se crucen en el interior.', ans:'Bisectriz'},
+    {q:'La semirrecta desde el vértice hasta donde se cruzaron los arcos divide el ángulo en dos partes iguales.', ans:'Bisectriz'},
+    {q:'Centro el compás en A y lo abro a más de la mitad de AB. Trazo un arco por encima y por debajo del segmento.', ans:'Mediatriz'},
+    {q:'Sin cambiar la abertura, centro en B y trazo otro arco. Los dos arcos se cruzan en C y D.', ans:'Mediatriz'},
+    {q:'Trazo la recta que pasa por los dos puntos donde se cruzaron los arcos del segmento.', ans:'Mediatriz'},
+    {q:'Cualquier punto sobre la línea resultante está a igual distancia de los dos extremos del segmento original.', ans:'Mediatriz'},
+    {q:'Copio el ángulo que forma la transversal con la recta original para reproducirlo en el punto exterior.', ans:'Rectas paralelas'},
+    {q:'Las dos rectas resultantes forman ángulos correspondientes iguales con cualquier transversal.', ans:'Rectas paralelas'},
+    {q:'La distancia entre las dos rectas obtenidas es constante en todos sus puntos.', ans:'Rectas paralelas'},
+    {q:'Desde el punto, trazo un arco que corta a la recta en A y B, luego busco el punto equidistante de A y B por el lado opuesto.', ans:'Rectas perpendiculares'},
+    {q:'La recta resultante forma cuatro ángulos de 90° en el punto donde corta a la recta original.', ans:'Rectas perpendiculares'},
+    {q:'Uso la escuadra apoyada en la recta y la deslizo perpendicularmente hasta el punto P.', ans:'Rectas paralelas'},
+    {q:'El punto donde la nueva recta corta al segmento lo divide exactamente en dos mitades iguales.', ans:'Mediatriz'},
+  ];
+
+  const OPTS=['Paralelas','Perpendiculares','Mediatriz','Bisectriz'];
+  const OPT_MAP={'Rectas paralelas':'Paralelas','Rectas perpendiculares':'Perpendiculares','Mediatriz':'Mediatriz','Bisectriz':'Bisectriz'};
+
+  let round=0,score=0,misses=0,answered=false;
+  let seq=[];
+  const $=id=>document.getElementById(id);
+
+  function buildSeq(){seq=[...POOL].sort(()=>Math.random()-.5).slice(0,TOTAL);}
+
+  function renderRound(){
+    answered=false;
+    if(seq.length===0)buildSeq();
+    const item=seq.pop();
+    const correctOpt=OPT_MAP[item.ans];
+
+    $('sGame_lbl').textContent=`Ronda ${round+1}/10`;
+    $('sGame_round').textContent=round+1;
+    $('sGame_q').textContent='"'+item.q+'"';
+    $('sGame_fb').textContent=''; $('sGame_fb').className='game-fb';
+    $('sGame_next').style.display='none';
+    $('sGame_opts').innerHTML='';
+
+    OPTS.forEach(opt=>{
+      const btn=document.createElement('button'); btn.className='game-btn'; btn.textContent=opt;
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('sGame_opts').querySelectorAll('.game-btn').forEach(b=>b.disabled=true);
+        if(opt===correctOpt){
+          btn.classList.add('correct'); score++;
+          $('sGame_score').textContent=score;
+          $('sGame_fb').textContent=`✓ ¡Correcto! Ese paso pertenece a: ${item.ans}.`;
+          $('sGame_fb').className='game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('sGame_miss').textContent=misses;
+          $('sGame_opts').querySelectorAll('.game-btn').forEach(b=>{if(b.textContent===correctOpt)b.classList.add('correct');});
+          $('sGame_fb').textContent=`✗ Era: ${item.ans}.`;
+          $('sGame_fb').className='game-fb err';
+        }
+        round++;
+        if(round>=TOTAL)setTimeout(showResult,1100);
+        else $('sGame_next').style.display='inline-block';
+      });
+      $('sGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult(){
+    $('sGame_body').style.display='none'; $('sGame_result').classList.add('show');
+    $('sGame_resScore').textContent=score+'/10';
+    const p=score/TOTAL;
+    $('sGame_resMsg').textContent=p===1?'🏆 ¡Perfecto! Identificas cada paso con precisión.':
+      p>=.7?'👍 ¡Muy bien! Repasa las propiedades de cada construcción.':
+      p>=.5?'📖 Buen inicio. Estudia bien los pasos de mediatriz y bisectriz.':
+      '💪 Lee la teoría de cada tab y vuelve a intentarlo.';
+  }
+
+  window.sGameRestart=()=>{
+    round=0;score=0;misses=0;buildSeq();
+    $('sGame_score').textContent=0;$('sGame_miss').textContent=0;
+    $('sGame_result').classList.remove('show');$('sGame_body').style.display='';
+    renderRound();
+  };
+  $('sGame_next').addEventListener('click',()=>{$('sGame_next').style.display='none';renderRound();});
+  buildSeq(); renderRound();
+})();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+(function () {
+  const preguntas = [
+    {
+      q: '¿Cuál es el primer paso para construir la mediatriz de un segmento AB con compás?',
+      opts: ['A) Trazar la recta perpendicular a ojo','B) Centrar el compás en A con abertura mayor que la mitad de AB y trazar un arco','C) Encontrar el punto medio midiendo con regla','D) Trazar un arco desde el punto medio de AB'],
+      ans: 1,
+      fb: '✓ Correcto. El primer paso es centrar el compás en A (o en B) con una abertura mayor que la mitad del segmento y trazar arcos por encima y por debajo. Si la abertura fuera menor que la mitad, los arcos no se intersectarían.'
+    },
+    {
+      q: '¿Cuántas veces se usa el compás para construir la bisectriz de un ángulo?',
+      opts: ['A) 1 vez (desde el vértice)','B) 2 veces (desde el vértice y desde un lado)','C) 3 veces (desde el vértice, desde P y desde Q)','D) 4 veces'],
+      ans: 2,
+      fb: '✓ Correcto. Se usa 3 veces: (1) desde el vértice A para marcar P y Q, (2) desde P para trazar un arco interior, (3) desde Q para trazar el arco que se intersecta con el anterior. El cruce da el punto R por el que pasa la bisectriz.'
+    },
+    {
+      q: '¿Cuál es la propiedad fundamental de la mediatriz de AB?',
+      opts: ['A) Es paralela al segmento AB','B) Cada punto de la mediatriz está a igual distancia de A y de B','C) Pasa por el extremo A del segmento','D) Forma un ángulo de 45° con AB'],
+      ans: 1,
+      fb: '✓ Correcto. La mediatriz es el lugar geométrico de los puntos equidistantes de A y B: PA = PB para todo punto P en la mediatriz. Además, es perpendicular a AB y pasa por su punto medio.'
+    },
+    {
+      q: 'Para trazar una recta paralela a r por un punto P exterior, el método del compás consiste en:',
+      opts: ['A) Medir la distancia de P a r y trazar un arco de ese radio','B) Trazar la mediatriz entre P y r','C) Reproducir el ángulo que forma una transversal con r, pero en el punto P','D) Trazar la bisectriz del ángulo formado por P y r'],
+      ans: 2,
+      fb: '✓ Correcto. El método clásico consiste en trazar una transversal por P que corte a r, y luego copiar con el compás el ángulo de intersección en P. Los ángulos correspondientes iguales garantizan que las rectas son paralelas.'
+    },
+    {
+      q: 'Si la mediatriz de AB pasa por el punto M y la recta perpendicular a AB pasa por el punto N (≠ M), ¿cuál de las dos es la mediatriz?',
+      opts: ['A) La que pasa por N, si N está más cerca de A','B) La que pasa por M, siempre','C) Depende del ángulo que forma cada una con AB','D) Las dos son mediatrices si son perpendiculares a AB'],
+      ans: 1,
+      fb: '✓ Correcto. La mediatriz es única y debe cumplir DOS condiciones: ser perpendicular a AB Y pasar por el punto medio. Si M es el punto medio, la que pasa por M es la mediatriz. Una perpendicular que pasa por N ≠ M es solo una perpendicular, no la mediatriz.'
+    }
+  ];
+
+  let current=0,score=0,answered=false;
+  const $=id=>document.getElementById(id);
+  const letters=['A','B','C','D'];
+
+  function render(){
+    answered=false;
+    const p=preguntas[current];
+    $('qText').textContent=p.q;
+    $('quizCnt').textContent=`Pregunta ${current+1} de ${preguntas.length}`;
+    $('quizFill').style.width=(current/preguntas.length*100)+'%';
+    $('qFb').className='quiz-fb'; $('qFb').textContent='';
+    $('qNext').style.display='none';
+    $('qOpts').innerHTML='';
+    p.opts.forEach((opt,i)=>{
+      const btn=document.createElement('button'); btn.className='quiz-opt';
+      btn.style.cssText='display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;color:#fff;text-align:left;min-height:54px;transition:all .2s;';
+      const ltr=document.createElement('span'); ltr.className='opt-ltr'; ltr.textContent=letters[i];
+      ltr.style.cssText='display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#0096c7,#0077b6);color:#fff;font-weight:900;font-size:.9rem;box-shadow:0 0 12px rgba(0,150,199,.5);';
+      btn.appendChild(ltr); btn.appendChild(document.createTextNode(opt.replace(/^[ABCD]\) /,'')));
+      btn.addEventListener('click',()=>{
+        if(answered)return; answered=true;
+        $('qOpts').querySelectorAll('.quiz-opt').forEach(b=>b.classList.add('answered'));
+        if(i===p.ans){
+          btn.classList.add('correct'); btn.style.background='rgba(6,214,160,.18)'; btn.style.borderColor='#06d6a0'; ltr.style.background='linear-gradient(135deg,#06d6a0,#048a68)';
+          score++; $('qFb').textContent=p.fb; $('qFb').className='quiz-fb ok-fb show';
+        } else {
+          btn.classList.add('wrong'); btn.style.background='rgba(230,57,70,.18)'; btn.style.borderColor='#e63946'; ltr.style.background='linear-gradient(135deg,#e63946,#9b2226)';
+          const cb=$('qOpts').querySelectorAll('.quiz-opt')[p.ans];
+          cb.classList.add('correct'); cb.style.background='rgba(6,214,160,.18)'; cb.style.borderColor='#06d6a0';
+          const cl=cb.querySelector('.opt-ltr'); if(cl)cl.style.background='linear-gradient(135deg,#06d6a0,#048a68)';
+          $('qFb').textContent='✗ Incorrecto. '+p.fb; $('qFb').className='quiz-fb err-fb show';
+        }
+        $('qNext').style.display='inline-flex';
+      });
+      $('qOpts').appendChild(btn);
+    });
+  }
+
+  $('qNext').addEventListener('click',()=>{current++;if(current>=preguntas.length)showResult();else render();});
+
+  function showResult(){
+    $('quizFill').style.width='100%'; $('quizBody').style.display='none';
+    document.querySelector('.quiz-foot').style.display='none'; $('quizResult').classList.add('show');
+    $('scoreBig').textContent=score+'/'+preguntas.length;
+    const p=score/preguntas.length;
+    if(p===1){$('scoreMsg').textContent='🏆 ¡Perfecto! Dominas la construcción de rectas.';$('scoreHint').textContent='Estás listo para el Explorar las formas: Ángulos.';}
+    else if(p>=.6){$('scoreMsg').textContent='👍 ¡Bien! Vas por buen camino.';$('scoreHint').textContent='Repasa la mediatriz y la bisectriz con los simuladores.';}
+    else{$('scoreMsg').textContent='📖 Necesitas repasar más.';$('scoreHint').textContent='Usa los simuladores paso a paso antes del quiz. ¡Tú puedes!';}
+  }
+
+  $('qRestart').addEventListener('click',()=>{current=0;score=0;$('quizBody').style.display='';document.querySelector('.quiz-foot').style.display='';$('quizResult').classList.remove('show');render();});
+  render();
+})();
+</script>
+
+</body>
+</html>

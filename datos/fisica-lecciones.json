@@ -1,0 +1,724 @@
+{
+  "la-fisica-en-la-vida-cotidiana": {
+    "hook": "¿Por qué una pelota llega más rápido por unas rampas que por otras?",
+    "mission": "Investiga una pregunta, compara pruebas y construye una explicación con evidencias.",
+    "concepts": [
+      [
+        "La física está a tu alrededor",
+        "Cuando una bicicleta frena, una sombra cambia o una cuerda vibra, hay fenómenos que puedes observar. La física estudia la materia, la energía y sus interacciones. No comienza con una fórmula: comienza con una buena pregunta y la curiosidad por entender cómo funciona el entorno."
+      ],
+      [
+        "Observar no es adivinar",
+        "«La pelota tardó 2 segundos en bajar la rampa» describe una medida verificable (un dato). «Llegó antes porque la rampa está más inclinada» propone una hipótesis (una posible explicación). Una hipótesis debe poder contrastarse con pruebas reales y puede corregirse si los datos no la apoyan."
+      ],
+      [
+        "Una prueba justa y el control de variables",
+        "Para que una prueba sea justa debes cambiar una sola cosa a la vez. La variable independiente es la que modificas a propósito (la inclinación de la rampa). La variable dependiente es la que mides en respuesta (el tiempo de recorrido). Las variables controladas son las que mantienes exactamente iguales: el mismo objeto, la misma longitud de pista y la misma superficie. Si cambias todo a la vez, no sabrás qué causó la diferencia."
+      ],
+      [
+        "Los datos cuentan una historia",
+        "Repite las mediciones y anota sus unidades. El promedio ayuda a reducir el efecto de variaciones aleatorias, como diferencias entre intentos al usar el cronómetro. No elimina un error sistemático, como una regla mal calibrada o iniciar siempre tarde la medición. Compara también cuánto varían los resultados y revisa el procedimiento."
+      ]
+    ],
+    "examples": [
+      [
+        "Una pregunta que sí se puede investigar",
+        [
+          "Pregunta de indagación: ¿Cómo influye la inclinación de una rampa en el tiempo que tarda un móvil en bajarla?",
+          "Identificación de variables: variable independiente = inclinación; variable dependiente = tiempo de descenso; variables controladas = objeto, longitud de la rampa y punto de partida.",
+          "Hipótesis: Con mayor inclinación, la fuerza neta en la dirección del plano es mayor y el tiempo de descenso será menor.",
+          "Plan y recolección: usar la misma rampa de 1,5 m y soltar el móvil sin impulsarlo al menos tres veces en cada inclinación. Registrar los tiempos, su promedio y sus diferencias."
+        ]
+      ],
+      [
+        "Cómo calcular el promedio de medidas repetidas",
+        [
+          "Ejemplo de datos para practicar el promedio (no son resultados del simulador): 1,8 s, 2,0 s y 2,2 s.",
+          "Suma de tiempos: 1,8 + 2,0 + 2,2 = 6,0 s.",
+          "Cálculo del promedio: 6,0 s dividido entre 3 intentos = 2,0 s.",
+          "Conclusión: el promedio es 2,0 s y las medidas van de 1,8 a 2,2 s. Promediar reduce el efecto de variaciones aleatorias; no corrige automáticamente un instrumento o procedimiento defectuoso."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Una hipótesis que no se cumple es un error o un fracaso.",
+      "En ciencia, descartar una explicación es un aprendizaje valioso. Si los datos contradicen la hipótesis, revisamos el procedimiento, corregimos la explicación y comprendemos mejor el fenómeno."
+    ],
+    "experiment": [
+      "Tu minilaboratorio de pruebas justas en casa",
+      "Usa una tabla o cartón rígido (aprox. 60 cm) apoyado sobre libros para formar una rampa, un móvil pequeño o canica y el cronómetro de tu celular. Trabaja sobre una mesa despejada.",
+      [
+        "Elige tu variable independiente: prueba primero con 2 libros de altura y luego con 4 libros.",
+        "Conserva las variables controladas: usa siempre el mismo móvil, marca la misma línea de salida y suéltalo sin empujarlo.",
+        "Mide tres veces el tiempo para cada inclinación, regístralo con su unidad (segundos) y calcula el promedio de cada altura."
+      ],
+      "No busques números «perfectos»: lo esencial es explicar qué condiciones mantuviste iguales, cómo registraste los tiempos y qué fuentes de incertidumbre identificaste."
+    ],
+    "challenge": [
+      "Antes de mover el control, predice: si aumentas la inclinación de 10° a 30° conservando la longitud de la rampa, ¿el tiempo de llegada será mayor o menor?",
+      "En el laboratorio virtual, compara 10° y 30° con una longitud fija de 2 m. Registra la aceleración y el tiempo en cada caso. Explica por qué este modelo ideal simplifica factores como la resistencia del aire y la fricción."
+    ],
+    "questions": [
+      {
+        "q": "¿Cuál es una observación objetiva?",
+        "options": [
+          "La pelota tardó 2 s en bajar",
+          "La pelota tenía prisa por llegar",
+          "La rampa es mágica"
+        ],
+        "answer": 0,
+        "why": "La primera opción comunica un dato medible que cualquier persona puede comprobar de forma independiente."
+      },
+      {
+        "q": "En el experimento de la rampa, la variable independiente es…",
+        "options": [
+          "La inclinación de la rampa (lo que cambias a propósito)",
+          "El tiempo que tarda en bajar (lo que mides)",
+          "El color de la mesa donde trabajas"
+        ],
+        "answer": 0,
+        "why": "La variable independiente es el factor que modificas intencionalmente para evaluar su efecto."
+      },
+      {
+        "q": "Para que la prueba sea justa al comparar dos inclinaciones, debes mantener constante…",
+        "options": [
+          "El tiempo medido",
+          "El objeto, la longitud de la rampa y la superficie",
+          "La aceleración del móvil"
+        ],
+        "answer": 1,
+        "why": "Las variables controladas deben permanecer iguales para atribuir cualquier cambio de tiempo a la inclinación con mayor confianza."
+      },
+      {
+        "q": "Si tres ensayos marcan 4 s, 5 s y 6 s, el promedio es…",
+        "options": [
+          "15 s",
+          "3 s",
+          "5 s"
+        ],
+        "answer": 2,
+        "why": "Suma las tres medidas (15 s) y divide entre la cantidad de ensayos (3): 15 / 3 = 5 s."
+      },
+      {
+        "q": "Si los datos del experimento contradicen la hipótesis inicial, se debe…",
+        "options": [
+          "Cambiar los datos para que coincidan con lo que pensabas",
+          "Revisar el procedimiento y plantear una nueva hipótesis basada en la evidencia",
+          "Abandonar la física y no volver a medir"
+        ],
+        "answer": 1,
+        "why": "La ciencia avanza contrastando explicaciones con datos reales; una hipótesis descartada guía hacia una mejor comprensión."
+      }
+    ],
+    "sim": "rampa",
+    "video": {
+      "id": "wcHoWdWvceY",
+      "url": "https://youtu.be/wcHoWdWvceY",
+      "titulo": "La física en la vida cotidiana: Observa, pregunta y haz una prueba justa",
+      "descripcion": "El docente Luis Miguel Cabrera te muestra cómo una pregunta sobre una rampa se convierte en una investigación: distinguir observaciones de hipótesis, medir y comparar tiempos, y realizar una prueba justa cambiando una sola variable.",
+      "pregunta": "¿Qué variables conservaste exactamente iguales durante tus pruebas para que la comparación fuera justa?",
+      "credito": "Luis Miguel Cabrera"
+    }
+  },
+  "medir-longitud-masa-y-tiempo": {
+    "hook": "¿Puede un mismo lápiz medir 12 y 120 sin que nadie se equivoque?",
+    "mission": "Elige un instrumento, lee su escala y comunica medidas que otras personas puedan entender.",
+    "concepts": [
+      [
+        "Número y unidad van juntos",
+        "«La mesa mide 80» no basta. ¿80 centímetros o 80 metros? Una medida combina un número y una unidad. Para longitud usamos, entre otras, metros (m); para masa, kilogramos (kg); para tiempo, segundos (s)."
+      ],
+      [
+        "El instrumento adecuado",
+        "Una regla sirve para longitudes pequeñas; una cinta, para distancias mayores; una balanza compara o determina masa; un cronómetro mide intervalos de tiempo. Elige un alcance y una resolución adecuados. La resolución es el menor cambio que el instrumento distingue."
+      ],
+      [
+        "Lee desde el cero",
+        "Alinea el inicio del objeto con el cero de la regla, que no siempre coincide con el borde. Mira de frente para reducir el error de paralaje. Si el objeto comienza en otra marca, resta lectura final menos lectura inicial."
+      ],
+      [
+        "Cambiar de unidad no cambia el objeto",
+        "1 m = 100 cm; 1 kg = 1.000 g; 1 min = 60 s. El sistema decimal no se aplica a todas las conversiones de tiempo. Masa y peso son distintos: la masa se expresa en kg; el peso es una fuerza y se expresa en newtons."
+      ]
+    ],
+    "examples": [
+      [
+        "Un lápiz que no comienza en cero",
+        [
+          "El extremo izquierdo está en 2 cm y el derecho, en 14 cm.",
+          "Longitud = lectura final − lectura inicial.",
+          "14 cm − 2 cm = 12 cm.",
+          "Como 1 cm = 10 mm, la misma longitud es 120 mm."
+        ]
+      ],
+      [
+        "Cronometrar una vuelta",
+        [
+          "Una vuelta tarda 1 min y 25 s.",
+          "Convierte solo los minutos: 1 × 60 = 60 s.",
+          "Suma lo restante: 60 + 25 = 85 s.",
+          "No escribas 1,25 min: esa cantidad equivale a 75 s."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Una balanza indica mi peso en kilogramos.",
+      "En el lenguaje cotidiano se dice «peso», pero los kilogramos expresan masa. El peso gravitatorio es una fuerza que depende también de la gravedad."
+    ],
+    "experiment": [
+      "Mide como un equipo científico",
+      "Necesitas una regla y un cuaderno.",
+      [
+        "Mide el ancho de una hoja y escribe el resultado con unidad.",
+        "Pide a otra persona que repita la medida sin ver tu resultado.",
+        "Comparen desde qué marca midieron y cuál es la división más pequeña."
+      ],
+      "Si sus lecturas son distintas, revisen la posición de la regla y cómo redondearon. No inventen decimales que no pueden leer."
+    ],
+    "challenge": [
+      "En el laboratorio, mueve el inicio del lápiz. Predice si cambiará su longitud.",
+      "Deja la longitud en 12 cm y cambia el inicio de 0 a 5 cm. La lectura final cambia, pero la diferencia debe seguir siendo 12 cm."
+    ],
+    "questions": [
+      {
+        "q": "Una medida bien comunicada es…",
+        "options": [
+          "80",
+          "80 cm",
+          "Muchísimo"
+        ],
+        "answer": 1,
+        "why": "El número necesita una unidad para indicar qué cantidad representa."
+      },
+      {
+        "q": "Un objeto va de 3 cm a 11 cm. Su longitud es…",
+        "options": [
+          "11 cm",
+          "14 cm",
+          "8 cm"
+        ],
+        "answer": 2,
+        "why": "Se resta la marca inicial a la final: 11 − 3 = 8 cm."
+      },
+      {
+        "q": "2 min y 10 s equivalen a…",
+        "options": [
+          "210 s",
+          "130 s",
+          "120 s"
+        ],
+        "answer": 1,
+        "why": "2 × 60 + 10 = 130 s."
+      },
+      {
+        "q": "¿Qué magnitud se expresa en kg?",
+        "options": [
+          "Masa",
+          "Longitud",
+          "Fuerza"
+        ],
+        "answer": 0,
+        "why": "El kilogramo es unidad de masa. La fuerza se mide en newtons."
+      },
+      {
+        "q": "¿Por qué mirar de frente la escala?",
+        "options": [
+          "Para eliminar toda incertidumbre",
+          "Para cambiar la unidad",
+          "Para reducir el error de paralaje"
+        ],
+        "answer": 2,
+        "why": "Mirar de lado puede hacer que una marca parezca alineada con una posición incorrecta."
+      }
+    ],
+    "sim": "regla",
+    "video": {
+      "id": "661gjoQDp7I",
+      "titulo": "Unidades de medida",
+      "credito": "Colombia Aprende · Aulas sin Fronteras",
+      "descripcion": "Observa cómo se eligen y convierten unidades de longitud, masa y tiempo.",
+      "pregunta": "Si un lápiz comienza en la marca de 2 cm y termina en la de 14 cm, ¿cuánto mide?"
+    }
+  },
+  "materia-volumen-y-densidad": {
+    "hook": "¿Por qué una piedra pequeña se hunde y un tronco enorme puede flotar?",
+    "mission": "Relaciona masa y volumen para comparar materiales y predecir qué ocurre en el agua.",
+    "concepts": [
+      [
+        "Materia, masa y volumen",
+        "El aire, el agua y una piedra son materia: tienen masa y ocupan espacio. La masa se mide con una balanza. El volumen describe el espacio ocupado y puede expresarse en cm³ o m³. Para líquidos también usamos litros y mililitros."
+      ],
+      [
+        "Una relación que cambia la comparación",
+        "La densidad es masa dividida entre volumen: ρ = m/V. Dos objetos con igual volumen pueden tener masas distintas. Si comparas piezas del mismo material en las mismas condiciones, al duplicar el volumen también duplicas la masa: la densidad se mantiene."
+      ],
+      [
+        "Mide un volumen irregular",
+        "Un objeto completamente sumergido desplaza un volumen de agua igual al suyo. Si una probeta pasa de 40 mL a 55 mL, el objeto ocupa 15 mL = 15 cm³. Esto exige que no se disuelva ni absorba agua de manera significativa."
+      ],
+      [
+        "Flotar es una comparación",
+        "En este modelo, compara la densidad media del objeto con la del líquido. Si es menor, puede flotar parcialmente sumergido; si es mayor, se hunde. Si son iguales, puede quedar suspendido. En un barco cuenta el volumen completo, incluido el aire dentro del casco, no solo la densidad del metal."
+      ]
+    ],
+    "examples": [
+      [
+        "El bloque misterioso",
+        [
+          "Masa: 60 g. Volumen: 20 cm³.",
+          "Densidad = 60 / 20 = 3 g/cm³.",
+          "El agua del modelo tiene densidad 1 g/cm³.",
+          "Como 3 > 1, el bloque macizo se hunde."
+        ]
+      ],
+      [
+        "El doble de material",
+        [
+          "Primera pieza: 30 g y 50 cm³ → 0,6 g/cm³.",
+          "Segunda pieza: 60 g y 100 cm³ → 0,6 g/cm³.",
+          "La segunda tiene más masa, pero ambas tienen la misma densidad.",
+          "En agua, ambas pueden flotar: importa la razón masa/volumen."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Todo objeto pesado se hunde.",
+      "La masa por sí sola no decide. Compara la densidad media del objeto con la del líquido. Un objeto grande y poco denso puede flotar."
+    ],
+    "experiment": [
+      "Un volumen que aparece al sumergir",
+      "Con supervisión, usa un recipiente graduado, agua y una piedra pequeña limpia. Evita vidrio frágil y aparatos eléctricos.",
+      [
+        "Anota el volumen inicial.",
+        "Sumerge completamente la piedra sin salpicar y lee el volumen final.",
+        "Resta ambas lecturas. Si tienes balanza, mide también la masa y calcula la densidad."
+      ],
+      "Sin una escala graduada puedes observar desplazamiento, pero no obtener un volumen numérico fiable."
+    ],
+    "challenge": [
+      "Antes de probar: con 100 g y 200 cm³, ¿flotará el bloque?",
+      "Encuentra una combinación que dé exactamente 1 g/cm³ y otra que dé 2 g/cm³. Describe qué mantuviste constante."
+    ],
+    "questions": [
+      {
+        "q": "ρ = 80 g / 20 cm³ vale…",
+        "options": [
+          "4 g/cm³",
+          "60 g/cm³",
+          "0,25 g/cm³"
+        ],
+        "answer": 0,
+        "why": "80 dividido entre 20 es 4; la unidad es masa por volumen."
+      },
+      {
+        "q": "Al duplicar masa y volumen, la densidad…",
+        "options": [
+          "Se duplica",
+          "Se mantiene",
+          "Se divide entre dos"
+        ],
+        "answer": 1,
+        "why": "El cociente 2m/(2V) equivale a m/V."
+      },
+      {
+        "q": "Un objeto ocupa de 30 mL a 42 mL en la probeta. Su volumen es…",
+        "options": [
+          "42 cm³",
+          "72 cm³",
+          "12 cm³"
+        ],
+        "answer": 2,
+        "why": "El aumento es 42 − 30 = 12 mL, equivalente a 12 cm³."
+      },
+      {
+        "q": "En agua de densidad 1 g/cm³, un bloque de 0,6 g/cm³…",
+        "options": [
+          "Siempre se hunde",
+          "Puede flotar parcialmente sumergido",
+          "No tiene masa"
+        ],
+        "answer": 1,
+        "why": "Su densidad media es menor que la del agua."
+      },
+      {
+        "q": "Un barco de metal puede flotar porque…",
+        "options": [
+          "El metal deja de tener masa",
+          "El agua anula la gravedad",
+          "Su densidad media incluye el espacio con aire"
+        ],
+        "answer": 2,
+        "why": "El volumen del casco con aire reduce la densidad media del conjunto."
+      }
+    ],
+    "sim": "densidad",
+    "video": {
+      "id": "nYdI-jhC9xw",
+      "titulo": "La materia y sus propiedades generales",
+      "credito": "La Eduteca",
+      "descripcion": "Distingue la masa y el volumen. Luego usa el laboratorio para relacionarlos con la densidad.",
+      "pregunta": "¿Pueden dos objetos del mismo volumen tener masas diferentes?"
+    }
+  },
+  "describir-el-movimiento": {
+    "hook": "Si sales de casa y regresas, ¿recorriste cero metros?",
+    "mission": "Describe un recorrido sin confundir la distancia con el desplazamiento.",
+    "concepts": [
+      [
+        "Primero, una referencia",
+        "Para decir dónde está algo necesitas un origen y un sentido positivo. Una posición x = −2 m no indica una distancia negativa: indica que está 2 m al lado negativo del origen. Un objeto puede estar quieto respecto al bus y moverse respecto a la calle."
+      ],
+      [
+        "Distancia: todo el camino",
+        "La distancia suma la longitud de cada tramo recorrido. Siempre es no negativa. Si caminas 6 m a la derecha y 4 m a la izquierda, recorres 10 m. Cambiar de dirección no borra lo ya recorrido."
+      ],
+      [
+        "Desplazamiento: del inicio al final",
+        "En una recta, Δx = x final − x inicial. Incluye sentido: puede ser positivo, negativo o cero. En el recorrido anterior, al empezar en 0 m y terminar en 2 m, el desplazamiento es +2 m."
+      ],
+      [
+        "El tiempo completa la historia",
+        "Rapidez promedio = distancia/tiempo total. Velocidad promedio = desplazamiento/tiempo total. Si regresas al inicio, tu velocidad promedio puede ser cero aunque te hayas movido. Una gráfica posición-tiempo permite reconocer reposo, sentido y pendiente."
+      ]
+    ],
+    "examples": [
+      [
+        "Ida y vuelta a la tienda",
+        [
+          "Avanzas 6 m en 3 s y regresas 4 m en 2 s.",
+          "Distancia = 6 + 4 = 10 m. Desplazamiento = 6 − 4 = +2 m.",
+          "Tiempo total = 3 + 2 = 5 s.",
+          "Rapidez promedio = 10/5 = 2 m/s. Velocidad promedio = 2/5 = +0,4 m/s."
+        ]
+      ],
+      [
+        "Un viaje que termina donde empezó",
+        [
+          "Recorres 20 m y vuelves por el mismo camino en 20 s en total.",
+          "Distancia total: 40 m. Desplazamiento: 0 m.",
+          "Rapidez promedio: 40/20 = 2 m/s. Velocidad promedio: 0/20 = 0 m/s.",
+          "El cero de la velocidad promedio no significa que estuviste quieto todo el tiempo."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Rapidez y velocidad siempre significan lo mismo.",
+      "La rapidez usa distancia; la velocidad incluye dirección y usa desplazamiento al calcular el promedio. Pueden tener valores diferentes."
+    ],
+    "experiment": [
+      "Una ruta en el salón",
+      "Usa marcas de papel en un espacio despejado. Camina, no corras.",
+      [
+        "Elige una marca como origen y acuerda cuál sentido será positivo.",
+        "Camina tres baldosas hacia un lado y dos de regreso.",
+        "Dibuja el recorrido y señala inicio, final, distancia y desplazamiento."
+      ],
+      "Si no conoces el tamaño de las baldosas, expresa las cantidades en baldosas, no inventes metros."
+    ],
+    "challenge": [
+      "Predice: si la ida y la vuelta tienen igual longitud, ¿cuál será el desplazamiento?",
+      "Prueba ida = 6 m y regreso = 6 m. Luego reduce el regreso a 2 m. Observa el punto final y la gráfica."
+    ],
+    "questions": [
+      {
+        "q": "Caminas 5 m y regresas 5 m. La distancia es…",
+        "options": [
+          "0 m",
+          "5 m",
+          "10 m"
+        ],
+        "answer": 2,
+        "why": "La distancia suma los dos tramos: 5 + 5 = 10 m."
+      },
+      {
+        "q": "En ese recorrido, el desplazamiento es…",
+        "options": [
+          "0 m",
+          "10 m",
+          "−10 m"
+        ],
+        "answer": 0,
+        "why": "El punto final coincide con el inicial."
+      },
+      {
+        "q": "Distancia 12 m y tiempo 4 s dan una rapidez promedio de…",
+        "options": [
+          "48 m/s",
+          "3 m/s",
+          "8 m/s"
+        ],
+        "answer": 1,
+        "why": "Rapidez = 12/4 = 3 m/s."
+      },
+      {
+        "q": "Una posición de −3 m significa…",
+        "options": [
+          "Que recorrió una distancia negativa",
+          "Que está al lado negativo del origen",
+          "Que no se puede medir"
+        ],
+        "answer": 1,
+        "why": "El signo ubica el punto según el sentido de referencia."
+      },
+      {
+        "q": "Si la posición no cambia durante 2 s, la gráfica x-t tiene…",
+        "options": [
+          "Un tramo horizontal",
+          "Una línea vertical",
+          "Pendiente cada vez mayor"
+        ],
+        "answer": 0,
+        "why": "Una posición constante mientras pasa el tiempo forma un tramo horizontal."
+      }
+    ],
+    "sim": "movimiento",
+    "video": {
+      "id": "YbA-CpOeot8",
+      "titulo": "Distancia y desplazamiento",
+      "credito": "WissenSync",
+      "descripcion": "Sigue el recorrido y compara la longitud del camino con el cambio de posición.",
+      "pregunta": "Si una persona regresa al punto de partida, ¿cuál de esas dos magnitudes vale cero?"
+    }
+  },
+  "fuerzas-y-energia-primeros-pasos": {
+    "hook": "¿Por qué un carrito no acelera igual vacío que lleno?",
+    "mission": "Relaciona fuerzas con cambios de movimiento y sigue las transformaciones de energía.",
+    "concepts": [
+      [
+        "Las fuerzas son interacciones",
+        "Al empujar, jalar o rozar un cuerpo ejerces fuerzas. También hay fuerzas a distancia, como la gravedad. Una fuerza tiene magnitud, dirección y sentido; se mide en newtons (N). Puede cambiar la velocidad de un cuerpo o deformarlo."
+      ],
+      [
+        "Cuenta todas las fuerzas",
+        "En una recta, suma con signos. Si empujas con 8 N a la derecha y otra fuerza hace 3 N a la izquierda, la fuerza neta es +5 N. Fuerzas equilibradas no cambian la velocidad: un cuerpo puede seguir moviéndose a velocidad constante."
+      ],
+      [
+        "Misma fuerza, diferente masa",
+        "La segunda ley de Newton relaciona fuerza neta, masa y aceleración: F neta = m·a. Para una masa constante, más fuerza neta implica mayor aceleración. Con igual fuerza neta, más masa implica menor aceleración. Aceleración es cambio de velocidad, no velocidad."
+      ],
+      [
+        "La energía cambia de forma",
+        "Un libro elevado tiene energía potencial gravitatoria; un objeto en movimiento tiene energía cinética. La fricción transfiere energía mecánica a energía interna de los cuerpos y el entorno. La energía total se conserva al considerar un sistema aislado, aunque no toda quede disponible como energía mecánica."
+      ]
+    ],
+    "examples": [
+      [
+        "Dos equipos y un carrito",
+        [
+          "El equipo A ejerce 12 N a la derecha; el B, 4 N a la izquierda.",
+          "Fuerza neta = 12 − 4 = 8 N a la derecha.",
+          "Si la masa es 2 kg: a = 8/2 = 4 m/s².",
+          "En el modelo sin rozamiento, la velocidad aumenta 4 m/s cada segundo mientras actúa esa fuerza."
+        ]
+      ],
+      [
+        "Una pelota a cierta altura",
+        [
+          "Usamos m = 1 kg, h = 2 m y g ≈ 10 m/s² para facilitar el cálculo.",
+          "Energía potencial = mgh = 1 × 10 × 2 = 20 J respecto al suelo.",
+          "Al caer, esa energía se transforma en energía cinética si despreciamos el aire.",
+          "Al impactar, parte se transforma en deformación, sonido y energía interna: no desaparece."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Si la fuerza neta es cero, el objeto necesariamente está quieto.",
+      "También puede moverse con velocidad constante. La fuerza neta determina el cambio de velocidad, no la existencia de movimiento."
+    ],
+    "experiment": [
+      "Compara sin competir",
+      "Usa un carrito de juguete y una superficie horizontal despejada. No uses personas como carga.",
+      [
+        "Observa cómo responde vacío a un empujón suave.",
+        "Añade una pequeña carga bien sujeta y repite.",
+        "Explica por qué es difícil asegurar que ambos empujones fueron iguales. Usa el simulador para controlar la fuerza con precisión."
+      ],
+      "La experiencia sugiere una relación, pero no mide con precisión la aceleración ni controla perfectamente la fuerza."
+    ],
+    "challenge": [
+      "Predice qué ocurrirá al duplicar la masa sin cambiar las fuerzas.",
+      "Prueba fuerzas de 12 N y 4 N con masas de 2 kg y 4 kg. Después equilibra las fuerzas y usa una velocidad inicial distinta de cero."
+    ],
+    "questions": [
+      {
+        "q": "8 N a la derecha y 3 N a la izquierda producen…",
+        "options": [
+          "11 N a la derecha",
+          "5 N a la derecha",
+          "5 N a la izquierda"
+        ],
+        "answer": 1,
+        "why": "Al ser opuestas, se restan y gana el sentido de la fuerza mayor."
+      },
+      {
+        "q": "Fuerza neta 6 N y masa 3 kg dan…",
+        "options": [
+          "2 m/s²",
+          "18 m/s²",
+          "0,5 m/s²"
+        ],
+        "answer": 0,
+        "why": "a = F/m = 6/3 = 2 m/s²."
+      },
+      {
+        "q": "Al duplicar la masa con igual fuerza neta, la aceleración…",
+        "options": [
+          "Se duplica",
+          "No cambia",
+          "Se reduce a la mitad"
+        ],
+        "answer": 2,
+        "why": "La masa está en el denominador de a = F/m."
+      },
+      {
+        "q": "Con fuerza neta cero, un objeto que ya se mueve…",
+        "options": [
+          "Debe frenarse al instante",
+          "Puede seguir a velocidad constante",
+          "Acelera siempre"
+        ],
+        "answer": 1,
+        "why": "Sin fuerza neta, la velocidad no cambia en un sistema de referencia inercial."
+      },
+      {
+        "q": "Al frenar por rozamiento, la energía mecánica…",
+        "options": [
+          "Se transforma en energía interna y otras formas",
+          "Desaparece del universo",
+          "Se convierte toda en masa visible"
+        ],
+        "answer": 0,
+        "why": "La fricción transfiere energía; hay que incluir los cuerpos y el entorno en el balance."
+      }
+    ],
+    "sim": "fuerzas",
+    "video": {
+      "id": "Vr7F1ENbpeM",
+      "titulo": "Fuerzas",
+      "credito": "Educatina",
+      "descripcion": "Reconoce qué interacciones pueden cambiar el movimiento. Después compara fuerzas opuestas en el laboratorio.",
+      "pregunta": "¿Qué ocurre con la velocidad si dos fuerzas opuestas se equilibran?"
+    }
+  },
+  "luz-sonido-y-circuitos-primeros-pasos": {
+    "hook": "¿Cómo puede un celular producir luz y sonido usando energía eléctrica?",
+    "mission": "Distingue ondas y circuitos mediante tres exploraciones visuales sencillas.",
+    "concepts": [
+      [
+        "Sonido: una vibración que se propaga",
+        "Una fuente vibra y produce perturbaciones que viajan por un medio, como aire, agua o un sólido. Las partículas del medio oscilan alrededor de su posición: no viajan todas desde la fuente hasta tu oído. Sin medio material, el sonido no se propaga."
+      ],
+      [
+        "Frecuencia y amplitud no son lo mismo",
+        "La frecuencia indica cuántas oscilaciones ocurren por segundo y se mide en hertz (Hz). En condiciones comparables, mayor frecuencia corresponde a un tono más agudo. Una mayor amplitud se relaciona con mayor intensidad. El volumen percibido también depende de la frecuencia y del oído."
+      ],
+      [
+        "Luz: una onda que no necesita aire",
+        "La luz es una onda electromagnética y puede viajar en el vacío. La luz que se refleja en un objeto puede llegar a nuestros ojos. Un objeto opaco bloquea parte de la luz y forma una sombra; una superficie reflectante cambia su dirección. En reflexión, los ángulos de entrada y salida respecto a la normal son iguales."
+      ],
+      [
+        "Un circuito necesita un camino cerrado",
+        "Una pila mantiene una diferencia de potencial, medida en voltios (V). En un circuito cerrado puede circular corriente, medida en amperios (A). Una resistencia limita la corriente. Para un resistor óhmico ideal, I = V/R. Abrir el interruptor interrumpe el camino. La potencia indica energía transferida por segundo: P = V·I y se mide en watts o vatios (W)."
+      ]
+    ],
+    "examples": [
+      [
+        "Contar vibraciones",
+        [
+          "Una fuente realiza 12 oscilaciones en 3 s.",
+          "Frecuencia = número de oscilaciones/tiempo = 12/3 = 4 Hz.",
+          "No confundas frecuencia con rapidez de propagación.",
+          "La gráfica del laboratorio representa una señal; un sonido en el aire se propaga mediante compresiones y expansiones."
+        ]
+      ],
+      [
+        "Un circuito ideal",
+        [
+          "La pila entrega 6 V y el resistor tiene 3 Ω.",
+          "Si el interruptor está cerrado: I = 6/3 = 2 A.",
+          "La potencia en el resistor es P = 6 × 2 = 12 W en este modelo ideal.",
+          "Si aumenta la resistencia a 6 Ω: I = 6/6 = 1 A.",
+          "Si se abre el interruptor, la corriente es cero. Este modelo no incluye calentamiento ni límites reales de una pila."
+        ]
+      ]
+    ],
+    "misconception": [
+      "En el espacio vacío se oyen las explosiones como en el cine.",
+      "La luz puede llegar a través del vacío, pero el sonido necesita un medio material. Las películas añaden sonido para contar la escena."
+    ],
+    "experiment": [
+      "Luz y sonido en casa",
+      "Usa una linterna de pilas y una hoja. Para el sonido basta tu voz a volumen normal.",
+      [
+        "Ilumina la hoja y observa la luz reflejada. Interpón un objeto opaco y encuentra su sombra.",
+        "Produce un tono suave más grave y otro más agudo, sin gritar.",
+        "Explica qué necesita un medio y qué puede viajar en el vacío. Usa únicamente el circuito virtual para variar voltaje y resistencia."
+      ],
+      "Nunca experimentes con enchufes, láseres, luces dirigidas a los ojos ni sonidos intensos."
+    ],
+    "challenge": [
+      "Predice qué cambia si aumentas la frecuencia sin tocar la amplitud.",
+      "En luz, compara los dos ángulos respecto a la normal. En circuitos, duplica la resistencia con el mismo voltaje y compara la corriente."
+    ],
+    "questions": [
+      {
+        "q": "¿Cuál puede propagarse en el vacío?",
+        "options": [
+          "El sonido",
+          "La luz",
+          "Una ola de agua"
+        ],
+        "answer": 1,
+        "why": "La luz es electromagnética; el sonido y las olas de agua requieren un medio material."
+      },
+      {
+        "q": "Una frecuencia más alta suele dar un tono…",
+        "options": [
+          "Más agudo",
+          "Siempre más fuerte",
+          "Más grave"
+        ],
+        "answer": 0,
+        "why": "Frecuencia se relaciona con tono; amplitud, con intensidad en condiciones comparables."
+      },
+      {
+        "q": "6 V sobre 3 Ω, con interruptor cerrado, producen…",
+        "options": [
+          "18 A",
+          "0,5 A",
+          "2 A"
+        ],
+        "answer": 2,
+        "why": "I = V/R = 6/3 = 2 A para el resistor ideal."
+      },
+      {
+        "q": "Al abrir el interruptor, la corriente…",
+        "options": [
+          "Se duplica",
+          "Es cero en este circuito",
+          "No cambia"
+        ],
+        "answer": 1,
+        "why": "Se interrumpe la trayectoria conductora."
+      },
+      {
+        "q": "Un rayo llega a un espejo a 30° de la normal. Sale a…",
+        "options": [
+          "60° de la normal",
+          "90° de la normal",
+          "30° de la normal"
+        ],
+        "answer": 2,
+        "why": "En reflexión especular, el ángulo de reflexión es igual al de incidencia."
+      }
+    ],
+    "sim": "ondas",
+    "video": {
+      "id": "eiXSUfmsdxE",
+      "titulo": "Un circuito para encender una luz",
+      "credito": "Aprende en Casa · SEP de México",
+      "descripcion": "Busca la demostración de la lámpara y localiza la pila, los conductores, el interruptor y el receptor. Prueba primero con el simulador.",
+      "pregunta": "¿Por qué se apaga la lámpara al abrir el interruptor?"
+    }
+  }
+}

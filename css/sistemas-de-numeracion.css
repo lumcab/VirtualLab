@@ -1,0 +1,106 @@
+/* Sistemas de Numeración: portada y laboratorios con la paleta de la ruta. */
+html[data-lesson="numeracion"] {
+  --accent-a: #6744a6;
+  --accent-b: #503181;
+  --accent-c: #d0baff;
+  --accent-grad: linear-gradient(135deg, #60449c, #7457a9);
+}
+html[data-theme="light"][data-lesson="numeracion"] { --accent-c: #5636a0; }
+
+.sn-intro { padding-bottom: 0; }
+.sn-intro .sn-mission {
+  padding: 20px 24px;
+  border: 1px solid var(--nl-line);
+  border-radius: 16px;
+  background: var(--vl-surface, #fff);
+}
+.sn-intro .sn-mission h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.sn-mission p { margin-top: 8px; }
+.sn-video-wrap { padding: 0; }
+.sn-video-wrap .nl-video-copy p { margin-block: .6rem; }
+
+.sn-hero-digits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.4vw, 14px);
+  width: min(100%, 410px);
+}
+.sn-hero-digits > div {
+  display: grid;
+  place-items: center;
+  gap: 7px;
+  padding: 11px 3px;
+  border: 1px solid #ffffff55;
+  border-radius: 15px;
+  background: #1c1438;
+  text-align: center;
+  animation: sn-slot-enter .8s ease-out both;
+}
+.sn-hero-digits > div:nth-child(2) { animation-delay: .15s; }
+.sn-hero-digits > div:nth-child(3) { animation-delay: .3s; }
+.sn-hero-digits strong {
+  display: grid;
+  place-items: center;
+  width: min(100%, 73px);
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: #a9edd6;
+  color: #23173f;
+  font-size: clamp(1.45rem, 5vw, 2.7rem);
+  line-height: 1;
+}
+.sn-hero-digits div:nth-child(2) strong { background: #ccb4ff; }
+.sn-hero-digits div:nth-child(3) strong { background: #ffd185; }
+.sn-hero-digits span { color: #f2eaff; font-size: clamp(.7rem, 1.7vw, .91rem); font-weight: 700; }
+.sn-hero-art .nl-equation { font-size: clamp(.98rem, 3vw, 1.85rem); }
+@keyframes sn-slot-enter {
+  from { opacity: .4; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sn-page .v2-wrap { scroll-margin-top: 14px; }
+.sn-page :is(.sim-card, .game-card, .formula-card) { background: var(--surface); border-color: var(--border); }
+.sn-page :is(.sim-tb, .game-tb, .decomp-box, .steps-box) { background: var(--bg2); border-color: var(--border); }
+.sn-page .sim-dot { background: var(--accent-c); box-shadow: none; animation: none; }
+.sn-page .sn-slider { min-height: 44px; accent-color: var(--accent-c); }
+.sn-page :is(.sn-big, .roman-display, .game-number, .game-roman-q) {
+  color: var(--accent-c);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  overflow-wrap: anywhere;
+}
+.sn-page :is(.d-val, .decomp-eq strong, .s-q, .steps-result, .g-stat-val) { color: var(--accent-c); }
+.sn-page .bc { min-width: 0; }
+.sn-page .steps-tabs { flex-wrap: wrap; }
+.sn-page .stab { min-height: 44px; }
+.sn-page .s-div { min-width: 0; }
+.sn-page .s-q { min-width: 0; }
+.sn-page .step-row { flex-wrap: wrap; }
+.sn-page .roman-table th, .sn-page .roman-table td { overflow-wrap: anywhere; }
+.sn-exact {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) auto;
+  align-items: end;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.sn-exact label { display: grid; gap: 4px; font-size: .87rem; font-weight: 700; }
+.sn-exact input {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.sn-exact .v2-btn { min-height: 44px; }
+@media (max-width: 620px) {
+  .sn-page #sec-teoria .v2-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sn-page .v2-tab { white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-hero-digits > div { animation: none; }
+}

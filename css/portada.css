@@ -1,0 +1,203 @@
+.vl-start {
+  --start-ink: #f5eeff;
+  --start-muted: #ded3f0;
+  --start-border: #bea8f45a;
+  --start-mint: #a8eed6;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 42px) 26px 46px;
+}
+.vl-start .start-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 470px;
+  align-items: center;
+  gap: clamp(24px, 4.2vw, 58px);
+  padding: clamp(26px, 4.4vw, 57px);
+  border-radius: 27px;
+  color: var(--start-ink);
+  background:
+    radial-gradient(ellipse at 88% 16%, #633ca0 0%, transparent 48%),
+    linear-gradient(132deg, #25193c, #302151 62%, #1f3652);
+}
+.vl-start .start-hero h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(2.2rem, 5.2vw, 4.45rem);
+  line-height: 1.01;
+  letter-spacing: -.05em;
+  font-weight: 800;
+}
+.start-hero h1 span { color: var(--start-mint); }
+.start-intro {
+  margin: 21px 0 19px;
+  max-width: 46ch;
+  color: var(--start-muted);
+  line-height: 1.55;
+  font-size: clamp(.99rem, 1.45vw, 1.12rem);
+}
+.vl-start .vl-search { margin: 0; }
+.vl-start .vl-search label {
+  margin-bottom: 7px;
+  color: var(--start-ink);
+  font-size: .94rem;
+}
+.vl-start .vl-search input {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid var(--start-border);
+  border-radius: 11px;
+  background: #201733;
+  color: var(--start-ink);
+}
+.vl-start .vl-search input::placeholder { color: #c2b4db; }
+.vl-start .vl-search p { color: var(--start-muted); }
+.vl-start .start-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--start-mint);
+  font-size: .92rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.vl-start .start-hero :focus-visible { outline-color: #ffd386; }
+.start-labs {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 23px;
+  border: 1px solid #ccb5ff45;
+  background-color: #20173772;
+  background-image: radial-gradient(circle, #ccb9fb45 1px, transparent 1.5px);
+  background-size: 17px 17px;
+}
+.vl-start .start-labs h2 {
+  margin: 3px 0 13px;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.start-lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vl-start .start-lab {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 181px;
+  padding: 10px;
+  border: 1px solid #bcace457;
+  border-radius: 15px;
+  background: #221a38;
+  text-decoration: none;
+  color: var(--start-ink);
+}
+.vl-start .start-lab:hover { border-color: var(--start-mint); background: #33284e; }
+.start-lab-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 70px;
+  flex: 1;
+}
+.start-lab-label { display: grid; gap: 1px; }
+.start-lab-label span { color: var(--start-mint); font-size: .75rem; font-weight: 700; }
+.start-lab-physics .start-lab-label span { color: #b9d7ff; }
+.start-lab-label strong { line-height: 1.23; font-size: clamp(.85rem, 1.45vw, 1rem); overflow-wrap: anywhere; }
+.start-lab-arrow { align-self: end; color: var(--start-mint); font-size: 1rem; line-height: 1; margin-top: 5px; }
+.start-books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding-inline: 3px; }
+.start-books i {
+  width: min(100%, 35px);
+  aspect-ratio: .8;
+  border-radius: 4px 7px 7px 4px;
+  background: linear-gradient(145deg,#ceb5ff 10%,#8c67df);
+  box-shadow: inset 5px 0 #7748b9, inset 0 -4px #eee6ff;
+  rotate: -9deg;
+}
+.start-books i:nth-child(2) { rotate: 0deg; translate: 0 -5px; }
+.start-books i:nth-child(3) { rotate: 11deg; }
+.start-atom i { position: absolute; width: min(67%, 84px); height: 28px; border: 1.5px solid #acc5ff; border-radius: 50%; }
+.start-atom i:nth-child(2) { rotate: 60deg; }
+.start-atom i:nth-child(3) { rotate: -60deg; }
+.start-atom b { width: 11px; height: 11px; border-radius: 50%; background: #a8eed6; box-shadow: 0 0 16px #a8eed6; }
+.start-results { margin-top: 16px; padding: 6px 0; }
+.start-empty { margin: 15px 0 0; padding: 14px 16px; border: 1px solid var(--vl-line); border-radius: 10px; }
+.start-areas { padding-top: clamp(26px, 4.6vw, 52px); scroll-margin-top: 14px; }
+.vl-start .start-areas h2 { font-size: clamp(1.65rem, 3.2vw, 2.5rem); letter-spacing: -.045em; }
+@media (max-width: 790px) {
+  .vl-start { padding: 18px 16px 32px; }
+  .vl-start .start-hero { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .vl-start .start-hero h1 { max-width: 17ch; }
+  .start-labs { padding: 12px; }
+  .vl-start .start-lab { min-height: 137px; }
+  .start-lab-art { min-height: 58px; }
+}
+@media (max-width: 375px) {
+  .vl-start .start-hero { padding: 21px 16px; }
+  .vl-start .start-labs { padding: 9px; }
+  .start-lab-grid { gap: 5px; }
+  .vl-start .start-lab { padding: 7px; }
+}
+
+.start-science-nav { display: flex; flex-wrap: wrap; gap: 7px 12px; margin-top: 18px; }
+.vl-start .start-science-nav a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 6px 11px; background: #251b3c; border: 1px solid var(--start-border);
+  border-radius: 8px; color: var(--start-mint); font-weight: 700; text-decoration: none;
+}
+.start-science-summary { padding: 19px; border: 1px solid var(--start-border); border-radius: 16px; background: #251b3c; }
+.vl-start .start-science-summary h2 { font-size: 1.15rem; margin: 0 0 13px; letter-spacing: -.016em; }
+.start-science-summary ul { padding: 0; margin: 0; list-style: none; }
+.start-science-summary li { display: grid; gap: 2px; margin-bottom: 11px; }
+.start-science-summary span { color: var(--start-muted); }
+.vl-start .start-science-summary a { color: var(--start-mint); }
+.start-science-summary p { margin: 10px 0 0; }
+.start-science-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.start-science-card { scroll-margin-top: 18px; border: 1px solid var(--vl-line); border-top: 3px solid var(--tone); border-radius: 12px; padding: 18px; background: var(--vl-surface,#fff); }
+.vl-start .start-science-card h3 { margin: 0; font-size: 1.45rem; }
+.start-science-card p { margin: 8px 0 12px; color: var(--vl-muted); }
+.start-science-card :is(a, summary) { color: var(--tone); font-weight: 700; }
+.start-science-card summary { cursor: pointer; }
+@media (max-width: 650px) {
+  .start-science-grid { grid-template-columns: minmax(0,1fr); }
+  .vl-start:has(.start-results:not([hidden]), .start-empty:not([hidden])) .start-labs { display: none; }
+  .vl-start:has(.start-results:not([hidden]), .start-empty:not([hidden])) .start-hero { min-height: unset; }
+}
+
+.start-area-groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.start-area-group {
+  min-width: 0; padding: 20px; border: 1px solid var(--vl-line);
+  border-top: 3px solid var(--tone); border-radius: 14px; background: var(--vl-surface,#fff);
+  scroll-margin-top: 14px;
+}
+.vl-start .start-area-group h3 { margin: 0; font-size: clamp(1.24rem, 2.55vw, 1.7rem); }
+.start-area-group p { margin: 7px 0 12px; color: var(--vl-muted); }
+.start-subjects { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.vl-start .start-subjects a {
+  display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 44px;
+  padding: 6px 10px; border: 1px solid var(--vl-line); border-radius: 8px;
+  background: var(--vl-paper); color: var(--vl-ink); text-decoration: none; font-weight: 700;
+}
+.start-subjects a span { color: var(--tone); }
+.vl-start .start-subjects a:hover { border-color: var(--tone); background: var(--tint); }
+@media (max-width: 650px) {
+  .start-area-groups { grid-template-columns: minmax(0,1fr); }
+}
+
+.vl-start a.start-science-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 165px;
+  text-decoration: none;
+  color: var(--vl-ink);
+}
+.vl-start a.start-science-card:hover { background: var(--tint); border-color: var(--tone); }
+.start-card-action { margin-top: auto; color: var(--tone); font-weight: 700; }
+.vl-start .start-area-overview {
+  display: block;
+  margin: -9px -9px 7px;
+  padding: 9px 9px 1px;
+  border-radius: 8px;
+  color: var(--vl-ink);
+  text-decoration: none;
+}
+.vl-start .start-area-overview:hover { background: var(--tint); }

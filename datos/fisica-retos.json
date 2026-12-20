@@ -1,0 +1,288 @@
+{
+  "introduccion-a-la-fisica": {
+    "titulo": "La longitud del cuaderno",
+    "pregunta": "Una hoja mide 0,28 m. ¿Cuántos centímetros mide?",
+    "respuesta": 28,
+    "unidad": "cm",
+    "tolerancia": 0.001,
+    "pista": "Un metro contiene 100 centímetros.",
+    "pasos": [
+      "Conserva la misma longitud, pero exprésala en centímetros.",
+      "0,28 m × 100 cm/m = 28 cm.",
+      "El número cambia porque la unidad es más pequeña; el objeto no cambia."
+    ]
+  },
+  "magnitudes-unidades-y-vectores": {
+    "titulo": "Una ruta por el patio",
+    "pregunta": "Caminas 6 m al este y luego 8 m al norte. ¿Cuál es la magnitud del desplazamiento?",
+    "respuesta": 10,
+    "unidad": "m",
+    "tolerancia": 0.001,
+    "pista": "Dibuja un triángulo rectángulo. Los tramos son los catetos.",
+    "pasos": [
+      "La distancia recorrida es 6 + 8 = 14 m.",
+      "El desplazamiento conecta inicio y final: √(6² + 8²) = √100.",
+      "Su magnitud es 10 m. Para describir el vector completo también debes indicar su dirección."
+    ]
+  },
+  "cinematica": {
+    "titulo": "El carrito del laboratorio",
+    "pregunta": "Un carrito parte de x = 0 y mantiene una velocidad de +2 m/s durante 6 s. ¿Cuál es su posición final?",
+    "respuesta": 12,
+    "unidad": "m",
+    "tolerancia": 0.001,
+    "pista": "Para velocidad constante, x = x₀ + vt.",
+    "pasos": [
+      "El modelo tiene velocidad constante: no hay aceleración.",
+      "x = 0 + (2 m/s)(6 s).",
+      "La posición final es +12 m respecto al origen."
+    ]
+  },
+  "dinamica-y-equilibrio": {
+    "titulo": "Empujar una caja",
+    "pregunta": "Una caja de 2 kg acelera a 3 m/s². ¿Cuál es la magnitud de la fuerza neta sobre ella?",
+    "respuesta": 6,
+    "unidad": "N",
+    "tolerancia": 0.001,
+    "pista": "Usa la fuerza neta, no necesariamente una única fuerza aplicada.",
+    "pasos": [
+      "Segunda ley: F neta = ma.",
+      "F neta = (2 kg)(3 m/s²) = 6 N.",
+      "Si existe rozamiento, la fuerza que aplicas puede ser mayor que esa resultante."
+    ]
+  },
+  "trabajo-y-energia": {
+    "titulo": "Mover un carrito",
+    "pregunta": "Una fuerza constante de 10 N actúa en el mismo sentido que un desplazamiento de 5 m. ¿Qué trabajo realiza esa fuerza?",
+    "respuesta": 50,
+    "unidad": "J",
+    "tolerancia": 0.001,
+    "pista": "W = Fd cos θ. Aquí θ = 0°, por lo que cos θ = 1.",
+    "pasos": [
+      "La fuerza y el desplazamiento son paralelos y tienen el mismo sentido.",
+      "W = (10 N)(5 m)(1).",
+      "W = 50 J. Si el desplazamiento fuera perpendicular a la fuerza, el trabajo sería cero."
+    ]
+  },
+  "impulso-y-gravitacion": {
+    "titulo": "Un cambio de velocidad",
+    "pregunta": "Un carrito de 2 kg cambia su velocidad de +1 m/s a +4 m/s. ¿Cuál es el impulso neto en esa dirección?",
+    "respuesta": 6,
+    "unidad": "N·s",
+    "tolerancia": 0.001,
+    "pista": "El impulso neto es el cambio de momento lineal: J = m(v final − v inicial).",
+    "pasos": [
+      "Δv = 4 − 1 = +3 m/s.",
+      "J = (2 kg)(3 m/s) = +6 kg·m/s.",
+      "Como 1 kg·m/s = 1 N·s, el impulso es +6 N·s."
+    ]
+  },
+  "hidrostatica": {
+    "titulo": "Dos metros bajo el agua",
+    "pregunta": "En agua quieta de densidad 1.000 kg/m³, ¿cuánto aumenta la presión al bajar 2 m? Usa g = 10 m/s².",
+    "respuesta": 20000,
+    "unidad": "Pa",
+    "tolerancia": 0.01,
+    "pista": "Se pide el aumento de presión, no la presión absoluta: Δp = ρgh.",
+    "pasos": [
+      "Δp = (1.000 kg/m³)(10 m/s²)(2 m).",
+      "Δp = 20.000 Pa.",
+      "La presión absoluta sería la presión en la superficie más este aumento."
+    ]
+  },
+  "hidrodinamica": {
+    "titulo": "La sección estrecha",
+    "pregunta": "En un flujo estacionario e incompresible, el caudal es 0,02 m³/s y el área es 0,01 m². ¿Cuál es la rapidez media en esa sección?",
+    "respuesta": 2,
+    "unidad": "m/s",
+    "tolerancia": 0.001,
+    "pista": "Caudal = área × rapidez media. Despeja la rapidez.",
+    "pasos": [
+      "Q = Av, así que v = Q/A.",
+      "v = 0,02 m³/s ÷ 0,01 m².",
+      "v = 2 m/s. No confundas m³/s, unidad de caudal, con m/s, unidad de rapidez."
+    ]
+  },
+  "ecuacion-de-bernoulli": {
+    "titulo": "Una tubería horizontal",
+    "pregunta": "En un flujo ideal horizontal de agua (ρ = 1.000 kg/m³), la rapidez pasa de 1 a 2 m/s. ¿En cuántos pascales disminuye la presión estática?",
+    "respuesta": 1500,
+    "unidad": "Pa",
+    "tolerancia": 0.01,
+    "pista": "Iguala p + ½ρv² en los dos puntos; se pide la disminución como cantidad positiva.",
+    "pasos": [
+      "A igual altura y sin pérdidas ni bombas: p₁ + ½ρv₁² = p₂ + ½ρv₂².",
+      "p₁ − p₂ = ½(1.000)(2² − 1²).",
+      "La disminución es 1.500 Pa. Estas condiciones son esenciales para usar este balance."
+    ]
+  },
+  "temperatura-y-calor": {
+    "titulo": "Calentar agua",
+    "pregunta": "¿Cuánta energía necesita una masa de 0,2 kg de agua para aumentar 10 °C sin cambio de fase? Usa c = 4.180 J/(kg·°C), sin pérdidas.",
+    "respuesta": 8360,
+    "unidad": "J",
+    "tolerancia": 0.01,
+    "pista": "Q = mcΔT. Ya tienes la masa en kg.",
+    "pasos": [
+      "Q = (0,2 kg)(4.180 J/(kg·°C))(10 °C).",
+      "Q = 8.360 J.",
+      "Este cálculo describe la energía absorbida por el agua; no incluye recipiente ni pérdidas al entorno."
+    ]
+  },
+  "calorimetria-y-cambios-de-fase": {
+    "titulo": "Derretir hielo",
+    "pregunta": "¿Qué energía se necesita para fundir 0,1 kg de hielo a 0 °C, sin calentar después el agua? Usa L = 334.000 J/kg a presión atmosférica.",
+    "respuesta": 33400,
+    "unidad": "J",
+    "tolerancia": 0.01,
+    "pista": "Durante el cambio de fase usa Q = mL, no mcΔT.",
+    "pasos": [
+      "El hielo ya se encuentra a la temperatura de fusión.",
+      "Q = (0,1 kg)(334.000 J/kg) = 33.400 J.",
+      "Durante la fusión ideal a presión constante, la energía transforma el estado sin aumentar la temperatura."
+    ]
+  },
+  "termodinamica": {
+    "titulo": "El balance del gas",
+    "pregunta": "Un gas recibe 500 J como calor y realiza 200 J de trabajo sobre el exterior. ¿Cuánto aumenta su energía interna? Usa ΔU = Q − W.",
+    "respuesta": 300,
+    "unidad": "J",
+    "tolerancia": 0.001,
+    "pista": "El trabajo W es positivo cuando lo realiza el gas.",
+    "pasos": [
+      "En la convención indicada: Q = +500 J y W = +200 J.",
+      "ΔU = 500 − 200 = +300 J.",
+      "El signo positivo indica aumento de la energía interna."
+    ]
+  },
+  "movimiento-armonico-simple": {
+    "titulo": "El ritmo de la oscilación",
+    "pregunta": "Un oscilador completa 2 ciclos cada segundo. ¿Cuánto tarda en completar un ciclo?",
+    "respuesta": 0.5,
+    "unidad": "s",
+    "tolerancia": 0.001,
+    "pista": "Frecuencia y período son inversos: T = 1/f.",
+    "pasos": [
+      "La frecuencia es f = 2 Hz.",
+      "T = 1/2 = 0,5 s.",
+      "No confundas 2 ciclos por segundo con 2 segundos por ciclo."
+    ]
+  },
+  "ondas-y-sonido": {
+    "titulo": "La separación entre crestas",
+    "pregunta": "Una onda tiene rapidez de 340 m/s y frecuencia de 170 Hz. ¿Cuál es su longitud de onda?",
+    "respuesta": 2,
+    "unidad": "m",
+    "tolerancia": 0.001,
+    "pista": "La relación es v = fλ.",
+    "pasos": [
+      "Despeja λ = v/f.",
+      "λ = 340 m/s ÷ 170 s⁻¹ = 2 m.",
+      "Es la separación espacial entre puntos consecutivos en igual fase, como dos crestas."
+    ]
+  },
+  "sismica-y-ondas-sismicas": {
+    "titulo": "Dos señales de un mismo sismo",
+    "pregunta": "En un modelo uniforme, una estación está a 60 km del foco. Las ondas P viajan a 6 km/s y las S a 3 km/s. ¿Cuántos segundos después de las P llegan las S?",
+    "respuesta": 10,
+    "unidad": "s",
+    "tolerancia": 0.001,
+    "pista": "Calcula cada tiempo con t = d/v y luego resta.",
+    "pasos": [
+      "tP = 60/6 = 10 s.",
+      "tS = 60/3 = 20 s.",
+      "La diferencia de llegada es 20 − 10 = 10 s. La Tierra real requiere modelos más detallados."
+    ]
+  },
+  "naturaleza-de-la-luz": {
+    "titulo": "Frente al espejo",
+    "pregunta": "Estás a 2 m de un espejo plano. ¿Qué distancia hay entre tu posición y tu imagen virtual?",
+    "respuesta": 4,
+    "unidad": "m",
+    "tolerancia": 0.001,
+    "pista": "La imagen aparece a igual distancia detrás del plano del espejo.",
+    "pasos": [
+      "Tu posición está 2 m delante del espejo.",
+      "La imagen virtual está 2 m detrás.",
+      "La separación es 2 + 2 = 4 m. La imagen no está físicamente detrás del espejo."
+    ]
+  },
+  "refraccion-e-instrumentos-opticos": {
+    "titulo": "La luz cambia de medio",
+    "pregunta": "En un medio de índice de refracción 1,5, ¿cuál es la rapidez de la luz, expresada en millones de m/s? Usa c = 300 millones de m/s.",
+    "respuesta": 200,
+    "unidad": "millones de m/s",
+    "tolerancia": 0.001,
+    "pista": "n = c/v, por tanto v = c/n.",
+    "pasos": [
+      "v = 300/1,5 = 200 millones de m/s.",
+      "Equivale a 200.000.000 m/s.",
+      "La frecuencia se conserva al cruzar una frontera estacionaria, aunque cambien rapidez y longitud de onda."
+    ]
+  },
+  "electrostatica": {
+    "titulo": "Dos cargas pequeñas",
+    "pregunta": "Dos cargas puntuales de +2 μC y +3 μC están separadas 3 m en el vacío. ¿Cuál es la magnitud de su fuerza eléctrica? Usa k = 9 × 10⁹ N·m²/C².",
+    "respuesta": 0.006,
+    "unidad": "N",
+    "tolerancia": 1e-06,
+    "pista": "Convierte microcoulombs a coulombs: 1 μC = 10⁻⁶ C.",
+    "pasos": [
+      "F = k|q₁q₂|/r².",
+      "F = (9 × 10⁹)(2 × 10⁻⁶)(3 × 10⁻⁶)/3².",
+      "F = 0,006 N. La interacción es repulsiva porque las dos cargas tienen el mismo signo."
+    ]
+  },
+  "electrodinamica": {
+    "titulo": "Un resistor ideal",
+    "pregunta": "Una diferencia de potencial de 12 V se aplica a un resistor óhmico de 6 Ω. ¿Cuál es la corriente?",
+    "respuesta": 2,
+    "unidad": "A",
+    "tolerancia": 0.001,
+    "pista": "Usa I = V/R.",
+    "pasos": [
+      "I = 12 V / 6 Ω.",
+      "I = 2 A.",
+      "El resultado supone resistencia constante; un componente real puede calentarse y cambiar su comportamiento."
+    ]
+  },
+  "magnetismo": {
+    "titulo": "Una carga en movimiento",
+    "pregunta": "Una carga de 2 μC se mueve a 30.000 m/s perpendicularmente a un campo de 0,5 T. ¿Cuál es la magnitud de la fuerza magnética?",
+    "respuesta": 0.03,
+    "unidad": "N",
+    "tolerancia": 1e-05,
+    "pista": "F = |q|vB sen θ; aquí θ = 90°. Convierte μC a C.",
+    "pasos": [
+      "q = 2 × 10⁻⁶ C y sen 90° = 1.",
+      "F = (2 × 10⁻⁶)(30.000)(0,5).",
+      "F = 0,03 N. La fuerza es perpendicular a la velocidad y al campo."
+    ]
+  },
+  "electromagnetismo": {
+    "titulo": "Una bobina y un cambio de flujo",
+    "pregunta": "Una bobina de 100 espiras experimenta un cambio de flujo de 0,02 Wb por espira en 0,5 s. ¿Cuál es la magnitud de la fem inducida media?",
+    "respuesta": 4,
+    "unidad": "V",
+    "tolerancia": 0.001,
+    "pista": "Magnitud de la fem media = N|ΔΦ|/Δt.",
+    "pasos": [
+      "|ε media| = 100 × 0,02 / 0,5.",
+      "|ε media| = 4 V.",
+      "La ley de Lenz determina el sentido; aquí solo se pide la magnitud."
+    ]
+  },
+  "materia-y-fisica-moderna": {
+    "titulo": "Tres semividas",
+    "pregunta": "Una muestra grande tiene una cantidad inicial representada por 800 unidades. ¿Qué cantidad se espera que quede sin desintegrar después de tres semividas?",
+    "respuesta": 100,
+    "unidad": "unidades",
+    "tolerancia": 0.001,
+    "pista": "Reduce a la mitad una vez por cada semivida.",
+    "pasos": [
+      "Después de una semivida: 800/2 = 400.",
+      "Después de dos: 400/2 = 200. Después de tres: 200/2 = 100.",
+      "Es la tendencia esperada del modelo estadístico, no una garantía sobre cada núcleo."
+    ]
+  }
+}

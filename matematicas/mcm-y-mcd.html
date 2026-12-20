@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6" data-lesson="mcm-mcd">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCM y MCD | Matemáticas · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#f77f00;box-shadow:0 0 8px #f77f00;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    .sn-label { font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px; }
+    .sn-slider { width:100%;accent-color:#f77f00;cursor:pointer; }
+    .sn-hint   { display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-dim);margin-top:2px; }
+    .sn-row    { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+
+    /* ── MCM GRID ── */
+    .mcm-grid { display:grid;grid-template-columns:repeat(10,1fr);gap:3px; }
+    .mcm-cell { aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:.68rem;font-weight:700;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:var(--text-dim);transition:all .2s;font-family:'Consolas',monospace; }
+    .mcm-cell.mult-a  { background:rgba(247,127,0,.18);border-color:rgba(247,127,0,.4);color:#fcbf49; }
+    .mcm-cell.mult-b  { background:rgba(76,201,240,.15);border-color:rgba(76,201,240,.35);color:#4cc9f0; }
+    .mcm-cell.mult-ab { background:rgba(6,214,160,.18);border-color:#06d6a0;color:#06d6a0; }
+    .mcm-cell.is-mcm  { background:rgba(252,191,73,.4);border-color:#fcbf49;color:#fff;box-shadow:0 0 14px rgba(252,191,73,.55);transform:scale(1.14);font-size:.8rem;font-weight:900;z-index:1;position:relative; }
+    .mcm-legend { display:flex;gap:10px;flex-wrap:wrap;justify-content:center; }
+    .leg-item { display:flex;align-items:center;gap:5px;font-size:.71rem;color:var(--text-muted); }
+    .leg-dot  { width:10px;height:10px;border-radius:3px;flex-shrink:0; }
+    .mcm-note { font-size:.8rem;color:#fcbf49;font-weight:700;text-align:center;padding:6px 10px;background:rgba(252,191,73,.1);border:1px solid rgba(252,191,73,.25);border-radius:8px;display:none; }
+    .mcm-result-row { display:flex;gap:14px;flex-wrap:wrap; }
+    .mcm-result-box { flex:1;min-width:130px;background:rgba(247,127,0,.09);border:1px solid rgba(247,127,0,.25);border-radius:12px;padding:14px;text-align:center; }
+    .mcm-result-val { font-size:2.2rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1; }
+    .mcm-result-lbl { font-size:.74rem;color:var(--text-muted);margin-top:4px; }
+    .method-box { background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 16px;font-family:'Consolas','Courier New',monospace;font-size:.86rem;line-height:1.9;color:var(--text);white-space:pre-wrap;word-break:break-word; }
+
+    /* ── MCD DIVISORES ── */
+    .div-chips { display:flex;flex-wrap:wrap;gap:7px; }
+    .div-chip  { padding:5px 13px;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text-muted);font-family:'Consolas',monospace;font-size:.85rem;font-weight:700;transition:all .18s; }
+    .div-chip.common { background:rgba(6,214,160,.16);border-color:#06d6a0;color:#06d6a0; }
+    .div-chip.is-mcd { background:rgba(252,191,73,.3);border-color:#fcbf49;color:#fcbf49;box-shadow:0 0 10px rgba(252,191,73,.4);transform:scale(1.08); }
+    .div-group { background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px; }
+    .div-group-lbl { font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:8px; }
+    .euclid-steps { display:flex;flex-direction:column;gap:5px; }
+    .euclid-row { display:flex;align-items:center;gap:8px;font-family:'Consolas',monospace;font-size:.86rem;padding:7px 12px;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.06);color:var(--text); }
+    .euclid-row.final { background:rgba(252,191,73,.1);border-color:rgba(252,191,73,.3);color:#fcbf49;font-weight:700; }
+    .euclid-q { color:rgba(247,127,0,.85); }
+    .euclid-r { color:#06d6a0; }
+    .mcd-result-box { background:rgba(6,214,160,.08);border:1px solid rgba(6,214,160,.25);border-radius:12px;padding:14px;text-align:center; }
+    .mcd-result-val { font-size:2.2rem;font-weight:900;font-family:'Consolas',monospace;color:#06d6a0;line-height:1.1; }
+    .mcd-result-lbl { font-size:.74rem;color:var(--text-muted);margin-top:4px; }
+    .rel-box { background:rgba(247,127,0,.07);border:1px solid rgba(247,127,0,.2);border-radius:10px;padding:10px 14px;font-size:.82rem;color:var(--text-muted);text-align:center;line-height:1.6; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#fcbf49;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.78rem;color:var(--text-muted);text-align:center;margin-bottom:4px; }
+    .game-pair  { font-size:2.6rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;text-align:center; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:'Consolas','Courier New',monospace;font-size:.97rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15);border-color:rgba(247,127,0,.4);color:#fcbf49;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18) !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } .sn-row { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(247,127,0,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(247,127,0,.12);border:1px solid rgba(247,127,0,.28);font-size:.73rem;font-weight:700;color:#fcbf49; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+    @media(max-width:600px) { .mcm-cell { font-size:.58rem; } .game-pair { font-size:2rem; } .yt-big-play { width:60px;height:60px;font-size:1.3rem; } .footer-role { display:none; } }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+  <link rel="stylesheet" href="../css/contar-comparar-y-operar.css">
+  <link rel="stylesheet" href="../css/mcm-y-mcd.css">
+  <script defer src="../js/pestanas-leccion.js"></script>
+  <script defer src="../js/fisica-video.js"></script>
+</head>
+<body class="vl-migrated mc-page">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Matemáticas · Números y operaciones</a>
+
+<!-- HERO -->
+<main id="contenido">
+<div class="vl-lesson nl mc-intro">
+  <header class="nl-hero">
+    <div class="nl-hero-copy">
+      <h1>MCM y MCD</h1>
+      <p>Descubre cuándo vuelven a coincidir dos señales y cómo hacer el mayor número de paquetes iguales sin dejar sobrantes.</p>
+      <a class="nl-action" href="#sec-sim">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="nl-hero-art mc-hero-art">
+      <div class="mc-hero-panel">
+        <span class="mc-hero-title">MCM · ¿Cuándo coinciden?</span>
+        <div class="mc-lanes" role="img" aria-label="La señal A suena a los 0, 4, 8 y 12 segundos. La señal B suena a los 0, 6 y 12 segundos. La primera coincidencia después de cero es a los 12 segundos.">
+          <div class="mc-lane"><span>A</span><div class="mc-track"><i style="--pos:0%"></i><i style="--pos:33.33%"></i><i style="--pos:66.67%"></i><i class="mc-hit" style="--pos:100%"></i></div></div>
+          <div class="mc-lane mc-lane-b"><span>B</span><div class="mc-track"><i style="--pos:0%"></i><i style="--pos:50%"></i><i class="mc-hit" style="--pos:100%"></i></div></div>
+          <div class="mc-scale"><span>0 s</span><strong>12 s</strong></div>
+        </div>
+      </div>
+      <div class="mc-hero-panel mc-hero-pack">
+        <span class="mc-hero-title">MCD · ¿Cuántos paquetes?</span>
+        <div class="mc-pack-icons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p><strong>6 paquetes</strong> con 2 lápices y 3 borradores en cada uno.</p>
+      </div>
+    </div>
+  </header>
+  <nav class="nl-jump" aria-label="Secciones de la lección">
+    <a href="#sec-teoria">Comprende</a>
+    <a href="#sec-sim">Coincidencias</a>
+    <a href="#sec-sim-2">Repartos</a>
+    <a href="#sec-video">Mira el video</a>
+    <a href="#sec-juegos">Juega</a>
+    <a href="#sec-quiz">Practica</a>
+  </nav>
+  <section class="mc-mission" aria-labelledby="mc-mission-title">
+    <h2 id="mc-mission-title">Una coincidencia y un reparto</h2>
+    <p>Dos señales suenan juntas ahora. Una se repite cada 4 segundos y la otra cada 6. ¿Cuándo vuelven a coincidir? Luego intenta repartir 12 lápices y 18 borradores en el mayor número de paquetes iguales.</p>
+    <details>
+      <summary>Comprobar ambas respuestas</summary>
+      <p>La primera coincidencia después del inicio ocurre a los 12 segundos: 12 es el menor múltiplo común positivo de 4 y 6. El máximo es 6 paquetes: 6 es el mayor divisor común de 12 y 18. En cada paquete quedan 2 lápices y 3 borradores.</p>
+    </details>
+  </section>
+</div>
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs" data-lesson-tabs="MCM, MCD, métodos y aplicaciones">
+    <button class="v2-tab active" data-tab="t-mcm">📐 MCM</button>
+    <button class="v2-tab"        data-tab="t-mcd">🎯 MCD</button>
+    <button class="v2-tab"        data-tab="t-metodos">🔄 Métodos</button>
+    <button class="v2-tab"        data-tab="t-aplica">💡 Aplicaciones</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- MCM -->
+    <div id="t-mcm" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-mcm">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-mcm">
+        <h3>¿Qué es el MCM?</h3>
+        <p>El <strong>Mínimo Común Múltiplo (MCM)</strong> de dos o más números es el menor número natural positivo que es múltiplo de todos ellos al mismo tiempo. En otras palabras, es el número más pequeño en el que todos caben de forma exacta.</p>
+        <div class="teoria-formula">MCM(a, b) = menor múltiplo común positivo de a y b</div>
+
+        <h3>Propiedades del MCM</h3>
+        <ul>
+          <li>El MCM siempre es <strong>mayor o igual</strong> que cada uno de los números.</li>
+          <li>Si un número es múltiplo del otro, el MCM es el mayor de los dos. Ej: MCM(4, 8) = 8.</li>
+          <li>Si el único divisor común de dos números es 1 (son coprimos), su MCM es a × b. Ej: MCM(4, 9) = 36.</li>
+          <li><strong>Relación clave:</strong> MCM(a, b) × MCD(a, b) = a × b</li>
+        </ul>
+
+        <h3>Ejemplo paso a paso</h3>
+        <p><strong>MCM(4, 6) usando la lista de múltiplos:</strong></p>
+        <ul>
+          <li>Múltiplos de 4: 4, 8, <strong>12</strong>, 16, 20, <strong>24</strong>…</li>
+          <li>Múltiplos de 6: 6, <strong>12</strong>, 18, <strong>24</strong>…</li>
+          <li>El primer número positivo que aparece en ambas listas es 12.</li>
+          <li>Por tanto, <strong>MCM(4, 6) = 12</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCD -->
+    <div id="t-mcd" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-mcd">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-mcd">
+        <h3>¿Qué es el MCD?</h3>
+        <p>El <strong>Máximo Común Divisor (MCD)</strong> de dos o más números es el mayor número natural que divide a todos ellos exactamente, sin dejar resto. También se llama <em>máximo común factor</em>.</p>
+        <div class="teoria-formula">MCD(a, b) = mayor número que divide exactamente a a y a b</div>
+
+        <h3>Propiedades del MCD</h3>
+        <ul>
+          <li>El MCD siempre es <strong>menor o igual</strong> que cada uno de los números.</li>
+          <li>Si un número divide al otro, el MCD es el menor de los dos. Ej: MCD(4, 8) = 4.</li>
+          <li>Si dos números son coprimos, su MCD = 1. Ej: MCD(4, 9) = 1.</li>
+          <li><strong>Relación clave:</strong> MCD(a, b) × MCM(a, b) = a × b</li>
+        </ul>
+
+        <h3>Ejemplo paso a paso</h3>
+        <p><strong>MCD(12, 18) usando la lista de divisores:</strong></p>
+        <ul>
+          <li>Divisores de 12: 1, 2, 3, 4, <strong>6</strong>, 12</li>
+          <li>Divisores de 18: 1, 2, 3, <strong>6</strong>, 9, 18</li>
+          <li>Los divisores comunes son: 1, 2, 3, 6. El mayor es 6.</li>
+          <li>Por tanto, <strong>MCD(12, 18) = 6</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MÉTODOS -->
+    <div id="t-metodos" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-metodos">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-metodos">
+        <h3>Método 1: Descomposición en factores primos</h3>
+        <p>Este es el método más poderoso para números grandes. Se descompone cada número en factores primos y luego:</p>
+        <ul>
+          <li><strong>Para el MCM:</strong> se toman <em>todos</em> los factores primos con el <em>mayor</em> exponente que aparezcan en cualquiera de los números.</li>
+          <li><strong>Para el MCD:</strong> se toman <em>solo</em> los factores primos <em>comunes</em> con el <em>menor</em> exponente.</li>
+        </ul>
+        <div class="teoria-formula">Ejemplo: MCM y MCD de 12 y 18
+12 = 2² × 3
+18 = 2 × 3²
+MCM = 2² × 3² = 4 × 9 = 36
+MCD = 2¹ × 3¹ = 2 × 3 = 6</div>
+
+        <h3>Método 2: Algoritmo de Euclides (para el MCD)</h3>
+        <p>Se divide el mayor entre el menor; el nuevo par es (divisor, resto). Se repite hasta que el resto sea 0. El MCD es el último divisor no nulo.</p>
+        <div class="teoria-formula">MCD(48, 18):
+48 = 2 × 18 + 12  →  (18, 12)
+18 = 1 × 12 +  6  →  (12, 6)
+12 = 2 ×  6 +  0  →  resto = 0
+MCD(48, 18) = 6</div>
+
+        <h3>Método 3: Listado (para números pequeños)</h3>
+        <p>Para el MCM: lista múltiplos de cada número hasta encontrar el primero en común.<br>
+        Para el MCD: lista todos los divisores de cada número y encuentra el mayor en común.</p>
+      </div>
+    </div>
+
+    <!-- APLICACIONES -->
+    <div id="t-aplica" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-aplica">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-aplica">
+        <h3>¿Cuándo usar el MCM?</h3>
+        <p>El MCM responde preguntas de <strong>sincronización o coincidencia</strong>: ¿cuándo vuelven a ocurrir dos eventos al mismo tiempo?</p>
+        <ul>
+          <li>Dos semáforos parpadean cada 4 s y cada 6 s. ¿Cuándo parpadean juntos? → MCM(4, 6) = 12 s</li>
+          <li>Un bus sale cada 8 min y otro cada 12 min. ¿Cada cuánto salen juntos? → MCM(8, 12) = 24 min</li>
+          <li>¿Cuándo coinciden dos rutinas que se repiten con diferente frecuencia? → MCM</li>
+        </ul>
+        <p><strong>Clave:</strong> Si la pregunta dice "¿cuándo vuelven a coincidir?" o "¿cada cuánto se sincronizan?", usa el MCM.</p>
+
+        <h3>¿Cuándo usar el MCD?</h3>
+        <p>El MCD ayuda cuando buscas el <strong>mayor número de grupos idénticos sin sobrantes</strong> o la mayor medida que divide varias longitudes exactamente.</p>
+        <ul>
+          <li>Tienes 24 lápices y 36 cuadernos. ¿Cuántos grupos iguales puedes armar como máximo sin que sobre material? → MCD(24, 36) = 12 grupos, con 2 lápices y 3 cuadernos cada uno.</li>
+          <li>¿Cuál es la medida más grande para cortar dos tiras de 18 cm y 30 cm sin desperdiciar? → MCD(18, 30) = 6 cm</li>
+        </ul>
+        <p><strong>Para decidir:</strong> identifica qué debe ser lo mayor posible. Puede ser la cantidad de paquetes idénticos o la longitud de las piezas que se repiten sin dejar sobrantes.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIMULADOR 1: MCM -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📐 Simulador 1</div>
+    <h2 class="v2-sec-title">¿Cuándo vuelven a coincidir?</h2>
+    <p class="v2-sec-desc">Ajusta los dos números y observa cómo se destacan sus múltiplos. La primera coincidencia después de 0 da el MCM.</p>
+  </div>
+  <div class="sim-card anim-scroll">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>MCM Interactivo</div>
+    </div>
+    <div class="sim-body">
+      <div class="sn-row">
+        <div>
+          <label class="sn-label" for="mcmSliderA">Señal A cada <span id="mcmValA" style="color:#fcbf49">4</span> s</label>
+          <input class="sn-slider" id="mcmSliderA" type="range" min="2" max="20" value="4">
+          <div class="sn-hint"><span>2</span><span>20</span></div>
+        </div>
+        <div>
+          <label class="sn-label" for="mcmSliderB">Señal B cada <span id="mcmValB" style="color:#4cc9f0">6</span> s</label>
+          <input class="sn-slider" id="mcmSliderB" type="range" min="2" max="20" value="6" style="accent-color:#4cc9f0">
+          <div class="sn-hint"><span>2</span><span>20</span></div>
+        </div>
+      </div>
+
+      <div class="mc-lab-card">
+        <h3>Línea de tiempo</h3>
+        <div class="mc-lanes" aria-hidden="true">
+          <div class="mc-lane"><span>A</span><div class="mc-track" id="mcmTrackA"></div></div>
+          <div class="mc-lane mc-lane-b"><span>B</span><div class="mc-track" id="mcmTrackB"></div></div>
+          <div class="mc-scale"><span>0 s</span><strong id="mcmEnd">12 s</strong></div>
+        </div>
+        <p id="mcmCycleText" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="mcm-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(247,127,0,.5);border:1px solid #f77f00"></div> Múltiplo de A</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(76,201,240,.4);border:1px solid #4cc9f0"></div> Múltiplo de B</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(6,214,160,.35);border:1px solid #06d6a0"></div> Múltiplo de ambos</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(252,191,73,.5);border:1px solid #fcbf49"></div> MCM</div>
+      </div>
+
+      <div id="mcmNote" class="mcm-note"></div>
+      <div class="mcm-grid" id="mcmGrid" aria-hidden="true"></div>
+
+      <div class="mcm-result-row">
+        <div class="mcm-result-box">
+          <div class="mcm-result-val" id="mcmResultVal">12</div>
+          <div class="mcm-result-lbl">MCM(A, B)</div>
+        </div>
+        <div style="flex:2;min-width:200px">
+          <div class="sn-label" style="margin-bottom:8px">Método por factores primos</div>
+          <div class="method-box" id="mcmMethodBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULADOR 2: MCD -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim-2">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎯 Simulador 2</div>
+    <h2 class="v2-sec-title">¿Cuántos paquetes iguales salen?</h2>
+    <p class="v2-sec-desc">Cambia las cantidades de material. Observa el mayor número de paquetes sin sobrantes y cómo se calcula por divisores o con el algoritmo de Euclides.</p>
+  </div>
+  <div class="sim-card anim-scroll">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>MCD Interactivo</div>
+    </div>
+    <div class="sim-body">
+      <div class="sn-row">
+        <div>
+          <label class="sn-label" for="mcdSliderA">Lápices: <span id="mcdValA" style="color:#fcbf49">12</span></label>
+          <input class="sn-slider" id="mcdSliderA" type="range" min="2" max="60" value="12">
+          <div class="sn-hint"><span>2</span><span>60</span></div>
+        </div>
+        <div>
+          <label class="sn-label" for="mcdSliderB">Borradores: <span id="mcdValB" style="color:#4cc9f0">18</span></label>
+          <input class="sn-slider" id="mcdSliderB" type="range" min="2" max="60" value="18" style="accent-color:#4cc9f0">
+          <div class="sn-hint"><span>2</span><span>60</span></div>
+        </div>
+      </div>
+
+      <div class="mc-lab-card">
+        <h3>El reparto en paquetes</h3>
+        <div class="mc-pack-icons" id="mcdPackages" aria-hidden="true"></div>
+        <p id="mcdPackText" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="sn-row">
+        <div class="div-group">
+          <div class="div-group-lbl">Divisores de A</div>
+          <div class="div-chips" id="mcdDivsA"></div>
+        </div>
+        <div class="div-group">
+          <div class="div-group-lbl">Divisores de B</div>
+          <div class="div-chips" id="mcdDivsB"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sn-label" style="margin-bottom:8px">Algoritmo de Euclides</div>
+        <div class="euclid-steps" id="euclidSteps"></div>
+      </div>
+
+      <div class="sn-row" style="align-items:start">
+        <div class="mcd-result-box">
+          <div class="mcd-result-val" id="mcdResultVal">6</div>
+          <div class="mcd-result-lbl">MCD(A, B)</div>
+        </div>
+        <div class="rel-box" id="mcdRelBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="v2-section v2-wrap" id="sec-video">
+  <div class="nl mc-video-wrap">
+    <div class="nl-video">
+      <div class="nl-video-copy">
+        <h2>MCM y MCD en el Mundo</h2>
+        <p>En la clase del docente Luis Miguel Cabrera, elige un ejemplo y explica si necesita buscar una coincidencia o encontrar un reparto máximo.</p>
+        <a href="https://www.youtube.com/watch?v=D8XyVZplryA" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+        <p class="nl-video-help" data-video-help></p>
+        <details>
+          <summary>Repasar por escrito</summary>
+          <p>El MCM es el menor múltiplo común positivo. El MCD es el mayor divisor común. En un problema de paquetes, divide cada cantidad inicial entre el MCD para saber cuánto va en cada paquete.</p>
+        </details>
+      </div>
+      <div class="nl-video-art">
+        <div class="nl-video-symbols" aria-hidden="true"><span>4</span><span>6</span><span>12</span><span>18</span></div>
+        <div class="nl-player" data-video-id="D8XyVZplryA">
+          <button type="button" aria-label="Reproducir MCM y MCD en el Mundo" hidden>▶</button>
+          <div class="ph-video-frame" hidden>
+            <iframe title="MCM y MCD en el Mundo, de Luis Miguel Cabrera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI-JUEGOS -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Minijuegos</div>
+    <h2 class="v2-sec-title">Practica lo aprendido</h2>
+    <p class="v2-sec-desc">Dos retos para dominar el MCM y el MCD. 5 rondas cada uno.</p>
+  </div>
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: MCM -->
+    <div class="game-card">
+      <div class="game-tb">
+        <span style="font-weight:800;font-size:.9rem;">📐 ¿Cuál es el MCM?</span>
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="mcmGScore">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="mcmGRound">1/5</div><div class="g-stat-lbl">Ronda</div></div>
+        </div>
+      </div>
+      <div id="mcmGPlay">
+        <div class="game-body">
+          <div class="game-q-lbl">Calcula el MCM de:</div>
+          <div class="game-pair" id="mcmGQ">MCM(3, 4) = ?</div>
+          <div class="game-opts" id="mcmGOpts"></div>
+          <div class="game-fb" id="mcmGFb" role="status"></div>
+          <button class="game-next-btn" id="mcmGNext" style="display:none">Siguiente →</button>
+        </div>
+      </div>
+      <div class="game-result" id="mcmGResult">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="mcmGResScore">0/5</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="mcmGResMsg"></div>
+        <button class="game-restart-btn" id="mcmGRestart">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: MCD -->
+    <div class="game-card">
+      <div class="game-tb">
+        <span style="font-weight:800;font-size:.9rem;">🎯 ¿Cuál es el MCD?</span>
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="mcdGScore">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="mcdGRound">1/5</div><div class="g-stat-lbl">Ronda</div></div>
+        </div>
+      </div>
+      <div id="mcdGPlay">
+        <div class="game-body">
+          <div class="game-q-lbl">Calcula el MCD de:</div>
+          <div class="game-pair" id="mcdGQ">MCD(6, 9) = ?</div>
+          <div class="game-opts" id="mcdGOpts"></div>
+          <div class="game-fb" id="mcdGFb" role="status"></div>
+          <button class="game-next-btn" id="mcdGNext" style="display:none">Siguiente →</button>
+        </div>
+      </div>
+      <div class="game-result" id="mcdGResult">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="mcdGResScore">0/5</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="mcdGResMsg"></div>
+        <button class="game-restart-btn" id="mcdGRestart">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">⬆️</div>
+      <h4>MCM: siempre mayor o igual</h4>
+      <p>El MCM nunca puede ser menor que los números de partida. Si obtienes un resultado menor, hay un error en el cálculo.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">⬇️</div>
+      <h4>MCD: siempre menor o igual</h4>
+      <p>El MCD nunca puede ser mayor que los números de partida. El mayor divisor posible de cualquier número es él mismo.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔗</div>
+      <h4>La relación que lo conecta todo</h4>
+      <p><strong>MCM(a, b) × MCD(a, b) = a × b</strong>. Si calculas uno, puedes deducir el otro con esta fórmula.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🗝️</div>
+      <h4>Identifica el tipo de problema</h4>
+      <p>"¿Cuándo coinciden?" → MCM. "¿Grupos iguales / medida máxima?" → MCD. Esa es la clave para no confundirlos.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Para el MCM tomar el exponente menor: MCM(12, 18) = 2¹ × 3¹ = 6</div><div class="err-cell err-good">Para el MCM tomar el exponente MAYOR: 2² × 3² = 36</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Para el MCD tomar el exponente mayor o factores no comunes</div><div class="err-cell err-good">Para el MCD solo los factores COMUNES con el exponente MENOR</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Confundir MCM con MCD en problemas de aplicación</div><div class="err-cell err-good">Coincidencia → MCM. Reparto equitativo → MCD</div></div>
+    <div class="err-row"><div class="err-cell err-bad">Pensar que MCM(a, b) = a × b siempre</div><div class="err-cell err-good">Eso solo es cierto cuando MCD(a, b) = 1 (números coprimos)</div></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas para evaluar tus conocimientos. Sin límite de tiempo.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb" role="status"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- NAVEGACIÓN -->
+<div class="v2-wrap" style="display:flex;justify-content:space-between;gap:1rem;padding-bottom:2rem;flex-wrap:wrap;">
+  <a class="v2-btn v2-btn-ghost" href="factores-primos.html">← Factores primos</a>
+  <a class="v2-btn v2-btn-primary" href="../estadistica/tablas-y-graficos.html">Tablas y gráficos →</a>
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="factores-primos.html"><small>← Tema anterior</small>Factores Primos</a><a href="fracciones.html"><small>Siguiente tema →</small>Fracciones</a></nav>
+</main>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI · Huila, Colombia · Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">⚛️ VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── PÁGINA ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (total > 0 ? (window.scrollY / total) * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── COPIAR APUNTES ── */
+(function () {
+  document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById(btn.dataset.target);
+      if (!navigator.clipboard) {
+        btn.textContent = 'Copia manualmente el texto';
+        return;
+      }
+      navigator.clipboard.writeText(el.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ Copiado';
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      }).catch(() => { btn.textContent = 'Copia manualmente el texto'; });
+    });
+  });
+})();
+
+/* ── SIMULADOR 1: MCM ── */
+(function () {
+  function gcd(a, b) { while (b) { const t = b; b = a % b; a = t; } return a; }
+  function lcm(a, b) { return (a * b) / gcd(a, b); }
+  function sup(n) { return String(n).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]); }
+  function factorize(n) {
+    const f = {}; let d = 2;
+    while (d * d <= n) { while (n % d === 0) { f[d] = (f[d] || 0) + 1; n = Math.floor(n / d); } d++; }
+    if (n > 1) f[n] = (f[n] || 0) + 1;
+    return f;
+  }
+  function fmtF(f) {
+    return Object.keys(f).sort((a, b) => +a - +b)
+      .map(p => +f[p] === 1 ? String(p) : `${p}${sup(f[p])}`).join(' × ');
+  }
+
+  const slA = document.getElementById('mcmSliderA');
+  const slB = document.getElementById('mcmSliderB');
+  const vA  = document.getElementById('mcmValA');
+  const vB  = document.getElementById('mcmValB');
+  const grid = document.getElementById('mcmGrid');
+  const note = document.getElementById('mcmNote');
+  const resVal = document.getElementById('mcmResultVal');
+  const mbox  = document.getElementById('mcmMethodBox');
+  const trackA = document.getElementById('mcmTrackA');
+  const trackB = document.getElementById('mcmTrackB');
+  const end = document.getElementById('mcmEnd');
+  const timeText = document.getElementById('mcmCycleText');
+
+  function drawTrack(track, period, finish) {
+    track.replaceChildren();
+    for (let tick = 0; tick <= finish; tick += period) {
+      const marker = document.createElement('i');
+      marker.style.setProperty('--pos', (100 * tick / finish) + '%');
+      if (tick === finish) marker.className = 'mc-hit';
+      track.append(marker);
+    }
+  }
+
+  function render() {
+    const a = +slA.value, b = +slB.value;
+    vA.textContent = a; vB.textContent = b;
+    const m = lcm(a, b);
+    resVal.textContent = m;
+    drawTrack(trackA, a, m);
+    drawTrack(trackB, b, m);
+    end.textContent = m + ' s';
+    timeText.textContent = 'A se repite cada ' + a + ' s y B cada ' + b
+      + ' s. Coinciden al inicio (0 s) y vuelven a coincidir por primera vez a los ' + m + ' s.';
+
+    grid.innerHTML = '';
+    for (let i = 1; i <= 60; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'mcm-cell';
+      cell.textContent = i;
+      const isA = i % a === 0, isB = i % b === 0;
+      if (i === m && m <= 60) cell.classList.add('is-mcm');
+      else if (isA && isB)   cell.classList.add('mult-ab');
+      else if (isA)          cell.classList.add('mult-a');
+      else if (isB)          cell.classList.add('mult-b');
+      grid.appendChild(cell);
+    }
+
+    if (m > 60) {
+      note.style.display = 'block';
+      note.textContent = `MCM(${a}, ${b}) = ${m} (mayor que 60, fuera del rango visual)`;
+    } else {
+      note.style.display = 'none';
+    }
+
+    const fa = factorize(a), fb = factorize(b);
+    const allP = [...new Set([...Object.keys(fa), ...Object.keys(fb)].map(Number))].sort((x, y) => x - y);
+    const mcmF = {};
+    allP.forEach(p => { mcmF[p] = Math.max(fa[p] || 0, fb[p] || 0); });
+
+    const faStr = Object.keys(fa).length ? fmtF(fa) : String(a);
+    const fbStr = Object.keys(fb).length ? fmtF(fb) : String(b);
+    mbox.textContent = `${a} = ${faStr}\n${b} = ${fbStr}\nMCM = ${fmtF(mcmF)} = ${m}`;
+  }
+
+  slA.addEventListener('input', render);
+  slB.addEventListener('input', render);
+  render();
+})();
+
+/* ── SIMULADOR 2: MCD ── */
+(function () {
+  function gcd(a, b) { while (b) { const t = b; b = a % b; a = t; } return a; }
+  function divs(n) { const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return d; }
+
+  const slA = document.getElementById('mcdSliderA');
+  const slB = document.getElementById('mcdSliderB');
+  const vA  = document.getElementById('mcdValA');
+  const vB  = document.getElementById('mcdValB');
+  const dA  = document.getElementById('mcdDivsA');
+  const dB  = document.getElementById('mcdDivsB');
+  const steps = document.getElementById('euclidSteps');
+  const resVal = document.getElementById('mcdResultVal');
+  const relBox = document.getElementById('mcdRelBox');
+  const packages = document.getElementById('mcdPackages');
+  const packText = document.getElementById('mcdPackText');
+
+  function drawPackages(a, b, count) {
+    packages.replaceChildren(...Array.from(
+      { length: Math.min(count, 10) },
+      () => document.createElement('i')
+    ));
+    const pencils = a / count;
+    const erasers = b / count;
+    const pencilLabel = pencils === 1 ? ' lápiz' : ' lápices';
+    const eraserLabel = erasers === 1 ? ' borrador' : ' borradores';
+    const packageLabel = count === 1 ? ' paquete con ' : ' paquetes con ';
+    packText.textContent = count + packageLabel + pencils + pencilLabel + ' y ' + erasers + eraserLabel
+      + (count === 1 ? '. Sin sobrantes.' : ' en cada uno. Sin sobrantes.')
+      + (count > 10 ? ' El dibujo muestra los primeros 10.' : '');
+  }
+
+  function render() {
+    const a = +slA.value, b = +slB.value;
+    vA.textContent = a; vB.textContent = b;
+    const g = gcd(a, b);
+    drawPackages(a, b, g);
+
+    const da = divs(a), db = divs(b);
+    const setB = new Set(db);
+    dA.innerHTML = da.map(d => {
+      let cls = 'div-chip';
+      if (d === g) cls += ' is-mcd';
+      else if (setB.has(d)) cls += ' common';
+      return `<span class="${cls}">${d}</span>`;
+    }).join('');
+    dB.innerHTML = db.map(d => {
+      let cls = 'div-chip';
+      if (d === g) cls += ' is-mcd';
+      else if (da.includes(d)) cls += ' common';
+      return `<span class="${cls}">${d}</span>`;
+    }).join('');
+
+    let x = Math.max(a, b), y = Math.min(a, b), rows = '';
+    while (y > 0) {
+      const q = Math.floor(x / y), r = x % y;
+      const fin = r === 0;
+      rows += `<div class="euclid-row${fin ? ' final' : ''}">
+        ${x} = <span class="euclid-q">${q}</span> × ${y} + <span class="euclid-r">${r}</span>
+      </div>`;
+      x = y; y = r;
+    }
+    steps.innerHTML = rows;
+    resVal.textContent = g;
+
+    const m = (a * b) / g;
+    relBox.innerHTML = `<strong>Relación fundamental:</strong><br>MCD(${a}, ${b}) × MCM(${a}, ${b}) = ${g} × ${m} = ${a} × ${b} = ${a * b}`;
+  }
+
+  slA.addEventListener('input', render);
+  slB.addEventListener('input', render);
+  render();
+})();
+
+/* ── JUEGO 1: MCM ── */
+(function () {
+  const POOL = [
+    { q:'MCM(3, 4)',  c:12,  w:[6,24,7]    },
+    { q:'MCM(4, 6)',  c:12,  w:[24,18,10]  },
+    { q:'MCM(6, 9)',  c:18,  w:[54,27,15]  },
+    { q:'MCM(5, 8)',  c:40,  w:[13,20,80]  },
+    { q:'MCM(4, 10)', c:20,  w:[40,14,8]   },
+    { q:'MCM(6, 8)',  c:24,  w:[48,14,16]  },
+    { q:'MCM(3, 7)',  c:21,  w:[10,14,42]  },
+    { q:'MCM(5, 6)',  c:30,  w:[1,60,11]   },
+    { q:'MCM(8, 12)', c:24,  w:[96,4,20]   },
+    { q:'MCM(4, 5)',  c:20,  w:[1,9,40]    },
+    { q:'MCM(6, 10)', c:30,  w:[60,4,16]   },
+    { q:'MCM(9, 12)', c:36,  w:[3,108,21]  },
+    { q:'MCM(2, 9)',  c:18,  w:[11,9,4]    },
+    { q:'MCM(7, 14)', c:14,  w:[98,7,21]   },
+    { q:'MCM(5, 15)', c:15,  w:[75,10,25]  },
+  ];
+  const ROUNDS = 5;
+  let score = 0, round = 0, items = [], answered = false;
+
+  function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+  function init() {
+    score = 0; round = 0; answered = false;
+    items = shuffle(POOL).slice(0, ROUNDS);
+    document.getElementById('mcmGPlay').style.display = '';
+    document.getElementById('mcmGResult').classList.remove('show');
+    renderRound();
+  }
+  function renderRound() {
+    if (round >= ROUNDS) { showResult(); return; }
+    answered = false;
+    const it = items[round];
+    document.getElementById('mcmGQ').textContent = `${it.q} = ?`;
+    document.getElementById('mcmGScore').textContent = score;
+    document.getElementById('mcmGRound').textContent = `${round + 1}/${ROUNDS}`;
+    document.getElementById('mcmGFb').textContent = '';
+    document.getElementById('mcmGFb').className = 'game-fb';
+    document.getElementById('mcmGNext').style.display = 'none';
+    const opts = shuffle([it.c, ...it.w.slice(0, 3)]);
+    const el = document.getElementById('mcmGOpts');
+    el.innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.onclick = () => check(btn, opt, it.c);
+      el.appendChild(btn);
+    });
+  }
+  function check(btn, chosen, correct) {
+    if (answered) return; answered = true;
+    document.querySelectorAll('#mcmGOpts .game-btn').forEach(b => b.disabled = true);
+    if (chosen === correct) {
+      btn.classList.add('correct'); score++;
+      document.getElementById('mcmGFb').className = 'game-fb ok';
+      document.getElementById('mcmGFb').textContent = '✓ ¡Correcto!';
+    } else {
+      btn.classList.add('wrong');
+      document.querySelectorAll('#mcmGOpts .game-btn').forEach(b => { if (+b.textContent === correct) b.classList.add('correct'); });
+      document.getElementById('mcmGFb').className = 'game-fb err';
+      document.getElementById('mcmGFb').textContent = `✗ Era ${correct}`;
+    }
+    document.getElementById('mcmGScore').textContent = score;
+    round++;
+    if (round >= ROUNDS) setTimeout(showResult, 900);
+    else document.getElementById('mcmGNext').style.display = 'block';
+  }
+  function showResult() {
+    const msgs = ['¡Perfecto! Dominas el MCM 🏆', '¡Muy bien! Casi lo logras 🎯', '¡Sigue practicando! 💪', '¡Repasa los métodos y vuelve! 📚'];
+    const idx = score === ROUNDS ? 0 : score >= ROUNDS - 1 ? 1 : score >= Math.ceil(ROUNDS / 2) ? 2 : 3;
+    document.getElementById('mcmGResScore').textContent = `${score}/${ROUNDS}`;
+    document.getElementById('mcmGResMsg').textContent = msgs[idx];
+    document.getElementById('mcmGPlay').style.display = 'none';
+    document.getElementById('mcmGResult').classList.add('show');
+  }
+  document.getElementById('mcmGNext').onclick = renderRound;
+  document.getElementById('mcmGRestart').onclick = init;
+  init();
+})();
+
+/* ── JUEGO 2: MCD ── */
+(function () {
+  const POOL = [
+    { q:'MCD(6, 9)',   c:3,  w:[1,6,18]    },
+    { q:'MCD(8, 12)',  c:4,  w:[96,2,8]    },
+    { q:'MCD(10, 15)', c:5,  w:[30,1,150]  },
+    { q:'MCD(12, 18)', c:6,  w:[36,3,9]    },
+    { q:'MCD(16, 24)', c:8,  w:[4,192,12]  },
+    { q:'MCD(9, 12)',  c:3,  w:[108,6,1]   },
+    { q:'MCD(14, 21)', c:7,  w:[294,2,21]  },
+    { q:'MCD(20, 30)', c:10, w:[600,5,20]  },
+    { q:'MCD(15, 25)', c:5,  w:[375,1,25]  },
+    { q:'MCD(24, 36)', c:12, w:[864,6,3]   },
+    { q:'MCD(18, 27)', c:9,  w:[486,3,18]  },
+    { q:'MCD(12, 16)', c:4,  w:[2,192,12]  },
+    { q:'MCD(21, 28)', c:7,  w:[3,588,14]  },
+    { q:'MCD(6, 4)',   c:2,  w:[24,4,1]    },
+    { q:'MCD(25, 30)', c:5,  w:[150,10,25] },
+  ];
+  const ROUNDS = 5;
+  let score = 0, round = 0, items = [], answered = false;
+
+  function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+  function init() {
+    score = 0; round = 0; answered = false;
+    items = shuffle(POOL).slice(0, ROUNDS);
+    document.getElementById('mcdGPlay').style.display = '';
+    document.getElementById('mcdGResult').classList.remove('show');
+    renderRound();
+  }
+  function renderRound() {
+    if (round >= ROUNDS) { showResult(); return; }
+    answered = false;
+    const it = items[round];
+    document.getElementById('mcdGQ').textContent = `${it.q} = ?`;
+    document.getElementById('mcdGScore').textContent = score;
+    document.getElementById('mcdGRound').textContent = `${round + 1}/${ROUNDS}`;
+    document.getElementById('mcdGFb').textContent = '';
+    document.getElementById('mcdGFb').className = 'game-fb';
+    document.getElementById('mcdGNext').style.display = 'none';
+    const opts = shuffle([it.c, ...it.w.slice(0, 3)]);
+    const el = document.getElementById('mcdGOpts');
+    el.innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.onclick = () => check(btn, opt, it.c);
+      el.appendChild(btn);
+    });
+  }
+  function check(btn, chosen, correct) {
+    if (answered) return; answered = true;
+    document.querySelectorAll('#mcdGOpts .game-btn').forEach(b => b.disabled = true);
+    if (chosen === correct) {
+      btn.classList.add('correct'); score++;
+      document.getElementById('mcdGFb').className = 'game-fb ok';
+      document.getElementById('mcdGFb').textContent = '✓ ¡Correcto!';
+    } else {
+      btn.classList.add('wrong');
+      document.querySelectorAll('#mcdGOpts .game-btn').forEach(b => { if (+b.textContent === correct) b.classList.add('correct'); });
+      document.getElementById('mcdGFb').className = 'game-fb err';
+      document.getElementById('mcdGFb').textContent = `✗ Era ${correct}`;
+    }
+    document.getElementById('mcdGScore').textContent = score;
+    round++;
+    if (round >= ROUNDS) setTimeout(showResult, 900);
+    else document.getElementById('mcdGNext').style.display = 'block';
+  }
+  function showResult() {
+    const msgs = ['¡Perfecto! Dominas el MCD 🏆', '¡Muy bien! Casi perfecto 🎯', '¡Sigue practicando! 💪', '¡Repasa los divisores y vuelve! 📚'];
+    const idx = score === ROUNDS ? 0 : score >= ROUNDS - 1 ? 1 : score >= Math.ceil(ROUNDS / 2) ? 2 : 3;
+    document.getElementById('mcdGResScore').textContent = `${score}/${ROUNDS}`;
+    document.getElementById('mcdGResMsg').textContent = msgs[idx];
+    document.getElementById('mcdGPlay').style.display = 'none';
+    document.getElementById('mcdGResult').classList.add('show');
+  }
+  document.getElementById('mcdGNext').onclick = renderRound;
+  document.getElementById('mcdGRestart').onclick = init;
+  init();
+})();
+
+/* ── QUIZ ── */
+(function () {
+  const QS = [
+    {
+      q: '¿Cuál es el MCM(4, 6)?',
+      opts: ['8', '12', '24', '10'],
+      ans: 1,
+      exp: 'MCM(4, 6) = 12. Múltiplos de 4: 4, 8, <b>12</b>… Múltiplos de 6: 6, <b>12</b>… El primero en común es 12.'
+    },
+    {
+      q: '¿Cuál es el MCD(12, 18)?',
+      opts: ['36', '3', '6', '9'],
+      ans: 2,
+      exp: 'MCD(12, 18) = 6. Divisores comunes: 1, 2, 3, <b>6</b>. El mayor es 6.'
+    },
+    {
+      q: 'Dos semáforos parpadean juntos en el instante 0. Uno parpadea cada 4 segundos y el otro cada 6 segundos. ¿Cuántos segundos después volverán a parpadear juntos?',
+      opts: ['24 segundos', '10 segundos', '12 segundos', '2 segundos'],
+      ans: 2,
+      exp: 'MCM(4, 6) = 12. Como se busca cuándo coinciden de nuevo, usamos el MCM. La respuesta es <b>12 segundos</b>.'
+    },
+    {
+      q: 'Un maestro tiene 24 lápices y 36 cuadernos para repartir en grupos iguales, sin que sobre ninguno. ¿Cuántos grupos puede formar como máximo?',
+      opts: ['6 grupos', '12 grupos', '24 grupos', '4 grupos'],
+      ans: 1,
+      exp: 'MCD(24, 36) = 12. Como se pide la máxima cantidad de grupos iguales, usamos el MCD. Se forman <b>12 grupos</b>, cada uno con 2 lápices y 3 cuadernos.'
+    },
+    {
+      q: 'Si 12 = 2² × 3 y 30 = 2 × 3 × 5, ¿cuál es el MCM(12, 30)?',
+      opts: ['6 (= 2 × 3)', '60 (= 2² × 3 × 5)', '360 (= 12 × 30)', '30'],
+      ans: 1,
+      exp: 'MCM toma el exponente MAYOR de cada primo: 2² × 3¹ × 5¹ = 4 × 3 × 5 = <b>60</b>. El MCD sería 2 × 3 = 6.'
+    }
+  ];
+
+  let cur = 0, answered = false;
+  const letters = ['A', 'B', 'C', 'D'];
+  const fill   = document.getElementById('quizFill');
+  const cnt    = document.getElementById('quizCnt');
+  const qText  = document.getElementById('qText');
+  const qOpts  = document.getElementById('qOpts');
+  const qFb    = document.getElementById('qFb');
+  const qNext  = document.getElementById('qNext');
+  const qResult = document.getElementById('quizResult');
+  let correct = 0;
+
+  function renderQ() {
+    answered = false;
+    const q = QS[cur];
+    fill.style.width = (cur / QS.length * 100) + '%';
+    cnt.textContent = `Pregunta ${cur + 1} de ${QS.length}`;
+    qText.innerHTML = q.q;
+    qFb.innerHTML = ''; qFb.className = 'quiz-fb';
+    qNext.style.display = 'none';
+    qOpts.innerHTML = '';
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.innerHTML = `<span class="opt-ltr">${letters[i]}</span>${opt}`;
+      btn.onclick = () => answer(btn, i, q);
+      qOpts.appendChild(btn);
+    });
+  }
+
+  function answer(btn, idx, q) {
+    if (answered) return; answered = true;
+    document.querySelectorAll('.quiz-opt').forEach(b => b.classList.add('answered'));
+    document.querySelectorAll('.quiz-opt').forEach((b, i) => { if (i === q.ans) b.classList.add('correct'); });
+    if (idx === q.ans) {
+      btn.classList.add('correct'); correct++;
+      qFb.className = 'quiz-fb fb-ok'; qFb.innerHTML = `✓ ¡Correcto! ${q.exp}`;
+    } else {
+      btn.classList.add('wrong');
+      qFb.className = 'quiz-fb fb-err'; qFb.innerHTML = `✗ Incorrecto. ${q.exp}`;
+    }
+    fill.style.width = ((cur + 1) / QS.length * 100) + '%';
+    cur++;
+    if (cur >= QS.length) setTimeout(showResult, 1200);
+    else qNext.style.display = 'block';
+  }
+
+  function showResult() {
+    document.getElementById('quizBody').style.display = 'none';
+    document.querySelector('.quiz-top').style.display = 'none';
+    document.querySelector('.quiz-foot').style.display = 'none';
+    qResult.style.display = 'flex';
+    document.getElementById('scoreBig').textContent = `${correct}/${QS.length}`;
+    const msgs = [
+      ['¡Perfecto! Dominas el MCM y el MCD por completo. 🏆', ''],
+      ['¡Muy bien! Solo un pequeño error. 🎯', 'Repasa la sección de Aplicaciones para no confundir MCM y MCD.'],
+      ['¡Bien! Vas por buen camino. 💪', 'Revisa el método de factores primos y vuelve a intentarlo.'],
+      ['Sigue estudiando. 📚', 'Lee de nuevo la teoría de MCM y MCD y practica con los simuladores.'],
+    ];
+    const [msg, hint] = correct === 5 ? msgs[0] : correct >= 4 ? msgs[1] : correct >= 3 ? msgs[2] : msgs[3];
+    document.getElementById('scoreMsg').textContent = msg;
+    document.getElementById('scoreHint').textContent = hint;
+  }
+
+  qNext.onclick = renderQ;
+  document.getElementById('qRestart').onclick = () => {
+    cur = 0; correct = 0;
+    document.getElementById('quizBody').style.display = '';
+    document.querySelector('.quiz-top').style.display = '';
+    document.querySelector('.quiz-foot').style.display = '';
+    qResult.style.display = 'none';
+    renderQ();
+  };
+  renderQ();
+})();
+</script>
+</body>
+</html>

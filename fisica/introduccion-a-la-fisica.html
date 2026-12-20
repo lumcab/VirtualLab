@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="fisica10">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introducción a la Física | Física · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #4361ee;
+      --accent-b: #3a0ca3;
+      --accent-c: #4cc9f0;
+      --accent-grad: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+      --hero-c1: #4cc9f0;
+      --hero-c2: #4361ee;
+    }
+    .v2-badge      { background: rgba(67,97,238,.12); border-color: rgba(67,97,238,.35); color: #4cc9f0; }
+    .badge-dot     { background: #4cc9f0; }
+    .o-core        { background: var(--accent-grad); box-shadow: 0 0 40px rgba(67,97,238,.6); }
+    .o-ring-1      { width: 110px; height: 110px; border-color: rgba(67,97,238,.45); animation-duration: 4s; }
+    .o-ring-1::after { background: #4361ee; box-shadow: 0 0 14px #4361ee; }
+    .o-ring-2      { width: 190px; height: 190px; border-color: rgba(76,201,240,.35); animation-duration: 7s; animation-direction: reverse; }
+    .o-ring-2::after { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; }
+    .o-ring-3      { width: 290px; height: 290px; border-color: rgba(58,12,163,.3); animation-duration: 13s; }
+    .o-ring-3::after { background: #3a0ca3; box-shadow: 0 0 14px #3a0ca3; width: 8px; height: 8px; top: -4px; left: calc(50% - 4px); }
+    .v2-tab.active  { background: var(--accent-a); }
+    .f-eq           { color: #4cc9f0; font-weight: 700; }
+    .f-sym          { color: #ffd166; }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring     { background: var(--accent-grad); }
+
+    /* ── Tabs móvil: grid 2×2 ── */
+    @media (max-width: 640px) {
+      .v2-tabs {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        flex-wrap: unset !important;
+        overflow-x: unset !important;
+        gap: .45rem !important;
+      }
+      .v2-tab {
+        white-space: normal !important;
+        text-align: center !important;
+        font-size: .78rem !important;
+        padding: .58rem .4rem !important;
+        line-height: 1.3 !important;
+      }
+    }
+
+    /* ── Tabla de prefijos ── */
+    .prefix-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 1.4rem; }
+    .prefix-table th { text-align: left; padding: .4rem .7rem; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+    .prefix-table td { padding: .42rem .7rem; border-bottom: 1px solid rgba(255,255,255,.04); }
+    .prefix-table tr:hover td { background: rgba(67,97,238,.06); }
+    .prefix-sym { color: #4cc9f0; font-weight: 700; }
+
+    /* ══════════════════════════════════════
+       CONVERTIDOR DE UNIDADES
+    ══════════════════════════════════════ */
+    .uc-wrap { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    /* Categorías */
+    .uc-cats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .uc-cat {
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04);
+      color: var(--text-muted);
+      font-size: .76rem; font-weight: 600;
+      cursor: pointer; text-align: center;
+      transition: all .18s;
+      line-height: 1.3;
+    }
+    .uc-cat.active {
+      background: var(--accent-grad);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(67,97,238,.35);
+    }
+    .uc-cat:hover:not(.active) {
+      background: rgba(67,97,238,.1);
+      border-color: rgba(67,97,238,.3);
+      color: var(--text);
+    }
+
+    /* Panel estándar */
+    .uc-panel { display: none; flex-direction: column; gap: .9rem; }
+    .uc-panel.active { display: flex; }
+
+    /* Fila from/to */
+    .uc-row {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+    .uc-field { display: flex; flex-direction: column; gap: 6px; }
+    .uc-label {
+      font-size: .68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--text-muted);
+    }
+    .uc-select {
+      width: 100%; padding: 10px 30px 10px 12px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px; color: var(--text);
+      font-size: .88rem; cursor: pointer;
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+      transition: border-color .2s;
+    }
+    .uc-select:focus { outline: none; border-color: var(--accent-a); }
+    .uc-select option { background: #1a1a2e; }
+
+    .uc-input {
+      width: 100%; padding: 13px 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px; color: var(--text);
+      font-size: 1.1rem; font-family: 'Courier New', monospace;
+      transition: border-color .2s;
+    }
+    .uc-input:focus { outline: none; border-color: var(--accent-a); }
+
+    .uc-result {
+      padding: 13px 14px;
+      background: rgba(67,97,238,.09);
+      border: 1px solid rgba(67,97,238,.28);
+      border-radius: 12px;
+      font-size: 1.1rem; font-weight: 700;
+      color: #4cc9f0; font-family: 'Courier New', monospace;
+      min-height: 50px; display: flex; align-items: center;
+      word-break: break-all;
+    }
+
+    /* Botón swap */
+    .uc-swap {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text-muted); font-size: 1.1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all .18s;
+    }
+    .uc-swap:hover { background: rgba(67,97,238,.15); border-color: rgba(67,97,238,.4); color: var(--text); }
+
+    /* Notación científica */
+    .uc-sci-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .uc-sci-box {
+      padding: 10px 14px;
+      background: rgba(0,0,0,.22);
+      border-radius: 12px; border: 1px solid rgba(255,255,255,.06);
+    }
+    .uc-sci-lbl { font-size: .65rem; text-transform: uppercase; letter-spacing: .09em; color: var(--text-dim); margin-bottom: 4px; }
+    .uc-sci-val { font-size: .88rem; font-weight: 700; color: #4cc9f0; font-family: 'Courier New', monospace; }
+
+    /* Equivalencias rápidas */
+    .uc-equiv {
+      padding: 12px 14px;
+      background: rgba(67,97,238,.05);
+      border-radius: 12px; border: 1px solid rgba(67,97,238,.15);
+      font-size: .8rem; color: var(--text-muted);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .uc-equiv-title { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); margin-bottom: 4px; }
+    .uc-equiv-item { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+    .uc-equiv-item:last-child { border-bottom: none; }
+    .uc-equiv-val { color: #4cc9f0; font-weight: 700; font-family: monospace; font-size: .82rem; }
+
+    /* Panel de notación científica */
+    .uc-sci-panel { display: none; flex-direction: column; gap: .9rem; }
+    .uc-sci-panel.active { display: flex; }
+    .uc-sci-input {
+      width: 100%; padding: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px; color: var(--text);
+      font-size: 1.2rem; font-family: 'Courier New', monospace;
+      transition: border-color .2s;
+    }
+    .uc-sci-input:focus { outline: none; border-color: var(--accent-a); }
+    .uc-sci-out {
+      padding: 1.2rem 1.4rem;
+      background: rgba(67,97,238,.08);
+      border: 1px solid rgba(67,97,238,.25);
+      border-radius: 14px;
+      min-height: 80px;
+    }
+    .uc-sci-out .big { font-size: 1.6rem; font-weight: 800; color: #4cc9f0; font-family: 'Courier New', monospace; }
+    .uc-sci-out .sub { font-size: .85rem; color: var(--text-muted); margin-top: .5rem; }
+
+    /* ── Quiz ── */
+    .quiz-opt { color: #fff !important; font-size: 1rem; min-height: 54px; background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background: rgba(67,97,238,.18) !important; border-color: #4361ee !important; }
+    .opt-ltr { background: linear-gradient(135deg,#4361ee,#3a0ca3) !important; border: none !important; color: #fff !important; font-weight: 900 !important; width: 36px !important; height: 36px !important; font-size: .88rem !important; box-shadow: 0 0 10px rgba(67,97,238,.4); }
+    .quiz-opt.correct           { background: rgba(6,214,160,.15) !important; border-color: #06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background: linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background: rgba(230,57,70,.15) !important; border-color: #e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background: linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── Video ── */
+    .yt-player-wrap { border-radius: var(--r-md); overflow: hidden; }
+    .yt-thumb-card { position: relative; aspect-ratio: 16/9; cursor: pointer; background: #000; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s, filter .4s; filter: brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform: scale(1.04); filter: brightness(.6); }
+    .yt-thumb-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .yt-big-play { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,0,0,.9); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #fff; box-shadow: 0 4px 30px rgba(0,0,0,.5); transition: transform .25s, background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform: scale(1.12); background: #ff0000; }
+    .yt-info-bar { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top,rgba(0,0,0,.85),transparent); padding: 1.5rem 1rem .8rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+    .yt-title-bar { font-size: .88rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-ext-btn { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: .35rem .8rem; border-radius: 6px; font-size: .75rem; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background .2s; }
+    .yt-ext-btn:hover { background: rgba(255,255,255,.3); }
+    .yt-embed-frame { display: none; position: relative; aspect-ratio: 16/9; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .yt-embed-frame.visible { display: block; }
+
+    /* ── Footer ── */
+    .v2-footer { background: rgba(0,0,0,.4); border-top: 1px solid var(--border); padding: 1.8rem 0 2.2rem; margin-top: 2rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: .9rem; }
+    .footer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 900; color: #fff; box-shadow: 0 0 18px rgba(67,97,238,.5); flex-shrink: 0; }
+    .footer-name  { font-weight: 800; font-size: .96rem; color: var(--text); }
+    .footer-role  { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .footer-right { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .footer-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border-radius: 100px; background: rgba(67,97,238,.12); border: 1px solid rgba(67,97,238,.28); font-size: .73rem; font-weight: 700; color: #4cc9f0; }
+    .footer-tag   { font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+
+    @media(max-width:600px) {
+      .yt-big-play { width: 60px; height: 60px; font-size: 1.3rem; }
+      .footer-role { display: none; }
+      .uc-row { grid-template-columns: 1fr; }
+      .uc-swap { width: 100%; height: 40px; }
+      .uc-sci-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+<link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
+<script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/fisica-practica.js"></script></head>
+<body class="vl-migrated ph-legacy">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+
+<div id="page-progress" aria-hidden="true"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<header class="vl-header">
+  <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+  <nav aria-label="Áreas de aprendizaje">
+    <a href="../areas/matematicas/index.html">Matemáticas</a>
+    <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+  </nav>
+</header>
+<a class="vl-route-return" href="index.html#etapa-1">← Física · Observar y medir</a>
+
+<!-- ═══ HERO ═══ -->
+<main id="contenido">
+<section class="v2-hero ph-hero-orbit">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge"><span class="badge-dot"></span><a href="index.html" style="color:inherit;text-decoration:none;">Física</a> &nbsp;·&nbsp; <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Observar y medir</a> &nbsp;·&nbsp; Tema 1</div>
+      <h1>Introducción a la Física</h1>
+      <p class="hero-sub">¿Qué estudia la física? Conoce sus ramas, el método científico y las herramientas básicas para medir y analizar el mundo que nos rodea.</p>
+      <div class="hero-tags">
+        <span class="h-tag">🔭 Ramas de la física</span>
+        <span class="h-tag">🔬 Método científico</span>
+        <span class="h-tag">🔢 Notación científica</span>
+        <span class="h-tag">📏 Errores de medición</span>
+        <span class="h-tag">⚡ Convertidor SI</span>
+      </div>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-conv">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+    </div>
+  </div>
+  <div class="hero-visual-wrap" aria-hidden="true">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+<!-- PHYSICS-COVER --><div class="ph-hero-visual" data-ph-family="medicion"><svg class="ph-cover-svg" viewBox="0 0 480 360" role="img" aria-label="Regla graduada en centímetros, bloque de 2,0 cm, cronómetro y balanza para recordar masa" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="478" height="358" rx="22" fill="#0b1526"/><line x1="40" y1="16" x2="40" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="120" y1="16" x2="120" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="160" y1="16" x2="160" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="200" y1="16" x2="200" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="240" y1="16" x2="240" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="280" y1="16" x2="280" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="320" y1="16" x2="320" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="400" y1="16" x2="400" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="440" y1="16" x2="440" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="40" x2="464" y2="40" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="80" x2="464" y2="80" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="120" x2="464" y2="120" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="160" x2="464" y2="160" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="200" x2="464" y2="200" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="240" x2="464" y2="240" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="280" x2="464" y2="280" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="320" x2="464" y2="320" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><rect x="1" y="1" width="478" height="358" rx="22" fill="none" stroke="#9ec8ff" stroke-opacity=".28" stroke-width="1.5"/><rect x="44" y="258" width="392" height="42" rx="8" fill="#e8f4ff" stroke="#67d5ff" stroke-width="2"/><line x1="52" y1="286" x2="52" y2="258" stroke="#213956" stroke-width="2"/><line x1="68" y1="286" x2="68" y2="270" stroke="#213956" stroke-width="2"/><line x1="84" y1="286" x2="84" y2="270" stroke="#213956" stroke-width="2"/><line x1="100" y1="286" x2="100" y2="270" stroke="#213956" stroke-width="2"/><line x1="116" y1="286" x2="116" y2="270" stroke="#213956" stroke-width="2"/><line x1="132" y1="286" x2="132" y2="258" stroke="#213956" stroke-width="2"/><line x1="148" y1="286" x2="148" y2="270" stroke="#213956" stroke-width="2"/><line x1="164" y1="286" x2="164" y2="270" stroke="#213956" stroke-width="2"/><line x1="180" y1="286" x2="180" y2="270" stroke="#213956" stroke-width="2"/><line x1="196" y1="286" x2="196" y2="270" stroke="#213956" stroke-width="2"/><line x1="212" y1="286" x2="212" y2="258" stroke="#213956" stroke-width="2"/><line x1="228" y1="286" x2="228" y2="270" stroke="#213956" stroke-width="2"/><line x1="244" y1="286" x2="244" y2="270" stroke="#213956" stroke-width="2"/><line x1="260" y1="286" x2="260" y2="270" stroke="#213956" stroke-width="2"/><line x1="276" y1="286" x2="276" y2="270" stroke="#213956" stroke-width="2"/><line x1="292" y1="286" x2="292" y2="258" stroke="#213956" stroke-width="2"/><line x1="308" y1="286" x2="308" y2="270" stroke="#213956" stroke-width="2"/><line x1="324" y1="286" x2="324" y2="270" stroke="#213956" stroke-width="2"/><line x1="340" y1="286" x2="340" y2="270" stroke="#213956" stroke-width="2"/><line x1="356" y1="286" x2="356" y2="270" stroke="#213956" stroke-width="2"/><line x1="372" y1="286" x2="372" y2="258" stroke="#213956" stroke-width="2"/><line x1="388" y1="286" x2="388" y2="270" stroke="#213956" stroke-width="2"/><line x1="404" y1="286" x2="404" y2="270" stroke="#213956" stroke-width="2"/><line x1="420" y1="286" x2="420" y2="270" stroke="#213956" stroke-width="2"/><text x="52" y="306" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213956" text-anchor="middle" letter-spacing="0">0</text><text x="132" y="306" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213956" text-anchor="middle" letter-spacing="0">1</text><text x="212" y="306" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213956" text-anchor="middle" letter-spacing="0">2</text><text x="292" y="306" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213956" text-anchor="middle" letter-spacing="0">3</text><text x="372" y="306" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213956" text-anchor="middle" letter-spacing="0">4</text><text x="452" y="306" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213956" text-anchor="middle" letter-spacing="0">5</text><text x="44" y="246" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#9fb8d4" text-anchor="start" letter-spacing="0">cm</text><rect x="132" y="182" width="82" height="76" rx="8" fill="#67d5ff" fill-opacity=".22" stroke="#67d5ff" stroke-width="3"/><text x="173" y="228" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#eaf6ff" text-anchor="middle" letter-spacing="0">2,0</text><line x1="132" y1="168" x2="214" y2="168" stroke="#ffd166" stroke-width="2.5"/><line x1="132" y1="160" x2="132" y2="176" stroke="#ffd166" stroke-width="2.5"/><line x1="214" y1="160" x2="214" y2="176" stroke="#ffd166" stroke-width="2.5"/><text x="173" y="154" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#ffd166" text-anchor="middle" letter-spacing="0">longitud</text><circle cx="366" cy="146" r="42" fill="#101e34" stroke="#ffd166" stroke-width="4"/><path d="M366 146 L366 118 M366 146 L388 158" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="366" cy="146" r="4" fill="#ffd166"/><line x1="352" y1="98" x2="380" y2="98" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><text x="366" y="214" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="middle" letter-spacing="0">tiempo</text><path d="M72 96 H168 M120 96 V116 M96 116 H144" stroke="#7fe3c4" stroke-width="3" stroke-linecap="round"/><path d="M96 116 Q120 140 144 116 Z" fill="#7fe3c4" fill-opacity=".28" stroke="#7fe3c4" stroke-width="2.5"/><text x="120" y="152" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="middle" letter-spacing="0">masa</text><text x="240" y="62" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#dbe7f7" text-anchor="middle" letter-spacing="0">medir es comparar con un patrón</text></svg></div><!-- /PHYSICS-COVER -->
+</section>
+
+<hr class="v2-hr">
+
+<!-- ═══ TEORÍA ═══ -->
+<!-- PHYSICS-ENTRY -->
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-conv">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<section class="ph-entry" id="mision">
+  <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
+  <h2>¿Cómo decidir si una afirmación sobre el mundo tiene evidencia?</h2>
+  <p>Distingue medición, explicación y modelo; usa unidades y reconoce la incertidumbre.</p>
+  <p><strong>Antes de seguir:</strong> Dos personas cronometran el mismo recorrido y obtienen 5,1 s y 5,3 s. ¿Una tiene que estar mintiendo?</p>
+  <details>
+    <summary>Piensa tu respuesta y abre la explicación</summary>
+    <p>No. Pueden influir el tiempo de reacción, la resolución del instrumento y el procedimiento. Repite, compara y comunica cómo mediste.</p>
+  </details>
+  <p class="ph-go">Tu misión: Usa el conversor y explica qué cambia al cambiar de unidad.</p>
+</section>
+<!-- /PHYSICS-ENTRY -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Toca cada tema para estudiar. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-que">🔭 ¿Qué es la Física?</button>
+    <button class="v2-tab" data-tab="t-metodo">🔬 Método Científico</button>
+    <button class="v2-tab" data-tab="t-notacion">🔢 Notación Científica</button>
+    <button class="v2-tab" data-tab="t-errores">📏 Errores de Medición</button>
+  </div>
+
+  <div class="v2-card">
+
+    <div id="t-que" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-que">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-que">
+        <h3>¿Qué es la Física?</h3>
+        <p>La <strong>física</strong> es la ciencia que estudia la naturaleza y sus leyes fundamentales: la <strong>materia</strong>, la <strong>energía</strong>, el <strong>espacio</strong> y el <strong>tiempo</strong>, y las interacciones entre ellos.</p>
+        <div class="key-box">💡 La física es la base de todas las ciencias naturales. Sus principios explican desde por qué cae una manzana hasta cómo funciona un teléfono celular.</div>
+        <h3>Principales ramas de la Física</h3>
+        <ul>
+          <li><strong>Mecánica:</strong> estudia el movimiento y las fuerzas.</li>
+          <li><strong>Termodinámica:</strong> analiza el calor, la temperatura y los procesos energéticos.</li>
+          <li><strong>Electromagnetismo:</strong> estudia las cargas eléctricas y los campos eléctricos y magnéticos.</li>
+          <li><strong>Óptica:</strong> investiga la luz y sus interacciones con la materia.</li>
+          <li><strong>Acústica:</strong> se ocupa del sonido y las ondas mecánicas.</li>
+          <li><strong>Física Cuántica:</strong> describe el comportamiento de partículas subatómicas.</li>
+          <li><strong>Física Relativista:</strong> analiza objetos que se mueven a velocidades cercanas a la de la luz.</li>
+        </ul>
+        <h3>La física en el Huila</h3>
+        <p>La física está presente en todo lo que nos rodea: el movimiento de vehículos en la vía Neiva–Pitalito, el comportamiento del agua en el río Magdalena, la generación de energía eléctrica en Betania, y la transmisión de señales celulares en la región.</p>
+      </div>
+    </div>
+
+    <div id="t-metodo" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-metodo">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-metodo">
+        <h3>¿Qué es el Método Científico?</h3>
+        <p>El <strong>método científico</strong> es el conjunto de pasos ordenados que siguen los científicos para investigar fenómenos de forma objetiva y verificable.</p>
+        <div class="key-box">💡 El método científico garantiza que los resultados sean reproducibles y verificables por cualquier científico en el mundo.</div>
+        <h3>Pasos del Método Científico</h3>
+        <ol>
+          <li><strong>Observación:</strong> se detecta un fenómeno. <em>"Los objetos caen al suelo cuando los suelto."</em></li>
+          <li><strong>Planteamiento del problema:</strong> se formula una pregunta. <em>"¿Afecta la masa la velocidad de caída?"</em></li>
+          <li><strong>Hipótesis:</strong> respuesta tentativa y verificable. <em>"Los objetos más pesados caen más rápido."</em></li>
+          <li><strong>Experimentación:</strong> se diseña y ejecuta un experimento controlado.</li>
+          <li><strong>Análisis de resultados:</strong> se organizan los datos en tablas y gráficas.</li>
+          <li><strong>Conclusión:</strong> se determina si la hipótesis fue confirmada o refutada.</li>
+        </ol>
+        <h3>Tipos de variables</h3>
+        <ul>
+          <li><strong>Independiente:</strong> la que el científico controla (causa).</li>
+          <li><strong>Dependiente:</strong> la que se mide como resultado (efecto).</li>
+          <li><strong>Controladas:</strong> las que se mantienen constantes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="t-notacion" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-notacion">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-notacion">
+        <h3>¿Qué es la Notación Científica?</h3>
+        <p>Es una forma de expresar números muy grandes o muy pequeños de manera compacta. Forma general: <strong>a × 10<sup>n</sup></strong>, donde <strong>1 ≤ a &lt; 10</strong>.</p>
+        <div class="key-box">💡 Masa del Sol: 1,989 × 10³⁰ kg · Masa del electrón: 9,11 × 10⁻³¹ kg</div>
+        <h3>¿Cómo convertir?</h3>
+        <ol>
+          <li>Ubica la coma después del primer dígito significativo.</li>
+          <li>Cuenta los lugares movidos → ese es el exponente <em>n</em>.</li>
+          <li>Izquierda → <em>n</em> positivo. Derecha → <em>n</em> negativo.</li>
+        </ol>
+        <p><strong>Ejemplos:</strong></p>
+        <ul>
+          <li>3 400 000 = <span class="f-eq">3,4 × 10⁶</span></li>
+          <li>0,000075 = <span class="f-eq">7,5 × 10⁻⁵</span></li>
+          <li>186 000 = <span class="f-eq">1,86 × 10⁵</span></li>
+        </ul>
+        <h3>Prefijos del SI</h3>
+        <table class="prefix-table">
+          <thead><tr><th>Prefijo</th><th>Símbolo</th><th>Potencia</th><th>Equivale a</th></tr></thead>
+          <tbody>
+            <tr><td>Giga</td><td class="prefix-sym">G</td><td>10⁹</td><td>1 000 000 000</td></tr>
+            <tr><td>Mega</td><td class="prefix-sym">M</td><td>10⁶</td><td>1 000 000</td></tr>
+            <tr><td>kilo</td><td class="prefix-sym">k</td><td>10³</td><td>1 000</td></tr>
+            <tr><td>hecto</td><td class="prefix-sym">h</td><td>10²</td><td>100</td></tr>
+            <tr><td>deca</td><td class="prefix-sym">da</td><td>10¹</td><td>10</td></tr>
+            <tr><td><em>base</em></td><td>—</td><td>10⁰</td><td>1</td></tr>
+            <tr><td>deci</td><td class="prefix-sym">d</td><td>10⁻¹</td><td>0,1</td></tr>
+            <tr><td>centi</td><td class="prefix-sym">c</td><td>10⁻²</td><td>0,01</td></tr>
+            <tr><td>mili</td><td class="prefix-sym">m</td><td>10⁻³</td><td>0,001</td></tr>
+            <tr><td>micro</td><td class="prefix-sym">μ</td><td>10⁻⁶</td><td>0,000 001</td></tr>
+            <tr><td>nano</td><td class="prefix-sym">n</td><td>10⁻⁹</td><td>0,000 000 001</td></tr>
+            <tr><td>pico</td><td class="prefix-sym">p</td><td>10⁻¹²</td><td>0,000 000 000 001</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="t-errores" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-errores">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-errores">
+        <h3>¿Qué es una medición?</h3>
+        <p>Medir es comparar una magnitud con un patrón de referencia llamado <strong>unidad</strong>. Toda medición tiene asociada una <strong>incertidumbre</strong>.</p>
+        <div class="key-box">💡 Toda medición se expresa con su incertidumbre: <strong>d = (15,3 ± 0,1) cm</strong></div>
+        <h3>Tipos de errores</h3>
+        <ul>
+          <li><strong>Error sistemático:</strong> siempre ocurre en la misma dirección. <em>Balanza descalibrada.</em></li>
+          <li><strong>Error aleatorio:</strong> varía al azar. Se reduce promediando varias mediciones.</li>
+          <li><strong>Error de paralaje:</strong> al leer desde un ángulo incorrecto.</li>
+        </ul>
+        <h3>Fórmulas</h3>
+        <ul>
+          <li><strong>Error absoluto (Eₐ):</strong> <span class="f-eq">Eₐ = |Vₘ − Vᵣ|</span></li>
+          <li><strong>Error relativo (Eᵣ):</strong> <span class="f-eq">Eᵣ = (Eₐ / Vᵣ) × 100 %</span></li>
+        </ul>
+        <h3>Cifras significativas</h3>
+        <ul>
+          <li>Dígitos distintos de cero: siempre significativos. <strong>523</strong> → 3 c.s.</li>
+          <li>Ceros entre dígitos: significativos. <strong>5003</strong> → 4 c.s.</li>
+          <li>Ceros a la derecha de la coma: significativos. <strong>2,50</strong> → 3 c.s.</li>
+          <li>Ceros solo a la izquierda: NO significativos. <strong>0,0045</strong> → 2 c.s.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- ═══ CONVERTIDOR DE UNIDADES ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-conv">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Herramienta interactiva</div>
+    <h2 class="v2-sec-title">Convertidor de Unidades</h2>
+    <p class="v2-sec-desc">Convierte entre el Sistema Internacional (SI) y el Sistema Anglosajón (SE). Selecciona la magnitud e ingresa el valor.</p>
+  </div>
+  <div class="v2-card">
+    <div class="uc-wrap">
+
+      <!-- Categorías -->
+      <div class="uc-cats">
+        <button class="uc-cat active" data-cat="longitud">📏<br>Longitud</button>
+        <button class="uc-cat" data-cat="masa">⚖️<br>Masa</button>
+        <button class="uc-cat" data-cat="volumen">🧪<br>Volumen</button>
+        <button class="uc-cat" data-cat="rapidez">🚀<br>Rapidez</button>
+        <button class="uc-cat" data-cat="temperatura">🌡️<br>Temperatura</button>
+        <button class="uc-cat" data-cat="notacion">🔢<br>Not. Científica</button>
+      </div>
+
+      <!-- Panel estándar (longitud, masa, volumen, rapidez) -->
+      <div class="uc-panel active" id="panel-std">
+        <div class="uc-row">
+          <div class="uc-field">
+            <span class="uc-label">De</span>
+            <select class="uc-select" id="ucFrom" aria-label="Unidad de origen" onchange="doConvert()"></select>
+            <input class="uc-input" id="ucVal" aria-label="Valor que se va a convertir" type="number" step="any" placeholder="Ingresa el valor…" oninput="doConvert()">
+          </div>
+          <button class="uc-swap" onclick="swapUnits()" title="Intercambiar">⇄</button>
+          <div class="uc-field">
+            <span class="uc-label">A</span>
+            <select class="uc-select" id="ucTo" aria-label="Unidad de destino" onchange="doConvert()"></select>
+            <div class="uc-result" id="ucResult">—</div>
+          </div>
+        </div>
+        <!-- Notación científica de ambos valores -->
+        <div class="uc-sci-row" id="ucSciRow" style="display:none">
+          <div class="uc-sci-box">
+            <div class="uc-sci-lbl">Valor de entrada</div>
+            <div class="uc-sci-val" id="ucSciFrom">—</div>
+          </div>
+          <div class="uc-sci-box">
+            <div class="uc-sci-lbl">Resultado</div>
+            <div class="uc-sci-val" id="ucSciTo">—</div>
+          </div>
+        </div>
+        <!-- Equivalencias rápidas -->
+        <div class="uc-equiv" id="ucEquiv"></div>
+      </div>
+
+      <!-- Panel temperatura -->
+      <div class="uc-panel" id="panel-temp">
+        <div class="uc-row">
+          <div class="uc-field">
+            <span class="uc-label">De</span>
+            <select class="uc-select" id="ucTempFrom" aria-label="Escala de temperatura de origen" onchange="doTempConvert()">
+              <option value="C">Celsius (°C)</option>
+              <option value="K">Kelvin (K)</option>
+              <option value="F">Fahrenheit (°F)</option>
+            </select>
+            <input class="uc-input" id="ucTempVal" aria-label="Temperatura que se va a convertir" type="number" step="any" placeholder="Ingresa el valor…" oninput="doTempConvert()">
+          </div>
+          <button class="uc-swap" onclick="swapTemp()" title="Intercambiar">⇄</button>
+          <div class="uc-field">
+            <span class="uc-label">A</span>
+            <select class="uc-select" id="ucTempTo" aria-label="Escala de temperatura de destino" onchange="doTempConvert()">
+              <option value="C">Celsius (°C)</option>
+              <option value="K" selected>Kelvin (K)</option>
+              <option value="F">Fahrenheit (°F)</option>
+            </select>
+            <div class="uc-result" id="ucTempResult">—</div>
+          </div>
+        </div>
+        <div class="uc-equiv">
+          <div class="uc-equiv-title">Equivalencias clave</div>
+          <div class="uc-equiv-item"><span>Agua congela</span><span class="uc-equiv-val">0 °C = 273,15 K = 32 °F</span></div>
+          <div class="uc-equiv-item"><span>Agua hierve</span><span class="uc-equiv-val">100 °C = 373,15 K = 212 °F</span></div>
+          <div class="uc-equiv-item"><span>Cero absoluto</span><span class="uc-equiv-val">−273,15 °C = 0 K = −459,67 °F</span></div>
+          <div class="uc-equiv-item"><span>Temperatura corporal</span><span class="uc-equiv-val">37 °C = 310,15 K = 98,6 °F</span></div>
+        </div>
+      </div>
+
+      <!-- Panel notación científica -->
+      <div class="uc-panel" id="panel-sci">
+        <div class="uc-field">
+          <span class="uc-label">Ingresa cualquier número</span>
+          <input class="uc-sci-input" id="ucSciInput" aria-label="Número para convertir a notación científica" type="number" step="any" placeholder="Ej: 0.000045  o  3400000" oninput="doSciMode()">
+        </div>
+        <div class="uc-sci-out" id="ucSciOut">
+          <div style="color:var(--text-dim);font-size:.88rem">Ingresa un número para ver su notación científica y el prefijo SI correspondiente.</div>
+        </div>
+        <div class="uc-equiv">
+          <div class="uc-equiv-title">Ejemplos útiles</div>
+          <div class="uc-equiv-item"><span>Masa del electrón</span><span class="uc-equiv-val">9,11 × 10⁻³¹ kg</span></div>
+          <div class="uc-equiv-item"><span>Masa del Sol</span><span class="uc-equiv-val">1,989 × 10³⁰ kg</span></div>
+          <div class="uc-equiv-item"><span>Velocidad de la luz</span><span class="uc-equiv-val">2,998 × 10⁸ m/s</span></div>
+          <div class="uc-equiv-item"><span>Carga del electrón</span><span class="uc-equiv-val">1,602 × 10⁻¹⁹ C</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- ═══ VIDEO ═══ -->
+<section class="ph-section ph-video-section" id="sec-video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Física: Interrogar la Realidad</h2>
+  <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
+  <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
+  <div class="ph-video-wrap" data-video-id="itQgerXdwWw">
+    <button type="button" class="ph-video-card" aria-label="Reproducir: Física: Interrogar la Realidad" hidden>
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/itQgerXdwWw/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ph-video-overlay">
+        <span class="ph-video-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="ph-video-bar">
+        <strong>Física: Interrogar la Realidad</strong>
+        <small>Pulsa para reproducir</small>
+      </span>
+    </button>
+    <div class="ph-video-frame" hidden>
+      <iframe title="Física: Interrogar la Realidad" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=itQgerXdwWw" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+  <div class="ph-video-closing">
+    <p><strong>Después del video:</strong> Explica una observación, convierte una medida y comprueba qué variable cambiaste.</p>
+  </div></section>
+
+<hr class="v2-hr">
+
+<!-- ═══ QUIZ ═══ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎯 Quiz ICFES</div>
+    <h2 class="v2-sec-title">Practica y evalúate</h2>
+    <p class="v2-sec-desc">5 preguntas estilo ICFES. Lee con calma y selecciona la mejor respuesta.</p>
+  </div>
+  <div class="v2-card" id="quizWrap">
+    <div class="quiz-progress-bar"><div class="quiz-prog-fill" id="quizProgFill" style="width:0%"></div></div>
+    <div class="quiz-counter" id="quizCounter">Pregunta 1 de 5</div>
+    <div id="quizQWrap"></div>
+    <div style="margin-top:1.2rem;display:flex;justify-content:flex-end;">
+      <button class="v2-btn v2-btn-primary" id="quizNextBtn" style="display:none" onclick="quizNext()">Siguiente →</button>
+    </div>
+    <div id="quizResult" style="display:none;text-align:center;padding:2rem 1rem;">
+      <div class="score-ring" id="scoreRing" style="width:90px;height:90px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:1rem;box-shadow:0 0 30px rgba(67,97,238,.5)"></div>
+      <div style="font-size:1.3rem;font-weight:800;margin-bottom:.4rem" id="scoreMsg"></div>
+      <div style="color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem" id="scoreSub"></div>
+      <button class="v2-btn v2-btn-primary" onclick="quizReset()">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
+  <h2>La longitud del cuaderno</h2>
+  <p>Una hoja mide 0,28 m. ¿Cuántos centímetros mide?</p>
+  <form data-ph-answer="28" data-ph-tolerance="0.001">
+    <label for="ph-respuesta">Tu respuesta en cm</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>Un metro contiene 100 centímetros.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>Conserva la misma longitud, pero exprésala en centímetros.</li>
+      <li>0,28 m × 100 cm/m = 28 cm.</li>
+      <li>El número cambia porque la unidad es más pequeña; el objeto no cambia.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <p class="ph-kicker">PRACTICA A TU RITMO</p>
+  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
+  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q1" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">En el Sistema Internacional, la unidad fundamental de longitud es el metro, la de tiempo es el segundo y la de masa es el kilogramo. ¿Cuál de las siguientes es una magnitud física derivada?</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q1-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">El tiempo del recorrido de un bus.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q1-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">La temperatura de evaporación del agua.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q1-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">La fuerza gravitacional sobre un objeto.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q1-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">La masa de un bulto de café.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) La fuerza gravitacional sobre un objeto.</p>
+        <p>La fuerza se mide en newtons (N = kg·m/s²), combinación de masa, longitud y tiempo; por eso es derivada. Tiempo, temperatura y masa son magnitudes fundamentales.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q2" data-ph-ejercicio data-tipo="opcion" data-respuesta="0">
+      <p class="ph-ej-num">Ejercicio 2</p>
+      <p class="ph-ej-enunciado">Un operario pesa un saco de café patrón cuyo peso exacto certificado es de 12,5 kg. Si su báscula marca 12,2 kg, el error absoluto de la medición es:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q2-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">0,3 kg</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q2-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">−0,3 kg</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q2-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">2,4 %</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q2-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">0,024 kg</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> A) 0,3 kg</p>
+        <p>El error absoluto es la magnitud de la diferencia: |12,2 − 12,5| = 0,3 kg. Se expresa positivo; el signo indicaría que la lectura quedó por debajo.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q7" data-ph-ejercicio data-tipo="numerica" data-respuesta="0.5" data-unidad="%" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 3</p>
+      <p class="ph-ej-enunciado">Mides una pieza metálica patrón de 2,00 m con tres instrumentos: A da 1,98 m; B da 2,05 m; C da 1,99 m. Calcula el error relativo porcentual de la medición del instrumento C.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P1-C1-Q7-respuesta">Tu respuesta en %</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P1-C1-Q7-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P1-C1-Q7-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P1-C1-Q7-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Compara cada lectura con el valor patrón de 2,00 m.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 0,5 %</p>
+        <p>El instrumento C tiene el menor error relativo porcentual (0,5 %) y por eso es el más exacto en esta comparación.</p>
+        <ol class="ph-ej-pasos">
+          <li>Error relativo porcentual = |valor medido − valor real| / valor real × 100 %.</li>
+          <li>Instrumento A: |1,98 − 2,00| / 2,00 × 100 % = 1,0 %.</li>
+          <li>Instrumento B: |2,05 − 2,00| / 2,00 × 100 % = 2,5 %.</li>
+          <li>Instrumento C: |1,99 − 2,00| / 2,00 × 100 % = 0,5 %.</li>
+        </ol>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="materia-volumen-y-densidad.html"><small>← Tema anterior</small>Materia, volumen y densidad</a><a href="magnitudes-unidades-y-vectores.html"><small>Siguiente tema →</small>Magnitudes, Unidades y Vectores</a></nav>
+</main>
+<footer class="vl-footer">
+  <div>
+    <strong>VirtualLab</strong>
+    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+  </div>
+  <a href="../index.html">Explorar las dos áreas ↑</a>
+</footer>
+
+<script>
+
+// ── Barra de progreso ──
+const bar = document.getElementById('page-progress');
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (total > 0 ? (window.scrollY / total) * 100 : 0) + '%';
+}, { passive: true });
+
+// ── Tabs de teoría ──
+document.querySelectorAll('.v2-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.tab;
+    document.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  });
+});
+
+// ── Copiar teoría ──
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    navigator.clipboard.writeText(el ? el.innerText : '').then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ ¡Copiado!';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    });
+  });
+});
+
+// ══════════════════════════════════════════
+//  CONVERTIDOR DE UNIDADES
+// ══════════════════════════════════════════
+const UNITS = {
+  longitud: {
+    units: [
+      { sym:'m',   name:'Metro (m) — SI',          si:1 },
+      { sym:'km',  name:'Kilómetro (km)',            si:1e3 },
+      { sym:'cm',  name:'Centímetro (cm)',           si:1e-2 },
+      { sym:'mm',  name:'Milímetro (mm)',            si:1e-3 },
+      { sym:'μm',  name:'Micrómetro (μm)',           si:1e-6 },
+      { sym:'nm',  name:'Nanómetro (nm)',            si:1e-9 },
+      { sym:'in',  name:'Pulgada (in) — SE',        si:0.0254 },
+      { sym:'ft',  name:'Pie (ft) — SE',            si:0.3048 },
+      { sym:'yd',  name:'Yarda (yd) — SE',          si:0.9144 },
+      { sym:'mi',  name:'Milla (mi) — SE',          si:1609.344 },
+      { sym:'au',  name:'Unidad Astronómica (au)',   si:1.496e11 },
+      { sym:'ly',  name:'Año luz (ly)',              si:9.461e15 },
+    ],
+    equiv: [
+      ['1 m','= 100 cm = 39,37 in = 3,281 ft'],
+      ['1 km','= 1 000 m = 0,621 mi'],
+      ['1 mi','= 1 609,34 m = 5 280 ft'],
+      ['1 ft','= 30,48 cm = 12 in'],
+    ]
+  },
+  masa: {
+    units: [
+      { sym:'kg',  name:'Kilogramo (kg) — SI',      si:1 },
+      { sym:'g',   name:'Gramo (g)',                si:1e-3 },
+      { sym:'mg',  name:'Miligramo (mg)',            si:1e-6 },
+      { sym:'μg',  name:'Microgramo (μg)',           si:1e-9 },
+      { sym:'t',   name:'Tonelada métrica (t)',     si:1e3 },
+      { sym:'lb',  name:'Libra (lb) — SE',          si:0.453592 },
+      { sym:'oz',  name:'Onza (oz) — SE',           si:0.0283495 },
+    ],
+    equiv: [
+      ['1 kg','= 1 000 g = 2,205 lb = 35,27 oz'],
+      ['1 lb','= 453,59 g = 16 oz'],
+      ['1 t','= 1 000 kg = 2 204,6 lb'],
+    ]
+  },
+  volumen: {
+    units: [
+      { sym:'m³',   name:'Metro cúbico (m³) — SI',  si:1 },
+      { sym:'L',    name:'Litro (L)',               si:1e-3 },
+      { sym:'mL',   name:'Mililitro (mL)',          si:1e-6 },
+      { sym:'cm³',  name:'Centímetro cúbico (cm³)', si:1e-6 },
+      { sym:'ft³',  name:'Pie cúbico (ft³) — SE',  si:0.0283168 },
+      { sym:'gal',  name:'Galón US (gal) — SE',    si:3.78541e-3 },
+      { sym:'fl oz',name:'Onza líquida US — SE',   si:2.9574e-5 },
+    ],
+    equiv: [
+      ['1 L','= 1 000 mL = 1 000 cm³'],
+      ['1 m³','= 1 000 L = 264,17 gal'],
+      ['1 gal','= 3,785 L = 128 fl oz'],
+      ['1 ft³','= 28,32 L = 7,48 gal'],
+    ]
+  },
+  rapidez: {
+    units: [
+      { sym:'m/s',  name:'Metro/segundo (m/s) — SI', si:1 },
+      { sym:'km/h', name:'Kilómetro/hora (km/h)',   si:1/3.6 },
+      { sym:'mph',  name:'Milla/hora (mph) — SE',  si:0.44704 },
+      { sym:'ft/s', name:'Pie/segundo (ft/s) — SE',si:0.3048 },
+      { sym:'kn',   name:'Nudo (kn)',               si:0.514444 },
+      { sym:'c',    name:'Vel. de la luz (c)',      si:299792458 },
+    ],
+    equiv: [
+      ['1 m/s','= 3,6 km/h = 2,237 mph = 3,281 ft/s'],
+      ['100 km/h','= 27,78 m/s = 62,14 mph'],
+      ['1 mph','= 1,609 km/h = 0,447 m/s'],
+      ['1 c','= 299 792 458 m/s ≈ 1 080 × 10⁶ km/h'],
+    ]
+  }
+};
+
+let currentCat = 'longitud';
+
+// ── Notación científica ──
+function toSci(num) {
+  if (num === 0) return '0';
+  const exp = Math.floor(Math.log10(Math.abs(num)));
+  const mant = parseFloat((num / Math.pow(10, exp)).toPrecision(5));
+  return `${mant} × 10<sup>${exp}</sup>`;
+}
+
+// ── Poblar selects ──
+function populateSelects() {
+  const cat = UNITS[currentCat];
+  if (!cat) return;
+  const fromSel = document.getElementById('ucFrom');
+  const toSel   = document.getElementById('ucTo');
+  fromSel.innerHTML = cat.units.map((u,i) => `<option value="${i}">${u.name}</option>`).join('');
+  toSel.innerHTML   = cat.units.map((u,i) => `<option value="${i}">${u.name}</option>`).join('');
+  fromSel.value = '0';
+  toSel.value   = cat.units.length > 1 ? '1' : '0';
+  // Equivalencias
+  const eq = document.getElementById('ucEquiv');
+  if (cat.equiv && cat.equiv.length) {
+    eq.innerHTML = '<div class="uc-equiv-title">Equivalencias comunes</div>' +
+      cat.equiv.map(([a,b]) => `<div class="uc-equiv-item"><span>${a}</span><span class="uc-equiv-val">${b}</span></div>`).join('');
+  } else { eq.innerHTML = ''; }
+  doConvert();
+}
+
+// ── Conversión estándar ──
+function doConvert() {
+  const cat = UNITS[currentCat];
+  if (!cat) return;
+  const val     = parseFloat(document.getElementById('ucVal').value);
+  const fromIdx = parseInt(document.getElementById('ucFrom').value);
+  const toIdx   = parseInt(document.getElementById('ucTo').value);
+  const fromU   = cat.units[fromIdx];
+  const toU     = cat.units[toIdx];
+  const resEl   = document.getElementById('ucResult');
+  const sciRow  = document.getElementById('ucSciRow');
+
+  if (isNaN(val)) {
+    resEl.textContent = '—';
+    sciRow.style.display = 'none';
+    return;
+  }
+  const valInSI = val * fromU.si;
+  const result  = valInSI / toU.si;
+
+  const abs = Math.abs(result);
+  const fmt = abs === 0 ? '0' : (abs >= 1e-4 && abs < 1e8)
+    ? parseFloat(result.toPrecision(7)).toString()
+    : result.toExponential(5);
+
+  resEl.textContent = fmt + ' ' + toU.sym;
+
+  // Notación científica
+  sciRow.style.display = 'grid';
+  document.getElementById('ucSciFrom').innerHTML = val !== 0 ? toSci(val) + ' ' + fromU.sym : '—';
+  document.getElementById('ucSciTo').innerHTML   = result !== 0 ? toSci(result) + ' ' + toU.sym : '—';
+}
+
+// ── Swap ──
+function swapUnits() {
+  const fromSel = document.getElementById('ucFrom');
+  const toSel   = document.getElementById('ucTo');
+  const tmp = fromSel.value;
+  fromSel.value = toSel.value;
+  toSel.value = tmp;
+  const cur = document.getElementById('ucResult').textContent.split(' ')[0];
+  if (cur && cur !== '—') document.getElementById('ucVal').value = parseFloat(cur);
+  doConvert();
+}
+
+// ── Temperatura ──
+function doTempConvert() {
+  const val  = parseFloat(document.getElementById('ucTempVal').value);
+  const from = document.getElementById('ucTempFrom').value;
+  const to   = document.getElementById('ucTempTo').value;
+  const res  = document.getElementById('ucTempResult');
+  if (isNaN(val)) { res.textContent = '—'; return; }
+  let c;
+  if (from === 'C') c = val;
+  else if (from === 'K') c = val - 273.15;
+  else c = (val - 32) * 5/9;
+  let result;
+  if (to === 'C') result = c;
+  else if (to === 'K') result = c + 273.15;
+  else result = c * 9/5 + 32;
+  const sym = to === 'C' ? '°C' : to === 'K' ? 'K' : '°F';
+  res.textContent = parseFloat(result.toFixed(4)) + ' ' + sym;
+}
+
+function swapTemp() {
+  const fromSel = document.getElementById('ucTempFrom');
+  const toSel   = document.getElementById('ucTempTo');
+  const tmp = fromSel.value;
+  fromSel.value = toSel.value;
+  toSel.value = tmp;
+  const cur = document.getElementById('ucTempResult').textContent.split(' ')[0];
+  if (cur && cur !== '—') document.getElementById('ucTempVal').value = parseFloat(cur);
+  doTempConvert();
+}
+
+// ── Notación científica (modo independiente) ──
+function doSciMode() {
+  const raw  = parseFloat(document.getElementById('ucSciInput').value);
+  const out  = document.getElementById('ucSciOut');
+  if (isNaN(raw) || raw === 0) {
+    out.innerHTML = '<div style="color:var(--text-dim);font-size:.88rem">Ingresa un número válido distinto de cero.</div>';
+    return;
+  }
+  const exp  = Math.floor(Math.log10(Math.abs(raw)));
+  const mant = parseFloat((raw / Math.pow(10, exp)).toPrecision(5));
+  const prefixes = [
+    {n:'Giga',s:'G',e:9},{n:'Mega',s:'M',e:6},{n:'kilo',s:'k',e:3},
+    {n:'hecto',s:'h',e:2},{n:'deca',s:'da',e:1},{n:'(base)',s:'',e:0},
+    {n:'deci',s:'d',e:-1},{n:'centi',s:'c',e:-2},{n:'mili',s:'m',e:-3},
+    {n:'micro',s:'μ',e:-6},{n:'nano',s:'n',e:-9},{n:'pico',s:'p',e:-12}
+  ];
+  const match = prefixes.reduce((a,b) => Math.abs(b.e-exp)<Math.abs(a.e-exp)?b:a);
+  out.innerHTML = `
+    <div class="big">${mant} &times; 10<sup>${exp}</sup></div>
+    <div class="sub">Prefijo SI más cercano: <strong style="color:var(--text)">${match.n}${match.s ? ' ('+match.s+')' : ''}</strong> &nbsp;=&nbsp; 10<sup>${match.e}</sup></div>
+  `;
+}
+
+// ── Cambiar categoría ──
+document.querySelectorAll('.uc-cat').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.uc-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+
+    // Ocultar todos los paneles
+    document.getElementById('panel-std').classList.remove('active');
+    document.getElementById('panel-temp').classList.remove('active');
+    document.getElementById('panel-sci').classList.remove('active');
+
+    if (currentCat === 'temperatura') {
+      document.getElementById('panel-temp').classList.add('active');
+      doTempConvert();
+    } else if (currentCat === 'notacion') {
+      document.getElementById('panel-sci').classList.add('active');
+    } else {
+      document.getElementById('panel-std').classList.add('active');
+      populateSelects();
+    }
+  });
+});
+
+// ── Partículas del hero ──
+(function() {
+  const wrap = document.getElementById('heroParticles');
+  if (!wrap) return;
+  const cols = ['#4361ee','#4cc9f0','#3a0ca3'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    const sz = 3 + Math.random() * 6;
+    p.style.cssText = `position:absolute;border-radius:50%;width:${sz}px;height:${sz}px;background:${cols[i%3]};left:${Math.random()*100}%;top:${60+Math.random()*35}%;opacity:${.2+Math.random()*.4};animation:particle-rise ${6+Math.random()*8}s ease-in-out infinite;animation-delay:${Math.random()*4}s`;
+    wrap.appendChild(p);
+  }
+})();
+
+// ── Quiz ──
+const QUIZ = [
+  { q:'¿Cuál describe mejor el objeto de estudio de la física?', opts:['El comportamiento de los seres vivos','La composición química de la materia','La materia, la energía y sus interacciones','El análisis de la sociedad y la cultura'], ans:2, exp:'La <strong>física</strong> estudia la materia, la energía, el espacio y el tiempo, y las interacciones entre ellos.' },
+  { q:'En la investigación de esta lección, ¿qué haces antes de formular una hipótesis?', opts:['Formulación de la hipótesis','Análisis de resultados','Experimentación','Observación del fenómeno'], ans:3, exp:'Observar el fenómeno permite formular una pregunta y proponer una hipótesis que puedas contrastar.' },
+  { q:'¿Cómo se expresa 0,000045 en notación científica?', opts:['45 × 10⁻⁶','4,5 × 10⁵','0,45 × 10⁻⁴','4,5 × 10⁻⁵'], ans:3, exp:'Se mueve la coma 5 lugares a la derecha: <strong>4,5 × 10⁻⁵</strong>.' },
+  { q:'Un estudiante mide 8,72 m. El valor real es 8,80 m. ¿Cuál es el error relativo?', opts:['0,8 %','2,1 %','0,91 %','4,3 %'], ans:2, exp:'Eₐ = 0,08 m. Eᵣ = (0,08 / 8,80) × 100 % ≈ <strong>0,91 %</strong>.' },
+  { q:'Un instrumento siempre mide 2 cm menos del valor real. Esto es un ejemplo de:', opts:['Error aleatorio','Error de paralaje','Error sistemático','Error relativo'], ans:2, exp:'Cuando el error siempre ocurre en la misma dirección se llama <strong>error sistemático</strong>.' }
+];
+
+let qIdx = 0, score = 0, answered = false;
+
+function renderQ() {
+  const q = QUIZ[qIdx];
+  const letters = ['A','B','C','D'];
+  document.getElementById('quizCounter').textContent = `Pregunta ${qIdx+1} de ${QUIZ.length}`;
+  document.getElementById('quizProgFill').style.width = `${(qIdx/QUIZ.length)*100}%`;
+  document.getElementById('quizNextBtn').style.display = 'none';
+  answered = false;
+  document.getElementById('quizQWrap').innerHTML = `
+    <p class="quiz-question" style="font-size:1.05rem;font-weight:700;margin-bottom:1.1rem;line-height:1.5">${q.q}</p>
+    <div class="quiz-opts">
+      ${q.opts.map((o,i)=>`<button class="quiz-opt" data-idx="${i}" onclick="pickOpt(this,${i})"><span class="opt-ltr">${letters[i]}</span><span>${o}</span></button>`).join('')}
+    </div>
+    <div id="quizExp" style="display:none;margin-top:1rem;padding:.9rem 1.1rem;border-radius:var(--r-sm);background:rgba(67,97,238,.1);border:1px solid rgba(67,97,238,.25);font-size:.88rem;line-height:1.55;color:var(--text-muted)"></div>
+  `;
+}
+
+function pickOpt(btn, idx) {
+  if (answered) return;
+  answered = true;
+  const ans = QUIZ[qIdx].ans;
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    b.classList.add('answered');
+    const i = parseInt(b.dataset.idx);
+    if (i === ans) b.classList.add('correct');
+    else if (i === idx && idx !== ans) b.classList.add('wrong');
+  });
+  if (idx === ans) score++;
+  const expEl = document.getElementById('quizExp');
+  expEl.innerHTML = `💡 ${QUIZ[qIdx].exp}`;
+  expEl.style.display = 'block';
+  document.getElementById('quizNextBtn').style.display = 'inline-flex';
+}
+
+function quizNext() {
+  qIdx++;
+  if (qIdx < QUIZ.length) {
+    renderQ();
+  } else {
+    document.getElementById('quizQWrap').innerHTML = '';
+    document.getElementById('quizCounter').textContent = '';
+    document.getElementById('quizProgFill').style.width = '100%';
+    document.getElementById('quizNextBtn').style.display = 'none';
+    const pct = Math.round((score/QUIZ.length)*100);
+    const level = score <= 1 ? 0 : score === 2 ? 1 : score <= 4 ? 2 : 3;
+    const msgs = [['😔','Sigue practicando','Repasa la teoría e inténtalo de nuevo.'],['🙂','¡Buen esfuerzo!','Repasa los temas donde fallaste.'],['😊','¡Muy bien!','Buen dominio del tema. Sigue así.'],['🏆','¡Excelente!','Dominas perfectamente esta sección.']];
+    document.getElementById('scoreRing').textContent = `${score}/${QUIZ.length}`;
+    document.getElementById('scoreMsg').textContent = `${msgs[level][0]} ${msgs[level][1]}`;
+    document.getElementById('scoreSub').textContent = `${pct}% correcto — ${msgs[level][2]}`;
+    document.getElementById('quizResult').style.display = 'block';
+  }
+}
+
+function quizReset() {
+  qIdx = 0; score = 0;
+  document.getElementById('quizResult').style.display = 'none';
+  renderQ();
+}
+
+// ── Animaciones scroll ──
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.anim-scroll').forEach(el => io.observe(el));
+
+// ── Init ──
+populateSelects();
+renderQ();
+</script>
+</body>
+</html>

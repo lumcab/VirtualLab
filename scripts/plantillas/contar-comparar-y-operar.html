@@ -1,0 +1,100 @@
+<article class="vl-lesson nl">
+  <a class="nl-back" href="index.html#etapa-1">← Números y operaciones</a>
+  <header class="nl-hero">
+    <div class="nl-hero-copy">
+      <h1>{title}</h1>
+      <p>{objective}</p>
+      <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="nl-hero-art" role="img" aria-label="Tres grupos de cuatro fichas. En total hay doce fichas.">
+      <div class="nl-groups" aria-hidden="true">
+        <div class="nl-group"><i></i><i></i><i></i><i></i></div>
+        <div class="nl-group"><i></i><i></i><i></i><i></i></div>
+        <div class="nl-group"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="nl-equation" aria-hidden="true"><strong>3 × 4</strong> <span>=</span> <strong>12</strong></div>
+    </div>
+  </header>
+
+  <nav class="nl-jump" aria-label="Secciones de la lección">
+    <a href="#laboratorio">Explora</a>
+    <a href="#conceptos">Comprende</a>
+    <a href="#video">Mira el video</a>
+    <a href="#practica">Practica</a>
+  </nav>
+
+  <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+    <div class="nl-lab-copy">
+      <h2 id="nl-lab-title">{opening_title}</h2>
+      <p>{opening_text}</p>
+      <dl class="nl-price">
+        <div><dt>Presupuesto</dt><dd>$20.000</dd></div>
+        <div><dt>Por cuaderno</dt><dd>$3.500</dd></div>
+      </dl>
+      <details>
+        <summary>Ver el ejemplo con cuatro cuadernos</summary>
+        <p>{example}</p>
+      </details>
+    </div>
+    <div class="nl-console" data-budget="20000" data-price="3500" hidden>
+      <div class="nl-control">
+        <label for="nl-quantity">Cuadernos</label>
+        <output id="nl-count" for="nl-quantity">4</output>
+      </div>
+      <input id="nl-quantity" type="range" min="1" max="8" value="4" aria-describedby="nl-prediction">
+      <div class="nl-scale" aria-hidden="true"><span>1</span><span>8</span></div>
+      <div class="nl-books" aria-hidden="true"></div>
+      <p id="nl-prediction">Elige una cantidad. Antes de comprobar, estima si te alcanza el dinero.</p>
+      <button class="vl-button" type="button" id="nl-check">Comprobar presupuesto</button>
+      <div class="nl-result" id="nl-result" role="status" aria-atomic="true"></div>
+    </div>
+  </section>
+
+  <section class="nl-concepts" id="conceptos">
+    <h2>Conceptos esenciales</h2>
+    <p>{theory}</p>
+    <div class="nl-concept-grid">
+{concept_cards}
+    </div>
+    <div class="nl-example">
+      <h3>Ejemplos explicados</h3>
+{examples}
+    </div>
+  </section>
+
+  <section class="nl-video" id="video">
+    <div class="nl-video-copy">
+      <h2>Las cuatro operaciones</h2>
+      <p>Mientras miras el video, piensa qué operación te da el costo de varios cuadernos iguales y cuál te permite calcular el vuelto.</p>
+      <a href="https://www.youtube.com/watch?v={video_id}" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+      <p class="nl-video-help" data-video-help></p>
+      <details>
+        <summary>Repasar las operaciones por escrito</summary>
+        <ul>
+          <li><strong>Suma.</strong> Si reúnes 8 fichas y 5 fichas, tienes 13.</li>
+          <li><strong>Resta.</strong> Si tienes 13 fichas y quitas 5, quedan 8.</li>
+          <li><strong>Multiplicación.</strong> Con 3 bolsas de 4 fichas tienes 12 fichas.</li>
+          <li><strong>División.</strong> Si repartes 12 fichas entre 3 personas por igual, cada una recibe 4.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="nl-video-art">
+      <div class="nl-video-symbols" aria-hidden="true"><span>+</span><span>−</span><span>×</span><span>÷</span></div>
+      <div class="nl-player" data-video-id="{video_id}">
+        <button type="button" aria-label="Reproducir {video_title}" hidden>▶</button>
+        <div class="ph-video-frame" hidden>
+          <iframe title="{video_title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="nl-practice" id="practica">
+{quick_practice}
+{graded_practice}
+  </div>
+
+{notes}
+  <p class="nl-ending">{end}</p>
+{trail}
+</article>

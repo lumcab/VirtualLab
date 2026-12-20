@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="fisica11">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refracción e Instrumentos Ópticos | Física · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #7209b7;
+      --accent-b: #560bad;
+      --accent-c: #f72585;
+      --accent-grad: linear-gradient(135deg, #7209b7 0%, #f72585 100%);
+      --hero-c1: #f72585;
+      --hero-c2: #7209b7;
+    }
+    .v2-badge      { background: rgba(114,9,183,.12); border-color: rgba(114,9,183,.35); color: #f72585; }
+    .badge-dot     { background: #f72585; }
+    .o-core        { background: var(--accent-grad); box-shadow: 0 0 40px rgba(247,37,133,.6); }
+    .o-ring-1      { width: 110px; height: 110px; border-color: rgba(114,9,183,.45); animation-duration: 4s; }
+    .o-ring-1::after { background: #7209b7; box-shadow: 0 0 14px #7209b7; }
+    .o-ring-2      { width: 190px; height: 190px; border-color: rgba(247,37,133,.35); animation-duration: 7s; animation-direction: reverse; }
+    .o-ring-2::after { background: #f72585; box-shadow: 0 0 14px #f72585; }
+    .o-ring-3      { width: 290px; height: 290px; border-color: rgba(86,11,173,.3); animation-duration: 13s; }
+    .o-ring-3::after { background: #560bad; box-shadow: 0 0 14px #560bad; width: 8px; height: 8px; top:-4px; left: calc(50% - 4px); }
+    .v2-tab.active { background: var(--accent-a); }
+    .f-eq          { color: #f72585; }
+    .f-sym         { color: #4cc9f0; }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring    { background: var(--accent-grad); }
+    .hero-bg-glow::before { background: radial-gradient(circle, rgba(247,37,133,.18) 0%, transparent 70%); }
+    .hero-bg-glow::after  { background: radial-gradient(circle, rgba(114,9,183,.12) 0%, transparent 70%); }
+
+    /* ── Simulador ── */
+    #simCanvas { border-radius: 10px; background: rgba(0,0,0,.5); box-shadow: inset 0 0 20px rgba(0,0,0,.8); display: block; cursor: ew-resize; }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color: #ffffff !important; font-size: 1rem; min-height: 54px; background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background: rgba(114,9,183,.18) !important; border-color: #7209b7 !important; }
+    .opt-ltr { background: linear-gradient(135deg,#7209b7,#560bad) !important; border: none !important; color: #fff !important; font-weight: 900 !important; width: 36px !important; height: 36px !important; font-size: .88rem !important; box-shadow: 0 0 10px rgba(114,9,183,.4); }
+    .quiz-opt.correct            { background: rgba(6,214,160,.15)  !important; border-color: #06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background: linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong              { background: rgba(230,57,70,.15)   !important; border-color: #e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background: linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── Video ── */
+    .yt-player-wrap { border-radius: var(--r-md); overflow: hidden; }
+    .yt-thumb-card { position: relative; aspect-ratio: 16/9; cursor: pointer; background: linear-gradient(135deg,#7209b7 0%,#560bad 50%,#f72585 100%); border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-thumb-card::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg,rgba(114,9,183,.45) 0%,rgba(247,37,133,.25) 100%); pointer-events: none; }
+    .yt-thumb-img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s, filter .4s; filter: brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform: scale(1.04); filter: brightness(.6); }
+    .yt-thumb-overlay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .yt-big-play { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,0,0,.9); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #fff; box-shadow: 0 4px 30px rgba(0,0,0,.5); transition: transform .25s, background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform: scale(1.12); background: #ff0000; }
+    .yt-info-bar { position: absolute; bottom: 0; left: 0; right: 0; z-index: 2; background: linear-gradient(to top,rgba(0,0,0,.85),transparent); padding: 1.5rem 1rem .8rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+    .yt-title-bar { font-size: .88rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-ext-btn { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: .35rem .8rem; border-radius: 6px; font-size: .75rem; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; backdrop-filter: blur(6px); transition: background .2s; }
+    .yt-ext-btn:hover { background: rgba(255,255,255,.3); }
+    .yt-embed-frame { display: none; position: relative; aspect-ratio: 16/9; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .yt-embed-frame.visible { display: block; }
+
+    /* ── PhET ── */
+    .phet-wrap { position: relative; width: 100%; padding-bottom: 62%; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+    .phet-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .phet-mobile-note { display: none; background: rgba(255,209,102,.08); border: 1px solid rgba(255,209,102,.25); border-radius: var(--r-sm); padding: .7rem 1rem; margin-top: .8rem; font-size: .82rem; color: #ffd166; }
+
+    /* ── Footer ── */
+    .v2-footer { background: rgba(0,0,0,.4); border-top: 1px solid var(--border); padding: 1.8rem 0 2.2rem; margin-top: 2rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: .9rem; }
+    .footer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 900; color: #fff; box-shadow: 0 0 18px rgba(114,9,183,.5); flex-shrink: 0; }
+    .footer-name  { font-weight: 800; font-size: .96rem; color: var(--text); }
+    .footer-role  { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .footer-right { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .footer-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border-radius: 100px; background: rgba(114,9,183,.12); border: 1px solid rgba(114,9,183,.28); font-size: .73rem; font-weight: 700; color: #f72585; }
+    .footer-tag { font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+
+    /* ── Sim controls ── */
+    .sim-toggle-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .sim-toggle-btn { padding: .4rem 1rem; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: .82rem; font-weight: 700; cursor: pointer; transition: all .2s; }
+    .sim-toggle-btn.active { background: var(--accent-a); color: #fff; border-color: var(--accent-a); }
+    .live-data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .6rem; margin-top: .8rem; }
+    .live-data-item { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: var(--r-sm); padding: .6rem .8rem; text-align: center; }
+    .ldi-label { font-size: .65rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .ldi-val { font-size: 1.2rem; font-weight: 900; margin-top: .2rem; }
+
+    /* ── Tabla instrumentos ── */
+    .instruments-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .instr-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.3rem 1.4rem; position: relative; overflow: hidden; }
+    .instr-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent-grad); }
+    .instr-icon { font-size: 2rem; margin-bottom: .6rem; }
+    .instr-name { font-weight: 800; font-size: 1rem; margin-bottom: .4rem; }
+    .instr-desc { font-size: .83rem; color: var(--text-muted); line-height: 1.5; }
+    .instr-tag { display: inline-block; margin-top: .6rem; font-size: .7rem; background: rgba(114,9,183,.1); border: 1px solid rgba(114,9,183,.2); color: #e9d5ff; padding: .18rem .6rem; border-radius: 50px; }
+
+    @media(max-width:600px) {
+      .phet-mobile-note { display: block; }
+      .phet-wrap { padding-bottom: 80%; }
+      .yt-big-play { width: 60px; height: 60px; font-size: 1.3rem; }
+      .footer-role { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+<link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
+<script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/fisica-practica.js"></script></head>
+<body class="vl-migrated ph-legacy">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+
+<div id="page-progress" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="vl-header">
+  <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+  <nav aria-label="Áreas de aprendizaje">
+    <a href="../areas/matematicas/index.html">Matemáticas</a>
+    <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+  </nav>
+</header>
+<a class="vl-route-return" href="index.html#etapa-4">← Física · Ondas, campos y materia</a>
+
+<!-- HERO -->
+<main id="contenido">
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Física</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-4" style="color:inherit;text-decoration:none;">Ondas, campos y materia</a>
+        &nbsp;·&nbsp; Tema 2
+      </div>
+      <h1>Refracción e Instrumentos Ópticos</h1>
+      <p class="hero-sub">
+        Domina la Ley de Snell y descubre cómo lentes convergentes y divergentes forman imágenes.
+        Comprende el funcionamiento del microscopio, el telescopio y la corrección de defectos visuales.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🌈 Ley de Snell</span>
+        <span class="h-tag">🔬 Microscopio</span>
+        <span class="h-tag">🔭 Telescopio</span>
+        <span class="h-tag">👓 Corrección Visual</span>
+      </div>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+<!-- PHYSICS-COVER --><div class="ph-hero-visual" data-ph-family="luz"><svg class="ph-cover-svg" viewBox="0 0 480 360" role="img" aria-label="Haz de luz blanca que entra en un prisma y sale separado en los colores del espectro visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="478" height="358" rx="22" fill="#0b1526"/><line x1="40" y1="16" x2="40" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="120" y1="16" x2="120" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="160" y1="16" x2="160" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="200" y1="16" x2="200" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="240" y1="16" x2="240" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="280" y1="16" x2="280" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="320" y1="16" x2="320" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="400" y1="16" x2="400" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="440" y1="16" x2="440" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="40" x2="464" y2="40" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="80" x2="464" y2="80" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="120" x2="464" y2="120" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="160" x2="464" y2="160" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="200" x2="464" y2="200" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="240" x2="464" y2="240" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="280" x2="464" y2="280" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="320" x2="464" y2="320" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><rect x="1" y="1" width="478" height="358" rx="22" fill="none" stroke="#9ec8ff" stroke-opacity=".28" stroke-width="1.5"/><line x1="34" y1="188" x2="198" y2="188" stroke="#f2f8ff" stroke-width="5" stroke-linecap="round"/><text x="34" y="170" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="start" letter-spacing="0">luz blanca</text><path d="M246 92 L324 262 L168 262 Z" fill="#e8f4ff" fill-opacity=".14" stroke="#e8f4ff" stroke-opacity=".85" stroke-width="4" stroke-linejoin="round"/><line x1="198" y1="188" x2="250" y2="188" stroke="#f2f8ff" stroke-width="4"/><line x1="250" y1="188" x2="290" y2="196" stroke="#f2f8ff" stroke-width="4"/><line x1="296" y1="196" x2="454" y2="120" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/><line x1="296" y1="196" x2="454" y2="144" stroke="#ffa94d" stroke-width="4" stroke-linecap="round"/><line x1="296" y1="196" x2="454" y2="168" stroke="#ffe066" stroke-width="4" stroke-linecap="round"/><line x1="296" y1="196" x2="454" y2="192" stroke="#69db7c" stroke-width="4" stroke-linecap="round"/><line x1="296" y1="196" x2="454" y2="216" stroke="#4dd4ff" stroke-width="4" stroke-linecap="round"/><line x1="296" y1="196" x2="454" y2="240" stroke="#b197fc" stroke-width="4" stroke-linecap="round"/><line x1="246" y1="92" x2="246" y2="262" stroke="#b197fc" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="4 4"/><text x="252" y="74" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#e8f4ff" text-anchor="middle" letter-spacing="0">prisma</text><text x="420" y="286" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="middle" letter-spacing="0">espectro visible</text><text x="196" y="300" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="middle" letter-spacing="0">refracción</text></svg></div><!-- /PHYSICS-COVER -->
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<!-- PHYSICS-ENTRY -->
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<section class="ph-entry" id="mision">
+  <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
+  <h2>Una cuchara en agua parece doblada. ¿Qué cambió realmente?</h2>
+  <p>Relaciona medios, índices de refracción y trayectorias de rayos.</p>
+  <p><strong>Antes de seguir:</strong> Cuando la luz cruza de aire a agua, ¿cambia su frecuencia?</p>
+  <details>
+    <summary>Piensa tu respuesta y abre la explicación</summary>
+    <p>La frecuencia se mantiene al cruzar una frontera estacionaria; cambian la rapidez y la longitud de onda. Si la incidencia es oblicua, normalmente también cambia la dirección.</p>
+  </details>
+  <p class="ph-go">Tu misión: Explora primero un rayo y después interpreta una lente.</p>
+</section>
+<!-- /PHYSICS-ENTRY -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Lentes e Instrumentos Ópticos</h2>
+    <p class="v2-sec-desc">Explora las pestañas para comprender cómo la refracción en lentes crea imágenes y cómo los instrumentos ópticos amplifican nuestra visión.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-lentes">Tipos de Lentes</button>
+    <button class="v2-tab" data-tab="t-imagenes">Formación de Imágenes</button>
+    <button class="v2-tab" data-tab="t-instrumentos">Instrumentos Ópticos</button>
+    <button class="v2-tab" data-tab="t-vision">Defectos de la Visión</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- TAB 1: Tipos de lentes -->
+    <div id="t-lentes" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-lentes">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-lentes">
+        <h3>Lentes: Convergentes y Divergentes</h3>
+        <p>Una lente es un objeto transparente delimitado por dos superficies curvas (o una curva y una plana) que refracta la luz. Según su forma y efecto sobre los rayos:</p>
+
+        <h3>Lente Convergente (Convexa)</h3>
+        <ul>
+          <li>Es más gruesa en el centro que en los bordes.</li>
+          <li>Hace que los rayos paralelos <strong>converjan (se junten)</strong> en un punto llamado <strong>foco real (F)</strong>.</li>
+          <li>Su distancia focal (f) es <strong>positiva</strong>.</li>
+          <li>Puede formar imágenes reales e invertidas (si el objeto está más lejos que F) o virtuales y derechas (si el objeto está entre F y la lente).</li>
+          <li><strong>Aplicaciones:</strong> lupas, microscopios, telescopios refractores, cámara fotográfica, ojo humano.</li>
+        </ul>
+
+        <h3>Lente Divergente (Cóncava)</h3>
+        <ul>
+          <li>Es más delgada en el centro que en los bordes.</li>
+          <li>Hace que los rayos paralelos <strong>diverjan (se separen)</strong>, como si vinieran de un punto llamado <strong>foco virtual (F)</strong>.</li>
+          <li>Su distancia focal (f) es <strong>negativa</strong>.</li>
+          <li>Para un objeto real forma imágenes <strong>virtuales, derechas y reducidas</strong>.</li>
+          <li><strong>Aplicaciones:</strong> corrección de miopía, mirillas de puertas, visores de cámaras SLR.</li>
+        </ul>
+
+        <div class="key-box">💡 Regla mnemotécnica: <strong>COnvexa → COnverge</strong> (ambas empiezan con CO). <strong>CÓncava → divErge</strong> (la luz se escapa). Si dudas entre cuál hace qué, piensa en una lupa (convexa) que quema papel al enfocar la luz solar en un punto.</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Formación de imágenes -->
+    <div id="t-imagenes" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-imagenes">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-imagenes">
+        <h3>La Ecuación de la Lente Delgada</h3>
+        <p>Para localizar la imagen formada por una lente delgada se usa la <strong>Ecuación del Fabricante de Lentes</strong> (o ecuación gaussiana de lentes):</p>
+        <p style="text-align:center; font-size:1.2rem; font-weight:800; color:#f72585; padding: .8rem 0;">1/f = 1/dₒ + 1/dᵢ</p>
+        <ul>
+          <li><strong>f</strong>: distancia focal de la lente (positiva para convergente, negativa para divergente).</li>
+          <li><strong>dₒ</strong>: distancia del objeto a la lente (siempre positiva).</li>
+          <li><strong>dᵢ</strong>: distancia de la imagen a la lente (positiva = imagen real al otro lado; negativa = imagen virtual al mismo lado que el objeto).</li>
+        </ul>
+
+        <h3>Ampliación Lateral (Magnificación)</h3>
+        <p style="text-align:center; font-size:1.1rem; font-weight:800; color:#f72585; padding: .5rem 0;">M = −dᵢ / dₒ = hᵢ / hₒ</p>
+        <ul>
+          <li>Si M es <strong>negativo</strong> → imagen invertida (real).</li>
+          <li>Si M es <strong>positivo</strong> → imagen derecha (virtual).</li>
+          <li>Si |M| > 1 → imagen ampliada.</li>
+          <li>Si |M| < 1 → imagen reducida.</li>
+        </ul>
+
+        <h3>Casos especiales con lente convergente</h3>
+        <ul>
+          <li><strong>dₒ > 2f:</strong> Imagen real, invertida y reducida (ej: cámara fotográfica).</li>
+          <li><strong>dₒ = 2f:</strong> Imagen real, invertida y del mismo tamaño.</li>
+          <li><strong>f < dₒ < 2f:</strong> Imagen real, invertida y ampliada (ej: proyector).</li>
+          <li><strong>dₒ = f:</strong> Los rayos salen paralelos → imagen al infinito.</li>
+          <li><strong>dₒ < f:</strong> Imagen virtual, derecha y ampliada (ej: lupa).</li>
+        </ul>
+
+        <div class="key-box">🎯 Para el ICFES: Si el enunciado dice "imagen virtual", la imagen está al mismo lado que el objeto. Si dice "imagen real", está al lado opuesto y puede proyectarse en una pantalla.</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Instrumentos ópticos -->
+    <div id="t-instrumentos" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-instrumentos">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-instrumentos">
+        <h3>Instrumentos Ópticos</h3>
+        <p>Los instrumentos ópticos usan combinaciones de lentes y/o espejos para ampliar imágenes o cambiar su percepción.</p>
+
+        <h3>🔍 Lupa (Microscopio simple)</h3>
+        <ul>
+          <li>Una sola lente convergente. El objeto se coloca <strong>entre F y la lente</strong>.</li>
+          <li>Produce una imagen virtual, derecha y ampliada.</li>
+          <li>Ampliación angular: M ≈ 25 cm / f (donde 25 cm es la distancia de visión cómoda).</li>
+        </ul>
+
+        <h3>🔬 Microscopio compuesto</h3>
+        <ul>
+          <li>Usa <strong>dos lentes convergentes</strong>: el <em>objetivo</em> (corta distancia focal, muy cerca del objeto) y el <em>ocular</em> (lupa para ver la imagen).</li>
+          <li>El objetivo forma una imagen real e invertida. El ocular amplifica esa imagen.</li>
+          <li>Ampliación total: M_total = M_objetivo × M_ocular.</li>
+        </ul>
+
+        <h3>🔭 Telescopio refractor</h3>
+        <ul>
+          <li>También usa objetivo y ocular, pero el <strong>objetivo tiene focal muy larga</strong> (para captar objetos lejanos).</li>
+          <li>El objetivo forma una imagen del objeto lejano en su plano focal. El ocular la amplifica.</li>
+          <li>Ampliación angular: M = f_objetivo / f_ocular.</li>
+        </ul>
+
+        <div class="key-box">💡 Diferencia clave: El <strong>microscopio</strong> amplía objetos muy pequeños y cercanos (célula). El <strong>telescopio</strong> amplía objetos muy lejanos (estrellas). En ambos, el ocular actúa como lupa sobre la imagen formada por el objetivo.</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Defectos de la visión -->
+    <div id="t-vision" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-vision">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-vision">
+        <h3>El Ojo Humano como Sistema Óptico</h3>
+        <p>El ojo funciona como una cámara: la córnea y el cristalino (lente convergente flexible) enfocan la luz en la retina. El cerebro procesa la imagen invertida que llega a la retina.</p>
+
+        <h3>👓 Miopía (Defecto de visión lejana)</h3>
+        <ul>
+          <li>El ojo es <strong>demasiado largo</strong> o el cristalino tiene demasiada curvatura.</li>
+          <li>La imagen de objetos lejanos se forma <strong>antes de la retina</strong> (enfrente).</li>
+          <li>Corrección: lente <strong>divergente (cóncava)</strong> — dispersa los rayos antes de que entren al ojo.</li>
+        </ul>
+
+        <h3>📚 Hipermetropía (Defecto de visión cercana)</h3>
+        <ul>
+          <li>El ojo es <strong>demasiado corto</strong> o el cristalino tiene poca curvatura.</li>
+          <li>La imagen de objetos cercanos se formaría <strong>detrás de la retina</strong>.</li>
+          <li>Corrección: lente <strong>convergente (convexa)</strong> — converge los rayos antes de que entren al ojo.</li>
+        </ul>
+
+        <h3>Astigmatismo</h3>
+        <ul>
+          <li>La córnea o el cristalino no es perfectamente esférico, tiene diferente curvatura en distintos planos.</li>
+          <li>Produce imágenes borrosas en todas las distancias.</li>
+          <li>Corrección: lentes cilíndricas (tóricas) que compensan la curvatura irregular.</li>
+        </ul>
+
+        <div class="key-box">🎯 Para recordar: <strong>Miope = lente Minus (divergente)</strong>. <strong>Hipermétrope = lente cHonvex (convergente)</strong>. Miopía → objeto lejano. Hipermetropía → objeto cercano.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FÓRMULAS -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-formulas">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📐 Fórmulas</div>
+    <h2 class="v2-sec-title">Ecuaciones de Lentes</h2>
+    <p class="v2-sec-desc">Las relaciones matemáticas esenciales para resolver problemas de óptica geométrica con lentes.</p>
+  </div>
+
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <div class="f-name">Ecuación de la Lente Delgada</div>
+      <div class="f-eq" style="font-size:1.35rem;">1/f = 1/dₒ + 1/dᵢ</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">f</span><span class="f-desc">Distancia focal</span><span class="f-unit">m (+ convexa / − cóncava)</span></div>
+        <div class="f-var"><span class="f-sym">dₒ</span><span class="f-desc">Distancia del objeto</span><span class="f-unit">m</span></div>
+        <div class="f-var"><span class="f-sym">dᵢ</span><span class="f-desc">Distancia de la imagen</span><span class="f-unit">m</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Ampliación (Magnificación)</div>
+      <div class="f-eq" style="font-size:1.4rem;">M = −dᵢ / dₒ</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">M</span><span class="f-desc">Ampliación lateral</span><span class="f-unit">adimensional</span></div>
+        <div class="f-var"><span class="f-sym">dᵢ</span><span class="f-desc">Distancia imagen</span><span class="f-unit">m</span></div>
+        <div class="f-var"><span class="f-sym">dₒ</span><span class="f-desc">Distancia objeto</span><span class="f-unit">m</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Potencia Dióptrica</div>
+      <div class="f-eq" style="font-size:1.6rem;">P = 1 / f</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">P</span><span class="f-desc">Potencia de la lente</span><span class="f-unit">Dioptrías (D)</span></div>
+        <div class="f-var"><span class="f-sym">f</span><span class="f-desc">Distancia focal en metros</span><span class="f-unit">m</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Ampliación Total del Microscopio</div>
+      <div class="f-eq" style="font-size:1.3rem;">M_T = M_obj × M_oc</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">M_T</span><span class="f-desc">Ampliación total</span><span class="f-unit">adimensional</span></div>
+        <div class="f-var"><span class="f-sym">M_obj</span><span class="f-desc">Ampliación del objetivo</span><span class="f-unit">ej: ×40</span></div>
+        <div class="f-var"><span class="f-sym">M_oc</span><span class="f-desc">Ampliación del ocular</span><span class="f-unit">ej: ×10</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Ampliación del Telescopio</div>
+      <div class="f-eq" style="font-size:1.35rem;">M = f_obj / f_oc</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">M</span><span class="f-desc">Ampliación angular</span><span class="f-unit">adimensional</span></div>
+        <div class="f-var"><span class="f-sym">f_obj</span><span class="f-desc">Focal del objetivo (larga)</span><span class="f-unit">m</span></div>
+        <div class="f-var"><span class="f-sym">f_oc</span><span class="f-desc">Focal del ocular (corta)</span><span class="f-unit">m</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Ampliación de la Lupa</div>
+      <div class="f-eq" style="font-size:1.35rem;">M ≈ 25 cm / f</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">M</span><span class="f-desc">Ampliación angular</span><span class="f-unit">adimensional</span></div>
+        <div class="f-var"><span class="f-sym">25 cm</span><span class="f-desc">Distancia de visión cómoda</span><span class="f-unit">convención</span></div>
+        <div class="f-var"><span class="f-sym">f</span><span class="f-desc">Focal de la lente</span><span class="f-unit">cm</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIMULADOR: LENTE DELGADA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simulador Interactivo</div>
+    <h2 class="v2-sec-title">Formación de Imágenes en Lentes</h2>
+    <p class="v2-sec-desc">
+      Arrastra el objeto (flecha naranja) hacia la izquierda o derecha para cambiar su distancia a la lente.
+      Alterna entre lente convergente y divergente y observa cómo varía la imagen.
+    </p>
+  </div>
+
+  <div class="v2-sim">
+    <div class="sim-topbar">
+      <div class="sim-tag"><div class="sim-dot"></div> Laboratorio: Lente Delgada</div>
+    </div>
+
+    <div style="padding:1rem 1.2rem;">
+      <div class="sim-toggle-row">
+        <button class="sim-toggle-btn active" id="btnConvergente">🔍 Convergente (convexa)</button>
+        <button class="sim-toggle-btn" id="btnDivergente">👓 Divergente (cóncava)</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:.8rem; margin-bottom:.8rem; flex-wrap:wrap;">
+        <label style="font-size:.8rem; color:var(--text-muted); font-weight:600;">Distancia focal (f):</label>
+        <input type="range" id="slFocal" aria-label="Distancia focal de la lente" min="40" max="120" step="5" value="80" style="flex:1; min-width:120px;">
+        <span id="valFocal" style="font-size:.9rem; font-weight:800; color:#f72585; min-width:50px;">80 px</span>
+      </div>
+
+      <canvas id="simCanvas" style="width:100%; height:340px;"></canvas>
+
+      <div class="live-data-grid">
+        <div class="live-data-item">
+          <div class="ldi-label">Dist. Objeto (dₒ)</div>
+          <div class="ldi-val" id="valDo" style="color:#ffd166;">—</div>
+        </div>
+        <div class="live-data-item">
+          <div class="ldi-label">Dist. Imagen (dᵢ)</div>
+          <div class="ldi-val" id="valDi" style="color:#4cc9f0;">—</div>
+        </div>
+        <div class="live-data-item">
+          <div class="ldi-label">Ampliación (M)</div>
+          <div class="ldi-val" id="valM" style="color:#f72585;">—</div>
+        </div>
+        <div class="live-data-item">
+          <div class="ldi-label">Tipo de imagen</div>
+          <div class="ldi-val" id="valTipo" style="color:#a78bfa; font-size:.9rem;">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUMENTOS ÓPTICOS (visual) -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-instrumentos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🔭 Instrumentos Ópticos</div>
+    <h2 class="v2-sec-title">De la Lupa al Telescopio</h2>
+    <p class="v2-sec-desc">Todos los instrumentos ópticos aplican los principios de la refracción en lentes. Aquí una guía rápida.</p>
+  </div>
+
+  <div class="instruments-grid">
+    <div class="instr-card">
+      <div class="instr-icon">🔍</div>
+      <div class="instr-name">Lupa</div>
+      <div class="instr-desc">Una lente convexa. El objeto se pone antes del foco para obtener una imagen virtual, ampliada y derecha. M = 25/f.</div>
+      <span class="instr-tag">1 lente convergente</span>
+    </div>
+    <div class="instr-card">
+      <div class="instr-icon">🔬</div>
+      <div class="instr-name">Microscopio</div>
+      <div class="instr-desc">Dos lentes convergentes: objetivo (f corta, cerca del objeto) y ocular (actúa como lupa). M_T = M_obj × M_oc. Amplía hasta ×2000.</div>
+      <span class="instr-tag">2 lentes convergentes</span>
+    </div>
+    <div class="instr-card">
+      <div class="instr-icon">🔭</div>
+      <div class="instr-name">Telescopio refractor</div>
+      <div class="instr-desc">Objetivo con focal larga capta luz lejana. Ocular amplifica la imagen intermedia. M = f_obj / f_oc. Para astros y objetos lejanos.</div>
+      <span class="instr-tag">2 lentes convergentes</span>
+    </div>
+    <div class="instr-card">
+      <div class="instr-icon">📷</div>
+      <div class="instr-name">Cámara fotográfica</div>
+      <div class="instr-desc">Lente convergente forma una imagen real, invertida y reducida sobre el sensor (o película). dₒ >> 2f.</div>
+      <span class="instr-tag">Lente + sensor</span>
+    </div>
+    <div class="instr-card">
+      <div class="instr-icon">📽️</div>
+      <div class="instr-name">Proyector</div>
+      <div class="instr-desc">El objeto (diapositiva) se pone entre f y 2f. La imagen formada es real, invertida y ampliada en la pantalla.</div>
+      <span class="instr-tag">f &lt; dₒ &lt; 2f</span>
+    </div>
+    <div class="instr-card">
+      <div class="instr-icon">👁️</div>
+      <div class="instr-name">Ojo humano</div>
+      <div class="instr-desc">La córnea y el cristalino (lente convergente flexible) forman una imagen real e invertida en la retina. El cerebro la corrige.</div>
+      <span class="instr-tag">Sistema óptico natural</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="ph-section ph-video-section" id="sec-video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Refracción e Instrumentos</h2>
+  <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
+  <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
+  <div class="ph-video-wrap" data-video-id="lrFEkbrstdQ">
+    <button type="button" class="ph-video-card" aria-label="Reproducir: Refracción e Instrumentos" hidden>
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/lrFEkbrstdQ/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ph-video-overlay">
+        <span class="ph-video-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="ph-video-bar">
+        <strong>Refracción e Instrumentos</strong>
+        <small>Pulsa para reproducir</small>
+      </span>
+    </button>
+    <div class="ph-video-frame" hidden>
+      <iframe title="Refracción e Instrumentos" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=lrFEkbrstdQ" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+  <div class="ph-video-closing">
+    <p><strong>Después del video:</strong> Predice si una lente forma una imagen real o virtual y verifica la predicción.</p>
+  </div></section>
+
+<!-- PhET -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-phet">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🧪 Laboratorio PhET</div>
+    <h2 class="v2-sec-title">Óptica Geométrica</h2>
+    <p class="v2-sec-desc">
+      Coloca un objeto frente a una lente convergente o divergente y observa cómo se traza la imagen.
+      Activa los rayos principales para ver gráficamente la ecuación de la lente.
+    </p>
+  </div>
+  <div class="phet-wrap" style="padding-bottom:70%;">
+    <iframe
+      src="https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_es.html"
+      title="Óptica Geométrica - PhET"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <p class="phet-mobile-note">📱 El simulador está optimizado para escritorio. En móviles la interacción puede ser limitada.</p>
+  <p class="text-muted" style="margin-top:.8rem; font-size:.84rem;">
+    💡 <strong>Actividad sugerida:</strong> Selecciona "Lente" y elige una lente convergente. Arrastra el objeto a distintas posiciones (más lejos que 2F, entre F y 2F, y antes de F) y anota cómo cambia la imagen en cada caso. Luego cambia a lente divergente y compara.
+  </p>
+</section>
+
+<!-- TIPS -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Claves para el ICFES</h2>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">📏</div>
+      <h4>Signos en la ecuación de la lente</h4>
+      <p>Si despejas dᵢ y te da un valor <strong>negativo</strong>, la imagen es <strong>virtual</strong> (mismo lado que el objeto). Si es <strong>positivo</strong>, la imagen es <strong>real</strong> (lado opuesto). Una lente divergente siempre da dᵢ negativo.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">👓</div>
+      <h4>Miopía vs Hipermetropía en el ICFES</h4>
+      <p>El ICFES pregunta con frecuencia: "¿Qué tipo de lente se usa para corregir X?" Recuerda: <strong>Miopía → divergente</strong> (imágenes se forman adelante de la retina). <strong>Hipermetropía → convergente</strong> (imágenes se formarían detrás).</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔬</div>
+      <h4>Microscopio: objetivo con focal corta</h4>
+      <p>En el microscopio, el objetivo debe tener <strong>focal muy corta</strong> (milímetros) para ampliar mucho la imagen inicial. Un objetivo ×100 tiene focal mucho menor que uno ×4. La ampliación total es el producto de ambas ampliaciones.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🌡️</div>
+      <h4>Las dioptrías miden potencia, no ampliación</h4>
+      <p>Una lente de +2D tiene f = 1/2 = 0.5 m (convergente). Una de −3D tiene f = −1/3 m (divergente). Para gafas, el signo + o − indica directamente el tipo de corrección: + para hipermetropía, − para miopía.</p>
+    </div>
+  </div>
+
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row">
+      <div class="err-cell err-head err-bad">❌ Error frecuente</div>
+      <div class="err-cell err-head err-good">✅ Lo correcto</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que una lente divergente puede formar imágenes reales.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Para un objeto real, una lente divergente forma imágenes virtuales, derechas y reducidas.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Pensar que la lupa amplía porque el objeto se pone lejos del foco.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La lupa amplía cuando el objeto está <strong>más cerca que el foco</strong> (entre la lente y F). Si se pone más lejos, la imagen se invierte y se vuelve real.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir el objetivo y el ocular del microscopio.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>El <strong>objetivo</strong> está cerca del objeto y amplía la imagen primaria. El <strong>ocular</strong> está junto al ojo y actúa como lupa sobre esa imagen primaria.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Usar la ecuación 1/f = 1/dₒ + 1/dᵢ sin respetar los signos.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>f es positiva para convergente y negativa para divergente. dᵢ positiva = imagen real; dᵢ negativa = imagen virtual. Siempre verifica el signo antes de interpretar el resultado.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
+    <h2 class="v2-sec-title">Ponte a prueba</h2>
+  </div>
+
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q" id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-big" id="scoreBig">0/5</div>
+        <div class="score-sub">respuestas correctas</div>
+      </div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- NAVEGACIÓN INFERIOR -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<!-- FOOTER -->
+<!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
+  <h2>La luz cambia de medio</h2>
+  <p>En un medio de índice de refracción 1,5, ¿cuál es la rapidez de la luz, expresada en millones de m/s? Usa c = 300 millones de m/s.</p>
+  <form data-ph-answer="200" data-ph-tolerance="0.001">
+    <label for="ph-respuesta">Tu respuesta en millones de m/s</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>n = c/v, por tanto v = c/n.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>v = 300/1,5 = 200 millones de m/s.</li>
+      <li>Equivale a 200.000.000 m/s.</li>
+      <li>La frecuencia se conserva al cruzar una frontera estacionaria, aunque cambien rapidez y longitud de onda.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <p class="ph-kicker">PRACTICA A TU RITMO</p>
+  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
+  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q1" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">Al pasar un haz de luz desde el aire (n_aire = 1,00) al interior de una piscina (n_agua = 1,33):</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q1-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">La velocidad de la luz aumenta y el rayo se aleja de la normal.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q1-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">La velocidad de la luz disminuye y el rayo se acerca a la normal.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q1-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">La velocidad de la luz permanece igual y no hay desviación.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q1-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">El rayo experimenta reflexión total interna y no puede entrar al agua.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) La velocidad de la luz disminuye y el rayo se acerca a la normal.</p>
+        <p>Al pasar a un medio más refringente (n mayor), v = c/n disminuye y el rayo se refracta acercándose a la normal por la ley de Snell.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q2" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 2</p>
+      <p class="ph-ej-enunciado">La reflexión total interna en una interfaz entre dos medios transparentes de índices n₁ y n₂ es físicamente posible solo cuando:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q2-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">La luz viaja de un medio de menor índice a uno de mayor índice (n₁ &lt; n₂).</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q2-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">La luz viaja de un medio de mayor índice a uno de menor índice (n₁ &gt; n₂).</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q2-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">El ángulo de incidencia es exactamente igual a 0°.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q2-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">La luz es de naturaleza puramente corpuscular (fotones).</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) La luz viaja de un medio de mayor índice a uno de menor índice (n₁ &gt; n₂).</p>
+        <p>La reflexión total interna exige pasar de un medio más refringente a uno menos refringente (n₁ &gt; n₂) con ángulo de incidencia mayor que el crítico.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q3" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 3</p>
+      <p class="ph-ej-enunciado">Se prescribe a una persona que padece miopía unas gafas cuya potencia es de −2,0 dioptrías. Las lentes de sus gafas son:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q3-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Convergentes con distancia focal de +0,5 m.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q3-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Divergentes con distancia focal de −0,5 m.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q3-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Convergentes con distancia focal de +2,0 m.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q3-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Divergentes con distancia focal de −2,0 m.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) Divergentes con distancia focal de −0,5 m.</p>
+        <p>Potencia negativa → lente divergente. f = 1/P = 1/(−2,0 D) = −0,5 m.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q4" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 4</p>
+      <p class="ph-ej-enunciado">El microscopio compuesto utiliza dos lentes convergentes denominadas objetivo y ocular. Físicamente, el ocular funciona como:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q4-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Un espejo cóncavo de enfoque.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q4-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Una lupa de aumento simple sobre la imagen real proyectada por el objetivo.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q4-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Una lente divergente de corrección cromática.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P2-C2-Q4-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Una pantalla reflectante que invierte el sentido de la luz.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) Una lupa de aumento simple sobre la imagen real proyectada por el objetivo.</p>
+        <p>El objetivo forma una imagen real, invertida y aumentada; el ocular actúa como lupa sobre esa imagen intermedia para dar una imagen virtual muy ampliada.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q5" data-ph-ejercicio data-tipo="numerica" data-respuesta="28.1" data-unidad="°" data-tolerancia="0.1">
+      <p class="ph-ej-num">Ejercicio 5</p>
+      <p class="ph-ej-enunciado">Un rayo de luz viaja por el aire (n₁ = 1,00) e ingresa a una placa de vidrio (n₂ = 1,50) con un ángulo de incidencia de 45° respecto a la normal. Calcula el ángulo de refracción θ₂ en grados.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P2-C2-Q5-respuesta">Tu respuesta en °</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P2-C2-Q5-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P2-C2-Q5-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P2-C2-Q5-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Despeja sen θ₂ de la ley de Snell.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 28,1 °</p>
+        <p>Ley de Snell: n₁ sen θ₁ = n₂ sen θ₂ → sen θ₂ = (1,00/1,50)·sen 45° = 0,4714 → θ₂ ≈ 28,1°.</p>
+        <ol class="ph-ej-pasos">
+          <li>n₁·sen θ₁ = n₂·sen θ₂.</li>
+          <li>sen θ₂ = (n₁/n₂)·sen θ₁ = (1,00/1,50)·sen 45° = 0,4714.</li>
+          <li>θ₂ = arcsen(0,4714) ≈ 28,1°.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q6" data-ph-ejercicio data-tipo="numerica" data-respuesta="62.5" data-unidad="°" data-tolerancia="0.1">
+      <p class="ph-ej-num">Ejercicio 6</p>
+      <p class="ph-ej-enunciado">Calcula el ángulo crítico θ_c para la luz que viaja en vidrio (n₁ = 1,50) y choca con el límite con agua dulce (n₂ = 1,33).</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P2-C2-Q6-respuesta">Tu respuesta en °</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P2-C2-Q6-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P2-C2-Q6-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P2-C2-Q6-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Usa sen θ_c = n₂/n₁ y compara el resultado con 65°.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 62,5 °</p>
+        <p>sen θ_c = n₂/n₁ = 1,33/1,50 ≈ 0,8867 → θ_c ≈ 62,5°. Si la luz incide a 65° (&gt; θ_c), ocurre reflexión total interna y no refracta hacia el agua.</p>
+        <ol class="ph-ej-pasos">
+          <li>Condición del ángulo crítico: sen θ_c = n₂/n₁ (n₁ &gt; n₂).</li>
+          <li>sen θ_c = 1,33/1,50 ≈ 0,8867.</li>
+          <li>θ_c ≈ 62,5°.</li>
+          <li>Como 65° &gt; 62,5°, el rayo sufre reflexión total interna y permanece en el vidrio.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q7" data-ph-ejercicio data-tipo="numerica" data-respuesta="20" data-unidad="cm" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 7</p>
+      <p class="ph-ej-enunciado">Una lente delgada convergente posee una distancia focal de 12 cm. Un objeto se coloca a 30 cm de la lente. Calcula la distancia de la imagen d_i en centímetros.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P2-C2-Q7-respuesta">Tu respuesta en cm</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P2-C2-Q7-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P2-C2-Q7-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P2-C2-Q7-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Despeja 1/d_i de 1/f = 1/d₀ + 1/d_i.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 20 cm</p>
+        <p>1/f = 1/d₀ + 1/d_i → 1/d_i = 1/12 − 1/30 = 3/60 = 1/20 → d_i = 20 cm. M = −d_i/d₀ ≈ −0,667: imagen real, invertida y menor.</p>
+        <ol class="ph-ej-pasos">
+          <li>Ecuación de las lentes: 1/f = 1/d₀ + 1/d_i.</li>
+          <li>1/d_i = 1/12 − 1/30 = (5 − 2)/60 = 3/60 = 1/20 cm⁻¹.</li>
+          <li>d_i = 20 cm (real).</li>
+          <li>M = −d_i/d₀ = −20/30 ≈ −0,667: invertida y menor.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q8a" data-ph-ejercicio data-tipo="numerica" data-respuesta="-50" data-unidad="veces" data-tolerancia="0.1">
+      <p class="ph-ej-num">Ejercicio 8</p>
+      <p class="ph-ej-enunciado">Un telescopio refractor tiene una lente objetivo de distancia focal 100 cm y un ocular de 2,0 cm. Calcula la magnificación angular m del telescopio.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P2-C2-Q8a-respuesta">Tu respuesta en veces</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P2-C2-Q8a-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P2-C2-Q8a-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P2-C2-Q8a-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Divide la focal del objetivo entre la del ocular.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> -50 veces</p>
+        <p>m = −f_obj/f_ocu = −100/2,0 = −50 (imagen invertida). Para obtener m = −80 con el mismo objetivo, f_ocu = 100/80 = 1,25 cm = 12,5 mm.</p>
+        <ol class="ph-ej-pasos">
+          <li>Magnificación angular: m = −f_objetivo / f_ocular.</li>
+          <li>m = −100 cm / 2,0 cm = −50.</li>
+          <li>Para m = −80: f_ocular = 100 cm / 80 = 1,25 cm = 12,5 mm.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P2-C2-Q8b" data-ph-ejercicio data-tipo="numerica" data-respuesta="12.5" data-unidad="mm" data-tolerancia="0.05">
+      <p class="ph-ej-num">Ejercicio 9</p>
+      <p class="ph-ej-enunciado">Para el mismo telescopio (objetivo de 100 cm), calcula la distancia focal del nuevo ocular en milímetros para obtener un aumento de exactamente 80× (m = −80).</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P2-C2-Q8b-respuesta">Tu respuesta en mm</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P2-C2-Q8b-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P2-C2-Q8b-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P2-C2-Q8b-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Despeja la focal del ocular y convierte de centímetros a milímetros.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 12,5 mm</p>
+        <p>f_ocular = f_objetivo/|m| = 100 cm/80 = 1,25 cm = 12,5 mm.</p>
+        <ol class="ph-ej-pasos">
+          <li>|m| = f_objetivo / f_ocular → f_ocular = f_objetivo / |m|.</li>
+          <li>f_ocular = 100 cm / 80 = 1,25 cm.</li>
+          <li>En milímetros: 1,25 cm × 10 = 12,5 mm.</li>
+        </ol>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="naturaleza-de-la-luz.html"><small>← Tema anterior</small>Naturaleza de la Luz</a><a href="electrostatica.html"><small>Siguiente tema →</small>Electrostática</a></nav>
+</main>
+<footer class="vl-footer">
+  <div>
+    <strong>VirtualLab</strong>
+    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+  </div>
+  <a href="../index.html">Explorar las dos áreas ↑</a>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+/* ── Interacciones básicas ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / docH * 100) + '%';
+  }, { passive: true });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('section') || btn.parentElement.parentElement;
+      group.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      group.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = group.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const content = document.getElementById(btn.getAttribute('data-target'));
+      if (!content) return;
+      const text = content.innerText.replace(/📋 Copiar apuntes/g, '').trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✅ ¡Copiado!'; btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = orig; btn.classList.remove('copied'); }, 2500);
+      }).catch(() => { btn.innerText = '❌ Error al copiar'; });
+    });
+  });
+
+  const layer = document.getElementById('heroParticles');
+  const colors = ['#7209b7', '#f72585', '#4cc9f0', 'rgba(247,37,133,.5)'];
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('div');
+    d.className = 'p-dot';
+    const size = Math.random() * 5 + 2;
+    d.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random() * colors.length)]};left:${Math.random() * 100}%;bottom:-20px;animation-duration:${7 + Math.random() * 10}s;animation-delay:${Math.random() * 8}s;opacity:${.3 + Math.random() * .5};`;
+    layer.appendChild(d);
+  }
+})();
+
+
+/* ── SIMULADOR: Lente Delgada ── */
+(function () {
+  const canvas = document.getElementById('simCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let W, H, lensX, axisY;
+
+  function resize() {
+    W = canvas.width = canvas.parentElement.offsetWidth;
+    H = canvas.height = 340;
+    lensX = W * 0.5;
+    axisY = H * 0.5;
+  }
+  window.addEventListener('resize', () => { resize(); draw(); });
+  resize();
+
+  let isConvergente = true;
+  let f = 80;
+  let objX = lensX - 180; // posición x del objeto (siempre a la izquierda)
+  let dragging = false;
+
+  const slFocal = document.getElementById('slFocal');
+  const valFocal = document.getElementById('valFocal');
+  const valDo = document.getElementById('valDo');
+  const valDi = document.getElementById('valDi');
+  const valM  = document.getElementById('valM');
+  const valTipo = document.getElementById('valTipo');
+
+  document.getElementById('btnConvergente').addEventListener('click', () => {
+    isConvergente = true;
+    document.getElementById('btnConvergente').classList.add('active');
+    document.getElementById('btnDivergente').classList.remove('active');
+    draw();
+  });
+  document.getElementById('btnDivergente').addEventListener('click', () => {
+    isConvergente = false;
+    document.getElementById('btnDivergente').classList.add('active');
+    document.getElementById('btnConvergente').classList.remove('active');
+    draw();
+  });
+  slFocal.addEventListener('input', () => {
+    f = parseInt(slFocal.value);
+    valFocal.textContent = f + ' px';
+    draw();
+  });
+
+  // Drag del objeto
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    if (e.touches) return (e.touches[0].clientX - rect.left) * scaleX;
+    return (e.clientX - rect.left) * scaleX;
+  }
+  function nearObj(px) { return Math.abs(px - objX) < 20; }
+
+  canvas.addEventListener('mousedown', e => { if (nearObj(getPos(e))) dragging = true; });
+  canvas.addEventListener('mousemove', e => {
+    if (dragging) {
+      objX = Math.max(30, Math.min(lensX - 20, getPos(e)));
+      draw();
+    }
+    canvas.style.cursor = nearObj(getPos(e)) ? 'ew-resize' : 'default';
+  });
+  window.addEventListener('mouseup', () => dragging = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); if (nearObj(getPos(e))) dragging = true; }, { passive: false });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); if (dragging) { objX = Math.max(30, Math.min(lensX - 20, getPos(e))); draw(); } }, { passive: false });
+  window.addEventListener('touchend', () => dragging = false);
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    lensX = W * 0.5;
+    axisY = H * 0.5;
+
+    const fSigned = isConvergente ? f : -f;
+    const dObj = lensX - objX;       // distancia objeto (positiva)
+    const dImg = 1 / (1 / fSigned - 1 / dObj);  // 1/di = 1/f - 1/do
+    const M    = -dImg / dObj;
+    const objH = 60;  // altura del objeto en px
+    const imgH = M * objH;
+
+    // Posición x de la imagen
+    const imgX = lensX + dImg;
+
+    // ── Fondo ──
+    ctx.fillStyle = 'rgba(76,201,240,.04)';
+    ctx.fillRect(0, 0, lensX, H);
+    ctx.fillStyle = 'rgba(247,37,133,.04)';
+    ctx.fillRect(lensX, 0, W - lensX, H);
+
+    // ── Eje óptico ──
+    ctx.strokeStyle = 'rgba(255,255,255,.2)';
+    ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(0, axisY); ctx.lineTo(W, axisY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // ── Lente ──
+    const lh = H * 0.72;
+    if (isConvergente) {
+      ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(lensX, axisY - lh / 2);
+      ctx.bezierCurveTo(lensX + 28, axisY - lh / 4, lensX + 28, axisY + lh / 4, lensX, axisY + lh / 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(lensX, axisY - lh / 2);
+      ctx.bezierCurveTo(lensX - 28, axisY - lh / 4, lensX - 28, axisY + lh / 4, lensX, axisY + lh / 2);
+      ctx.stroke();
+      // Flechas de lente convergente
+      drawArrowHead(ctx, lensX, axisY - lh / 2, 'up', '#a78bfa');
+      drawArrowHead(ctx, lensX, axisY + lh / 2, 'down', '#a78bfa');
+    } else {
+      ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(lensX, axisY - lh / 2);
+      ctx.bezierCurveTo(lensX - 22, axisY - lh / 4, lensX - 22, axisY + lh / 4, lensX, axisY + lh / 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(lensX, axisY - lh / 2);
+      ctx.bezierCurveTo(lensX + 22, axisY - lh / 4, lensX + 22, axisY + lh / 4, lensX, axisY + lh / 2);
+      ctx.stroke();
+      drawArrowHead(ctx, lensX, axisY - lh / 2, 'down', '#a78bfa');
+      drawArrowHead(ctx, lensX, axisY + lh / 2, 'up', '#a78bfa');
+    }
+
+    // ── Focos ──
+    const f1x = lensX - Math.abs(f);
+    const f2x = lensX + Math.abs(f);
+    [f1x, f2x].forEach(fx => {
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath(); ctx.arc(fx, axisY, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,209,102,.7)';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('F', fx, axisY - 10);
+    });
+
+    // ── Objeto (flecha naranja) ──
+    ctx.strokeStyle = '#ff9f43'; ctx.fillStyle = '#ff9f43'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(objX, axisY); ctx.lineTo(objX, axisY - objH); ctx.stroke();
+    drawArrowHead(ctx, objX, axisY - objH, 'up', '#ff9f43');
+    ctx.font = 'bold 11px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Objeto', objX, axisY + 18);
+
+    // ── Rayos principales (solo convergente visual simplificado) ──
+    const isReal = dImg > 0 && isFinite(dImg);
+    const isVirtual = dImg < 0 && isFinite(dImg);
+
+    if (isFinite(dImg) && Math.abs(dImg) < W * 2) {
+      const imgTopY = axisY - imgH;
+
+      // Rayo 1: paralelo al eje → pasa por F2
+      ctx.strokeStyle = 'rgba(76,201,240,.65)'; ctx.lineWidth = 1.5;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(objX, axisY - objH);
+      ctx.lineTo(lensX, axisY - objH);
+      if (isReal) {
+        ctx.lineTo(imgX, imgTopY);
+      } else {
+        ctx.lineTo(W, axisY - objH - (axisY - objH - imgTopY) / (imgX - lensX) * (W - lensX));
+        ctx.setLineDash([5, 4]);
+        ctx.moveTo(lensX, axisY - objH);
+        ctx.lineTo(imgX, imgTopY);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Rayo 2: pasa por el centro de la lente (sin desvío)
+      ctx.strokeStyle = 'rgba(247,37,133,.65)'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(objX, axisY - objH);
+      ctx.lineTo(lensX, axisY - objH * (lensX - objX) / dObj);
+      if (isReal) {
+        ctx.lineTo(imgX, imgTopY);
+      } else {
+        ctx.lineTo(W, axisY - objH * (lensX - objX) / dObj + (imgTopY - (axisY - objH * (lensX - objX) / dObj)) / (imgX - lensX) * (W - lensX));
+        ctx.setLineDash([5, 4]);
+        ctx.moveTo(lensX, axisY - objH * (lensX - objX) / dObj);
+        ctx.lineTo(imgX, imgTopY);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // ── Imagen ──
+      if (isReal) {
+        ctx.strokeStyle = '#4cc9f0'; ctx.fillStyle = '#4cc9f0'; ctx.lineWidth = 2.5;
+      } else {
+        ctx.strokeStyle = 'rgba(76,201,240,.45)'; ctx.fillStyle = 'rgba(76,201,240,.45)'; ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+      }
+      ctx.beginPath();
+      ctx.moveTo(imgX, axisY);
+      ctx.lineTo(imgX, imgTopY);
+      ctx.stroke(); ctx.setLineDash([]);
+      drawArrowHead(ctx, imgX, imgTopY, imgH < 0 ? 'down' : 'up', isReal ? '#4cc9f0' : 'rgba(76,201,240,.5)');
+      ctx.font = 'bold 11px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = isReal ? '#4cc9f0' : 'rgba(76,201,240,.6)';
+      ctx.fillText('Imagen', imgX, axisY + 18);
+    }
+
+    // ── Etiqueta de lente ──
+    ctx.font = 'bold 12px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#a78bfa';
+    ctx.fillText(isConvergente ? 'Lente convexa' : 'Lente cóncava', lensX, 18);
+
+    // ── Actualizar datos ──
+    valDo.textContent = dObj.toFixed(0) + ' px';
+    if (isFinite(dImg)) {
+      valDi.textContent = dImg.toFixed(0) + ' px';
+      valM.textContent = M.toFixed(2) + '×';
+      const real = dImg > 0;
+      const derecha = M > 0;
+      const ampliada = Math.abs(M) > 1;
+      valTipo.textContent = (real ? 'Real' : 'Virtual') + ', ' + (derecha ? 'Derecha' : 'Invertida') + ', ' + (ampliada ? 'Ampliada' : 'Reducida');
+      valTipo.style.color = real ? '#06d6a0' : '#ffd166';
+    } else {
+      valDi.textContent = '∞';
+      valM.textContent = '—';
+      valTipo.textContent = 'Al infinito';
+      valTipo.style.color = '#a78bfa';
+    }
+  }
+
+  function drawArrowHead(ctx, x, y, dir, color) {
+    ctx.fillStyle = color; ctx.strokeStyle = color;
+    ctx.beginPath();
+    if (dir === 'up') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 7, y + 12); ctx.lineTo(x + 7, y + 12);
+    } else {
+      ctx.moveTo(x, y); ctx.lineTo(x - 7, y - 12); ctx.lineTo(x + 7, y - 12);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+
+  draw();
+})();
+
+/* ── QUIZ ── */
+(function () {
+  const qData = [
+    {
+      q: "Un objeto se coloca a 30 cm de una lente convergente con distancia focal de 10 cm. ¿A qué distancia se forma la imagen y de qué tipo es?",
+      opts: [
+        { text: "A 15 cm al otro lado de la lente. Imagen real e invertida.", isCorrect: true },
+        { text: "A 15 cm al mismo lado del objeto. Imagen virtual y derecha.", isCorrect: false },
+        { text: "A 30 cm al otro lado de la lente. Imagen real del mismo tamaño.", isCorrect: false },
+        { text: "La imagen se forma al infinito.", isCorrect: false }
+      ],
+      fbGood: "¡Excelente! Usando 1/f = 1/dₒ + 1/dᵢ → 1/10 = 1/30 + 1/dᵢ → 1/dᵢ = 1/10 − 1/30 = 2/30 → dᵢ = 15 cm (positivo = real, al otro lado). M = −15/30 = −0.5 (invertida y reducida).",
+      fbBad: "Aplica la ecuación: 1/10 = 1/30 + 1/dᵢ. Despejando: 1/dᵢ = 1/10 − 1/30 = 3/30 − 1/30 = 2/30. Entonces dᵢ = 15 cm. Como es positivo, la imagen es real (al lado opuesto del objeto) e invertida."
+    },
+    {
+      q: "Una persona con miopía ve borroso los objetos lejanos. ¿Cuál es la causa física y el tipo de lente correctora?",
+      opts: [
+        { text: "El ojo es demasiado corto; se corrige con lente convergente.", isCorrect: false },
+        { text: "El ojo es demasiado largo y enfoca antes de la retina; se corrige con lente divergente.", isCorrect: true },
+        { text: "El cristalino es demasiado plano; se corrige con lente convergente.", isCorrect: false },
+        { text: "La córnea no es esférica; se corrige con lente divergente.", isCorrect: false }
+      ],
+      fbGood: "¡Correcto! En la miopía el ojo es demasiado largo (o el cristalino tiene demasiada curvatura), por lo que la imagen de objetos lejanos se forma delante de la retina. Una lente divergente diverge los rayos antes de entrar al ojo, desplazando el foco hacia atrás hasta la retina.",
+      fbBad: "En la miopía la imagen se forma ANTES de la retina (el eje óptico es demasiado largo). Para corregirlo se necesita una lente divergente (cóncava, potencia negativa) que haga los rayos divergir un poco antes de entrar al ojo."
+    },
+    {
+      q: "Un microscopio tiene un objetivo con ampliación ×40 y un ocular con ampliación ×10. ¿Cuál es la ampliación total?",
+      opts: [
+        { text: "×50 (se suman las ampliaciones).", isCorrect: false },
+        { text: "×4 (se divide la mayor entre la menor).", isCorrect: false },
+        { text: "×400 (se multiplican las ampliaciones).", isCorrect: true },
+        { text: "×40 (solo importa el objetivo).", isCorrect: false }
+      ],
+      fbGood: "¡Muy bien! M_total = M_objetivo × M_ocular = 40 × 10 = ×400. El objetivo forma una imagen primaria ampliada 40 veces, y el ocular la amplifica 10 veces más, dando una ampliación total de 400.",
+      fbBad: "Las ampliaciones de objetivo y ocular se MULTIPLICAN: M_T = M_obj × M_oc = 40 × 10 = 400. No se suman. El objetivo crea la primera imagen ampliada, y el ocular amplía esa imagen nuevamente."
+    },
+    {
+      q: "Una lente divergente con distancia focal de −20 cm tiene una potencia de:",
+      opts: [
+        { text: "+5 dioptrías", isCorrect: false },
+        { text: "−5 dioptrías", isCorrect: true },
+        { text: "+20 dioptrías", isCorrect: false },
+        { text: "−0.05 dioptrías", isCorrect: false }
+      ],
+      fbGood: "¡Correcto! P = 1/f (en metros). f = −20 cm = −0.20 m. P = 1/(−0.20) = −5 D. El signo negativo confirma que es una lente divergente (cóncava).",
+      fbBad: "La potencia en dioptrías es P = 1/f, con f en metros. f = −20 cm = −0.20 m. Por tanto P = 1/−0.20 = −5 dioptrías. El signo negativo indica lente divergente."
+    },
+    {
+      q: "Un objeto se coloca exactamente en el foco de una lente convergente (dₒ = f). ¿Dónde se forma la imagen?",
+      opts: [
+        { text: "En el doble del foco (dᵢ = 2f).", isCorrect: false },
+        { text: "Al infinito.", isCorrect: true },
+        { text: "En el foco del otro lado (dᵢ = f).", isCorrect: false },
+        { text: "No se forma imagen.", isCorrect: false }
+      ],
+      fbGood: "¡Exacto! Cuando dₒ = f: 1/f = 1/f + 1/dᵢ → 1/dᵢ = 0 → dᵢ = ∞. Los rayos salen paralelos al eje óptico después de la lente, sin converger nunca. Este principio es la base de los faros y linternas: la fuente de luz en el foco produce un haz paralelo.",
+      fbBad: "Aplica la ecuación: 1/f = 1/f + 1/dᵢ. Despejando: 1/dᵢ = 1/f − 1/f = 0. Un denominador cero significa dᵢ → ∞. Los rayos salen paralelos y nunca se juntan. Por eso las linternas usan el foco de su lente."
+    }
+  ];
+
+  let qIndex = 0, correctCount = 0, answered = false;
+  const quizFill = document.getElementById('quizFill');
+  const quizCnt  = document.getElementById('quizCnt');
+  const qText    = document.getElementById('qText');
+  const qOpts    = document.getElementById('qOpts');
+  const qFb      = document.getElementById('qFb');
+  const qNext    = document.getElementById('qNext');
+  const resultScr = document.getElementById('quizResult');
+
+  function initQuiz() {
+    qIndex = 0; correctCount = 0;
+    resultScr.style.display = 'none';
+    document.getElementById('quizBody').style.display = 'block';
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    answered = false; qNext.style.display = 'none';
+    qFb.innerHTML = ''; qFb.className = 'quiz-fb';
+    const d = qData[qIndex];
+    quizFill.style.width = (qIndex / qData.length * 100) + '%';
+    quizCnt.textContent = `Pregunta ${qIndex + 1} de ${qData.length}`;
+    qText.textContent = d.q;
+    qOpts.innerHTML = '';
+    const ltrs = ['A', 'B', 'C', 'D'];
+    d.opts.forEach((o, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.innerHTML = `<div class="opt-ltr">${ltrs[i]}</div><div class="opt-txt">${o.text}</div>`;
+      btn.onclick = () => selectOption(btn, o.isCorrect, d);
+      qOpts.appendChild(btn);
+    });
+  }
+
+  function selectOption(btn, isCorrect, d) {
+    if (answered) return;
+    answered = true;
+    Array.from(qOpts.children).forEach(b => { b.classList.add('answered'); b.style.opacity = '.6'; });
+    btn.style.opacity = '1';
+    if (isCorrect) {
+      correctCount++; btn.classList.add('correct');
+      qFb.className = 'quiz-fb correct visible';
+      qFb.innerHTML = `<div style="font-weight:800;margin-bottom:.4rem;color:#06d6a0;">✅ ¡Correcto!</div>${d.fbGood}`;
+    } else {
+      btn.classList.add('wrong');
+      qFb.className = 'quiz-fb wrong visible';
+      qFb.innerHTML = `<div style="font-weight:800;margin-bottom:.4rem;color:#e63946;">❌ Incorrecto</div>${d.fbBad}`;
+      Array.from(qOpts.children).forEach((b, i) => {
+        if (d.opts[i].isCorrect) { b.classList.add('correct'); b.style.opacity = '1'; }
+      });
+    }
+    qNext.style.display = 'inline-flex';
+    quizFill.style.width = ((qIndex + 1) / qData.length * 100) + '%';
+  }
+
+  qNext.addEventListener('click', () => {
+    qIndex++;
+    if (qIndex < qData.length) loadQuestion(); else showResult();
+  });
+
+  function showResult() {
+    document.getElementById('quizBody').style.display = 'none';
+    qNext.style.display = 'none'; resultScr.style.display = 'flex';
+    document.getElementById('scoreBig').textContent = `${correctCount}/${qData.length}`;
+    const pct = correctCount / qData.length;
+    const sRing = document.getElementById('scoreRing');
+    const sMsg  = document.getElementById('scoreMsg');
+    const sHint = document.getElementById('scoreHint');
+    if (pct === 1) {
+      sRing.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+      sMsg.textContent = '¡Dominas la óptica!';
+      sHint.textContent = '¡Excelente! Estás listo para el ICFES en este tema.';
+    } else if (pct >= 0.6) {
+      sRing.style.background = 'linear-gradient(135deg,#f72585,#7209b7)';
+      sMsg.textContent = '¡Buen trabajo!';
+      sHint.textContent = 'Repasa la ecuación de la lente y los signos de dᵢ.';
+    } else {
+      sRing.style.background = 'linear-gradient(135deg,#e63946,#9b2226)';
+      sMsg.textContent = 'Necesitas repasar';
+      sHint.textContent = 'Vuelve a la teoría sobre formación de imágenes y corrección visual.';
+    }
+  }
+
+  document.getElementById('qRestart').addEventListener('click', initQuiz);
+  initQuiz();
+})();
+</script>
+</body>
+</html>
