@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>La química como ciencia · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/portada.css">
+    <link rel="stylesheet" href="../css/indices.css">
+    <link rel="stylesheet" href="../css/fisica-lab.css">
+    <link rel="stylesheet" href="../css/lecciones-ciencias.css">
+    <link rel="stylesheet" href="../css/laboratorios-ciencias.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/fisica-video.js"></script>
+    <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/laboratorios-ciencias.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html">Matemáticas</a>
+        <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-start science-lesson quimica">
+        <a class="index-back" href="index.html#quimica-como-ciencia">← Química · Sexto</a>
+        <header class="science-hero">
+          <div class="science-hero-copy">
+            <p class="science-course">Química · Sexto · Período 1</p>
+            <h1>La química como ciencia</h1>
+            <p>Sigue las pistas que dejan los cambios de la materia. Aprende a distinguir lo que observas, lo que explicas y lo que puedes comprobar.</p>
+            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure><img src="../assets/ciencias/laboratorio-quimica.webp" alt="Probeta y vaso de precipitados en una mesa de laboratorio, junto a cubos de hielo." fetchpriority="high"></figure>
+        </header>
+        <nav class="science-jump" aria-label="Secciones de la lección">
+          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
+          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+        </nav>
+        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
+        <script type="application/json" data-lab-config>{"kind": "guided", "title": "Investiga qué cambió en la muestra", "intro": "Toma decisiones con las evidencias del caso. Primero identifica lo que se observó y después propone una explicación.", "fallback": "«Apareció líquido en el plato» es una observación. «El hielo se fundió» es una explicación que puedes apoyar comparando la composición de la muestra.", "selector": "Situación que vas a investigar", "cases": [{"name": "Hielo en un plato", "symbol": "H₂O", "clue": "Con el tiempo queda menos hielo y aparece líquido transparente.", "ending": "Conclusión: el conjunto de observaciones apoya un cambio físico.", "steps": [{"prompt": "¿Cuál frase registra lo que se puede observar?", "correct": 1, "record": "Observación: aparece líquido", "choices": [["Se produjo una sustancia nueva", "Eso sería una interpretación, y la descripción todavía no la respalda."], ["Apareció líquido junto al hielo", "Registra un cambio que puede observarse sin afirmar todavía su causa."]]}, {"prompt": "Al enfriar el líquido, se obtiene hielo de nuevo. ¿Qué explicación encaja con el conjunto?", "correct": 0, "record": "Cambio físico: fusión", "choices": [["La sustancia cambió de estado", "El agua pasó de sólido a líquido; la evidencia es coherente con una fusión."], ["El agua desapareció químicamente", "El líquido puede volver a solidificarse y la evidencia señala un cambio de estado."]]}], "visuals": ["ice", "melting", "water"]}, {"name": "Manzana cortada", "symbol": "O₂", "clue": "Una mitad expuesta al aire muestra una zona marrón con el paso del tiempo.", "ending": "El oscurecimiento es coherente con la formación de sustancias nuevas; una comparación controlada aporta mejor evidencia que un color aislado.", "steps": [{"prompt": "¿Qué observación puedes anotar directamente?", "correct": 0, "record": "Observación: aparece una zona marrón", "choices": [["La superficie se oscureció", "Describe el cambio visible sin dar por sentada la causa."], ["El color demuestra por sí solo la reacción exacta", "El color es una pista, pero conviene contrastarla con otras evidencias."]]}, {"prompt": "¿Qué comparación ayuda a examinar el efecto del aire?", "correct": 1, "record": "Comparación: exposición al aire", "choices": [["Usar frutas distintas y tiempos distintos", "Cambiar varias condiciones al mismo tiempo dificulta identificar la causa."], ["Comparar trozos similares con distinta exposición al aire", "Al mantener el resto de condiciones, puedes relacionar la diferencia con la exposición."]]}], "visuals": ["apple", "apple", "apple-compare"]}, {"name": "Agua con burbujas", "symbol": "≈", "clue": "Al hervir el agua aparecen burbujas en el líquido. El vapor se condensa y vuelve a formar gotas de agua.", "ending": "Una pista visible puede tener más de una explicación. Examina el conjunto antes de clasificar el cambio.", "steps": [{"prompt": "¿Qué apoya que fue un cambio físico?", "correct": 0, "record": "El vapor vuelve a agua líquida", "choices": [["El vapor se condensa y vuelve a ser agua", "La sustancia cambia de estado sin que el caso indique una composición nueva."], ["La presencia de burbujas prueba cualquier reacción", "También se forman burbujas de vapor durante la ebullición."]]}, {"prompt": "¿Qué necesitarías para afirmar que hubo una reacción?", "correct": 1, "record": "Buscar evidencia de sustancias nuevas", "choices": [["Solo ver más burbujas", "La cantidad de burbujas no identifica su contenido."], ["Evidencia de que se formaron sustancias distintas", "La reacción química se distingue por cambio de composición."]]}], "visuals": ["bubbles", "bubbles", "water"]}]}</script>
+        <div class="lab-live-heading">
+          <h2 id="lab-live-title">Investiga qué cambió en la muestra</h2>
+          <p>Toma decisiones con las evidencias del caso. Primero identifica lo que se observó y después propone una explicación.</p>
+        </div>
+        <div class="lab-live-console" data-lab-console hidden>
+          <div class="lab-live-controls" data-lab-controls></div>
+          <div class="lab-live-stage">
+            <div class="lab-live-scene" data-lab-scene></div>
+            <p class="lab-live-result" data-lab-result role="status" aria-atomic="true"></p>
+          </div>
+        </div>
+        <noscript><p>«Apareció líquido en el plato» es una observación. «El hielo se fundió» es una explicación que puedes apoyar comparando la composición de la muestra.</p></noscript>
+      </section>
+
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <h2 id="pregunta-titulo">¿Qué cambió en el hielo y en la manzana?</h2>
+          <p>Un cubo de hielo se vuelve líquido en el plato. En otro plato, un trozo de manzana cortada se oscurece con el tiempo. Describe lo que se ve en cada caso antes de intentar explicarlo.</p>
+          <details><summary>Comparar tu explicación</summary><p>El hielo se funde y sigue siendo agua. En la manzana, el contacto con el oxígeno del aire favorece reacciones que producen el oscurecimiento. En este caso el cambio de color aporta una pista que podemos contrastar.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Distinguir cambios de la materia, justificar una explicación con observaciones y escoger instrumentos según lo que necesitas medir.</p></aside>
+      </section>
+
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <h2 id="conceptos-titulo">La química estudia la materia y sus cambios</h2>
+        <p>La materia tiene masa y ocupa espacio. La química estudia de qué está hecha, cómo se organiza, qué propiedades tiene y cómo se transforma. Sus explicaciones conectan lo que podemos observar con lo que ocurre entre partículas.</p>
+        <div class="science-grid">
+          <article><h3>Observa</h3><p>«El cubo se hizo más pequeño y apareció agua líquida». Una observación describe lo que puedes ver o medir.</p></article>
+          <article><h3>Explica</h3><p>«El hielo se fundió al recibir energía del entorno». Una explicación conecta una observación con una idea comprobable.</p></article>
+          <article><h3>Comprueba</h3><p>Compara cubos de tamaño parecido en dos lugares con distinta temperatura y mide cuánto tarda en fundirse cada uno.</p></article>
+        </div>
+
+        <h3>Dos clases de cambios</h3>
+        <div class="science-table" role="region" tabindex="0" aria-label="Cambios físicos y químicos">
+          <table>
+            <caption>Compara qué pasa con la composición</caption>
+            <thead><tr><th scope="col">Cambio</th><th scope="col">Qué ocurre</th><th scope="col">Ejemplo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Físico</th><td>Cambia el estado, la forma u otra propiedad física. La composición de la sustancia se conserva.</td><td>El hielo se convierte en agua líquida.</td></tr>
+              <tr><th scope="row">Químico</th><td>Los átomos se reorganizan y se forman sustancias distintas.</td><td>El hierro expuesto a agua y oxígeno puede formar herrumbre.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Un cambio de color, un gas o un sólido nuevo pueden orientar la investigación. Las burbujas por sí solas son insuficientes: el agua que hierve también forma burbujas de vapor.</p>
+
+        <h3>Cómo cambió la manera de estudiar la materia</h3>
+        <ol class="science-timeline">
+          <li><strong>Prácticas antiguas</strong><span>La cerámica, la metalurgia y la fermentación permitieron transformar materiales mucho antes de la química moderna.</span></li>
+          <li><strong>Alquimia</strong><span>Reunió prácticas y técnicas como la destilación y la cristalización, en tradiciones con fines diversos.</span></li>
+          <li><strong>Siglos XVIII y XIX</strong><span>Lavoisier puso el énfasis en medir la masa, Dalton propuso un modelo atómico y Mendeléyev organizó elementos por patrones de propiedades.</span></li>
+          <li><strong>Química actual</strong><span>Se estudian procesos como el tratamiento del agua, la fabricación de materiales y la reducción de residuos desde el diseño.</span></li>
+        </ol>
+        <details><summary>Ramas de la química con ejemplos del colegio</summary>
+          <ul>
+            <li><strong>Química general:</strong> principios que se aplican en varias ramas, como la conservación de la masa.</li>
+            <li><strong>Orgánica e inorgánica:</strong> la orgánica estudia gran parte de los compuestos del carbono, como los azúcares. La inorgánica aborda, entre otros, sales minerales y metales.</li>
+            <li><strong>Analítica:</strong> identifica y mide sustancias, por ejemplo la cantidad de una sal disuelta en una muestra.</li>
+            <li><strong>Fisicoquímica:</strong> aplica ideas de energía y fuerzas a sistemas químicos, por ejemplo al investigar cómo cambia la rapidez de un proceso con la temperatura.</li>
+            <li><strong>Bioquímica:</strong> estudia procesos químicos de los seres vivos, como la participación de enzimas en el oscurecimiento de frutas.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-quimica-titulo">
+        <h2 id="lab-quimica-titulo">Elige el instrumento según la tarea</h2>
+        <div class="science-entry-case">
+          <div>
+            <p>Una balanza mide masa y una probeta graduada mide volumen. El vaso de precipitados sirve para contener o mezclar líquidos y sus marcas suelen dar una estimación.</p>
+            <form class="science-magnification science-tool" data-lab-tools hidden>
+              <label for="tarea-laboratorio">Tarea
+                <select id="tarea-laboratorio" name="tarea">
+                  <option value="volumen">Medir 25 mL de agua</option>
+                  <option value="masa">Medir la masa de una muestra</option>
+                  <option value="mezcla">Remover agua con arena</option>
+                </select>
+              </label>
+              <output for="tarea-laboratorio" aria-live="polite"></output>
+              <p data-tool-method aria-live="polite"></p>
+            </form>
+            <noscript><p>Para medir volumen, usa la probeta. Para masa, usa la balanza. Para contener y remover una mezcla, usa un vaso de precipitados.</p></noscript>
+            <details><summary>Otros materiales del laboratorio</summary><p>El tubo de ensayo contiene muestras pequeñas y la gradilla lo sostiene. El erlenmeyer facilita agitar líquidos sin salpicar. El embudo permite trasvasar o sostener papel de filtro. La pipeta transfiere volúmenes pequeños y la bureta permite dispensar cantidades medidas.</p></details>
+          </div>
+          <aside><h3>Cuidados en clase</h3><p>Lee la etiqueta y sigue el protocolo del docente. Mantén el puesto despejado y usa la protección indicada. Si hay un derrame desconocido, avisa al docente y mantén despejada la zona.</p></aside>
+        </div>
+        <h3>Registra una observación y una explicación</h3>
+        <p>Dibuja dos columnas. En una anota qué ves al observar un cubo de hielo en un vaso. En la otra explica qué cambio ocurrió y qué evidencia usarías para distinguirlo de una reacción.</p>
+        <details><summary>Ver un ejemplo de registro</summary><p><strong>Observación:</strong> al pasar el tiempo disminuye el hielo y aumenta el líquido transparente. <strong>Explicación:</strong> parte del agua pasó de sólido a líquido. Podemos comprobar que el líquido vuelve a solidificarse al enfriarlo bajo las condiciones apropiadas.</p></details>
+      </section>
+
+      <section class="ph-section ph-video-section" id="video">
+        <p class="ph-kicker">CLASE EN VIDEO</p>
+        <h2>Reacciones químicas</h2>
+        <p class="ph-lead">Fíjate en las evidencias que ayudan a reconocer cuándo se forman sustancias nuevas.</p>
+        <p class="ph-video-credit"><strong>Portal Académico del CCH-UNAM</strong></p>
+        <div class="ph-video-wrap" data-video-id="MBxYkh9gcKk">
+          <button type="button" class="ph-video-card" aria-label="Reproducir: Reacciones químicas" hidden>
+            <img class="ph-video-thumb" src="https://img.youtube.com/vi/MBxYkh9gcKk/hqdefault.jpg" alt="" loading="lazy">
+            <span class="ph-video-overlay">
+              <span class="ph-video-play" aria-hidden="true">▶</span>
+            </span>
+            <span class="ph-video-bar">
+              <strong>Reacciones químicas</strong>
+              <small>Pulsa para reproducir</small>
+            </span>
+          </button>
+          <div class="ph-video-frame" hidden>
+            <iframe title="Reacciones químicas" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="ph-video-access">
+          <a class="ph-btn" href="https://www.youtube.com/watch?v=MBxYkh9gcKk" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+        </div>
+        <div class="ph-video-closing">
+          <p><strong>Después del video:</strong> Compara una reacción del video con un cambio de estado que hayas observado.</p>
+        </div></section>
+
+      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <h2 id="practica-titulo">Ponlo en práctica</h2>
+        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="0"><legend>1. Un cubo de hielo se funde. ¿Cómo se clasifica el cambio?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="El agua cambia de estado y conserva su composición."><span>Físico</span></label>
+      <label><input type="radio" name="pregunta-1" value="1" required data-explanation="Para hablar de reacción debe formarse alguna sustancia diferente."><span>Químico</span></label>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="El paso de sólido a líquido es un cambio físico."><span>No existe un cambio</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="1"><legend>2. ¿Qué anotación es una observación directa?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="Es una explicación del fenómeno y requiere respaldo."><span>El oxígeno produjo una reacción.</span></label>
+      <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Describe algo que puede registrarse directamente."><span>Apareció una zona marrón en el corte.</span></label>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="La observación del color por sí sola no permite saberlo."><span>La muestra ya no contiene agua.</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="2"><legend>3. ¿Qué instrumento permite medir un volumen de agua de 25 mL?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="Sostiene tubos de ensayo."><span>Gradilla</span></label>
+      <label><input type="radio" name="pregunta-3" value="1" required data-explanation="La balanza indica masa."><span>Balanza</span></label>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="La graduación permite leer el volumen."><span>Probeta graduada</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="1"><legend>4. ¿Qué harías si encuentras un derrame desconocido?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="Evita la exposición a sustancias desconocidas."><span>Acercarme a olerlo para identificarlo.</span></label>
+      <label><input type="radio" name="pregunta-4" value="1" required data-explanation="El protocolo depende del contenido del derrame y lo dirige el docente."><span>Avisar al docente y mantener despejada la zona.</span></label>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Mover un líquido desconocido puede extender el derrame."><span>Trasladarlo a otro lugar.</span></label><p data-feedback role="status"></p></fieldset>
+      <fieldset data-answer="0"><legend>5. ¿Qué pregunta pertenece a la química analítica?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="La química analítica identifica y cuantifica sustancias."><span>¿Cuánta sal contiene esta muestra de agua?</span></label>
+      <label><input type="radio" name="pregunta-5" value="1" required data-explanation="La fecha se investiga con registros históricos."><span>¿En qué año se fundó el colegio?</span></label>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Se responde con una medida de longitud."><span>¿Cuánto mide el patio?</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>Físico</strong> El agua cambia de estado y conserva su composición.</li><li><strong>Apareció una zona marrón en el corte.</strong> Describe algo que puede registrarse directamente.</li><li><strong>Probeta graduada</strong> La graduación permite leer el volumen.</li><li><strong>Avisar al docente y mantener despejada la zona.</strong> El protocolo depende del contenido del derrame y lo dirige el docente.</li><li><strong>¿Cuánta sal contiene esta muestra de agua?</strong> La química analítica identifica y cuantifica sustancias.</li></ol></details></div>
+        <div class="science-entry-case science-transfer">
+          <div><h3>Diseña una prueba justa</h3><p>Propón cómo comparar el tiempo de fusión de dos cubos a la sombra y en un lugar más tibio. Elige una sola condición para cambiar, conserva el tamaño de los cubos y decide cuándo termina el cronómetro.</p></div>
+          <aside><h3>Proyecto relacionado</h3><a href="../ciencias/aplicaciones/sal-y-temperatura.html">Compara cuánto tarda la sal en disolverse →</a></aside>
+        </div>
+        <p class="science-references">Para ampliar: <a href="https://e1.portalacademico.cch.unam.mx/alumno/quimica1/unidad1/reaccionesQuimicas/cambiofisicoquimico">Cambio físico y químico · CCH-UNAM</a> · <a href="https://openstax.org/books/chemistry-2e/pages/1-3-physical-and-chemical-properties">Propiedades y cambios de la materia · OpenStax</a> · <a href="https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/">Lavoisier · Science History Institute</a>.</p>
+      </section>
+
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="index.html#quimica-como-ciencia">← Índice de Química</a>
+          <a href="propiedades-materia.html"><small>Siguiente tema →</small>Propiedades de la materia</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

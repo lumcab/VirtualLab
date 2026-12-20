@@ -1,194 +1,508 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VirtualLab | Recurso educativo</title>
-  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
-  <link rel="shortcut icon" type="image/x-icon" href="assets/icons/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/themes.css">
-</head>
-<body class="theme-blue">
-  <div id="header-mount"></div>
-  <main class="container">
-    <section class="hero hero-panel home-hero surface-grid">
-      <div class="home-copy">
-        <span class="badge">⚗️ VirtualLab 2026</span>
-        <h1>Un laboratorio virtual más visual, activo y fácil de recorrer.</h1>
-        <p><strong>VirtualLab</strong> reúne Matemáticas, Geometría y Física en una experiencia organizada por materias y períodos. Conserva todo el contenido pedagógico ya construido y lo presenta con una interfaz más clara, atractiva y lista para seguir creciendo.</p>
-        <div class="inline-actions hero-actions">
-          <span class="topic-chip">Temas por materia</span>
-          <span class="topic-chip">Actividades interactivas</span>
-          <span class="topic-chip">Consulta rápida</span>
-          <span class="topic-chip">Diseño adaptable</span>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Aprende desde los fundamentos · VirtualLab</title>
+    <link rel="icon" href="assets/icons/favicon.ico">
+    <link rel="stylesheet" href="css/rutas.css">
+    <link rel="stylesheet" href="css/portada.css">
+    <link rel="stylesheet" href="css/indices.css">
+    <script defer src="js/rutas.js"></script>
+  </head>
+  <body class="vl-page">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="areas/matematicas/index.html">Matemáticas</a>
+        <a href="ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <div class="vl-start">
+        <section class="start-hero">
+          <div class="start-copy">
+            <h1>Matemáticas y ciencias, <span>paso a paso.</span></h1>
+            <p class="start-intro">Explora las rutas de sexto a once con ejemplos, simuladores y retos que puedes probar a tu ritmo.</p>
+            <div class="vl-search">
+              <label for="buscar">Busca un tema</label>
+              <input type="search" id="buscar" placeholder="Prueba con fracciones, energía o funciones…" autocomplete="off">
+              <p id="resultados" role="status" aria-live="polite"></p>
+            </div>
+            <a class="start-jump" href="#areas">Ver áreas y materias <span aria-hidden="true">↓</span></a>
+          </div>
+          <section class="start-labs" aria-labelledby="start-labs-title">
+            <h2 id="start-labs-title">Prueba un laboratorio</h2>
+            <div class="start-lab-grid">
+              <a class="start-lab start-lab-math" href="matematicas/contar-comparar-y-operar.html#laboratorio">
+                <div class="start-lab-art start-books" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="start-lab-label"><span>Matemáticas</span><strong>Calcula un presupuesto</strong></div>
+                <span class="start-lab-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="start-lab start-lab-science" href="biologia/index.html#laboratorio">
+                <div class="start-lab-art start-cell-art" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="start-lab-label"><span>Ciencias · Biología</span><strong>Observa una célula</strong></div>
+                <span class="start-lab-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </section>
+
+        <div class="vl-topic-list vl-home-results start-results" id="lista-temas">
+          <a class="vl-topic matematicas" href="matematicas/contar-comparar-y-operar.html" data-search="Matemáticas Números y operaciones Contar, comparar y operar">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Contar, comparar y operar</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/sistemas-de-numeracion.html" data-search="Matemáticas Números y operaciones Sistemas de Numeración">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Sistemas de Numeración</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/enteros-y-recta-numerica.html" data-search="Matemáticas Números y operaciones Enteros y recta numérica">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Enteros y recta numérica</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/multiplos-y-divisores.html" data-search="Matemáticas Números y operaciones Múltiplos y Divisores">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Múltiplos y Divisores</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/factores-primos.html" data-search="Matemáticas Números y operaciones Factores Primos">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Factores Primos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/mcm-y-mcd.html" data-search="Matemáticas Números y operaciones MCM y MCD">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>MCM y MCD</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/fracciones.html" data-search="Matemáticas Números y operaciones Fracciones">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Fracciones</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/numeros-decimales.html" data-search="Matemáticas Números y operaciones Números Decimales">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Números Decimales</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/potencias-raices-y-numeros-reales.html" data-search="Matemáticas Números y operaciones Potencias, raíces y números reales">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Potencias, raíces y números reales</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/razones-y-porcentajes.html" data-search="Matemáticas Proporcionalidad y álgebra Razones y Porcentajes">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Razones y Porcentajes</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/proporcionalidad-directa-e-inversa.html" data-search="Matemáticas Proporcionalidad y álgebra Proporcionalidad directa e inversa">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Proporcionalidad directa e inversa</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/lenguaje-algebraico-y-polinomios.html" data-search="Matemáticas Proporcionalidad y álgebra Lenguaje algebraico y polinomios">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Lenguaje algebraico y polinomios</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/ecuaciones-e-inecuaciones.html" data-search="Matemáticas Proporcionalidad y álgebra Ecuaciones e Inecuaciones">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Lección interactiva</small><strong>Ecuaciones e Inecuaciones</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/productos-notables-y-factorizacion.html" data-search="Matemáticas Proporcionalidad y álgebra Productos notables y factorización">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Productos notables y factorización</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/sistemas-de-ecuaciones.html" data-search="Matemáticas Proporcionalidad y álgebra Sistemas de ecuaciones">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Sistemas de ecuaciones</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/funciones-y-graficas.html" data-search="Matemáticas Funciones y modelos Funciones y gráficas">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Funciones y gráficas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/funcion-lineal-y-pendiente.html" data-search="Matemáticas Funciones y modelos Función lineal y pendiente">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Función lineal y pendiente</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/ecuaciones-y-funciones-cuadraticas.html" data-search="Matemáticas Funciones y modelos Ecuaciones y funciones cuadráticas">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Ecuaciones y funciones cuadráticas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/funciones-exponenciales-y-logaritmos.html" data-search="Matemáticas Funciones y modelos Funciones exponenciales y logaritmos">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Funciones exponenciales y logaritmos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/funciones-racionales-y-restricciones.html" data-search="Matemáticas Funciones y modelos Funciones racionales y restricciones">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Funciones racionales y restricciones</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/sucesiones-y-patrones.html" data-search="Matemáticas Variación y cálculo Sucesiones y patrones">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Sucesiones y patrones</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/limites-y-continuidad.html" data-search="Matemáticas Variación y cálculo Límites y continuidad">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Límites y continuidad</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/derivadas-y-tasas-de-cambio.html" data-search="Matemáticas Variación y cálculo Derivadas y tasas de cambio">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Derivadas y tasas de cambio</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic matematicas" href="matematicas/area-y-acumulacion-introduccion-a-la-integral.html" data-search="Matemáticas Variación y cálculo Área y acumulación: introducción a la integral">
+            <span class="vl-topic-num">＋</span>
+            <span><small>Guía inicial</small><strong>Área y acumulación: introducción a la integral</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/introduccion-a-la-estadistica.html" data-search="Estadística Leer y organizar datos Introducción a la Estadística">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Lección interactiva</small><strong>Introducción a la Estadística</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/tablas-y-graficos.html" data-search="Estadística Leer y organizar datos Tablas y Gráficos">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Lección interactiva</small><strong>Tablas y Gráficos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/media-mediana-y-moda.html" data-search="Estadística Describir y comparar Media, mediana y moda">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Guía inicial</small><strong>Media, mediana y moda</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/dispersion-y-comparacion-de-datos.html" data-search="Estadística Describir y comparar Dispersión y comparación de datos">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Guía inicial</small><strong>Dispersión y comparación de datos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/cuartiles-y-datos-agrupados.html" data-search="Estadística Describir y comparar Cuartiles y datos agrupados">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Guía inicial</small><strong>Cuartiles y datos agrupados</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/estadistica-y-aleatoriedad.html" data-search="Estadística Probabilidad Estadística y Aleatoriedad">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Lección interactiva</small><strong>Estadística y Aleatoriedad</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/probabilidad-y-conjuntos.html" data-search="Estadística Probabilidad Probabilidad y Conjuntos">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Lección interactiva</small><strong>Probabilidad y Conjuntos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/conteo-y-combinatoria.html" data-search="Estadística Probabilidad Conteo y combinatoria">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Guía inicial</small><strong>Conteo y combinatoria</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/probabilidad-condicional-e-independencia.html" data-search="Estadística Probabilidad Probabilidad condicional e independencia">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Guía inicial</small><strong>Probabilidad condicional e independencia</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/poblacion-muestra-y-sesgos.html" data-search="Estadística Interpretar e inferir Población, muestra y sesgos">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Guía inicial</small><strong>Población, muestra y sesgos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic estadistica" href="estadistica/correlacion-e-interpretacion-critica.html" data-search="Estadística Interpretar e inferir Correlación e interpretación crítica">
+            <span class="vl-topic-num">▥</span>
+            <span><small>Guía inicial</small><strong>Correlación e interpretación crítica</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/conceptos-basicos-de-geometria.html" data-search="Geometría Explorar las formas Conceptos básicos de geometría">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Conceptos básicos de geometría</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/construccion-de-rectas.html" data-search="Geometría Explorar las formas Construcción de rectas">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Construcción de rectas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/conceptos-y-clasificacion-de-angulos.html" data-search="Geometría Explorar las formas Conceptos y clasificación de ángulos">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Conceptos y clasificación de ángulos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/construccion-de-angulos.html" data-search="Geometría Explorar las formas Construcción de ángulos">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Construcción de ángulos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/plano-cartesiano.html" data-search="Geometría Explorar las formas Plano Cartesiano">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Plano Cartesiano</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/poligonos.html" data-search="Geometría Explorar las formas Polígonos">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Polígonos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/perimetros-y-areas.html" data-search="Geometría Medir y transformar Perímetros y áreas">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Perímetros y áreas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/cuerpos-volumenes-y-unidades.html" data-search="Geometría Medir y transformar Cuerpos, volúmenes y unidades">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Cuerpos, volúmenes y unidades</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/transformaciones-geometricas.html" data-search="Geometría Medir y transformar Transformaciones geométricas">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Transformaciones geométricas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/semejanza-y-escala.html" data-search="Geometría Medir y transformar Semejanza y Escala">
+            <span class="vl-topic-num">△</span>
+            <span><small>Lección interactiva</small><strong>Semejanza y Escala</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/congruencia-y-teorema-de-pitagoras.html" data-search="Geometría Relacionar figuras Congruencia y teorema de Pitágoras">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Congruencia y teorema de Pitágoras</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/circunferencia-y-circulo.html" data-search="Geometría Relacionar figuras Circunferencia y círculo">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Circunferencia y círculo</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/razones-trigonometricas.html" data-search="Geometría Relacionar figuras Razones trigonométricas">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Razones trigonométricas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/radianes-y-funciones-trigonometricas.html" data-search="Geometría Relacionar figuras Radianes y funciones trigonométricas">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Radianes y funciones trigonométricas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/leyes-del-seno-y-del-coseno.html" data-search="Geometría Relacionar figuras Leyes del seno y del coseno">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Leyes del seno y del coseno</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/distancia-punto-medio-y-rectas.html" data-search="Geometría Geometría analítica Distancia, punto medio y rectas">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Distancia, punto medio y rectas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic geometria" href="geometria/secciones-conicas.html" data-search="Geometría Geometría analítica Secciones cónicas">
+            <span class="vl-topic-num">△</span>
+            <span><small>Guía inicial</small><strong>Secciones cónicas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/la-fisica-en-la-vida-cotidiana.html" data-search="Física Observar y medir La física en la vida cotidiana Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>La física en la vida cotidiana</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/medir-longitud-masa-y-tiempo.html" data-search="Física Observar y medir Medir: longitud, masa y tiempo Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Medir: longitud, masa y tiempo</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/materia-volumen-y-densidad.html" data-search="Física Observar y medir Materia, volumen y densidad Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Materia, volumen y densidad</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/introduccion-a-la-fisica.html" data-search="Física Observar y medir Introducción a la Física Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Introducción a la Física</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/magnitudes-unidades-y-vectores.html" data-search="Física Observar y medir Magnitudes, Unidades y Vectores Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Magnitudes, Unidades y Vectores</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/describir-el-movimiento.html" data-search="Física Movimiento e interacciones Describir el movimiento Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Describir el movimiento</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/fuerzas-y-energia-primeros-pasos.html" data-search="Física Movimiento e interacciones Fuerzas y energía: primeros pasos Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Fuerzas y energía: primeros pasos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/cinematica.html" data-search="Física Movimiento e interacciones Cinemática Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Cinemática</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/dinamica-y-equilibrio.html" data-search="Física Movimiento e interacciones Dinámica y Equilibrio Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Dinámica y Equilibrio</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/trabajo-y-energia.html" data-search="Física Movimiento e interacciones Trabajo y Energía Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Trabajo y Energía</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/impulso-y-gravitacion.html" data-search="Física Movimiento e interacciones Impulso y Gravitación Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Impulso y Gravitación</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/hidrostatica.html" data-search="Física Fluidos y calor Hidrostática Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Hidrostática</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/hidrodinamica.html" data-search="Física Fluidos y calor Hidrodinámica Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Hidrodinámica</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/ecuacion-de-bernoulli.html" data-search="Física Fluidos y calor Ecuación de Bernoulli Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Ecuación de Bernoulli</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/temperatura-y-calor.html" data-search="Física Fluidos y calor Temperatura y Calor Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Temperatura y Calor</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/calorimetria-y-cambios-de-fase.html" data-search="Física Fluidos y calor Calorimetría y cambios de fase Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Calorimetría y cambios de fase</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/termodinamica.html" data-search="Física Fluidos y calor Termodinámica Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Termodinámica</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/proyecto-calor-y-energia.html" data-search="Física Fluidos y calor Proyecto: calor y energía Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Proyecto: calor y energía</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/luz-sonido-y-circuitos-primeros-pasos.html" data-search="Física Ondas, campos y materia Luz, sonido y circuitos: primeros pasos Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Luz, sonido y circuitos: primeros pasos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/movimiento-armonico-simple.html" data-search="Física Ondas, campos y materia Movimiento Armónico Simple Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Movimiento Armónico Simple</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/ondas-y-sonido.html" data-search="Física Ondas, campos y materia Ondas y Sonido Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Ondas y Sonido</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/sismica-y-ondas-sismicas.html" data-search="Física Ondas, campos y materia Sísmica y Ondas Sísmicas Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Sísmica y Ondas Sísmicas</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/naturaleza-de-la-luz.html" data-search="Física Ondas, campos y materia Naturaleza de la Luz Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Naturaleza de la Luz</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/refraccion-e-instrumentos-opticos.html" data-search="Física Ondas, campos y materia Refracción e Instrumentos Ópticos Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Refracción e Instrumentos Ópticos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/electrostatica.html" data-search="Física Ondas, campos y materia Electrostática Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Electrostática</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/electrodinamica.html" data-search="Física Ondas, campos y materia Electrodinámica Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Electrodinámica</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/magnetismo.html" data-search="Física Ondas, campos y materia Magnetismo Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Magnetismo</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/electromagnetismo.html" data-search="Física Ondas, campos y materia Electromagnetismo Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Electromagnetismo</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/materia-y-fisica-moderna.html" data-search="Física Ondas, campos y materia Materia y física moderna Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Materia y física moderna</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="vl-topic fisica" href="fisica/proyecto-ondas-y-campos.html" data-search="Física Ondas, campos y materia Proyecto: ondas y campos Ciencias Naturales">
+            <span class="vl-topic-num">≈</span>
+            <span><small>Lección interactiva</small><strong>Proyecto: ondas y campos</strong></span>
+            <span class="vl-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
-        <div class="grid hero-stats" id="hero-stats" style="margin-top:1.2rem;"></div>
+        <p class="start-empty" id="sin-resultados" hidden>No apareció ningún tema. Prueba con otra palabra o elige una materia.</p>
+        <noscript><p>Usa los enlaces del catálogo o elige un área para empezar.</p></noscript>
+
+        <section class="start-areas" id="areas" aria-labelledby="start-areas-title">
+          <h2 id="start-areas-title">Explora por área</h2>
+          <div class="start-area-groups">
+            <section class="start-area-group matematicas" id="area-matematicas">
+              <a class="start-area-overview" href="areas/matematicas/index.html">
+                <h3>Matemáticas</h3>
+                <p>Números, formas y datos.</p>
+              </a>
+              <ul class="start-subjects">
+                <li><a href="matematicas/index.html">Matemáticas <span aria-hidden="true">→</span></a></li>
+                <li><a href="geometria/index.html">Geometría <span aria-hidden="true">→</span></a></li>
+                <li><a href="estadistica/index.html">Estadística <span aria-hidden="true">→</span></a></li>
+              </ul>
+            </section>
+            <section class="start-area-group fisica" id="area-ciencias">
+              <a class="start-area-overview" href="ciencias/index.html">
+                <h3>Ciencias</h3>
+                <p>El mundo natural y sus aplicaciones.</p>
+              </a>
+              <ul class="start-subjects">
+                <li><a href="biologia/index.html">Biología <span aria-hidden="true">→</span></a></li>
+                <li><a href="quimica/index.html">Química <span aria-hidden="true">→</span></a></li>
+                <li><a href="fisica/index.html">Física <span aria-hidden="true">→</span></a></li>
+                <li><a href="ciencias/aplicaciones/index.html">Aplicaciones <span aria-hidden="true">→</span></a></li>
+              </ul>
+            </section>
+          </div>
+        </section>
       </div>
-      <div class="hero-visual">
-        <div class="hero-orbit" aria-hidden="true">
-          <div class="hero-core"></div>
-          <div class="hero-node node-a"></div>
-          <div class="hero-node node-b"></div>
-          <div class="hero-node node-c"></div>
-        </div>
+
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
       </div>
-    </section>
-
-    <section class="grid highlight-grid home-highlights" style="margin:1.2rem 0 1.4rem;">
-      <article class="highlight-card">
-        <div class="feature-icon">🧭</div>
-        <h3>Recorrido más claro</h3>
-        <p class="muted">Cada materia mantiene su estructura por períodos y temas, pero ahora con tarjetas y bloques más legibles.</p>
-      </article>
-      <article class="highlight-card">
-        <div class="feature-icon">⚡</div>
-        <h3>Más presencia visual</h3>
-        <p class="muted">Fondos con capas, secciones con relieve, animación suave y mejor jerarquía para destacar lo importante.</p>
-      </article>
-      <article class="highlight-card">
-        <div class="feature-icon">🧪</div>
-        <h3>Contenido intacto</h3>
-        <p class="muted">Se conserva todo lo que ya hemos avanzado en teoría, actividades, simuladores y navegación pedagógica.</p>
-      </article>
-    </section>
-
-    <section class="card home-section-card" style="padding:1.3rem; margin-bottom:1.2rem;">
-      <div class="toolbar timeline-panel" style="justify-content:space-between;">
-        <div>
-          <span class="badge">Panel principal</span>
-          <h2 class="section-title" style="margin:.65rem 0 .35rem;">Explora las materias disponibles</h2>
-          <p class="muted">Selecciona una materia para entrar a sus períodos, repasar los temas y acceder a los recursos ya construidos.</p>
-        </div>
-        <div class="subject-meta">Actualizado para una experiencia más dinámica</div>
-      </div>
-    </section>
-
-    <section class="grid topic-grid" id="subject-grid"></section>
-
-    <section class="grid feature-grid" style="margin:1.4rem 0;">
-      <article class="feature-card">
-        <div class="feature-icon">📚</div>
-        <h3>Aprendizaje por etapas</h3>
-        <p class="muted">Cada período organiza los contenidos para que el avance sea gradual y fácil de seguir en clase o en casa.</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">🎯</div>
-        <h3>Apoyo al trabajo docente</h3>
-        <p class="muted">La estructura permite ubicar rápido temas, actividades y evaluaciones sin perder tiempo navegando.</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">🖥️</div>
-        <h3>Base para seguir creciendo</h3>
-        <p class="muted">El sitio queda listo para nuevas páginas, más simulaciones y una presentación cada vez más profesional.</p>
-      </article>
-    </section>
-
-    <section class="academic-calendar card">
-      <div class="calendar-header">
-        <div>
-          <span class="badge">Calendario 2026</span>
-          <h2 class="section-title" style="margin:.65rem 0 .35rem;">Calendario Académico 2026</h2>
-          <p class="muted">Los períodos muestran sus fechas de inicio y cierre para ayudar a organizar el ritmo del trabajo durante el año escolar.</p>
-        </div>
-      </div>
-      <div class="grid calendar-grid" id="calendar-grid"></div>
-    </section>
-  </main>
-  <div id="footer-mount"></div>
-
-  <script src="js/storage.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/theme-toggle.js"></script>
-  <script src="js/site-map.js"></script>
-  <script src="js/router.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/main.js"></script>
-  <script>
-    App.initPage({ depth: 0, theme: 'blue', pageTitle: 'VirtualLab' });
-    const academicPeriods = [
-      { title: 'Período 1', start: '2026-01-26', end: '2026-04-10', color: 'var(--success)' },
-      { title: 'Período 2', start: '2026-04-13', end: '2026-07-19', color: '#d4a11d' },
-      { title: 'Período 3', start: '2026-07-06', end: '2026-09-11', color: '#f27a1a' },
-      { title: 'Período 4', start: '2026-09-08', end: '2026-11-27', color: 'var(--danger)' }
-    ];
-
-    const monthFormatter = new Intl.DateTimeFormat('es-CO', { month: 'long', day: 'numeric' });
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    function getPeriodStatus(start, end) {
-      if (today < start) {
-        return { label: 'Próximo', icon: '◔' };
-      }
-      if (today > end) {
-        return { label: 'Finalizado', icon: '✓' };
-      }
-      return { label: 'En progreso', icon: '●' };
-    }
-
-    const subjectColors = {
-      amber: '#b97b20',
-      sky: '#187ea8',
-      blue: '#166f8c',
-      violet: '#6e62a1'
-    };
-
-    const subjects = Object.entries(SITE_MAP);
-    const totalTopics = subjects.reduce((sum, [, subject]) => {
-      return sum + Object.values(subject.periods).reduce((periodSum, period) => periodSum + period.topics.length, 0);
-    }, 0);
-
-    document.getElementById('hero-stats').innerHTML = [
-      { label: 'Materias activas', value: subjects.length },
-      { label: 'Períodos organizados', value: subjects.reduce((sum, [, subject]) => sum + Object.keys(subject.periods).length, 0) },
-      { label: 'Temas disponibles', value: totalTopics }
-    ].map(item => `
-      <article class="hero-stat">
-        <span class="muted">${item.label}</span>
-        <strong>${item.value}</strong>
-      </article>
-    `).join('');
-
-    const calendarGrid = document.getElementById('calendar-grid');
-    calendarGrid.innerHTML = academicPeriods.map(period => {
-      const start = new Date(`${period.start}T00:00:00`);
-      const end = new Date(`${period.end}T00:00:00`);
-      const status = getPeriodStatus(start, end);
-      return `
-        <article class="calendar-card" style="--period-color:${period.color};">
-          <span class="calendar-period">${period.title}</span>
-          <h3><strong>${monthFormatter.format(start)} - ${monthFormatter.format(end)}</strong></h3>
-          <span class="calendar-status">${status.icon} ${status.label}</span>
-        </article>
-      `;
-    }).join('');
-
-    const grid = document.getElementById('subject-grid');
-    grid.innerHTML = subjects.map(([key, subject]) => {
-      const periods = Object.values(subject.periods);
-      const themeColor = subjectColors[subject.theme] || 'var(--accent)';
-      const topicCount = periods.reduce((sum, period) => sum + period.topics.length, 0);
-      return `
-      <a class="card topic-card subject-card" href="${key}/index.html" style="--subject-color:${themeColor};">
-        <div class="subject-card-header">
-          <div class="subject-icon">${subject.icon}</div>
-          <span class="subject-tag">4 períodos</span>
-        </div>
-        <h3>${subject.title}</h3>
-        <p class="muted">${subject.description}</p>
-        <div class="subject-periods">${periods.map(period => `<span class="topic-chip">${period.title}</span>`).join('')}</div>
-        <div class="subject-card-footer">
-          <span class="subject-count">${topicCount} temas</span>
-          <strong>Explorar</strong>
-        </div>
-      </a>
-    `;
-    }).join('');
-  </script>
-</body>
+      <a href="index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
 </html>

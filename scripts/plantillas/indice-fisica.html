@@ -1,0 +1,75 @@
+<div class="vl-start start-fisica">
+  <a class="index-back" href="{area_url}">← {area_name}</a>
+  <section class="start-hero index-route-hero fi-hero">
+    <div class="start-copy">
+      <p class="fi-kicker">Laboratorio de Física</p>
+      <h1>{title}</h1>
+      <p class="start-intro">{intro}</p>
+      <nav class="start-science-nav" aria-label="Navegación de la materia">
+        <a class="index-primary" href="{action_target}">{action_label} <span aria-hidden="true">↓</span></a>
+        <a href="#temas">Buscar un tema</a>
+      </nav>
+    </div>
+    <figure class="fi-hero-figure">
+      <svg viewBox="0 0 440 370" role="img" aria-labelledby="fis-hero-title fis-hero-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="fis-hero-title">Cuaderno de laboratorio de Física</title>
+        <desc id="fis-hero-desc">Gráfica de una trayectoria curva con vectores y una onda periódica con su longitud de onda.</desc>
+        <defs>
+          <pattern id="fis-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+            <path d="M22 0H0V22" fill="none" stroke="#7ecbff" stroke-opacity=".13" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="4" y="4" width="432" height="362" rx="24" fill="#0a1628"/>
+        <rect x="4" y="4" width="432" height="362" rx="24" fill="url(#fis-grid)"/>
+        <rect x="4" y="4" width="432" height="362" rx="24" fill="none" stroke="#7ecbff" stroke-opacity=".35" stroke-width="2"/>
+        <text x="32" y="42" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#8fb4d6">CUADERNO DE LABORATORIO</text>
+        <line x1="32" y1="54" x2="408" y2="54" stroke="#8fb4d6" stroke-opacity=".3"/>
+        <!-- Ejes de la trayectoria -->
+        <line x1="46" y1="206" x2="404" y2="206" stroke="#a9c3dc" stroke-width="2"/>
+        <line x1="64" y1="210" x2="64" y2="78" stroke="#a9c3dc" stroke-width="2"/>
+        <text x="392" y="224" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#a9c3dc" text-anchor="end">x</text>
+        <text x="74" y="86" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#a9c3dc">y</text>
+        <!-- Trayectoria parabólica -->
+        <path d="M64 202 Q224 26 384 202" fill="none" stroke="#ffbe6b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="64" cy="202" r="8" fill="#ffbe6b" stroke="#7a4d17" stroke-width="2"/>
+        <circle cx="224" cy="114" r="8" fill="#ffbe6b" stroke="#7a4d17" stroke-width="2"/>
+        <circle cx="384" cy="202" r="8" fill="#ffbe6b" stroke="#7a4d17" stroke-width="2"/>
+        <line x1="232" y1="114" x2="290" y2="114" stroke="#ff8f7d" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="300,114 288,108 288,120" fill="#ff8f7d"/>
+        <text x="304" y="105" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#ff8f7d">v</text>
+        <line x1="224" y1="122" x2="224" y2="206" stroke="#7fe3b0" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="74" y="222" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#a9c3dc">t = 0</text>
+        <!-- Onda y longitud de onda -->
+        <line x1="40" y1="286" x2="404" y2="286" stroke="#8fb4d6" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M40 286 Q63 246 86 286 T132 286 T178 286 T224 286 T270 286 T316 286 T362 286 T404 286" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M86 322 H178" fill="none" stroke="#ff9d7a" stroke-width="2.5"/>
+        <path d="M86 322 l8 -5 v10 z M178 322 l-8 -5 v10 z" fill="#ff9d7a"/>
+        <text x="132" y="342" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ff9d7a" text-anchor="middle">λ</text>
+        <line x1="86" y1="286" x2="86" y2="316" stroke="#ff9d7a" stroke-opacity=".45" stroke-dasharray="3 4"/>
+        <line x1="178" y1="286" x2="178" y2="316" stroke="#ff9d7a" stroke-opacity=".45" stroke-dasharray="3 4"/>
+        <text x="382" y="270" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#8fb4d6" text-anchor="middle">onda</text>
+      </svg>
+      <figcaption>De la observación a la fórmula: mide, grafica y comprueba.</figcaption>
+    </figure>
+  </section>
+
+  <nav class="start-science-summary index-stages fi-stages" aria-labelledby="index-stages-title">
+    <div>
+      <h2 id="index-stages-title">{stage_title}</h2>
+      <p>Tres temas por grado en sexto a noveno; la ruta de décimo y undécimo profundiza en mecánica, campos y energía.</p>
+    </div>
+    <ul>
+{stages}
+    </ul>
+  </nav>
+{laboratory}
+{opening}  <section class="start-areas index-route-topics fi-topics" id="temas" aria-labelledby="subject-units">
+    <div class="fi-topics-head">
+      <h2 id="subject-units">{units_heading}</h2>
+      <p class="fi-topics-note">Busca por grado o por tema. Las lecciones de décimo y undécimo incluyen ejercicios propuestos.</p>
+    </div>
+{search}
+{blocks}
+    <p class="start-empty" id="sin-resultados" hidden>No encontramos ese tema en esta materia. Prueba con otra palabra.</p>
+  </section>
+</div>

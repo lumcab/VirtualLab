@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fracciones | Matemáticas · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-badge      { background:rgba(247,127,0,.12); border-color:rgba(247,127,0,.35); color:#fcbf49; }
+    .badge-dot     { background:#fcbf49; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(247,127,0,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(247,127,0,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#f77f00;box-shadow:0 0 14px #f77f00; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(252,191,73,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#fcbf49;box-shadow:0 0 14px #fcbf49; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(214,40,40,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#d62828;box-shadow:0 0 14px #d62828;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#f77f00;box-shadow:0 0 8px #f77f00;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    .sn-label { font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px; }
+    .sn-slider { width:100%;accent-color:#f77f00;cursor:pointer; }
+    .phet-container { position:relative; width:100%; padding-bottom:70%; overflow:hidden; border-radius:12px; border:1px solid rgba(255,255,255,.1); }
+    .phet-container iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
+    
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#fcbf49;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.88rem;font-weight:bold;color:var(--text);text-align:center;margin-bottom:4px; }
+    .game-number { font-size:3rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;text-align:center; }
+    .game-base-lbl { font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:3px; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:'Consolas','Courier New',monospace;font-size:.97rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15);border-color:rgba(247,127,0,.4);color:#fcbf49;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(247,127,0,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(247,127,0,.12);border:1px solid rgba(247,127,0,.28);font-size:.73rem;font-weight:700;color:#fcbf49; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .game-number { font-size:2.2rem; }
+      .yt-big-play { width:60px;height:60px;font-size:1.3rem; }
+      .footer-role { display:none; }
+    }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Matemáticas · Números y operaciones</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Matemáticas</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Números y operaciones</a>
+        &nbsp;·&nbsp; Tema 1
+      </div>
+      <h1>Fracciones</h1>
+      <p class="hero-sub">
+        Domina las partes de un todo. Aprende a distinguir fracciones propias e impropias, a simplificarlas para hallar fracciones equivalentes y a operar con ellas (suma, resta, multiplicación y división).
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">½ Fracciones</span>
+        <span class="h-tag">➗ Equivalentes</span>
+        <span class="h-tag">✖️ Operaciones</span>
+        <span class="h-tag">🔢 Simplificación</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-propias">½ Propias e Impropias</button>
+    <button class="v2-tab"        data-tab="t-equiv">➗ Equivalencia y Simplificación</button>
+    <button class="v2-tab"        data-tab="t-suma">➕ Suma y Resta</button>
+    <button class="v2-tab"        data-tab="t-mult">✖️ Multiplicación y División</button>
+  </div>
+
+  <div class="v2-card">
+    <!-- Propias e impropias -->
+    <div id="t-propias" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-propias">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-propias">
+        <h3>¿Qué es una fracción?</h3>
+        <p>Una fracción representa las partes en las que se divide un "todo" o unidad. Se compone de dos números:</p>
+        <ul>
+          <li><strong>Numerador (arriba):</strong> Indica cuántas partes tomamos o consideramos.</li>
+          <li><strong>Denominador (abajo):</strong> Indica en cuántas partes iguales se ha dividido la unidad. ¡El denominador <strong>nunca</strong> puede ser cero!</li>
+        </ul>
+        <h3>Fracciones Propias</h3>
+        <p>Son aquellas en las que el numerador es <strong>menor</strong> que el denominador. Representan un valor menor que un entero.</p>
+        <ul>
+          <li>Ejemplo: <strong>3/4</strong>. Si divides una pizza en 4 porciones, tomas 3. No te has comido ni una pizza completa.</li>
+        </ul>
+        <h3>Fracciones Impropias</h3>
+        <p>Son aquellas en las que el numerador es <strong>mayor o igual</strong> que el denominador. Representan un valor igual o mayor que un entero.</p>
+        <ul>
+          <li>Ejemplo: <strong>5/4</strong>. Has tomado 5 porciones de pizzas cortadas en cuartos. Esto significa que te comiste una pizza entera (4/4) y un cuarto más (1/4) de otra.</li>
+        </ul>
+        <h3>Números Mixtos</h3>
+        <p>Las fracciones impropias se pueden escribir como un número mixto, que es la combinación de un número entero y una fracción propia. Por ejemplo, 5/4 = <strong>1 1/4</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Equivalencia y Simplificación -->
+    <div id="t-equiv" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-equiv">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-equiv">
+        <h3>Fracciones Equivalentes</h3>
+        <p>Son fracciones que representan la <strong>misma cantidad</strong>, aunque sus números sean diferentes.</p>
+        <ul>
+          <li>Por ejemplo: <strong>1/2</strong> y <strong>2/4</strong> son equivalentes. Media pizza es exactamente lo mismo que dos cuartos de pizza.</li>
+        </ul>
+        <div class="key-box">💡 <strong>Para obtener fracciones equivalentes:</strong> Puedes multiplicar (amplificar) o dividir (simplificar) tanto el numerador como el denominador por el <strong>mismo número</strong>.</div>
+        
+        <h3>¿Qué es simplificar?</h3>
+        <p>Simplificar una fracción significa reducirla a su expresión más pequeña (fracción irreductible), dividiendo numerador y denominador por el mismo número, preferiblemente su Máximo Común Divisor (MCD).</p>
+        <ul>
+          <li>Ejemplo: 12/16. Ambos son pares, dividimos entre 2 → 6/8. Aún son pares, dividimos entre 2 → <strong>3/4</strong>. Ya no comparten divisores, así que 3/4 es irreductible.</li>
+        </ul>
+        <h3>Regla de oro</h3>
+        <p>Lo que le haces al numerador, se lo tienes que hacer al denominador. Si multiplicas arriba, multiplicas abajo por el mismo valor. Si divides, divides ambos por el mismo valor.</p>
+      </div>
+    </div>
+
+    <!-- Suma y Resta -->
+    <div id="t-suma" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-suma">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-suma">
+        <h3>Suma y Resta con igual denominador (Homogéneas)</h3>
+        <p>Es el caso más sencillo. Solo sumas o restas los numeradores y dejas el <strong>mismo denominador</strong>.</p>
+        <ul>
+          <li><strong>2/5 + 1/5 = (2+1)/5 = 3/5</strong></li>
+          <li><strong>7/8 - 2/8 = (7-2)/8 = 5/8</strong></li>
+        </ul>
+        
+        <h3>Suma y Resta con distinto denominador (Heterogéneas)</h3>
+        <p>No puedes sumar cuartos con tercios directamente. Primero debes convertirlas a fracciones equivalentes que compartan el mismo denominador.</p>
+        <div class="key-box">🔑 <strong>Método del MCM (Mínimo Común Múltiplo):</strong>
+        <br>1. Halla el MCM de los denominadores.
+        <br>2. Convierte ambas fracciones para que tengan ese denominador.
+        <br>3. Suma o resta los nuevos numeradores.</div>
+        
+        <h3>Ejemplo paso a paso: 1/4 + 1/3</h3>
+        <ul>
+          <li>El MCM de 4 y 3 es 12.</li>
+          <li>Convertimos 1/4: Multiplicamos arriba y abajo por 3 → <strong>3/12</strong></li>
+          <li>Convertimos 1/3: Multiplicamos arriba y abajo por 4 → <strong>4/12</strong></li>
+          <li>Ahora sumamos: 3/12 + 4/12 = <strong>7/12</strong></li>
+        </ul>
+        <p>También puedes usar el método de la "carita feliz" o productos cruzados para 2 fracciones: <strong>(a/b) + (c/d) = (a×d + b×c) / (b×d)</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Multiplicación y División -->
+    <div id="t-mult" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-mult">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-mult">
+        <h3>Multiplicación de Fracciones</h3>
+        <p>Es la operación más directa de todas. Se multiplica <strong>en línea recta</strong> (numerador por numerador y denominador por denominador).</p>
+        <ul>
+          <li><strong>Fórmula:</strong> (a/b) × (c/d) = (a × c) / (b × d)</li>
+          <li><strong>Ejemplo:</strong> 2/3 × 4/5 = (2 × 4) / (3 × 5) = <strong>8/15</strong></li>
+        </ul>
+        <p><em>Tip: Siempre intenta simplificar antes de multiplicar para que los números no crezcan demasiado.</em></p>
+        
+        <h3>División de Fracciones</h3>
+        <p>Para dividir fracciones, en realidad hacemos una multiplicación usando el recíproco. También se le llama "multiplicación en cruz" o el "método de la oreja".</p>
+        <div class="key-box">🔄 <strong>Método de invertir:</strong> Deja la primera fracción igual, cambia la división por multiplicación, e <strong>invierte</strong> la segunda fracción (el de arriba abajo y el de abajo arriba).</div>
+        <ul>
+          <li><strong>Ejemplo:</strong> 2/5 ÷ 3/4</li>
+          <li>Invertimos 3/4 a 4/3 y cambiamos a multiplicación: 2/5 × 4/3</li>
+          <li>Multiplicamos en línea: (2 × 4) / (5 × 3) = <strong>8/15</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simulador interactivo</div>
+    <h2 class="v2-sec-title">Representación visual de fracciones</h2>
+    <p class="v2-sec-desc">Ajusta el numerador y el denominador para ver cómo se comporta la fracción. ¡Observa lo que pasa cuando el numerador supera al denominador (fracción impropia)!</p>
+  </div>
+
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Representador Gráfico de Fracciones</div>
+    </div>
+    <div class="sim-body">
+      <div style="display:flex; flex-wrap: wrap; gap: 4rem; align-items:center; justify-content:center;">
+         
+         <div class="frac-controls" style="display:flex; flex-direction:column; gap: 20px; align-items:center; min-width: 200px;">
+            <div style="width:100%;"><div class="sn-label" style="text-align:center;">Numerador (Partes a tomar)</div>
+            <input type="range" id="numRange" min="0" max="15" value="3" class="sn-slider"></div>
+            
+            <div class="frac-display" style="font-size: 3.5rem; font-weight: 900; text-align:center; font-family:'Consolas',monospace; color:#fcbf49;">
+               <div id="numDisp">3</div>
+               <div style="border-top: 4px solid var(--text); margin: 6px 0; width: 80px; margin-left:auto; margin-right:auto;"></div>
+               <div id="denDisp">4</div>
+            </div>
+            
+            <div style="width:100%;"><div class="sn-label" style="text-align:center;">Denominador (Partes del todo)</div>
+            <input type="range" id="denRange" min="1" max="12" value="4" class="sn-slider"></div>
+
+            <div id="fracTypeBadge" style="padding:6px 12px; background:rgba(255,255,255,0.05); border-radius:50px; font-size:0.8rem; font-weight:bold; border:1px solid rgba(255,255,255,0.1);">Fracción Propia</div>
+         </div>
+
+         <div id="piesContainer" style="display:flex; gap: 15px; flex-wrap:wrap; max-width: 450px; justify-content:center;">
+         </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHET -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-phet">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🧪 Laboratorio PhET</div>
+    <h2 class="v2-sec-title">Fracciones: Introducción</h2>
+    <p class="v2-sec-desc">Explora libremente las fracciones armando formas geométricas y descubre la equivalencia.</p>
+  </div>
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Laboratorio PhET — Univ. de Colorado</div>
+    </div>
+    <div class="phet-container">
+      <iframe src="https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_es.html" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytPlayerWrap">
+    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('8xTYw93sHic')">
+      <img class="yt-thumb-img"
+           src="https://img.youtube.com/vi/8xTYw93sHic/hqdefault.jpg"
+           onerror="this.src='../assets/icons/favicon.ico'; this.style.filter='brightness(0.5)';"
+           alt="Fracciones">
+      <div class="yt-thumb-overlay">
+        <div class="yt-big-play">&#9654;</div>
+      </div>
+      <div class="yt-info-bar">
+        <div class="yt-title-bar">
+          Fracciones y Operaciones — Docente Luis Miguel Cabrera<br>
+          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Propias, Impropias, Equivalentes y Operaciones Básicas</span>
+        </div>
+        <a class="yt-ext-btn"
+           href="https://youtu.be/8xTYw93sHic"
+           target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytEmbedFrame">
+      <iframe id="ytIframe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Ronda de retos: identifica equivalencias y resuelve operaciones.</p>
+  </div>
+
+  <div class="dual-game-grid">
+    <!-- Juego 1: Fracción Equivalente -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — Fracción Equivalente</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g1_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g1_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g1_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g1_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g1_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">Encuentra la fracción equivalente a:</div>
+          <div class="game-number" id="g1_n">1/2</div>
+        </div>
+        <div class="game-opts" id="g1_opts"></div>
+        <div class="game-fb" id="g1_fb"></div>
+        <button class="game-next-btn" id="g1_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g1_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g1_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g1_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame1()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Operaciones -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Operaciones</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g2_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g2_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g2_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g2_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g2_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Cuál es el resultado de la operación?</div>
+          <div class="game-number" id="g2_n" style="font-size:2.2rem; display:flex; align-items:center; justify-content:center; gap:8px;"></div>
+        </div>
+        <div class="game-opts" id="g2_opts"></div>
+        <div class="game-fb" id="g2_fb"></div>
+        <button class="game-next-btn" id="g2_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g2_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g2_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g2_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame2()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">➗</div>
+      <h4>Simplifica siempre que puedas</h4>
+      <p>Es muy recomendable <strong>simplificar las fracciones</strong> en los resultados de todas tus operaciones. En vez de escribir 10/20, debes simplificar a 1/2. Te hará la vida matemática mucho más fácil.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">≠</div>
+      <h4>El denominador no se suma</h4>
+      <p>Cuando sumes o restes fracciones homogéneas (mismo denominador), <strong>solo opera los numeradores</strong>. El denominador se mantiene exactamente igual. ¡Si te comes un cuarto de pizza y otro cuarto de pizza, te comiste dos cuartos, no dos octavos!</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">✖️</div>
+      <h4>En la multiplicación, todo es directo</h4>
+      <p>A diferencia de la suma, para la multiplicación no necesitas igualar denominadores ni buscar el MCM. Solo multiplicas recto: el de arriba por el de arriba, y el de abajo por el de abajo.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔄</div>
+      <h4>La división es una multiplicación invertida</h4>
+      <p>Recuerda el truco de la división: <strong>invierte la segunda fracción</strong> y convierte el signo ÷ en ×. Luego resuelve en línea recta.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Sumar numeradores y denominadores: (1/2 + 1/3 = 2/5).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Nunca se suman denominadores entre sí. Debes usar el MCM o producto cruzado para convertirlas a fracciones con el mismo denominador (3/6 + 2/6 = 5/6).</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Dividir en línea recta: (2/3 ÷ 4/5 = 0.5 / 0.6).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La división de fracciones no se hace dividiendo los términos directamente en línea de manera general (salvo métodos específicos que complican las cosas). Se invierte la segunda y se multiplica (2/3 × 5/4 = 10/12).</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Tener denominador 0: (5/0).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La división entre cero <strong>no está definida</strong> en matemáticas. Una fracción es una división, por lo tanto, el denominador NUNCA puede ser cero.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="mcm-y-mcd.html"><small>← Tema anterior</small>MCM y MCD</a><a href="numeros-decimales.html"><small>Siguiente tema →</small>Números Decimales</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">🔢 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── UI BÁSICA ── */
+function ytLoadEmbed(id) {
+  document.getElementById('ytThumbCard').style.display = 'none';
+  document.getElementById('ytEmbedFrame').classList.add('visible');
+  document.getElementById('ytIframe').src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&color=white';
+}
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#f77f00','#fcbf49','#d62828','rgba(252,191,73,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};position:absolute;border-radius:50%;`;
+    layer.appendChild(d);
+  }
+})();
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ── SIMULADOR DE FRACCIONES ── */
+(function() {
+  function updateFraction() {
+    const num = parseInt(document.getElementById('numRange').value);
+    const den = parseInt(document.getElementById('denRange').value);
+    document.getElementById('numDisp').textContent = num;
+    document.getElementById('denDisp').textContent = den;
+
+    const badge = document.getElementById('fracTypeBadge');
+    if (num === 0) {
+       badge.textContent = "Cero";
+       badge.style.color = "var(--text-muted)";
+       badge.style.borderColor = "var(--border)";
+    } else if (num < den) {
+       badge.textContent = "Fracción Propia (< 1)";
+       badge.style.color = "#06d6a0";
+       badge.style.borderColor = "#06d6a0";
+    } else if (num === den) {
+       badge.textContent = "Unidad (= 1)";
+       badge.style.color = "#fcbf49";
+       badge.style.borderColor = "#fcbf49";
+    } else {
+       badge.textContent = "Fracción Impropia (> 1)";
+       badge.style.color = "#f77f00";
+       badge.style.borderColor = "#f77f00";
+    }
+
+    const container = document.getElementById('piesContainer');
+    container.innerHTML = '';
+
+    const wholePies = Math.floor(num / den);
+    const remainder = num % den;
+
+    const totalPies = Math.max(1, Math.ceil(num / den));
+
+    for(let i=0; i<totalPies; i++) {
+      const pie = document.createElement('div');
+      pie.style.width = '110px';
+      pie.style.height = '110px';
+      pie.style.borderRadius = '50%';
+      pie.style.border = '3px solid rgba(255,255,255,0.15)';
+      pie.style.position = 'relative';
+      pie.style.overflow = 'hidden';
+      pie.style.backgroundColor = 'rgba(0,0,0,0.3)';
+
+      let pct = 0;
+      if(i < wholePies) {
+         pct = 100;
+      } else if (i === wholePies) {
+         pct = (remainder / den) * 100;
+      }
+
+      pie.style.background = `conic-gradient(#f77f00 ${pct}%, rgba(255,255,255,0.05) 0)`;
+
+      for(let j=0; j<den; j++) {
+         const line = document.createElement('div');
+         line.style.position = 'absolute';
+         line.style.top = '0';
+         line.style.left = '50%';
+         line.style.width = '2px';
+         line.style.height = '50%';
+         line.style.backgroundColor = 'rgba(255,255,255,0.2)';
+         line.style.transformOrigin = 'bottom center';
+         line.style.transform = `translateX(-50%) rotate(${(360/den)*j}deg)`;
+         pie.appendChild(line);
+      }
+      container.appendChild(pie);
+    }
+  }
+  document.getElementById('numRange').addEventListener('input', updateFraction);
+  document.getElementById('denRange').addEventListener('input', updateFraction);
+  updateFraction();
+})();
+
+/* ── JUEGOS BÁSICOS ── */
+// Simplificar fracción para comparar
+function simplify(n, d) {
+  let gcd = function(a, b) { return b ? gcd(b, a % b) : a; };
+  let divisor = gcd(n, d);
+  return {n: n/divisor, d: d/divisor};
+}
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function htmlFrac(n,d) { return `<div style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1;"><span style="border-bottom:2px solid currentColor; padding:0 4px;">${n}</span><span style="padding:0 4px;">${d}</span></div>`; }
+
+let g1 = { r:1, s:0, m:0, a:null };
+function initGame1() {
+  g1 = { r:1, s:0, m:0 };
+  document.getElementById('g1_result').classList.remove('show');
+  document.getElementById('g1_body').style.display = 'flex';
+  nextG1();
+}
+function nextG1() {
+  if(g1.r > 10) { showRes1(); return; }
+  document.getElementById('g1_round').textContent = g1.r;
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_lbl').textContent = `Ronda ${g1.r}/10`;
+  document.getElementById('g1_next').style.display = 'none';
+  document.getElementById('g1_fb').innerHTML = '';
+
+  let baseN = rnd(1, 5);
+  let baseD = rnd(2, 6);
+  if(baseN === baseD) baseD++; // evitar 1/1 para no confundir
+  let f = simplify(baseN, baseD);
+  baseN = f.n; baseD = f.d;
+
+  let multBase = rnd(2, 5);
+  document.getElementById('g1_n').innerHTML = htmlFrac(baseN, baseD);
+  
+  let targetN = baseN * multBase;
+  let targetD = baseD * multBase;
+  
+  let opts = [ {n: targetN, d: targetD, ok: true} ];
+  while(opts.length < 4) {
+    let rn = rnd(1, 15);
+    let rd = rnd(2, 15);
+    if(rn/rd !== baseN/baseD) {
+       // Check no duplicates in opts
+       let dup = opts.find(o => o.n===rn && o.d===rd);
+       if(!dup) opts.push({n: rn, d: rd, ok: false});
+    }
+  }
+  opts.sort(() => Math.random() - 0.5);
+
+  let c = document.getElementById('g1_opts');
+  c.innerHTML = '';
+  opts.forEach(o => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    btn.innerHTML = htmlFrac(o.n, o.d);
+    btn.onclick = () => checkG1(btn, o.ok, opts);
+    c.appendChild(btn);
+  });
+}
+function checkG1(btn, isOk, opts) {
+  let c = document.getElementById('g1_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g1.s++;
+    document.getElementById('g1_fb').className = 'game-fb ok';
+    document.getElementById('g1_fb').textContent = '¡Correcto! Son fracciones equivalentes.';
+  } else {
+    btn.classList.add('wrong');
+    g1.m++;
+    document.getElementById('g1_fb').className = 'game-fb err';
+    document.getElementById('g1_fb').textContent = 'Incorrecto.';
+    Array.from(c.children).forEach(b => {
+      let idx = Array.from(c.children).indexOf(b);
+      if(opts[idx].ok) b.classList.add('correct');
+    });
+  }
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_next').style.display = 'block';
+  document.getElementById('g1_next').onclick = () => { g1.r++; nextG1(); };
+}
+function showRes1() {
+  document.getElementById('g1_body').style.display = 'none';
+  let p = document.getElementById('g1_result');
+  p.classList.add('show');
+  document.getElementById('g1_resScore').textContent = `${g1.s}/10`;
+  let m = g1.s >= 8 ? '¡Excelente dominio de las equivalencias!' : g1.s >= 5 ? 'Buen trabajo, aunque puedes mejorar.' : 'Repasa la teoría de simplificación.';
+  document.getElementById('g1_resMsg').textContent = m;
+}
+
+let g2 = { r:1, s:0, m:0 };
+function initGame2() {
+  g2 = { r:1, s:0, m:0 };
+  document.getElementById('g2_result').classList.remove('show');
+  document.getElementById('g2_body').style.display = 'flex';
+  nextG2();
+}
+function nextG2() {
+  if(g2.r > 10) { showRes2(); return; }
+  document.getElementById('g2_round').textContent = g2.r;
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_lbl').textContent = `Ronda ${g2.r}/10`;
+  document.getElementById('g2_next').style.display = 'none';
+  document.getElementById('g2_fb').innerHTML = '';
+
+  let op = rnd(0, 2); // 0: suma hetero, 1: suma homo, 2: multiplicacion
+  let n1, d1, n2, d2, resN, resD, sign;
+  
+  if(op === 0) { // Suma hetero
+     d1 = rnd(2, 5); d2 = rnd(2, 5);
+     if(d1===d2) d2++;
+     n1 = rnd(1, d1-1); n2 = rnd(1, d2-1);
+     resN = n1*d2 + n2*d1; resD = d1*d2;
+     sign = '+';
+  } else if(op === 1) { // Suma homo
+     d1 = d2 = rnd(3, 8);
+     n1 = rnd(1, d1-1); n2 = rnd(1, d1-1);
+     resN = n1 + n2; resD = d1;
+     sign = '+';
+  } else { // Multiplicación
+     n1 = rnd(1, 4); d1 = rnd(2, 5);
+     n2 = rnd(1, 4); d2 = rnd(2, 5);
+     resN = n1*n2; resD = d1*d2;
+     sign = '×';
+  }
+  
+  let fRes = simplify(resN, resD);
+  
+  document.getElementById('g2_n').innerHTML = `${htmlFrac(n1,d1)} <span>${sign}</span> ${htmlFrac(n2,d2)}`;
+
+  let opts = [ {n: fRes.n, d: fRes.d, ok: true} ];
+  while(opts.length < 4) {
+    let rop;
+    if(op===1) rop = {n: n1+n2, d: d1+d2}; // Error tipico
+    else rop = {n: rnd(1,15), d: rnd(2,15)};
+    
+    let fRop = simplify(rop.n, rop.d);
+    let dup = opts.find(o => o.n===fRop.n && o.d===fRop.d);
+    if(!dup) opts.push({n: fRop.n, d: fRop.d, ok: false});
+  }
+  opts.sort(() => Math.random() - 0.5);
+
+  let c = document.getElementById('g2_opts');
+  c.innerHTML = '';
+  opts.forEach(o => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    if(o.d === 1) btn.innerHTML = `${o.n}`;
+    else btn.innerHTML = htmlFrac(o.n, o.d);
+    btn.onclick = () => checkG2(btn, o.ok, opts);
+    c.appendChild(btn);
+  });
+}
+function checkG2(btn, isOk, opts) {
+  let c = document.getElementById('g2_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g2.s++;
+    document.getElementById('g2_fb').className = 'game-fb ok';
+    document.getElementById('g2_fb').textContent = '¡Correcto!';
+  } else {
+    btn.classList.add('wrong');
+    g2.m++;
+    document.getElementById('g2_fb').className = 'game-fb err';
+    document.getElementById('g2_fb').textContent = 'Incorrecto.';
+    Array.from(c.children).forEach(b => {
+      let idx = Array.from(c.children).indexOf(b);
+      if(opts[idx].ok) b.classList.add('correct');
+    });
+  }
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_next').style.display = 'block';
+  document.getElementById('g2_next').onclick = () => { g2.r++; nextG2(); };
+}
+function showRes2() {
+  document.getElementById('g2_body').style.display = 'none';
+  let p = document.getElementById('g2_result');
+  p.classList.add('show');
+  document.getElementById('g2_resScore').textContent = `${g2.s}/10`;
+  let m = g2.s >= 8 ? '¡Perfecto! Dominas las operaciones básicas.' : g2.s >= 5 ? 'Bien, pero sigue practicando.' : 'Revisa los tips de operaciones.';
+  document.getElementById('g2_resMsg').textContent = m;
+}
+
+initGame1();
+initGame2();
+
+/* ── QUIZ BÁSICO ── */
+const qData = [
+  {
+    q: "¿Cuál es el resultado de simplificar la fracción 10/20?",
+    opts: ["1/2", "2/4", "5/10", "1/4"],
+    ans: 0, fbOk: "¡Correcto! 10 y 20 se pueden dividir entre 10, obteniendo 1/2.", fbErr: "Incorrecto. Busca el máximo común divisor (10)."
+  },
+  {
+    q: "¿Cómo se clasifican las fracciones cuyo numerador es mayor que su denominador?",
+    opts: ["Fracciones propias", "Fracciones equivalentes", "Fracciones impropias", "Fracciones mixtas"],
+    ans: 2, fbOk: "¡Exacto! Representan más de una unidad.", fbErr: "Incorrecto. Se llaman fracciones impropias."
+  },
+  {
+    q: "Al sumar fracciones con el mismo denominador (homogéneas), se debe:",
+    opts: ["Sumar numeradores y denominadores", "Sumar los numeradores y conservar el denominador", "Multiplicar en cruz", "Buscar el mínimo común múltiplo"],
+    ans: 1, fbOk: "¡Muy bien! Esa es la regla de las fracciones homogéneas.", fbErr: "Recuerda que si el denominador es el mismo, solo se operan los de arriba."
+  },
+  {
+    q: "¿Cuál es el resultado de 1/2 × 3/4?",
+    opts: ["4/6", "3/6", "3/8", "4/8"],
+    ans: 2, fbOk: "Correcto. 1×3 = 3 y 2×4 = 8, por lo tanto 3/8.", fbErr: "En la multiplicación se opera directo: numerador por numerador, denominador por denominador."
+  },
+  {
+    q: "Para dividir dos fracciones, una técnica es:",
+    opts: ["Invertir la segunda fracción y multiplicar", "Invertir la primera fracción y dividir", "Multiplicar recto de izquierda a derecha", "Igualar los denominadores y restar"],
+    ans: 0, fbOk: "¡Así es! Invertimos el divisor y multiplicamos.", fbErr: "El método más usado es cambiar el signo a multiplicación e invertir la segunda fracción."
+  }
+];
+
+let qI=0, qS=0;
+function loadQ() {
+  document.getElementById('quizFill').style.width = ((qI/qData.length)*100)+'%';
+  document.getElementById('quizCnt').textContent = `Pregunta ${qI+1} de ${qData.length}`;
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('qFb').innerHTML = '';
+  document.getElementById('qFb').className = 'quiz-fb';
+  
+  const q = qData[qI];
+  document.getElementById('qText').textContent = q.q;
+  
+  const c = document.getElementById('qOpts');
+  c.innerHTML = '';
+  const ltrs = ['A','B','C','D'];
+  q.opts.forEach((op, i) => {
+    const b = document.createElement('button');
+    b.className = 'v2-btn quiz-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span><span style="flex:1;text-align:left;">${op}</span>`;
+    b.onclick = () => checkQ(b, i===q.ans);
+    c.appendChild(b);
+  });
+}
+function checkQ(btn, isOk) {
+  const c = document.getElementById('qOpts');
+  Array.from(c.children).forEach(b => { b.disabled=true; b.classList.add('answered'); });
+  const q = qData[qI];
+  if(isOk) {
+    btn.classList.add('correct'); qS++;
+    document.getElementById('qFb').textContent = q.fbOk;
+    document.getElementById('qFb').classList.add('ok');
+  } else {
+    btn.classList.add('wrong');
+    Array.from(c.children)[q.ans].classList.add('correct');
+    document.getElementById('qFb').textContent = q.fbErr;
+    document.getElementById('qFb').classList.add('err');
+  }
+  document.getElementById('qNext').style.display = 'inline-flex';
+}
+document.getElementById('qNext').onclick = () => {
+  qI++;
+  if(qI < qData.length) loadQ();
+  else showQRes();
+};
+function showQRes() {
+  document.getElementById('quizFill').style.width = '100%';
+  document.getElementById('quizTop').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'none';
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'flex';
+  document.getElementById('scoreBig').textContent = `${qS}/${qData.length}`;
+  let m, h;
+  if(qS===5){ m='¡Excelente!'; h='Dominas completamente el tema.'; }
+  else if(qS>=3){ m='¡Buen trabajo!'; h='Has comprendido la mayor parte del tema.'; }
+  else { m='Sigue practicando'; h='Te recomendamos repasar la teoría de simplificación y operaciones.'; }
+  document.getElementById('scoreMsg').textContent = m;
+  document.getElementById('scoreHint').textContent = h;
+}
+document.getElementById('qRestart').onclick = () => {
+  qI=0; qS=0;
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizTop').style.display = 'flex';
+  document.getElementById('quizBody').style.display = 'block';
+  loadQ();
+};
+setTimeout(() => { if(document.getElementById('qOpts')) loadQ(); }, 100);
+document.getElementById('quizBox').querySelector('.quiz-top').id = 'quizTop';
+
+</script>
+</body>
+</html>

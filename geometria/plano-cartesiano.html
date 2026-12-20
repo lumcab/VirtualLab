@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="geometria6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plano Cartesiano | Geometría · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #0096c7;
+      --accent-b: #0077b6;
+      --accent-c: #48cae4;
+      --accent-grad: linear-gradient(135deg, #0096c7 0%, #48cae4 100%);
+      --hero-c1: #48cae4;
+      --hero-c2: #0096c7;
+    }
+    .v2-badge      { background:rgba(0,150,199,.12); border-color:rgba(0,150,199,.35); color:#48cae4; }
+    .badge-dot     { background:#48cae4; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(0,150,199,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(0,150,199,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#0096c7;box-shadow:0 0 14px #0096c7; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(72,202,228,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#48cae4;box-shadow:0 0 14px #48cae4; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(0,119,182,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#0077b6;box-shadow:0 0 14px #0077b6;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(0,150,199,.18) !important; border-color:#0096c7 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#0096c7,#0077b6) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(0,150,199,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#0096c7;box-shadow:0 0 8px #0096c7;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    
+    .canvas-wrap { position:relative; width:100%; max-width:400px; margin:0 auto; aspect-ratio:1/1; background:#111; border:2px solid rgba(255,255,255,0.1); border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5); cursor:crosshair; }
+    .sim-canvas { position:absolute; top:0; left:0; width:100%; height:100%; }
+    .point-info { display:flex; align-items:center; justify-content:center; gap:15px; flex-wrap:wrap; background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); }
+    .coord-badge { font-family:'Consolas',monospace; font-size:2rem; font-weight:900; color:#48cae4; }
+    .quad-badge { font-size:1rem; font-weight:bold; color:var(--text); background:rgba(0,150,199,.2); padding:5px 15px; border-radius:50px; border:1px solid rgba(0,150,199,.4); }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#48cae4;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.95rem;font-weight:bold;color:var(--text);text-align:center;margin-bottom:4px; }
+    .game-number { font-size:1.8rem;font-weight:900;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;text-align:center; font-family:'Consolas',monospace; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(0,150,199,.15);border-color:rgba(0,150,199,.4);color:#48cae4;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,150,199,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,150,199,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+    .mini-grid { width:150px; height:150px; background:#1a1a1a; position:relative; border:2px solid #333; margin:0 auto 15px; }
+    .mg-line-x { position:absolute; top:50%; left:0; width:100%; height:2px; background:rgba(255,255,255,0.4); transform:translateY(-50%); }
+    .mg-line-y { position:absolute; left:50%; top:0; width:2px; height:100%; background:rgba(255,255,255,0.4); transform:translateX(-50%); }
+    .mg-pt { position:absolute; width:10px; height:10px; background:#48cae4; border-radius:50%; transform:translate(-50%, -50%); box-shadow:0 0 8px #48cae4; }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(0,150,199,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(0,150,199,.12);border:1px solid rgba(0,150,199,.28);font-size:.73rem;font-weight:700;color:#48cae4; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .game-number { font-size:1.5rem; }
+      .yt-big-play { width:60px;height:60px;font-size:1.3rem; }
+      .footer-role { display:none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Geometría</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Explorar las formas</a>
+        &nbsp;·&nbsp; Tema 1
+      </div>
+      <h1>Plano Cartesiano</h1>
+      <p class="hero-sub">
+        Aprende a navegar en dos dimensiones. Descubre los ejes de coordenadas, ubica puntos usando pares ordenados (x, y) y domina los cuatro cuadrantes del plano.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🗺️ Coordenadas</span>
+        <span class="h-tag">📊 Ejes</span>
+        <span class="h-tag">🔵 Puntos</span>
+        <span class="h-tag">📐 Cuadrantes</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-ejes">📊 Ejes y Origen</button>
+    <button class="v2-tab"        data-tab="t-coords">🗺️ Coordenadas (x, y)</button>
+    <button class="v2-tab"        data-tab="t-cuadrantes">📐 Los 4 Cuadrantes</button>
+  </div>
+
+  <div class="v2-card">
+    <!-- Ejes y Origen -->
+    <div id="t-ejes" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-ejes">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-ejes">
+        <h3>El Plano Cartesiano</h3>
+        <p>El plano cartesiano está formado por dos rectas numéricas perpendiculares que se cruzan en un punto central. Sirve para describir la posición exacta de puntos en una superficie plana bidimensional.</p>
+        
+        <h3>Los Ejes</h3>
+        <ul>
+          <li><strong>Eje X (Abscisas):</strong> Es la línea horizontal. Los números positivos están a la derecha y los negativos a la izquierda.</li>
+          <li><strong>Eje Y (Ordenadas):</strong> Es la línea vertical. Los números positivos están hacia arriba y los negativos hacia abajo.</li>
+        </ul>
+        
+        <h3>El Origen</h3>
+        <p>El punto exacto donde el Eje X y el Eje Y se cruzan se llama <strong>Origen</strong>. Su valor numérico es cero tanto para X como para Y.</p>
+      </div>
+    </div>
+
+    <!-- Coordenadas (x,y) -->
+    <div id="t-coords" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-coords">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-coords">
+        <h3>Pares Ordenados (x, y)</h3>
+        <p>Cualquier punto en el plano se ubica con un "par ordenado". Se llama así porque el orden importa muchísimo. Siempre se escribe entre paréntesis y separado por una coma: <strong>(x, y)</strong>.</p>
+        
+        <ul>
+          <li><strong>El primer número (x)</strong> te dice cuánto te mueves a la derecha (si es positivo) o a la izquierda (si es negativo) desde el origen.</li>
+          <li><strong>El segundo número (y)</strong> te dice cuánto te mueves hacia arriba (si es positivo) o hacia abajo (si es negativo) desde donde quedaste en el Eje X.</li>
+        </ul>
+        
+        <div class="key-box">💡 <strong>Ejemplo: Ubicar el punto (3, -2)</strong>
+        <br>1. Empieza en el centro (origen).
+        <br>2. Muévete 3 espacios a la <strong>derecha</strong> (porque el 3 de la X es positivo).
+        <br>3. Desde ahí, baja 2 espacios (porque el -2 de la Y es negativo).</div>
+      </div>
+    </div>
+
+    <!-- Cuadrantes -->
+    <div id="t-cuadrantes" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-cuadrantes">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-cuadrantes">
+        <h3>Los 4 Cuadrantes</h3>
+        <p>Las dos rectas dividen el plano en cuatro zonas llamadas cuadrantes. Se enumeran con números romanos en sentido contrario a las manecillas del reloj, empezando por la esquina superior derecha.</p>
+        
+        <ul>
+          <li><strong>Cuadrante I:</strong> Arriba a la derecha. Tanto la X como la Y son positivas <strong>(+, +)</strong>. <em>Ej: (4, 5)</em></li>
+          <li><strong>Cuadrante II:</strong> Arriba a la izquierda. La X es negativa y la Y es positiva <strong>(-, +)</strong>. <em>Ej: (-3, 2)</em></li>
+          <li><strong>Cuadrante III:</strong> Abajo a la izquierda. Tanto la X como la Y son negativas <strong>(-, -)</strong>. <em>Ej: (-6, -1)</em></li>
+          <li><strong>Cuadrante IV:</strong> Abajo a la derecha. La X es positiva y la Y es negativa <strong>(+, -)</strong>. <em>Ej: (2, -7)</em></li>
+        </ul>
+        <p><em>Nota: Si un punto cae exactamente sobre uno de los ejes (por ejemplo, el punto (0, 4)), no pertenece a ningún cuadrante.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simulador interactivo</div>
+    <h2 class="v2-sec-title">Radar de Coordenadas</h2>
+    <p class="v2-sec-desc">Haz clic en cualquier parte del plano cartesiano para ubicar un punto y descubrir sus coordenadas (x, y) y a qué cuadrante pertenece.</p>
+  </div>
+
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Plano Cartesiano Dinámico</div>
+    </div>
+    <div class="sim-body" style="align-items:center;">
+      
+      <div class="canvas-wrap" id="planeWrap">
+        <canvas id="simCanvas" class="sim-canvas"></canvas>
+      </div>
+
+      <div class="point-info">
+        <div>
+          <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Punto Actual</div>
+          <div class="coord-badge" id="coordDisplay">(0, 0)</div>
+        </div>
+        <div class="quad-badge" id="quadDisplay">Origen</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytPlayerWrap">
+    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('UHfZRqGnivE')">
+      <img class="yt-thumb-img"
+           src="https://img.youtube.com/vi/UHfZRqGnivE/hqdefault.jpg"
+           onerror="this.src='../assets/icons/favicon.ico'; this.style.filter='brightness(0.5)';"
+           alt="Plano Cartesiano">
+      <div class="yt-thumb-overlay">
+        <div class="yt-big-play">&#9654;</div>
+      </div>
+      <div class="yt-info-bar">
+        <div class="yt-title-bar">
+          Plano Cartesiano y Coordenadas — Docente Luis Miguel Cabrera<br>
+          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Ejes, Puntos y Cuadrantes</span>
+        </div>
+        <a class="yt-ext-btn"
+           href="https://youtu.be/UHfZRqGnivE"
+           target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytEmbedFrame">
+      <iframe id="ytIframe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Demuestra tu agilidad leyendo coordenadas y reconociendo los cuadrantes.</p>
+  </div>
+
+  <div class="dual-game-grid">
+    <!-- Juego 1: Leer Coordenada -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — Lector de Coordenadas</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g1_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g1_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g1_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g1_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g1_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Cuáles son las coordenadas del punto celeste?</div>
+          
+          <div class="mini-grid" id="mg1">
+            <div class="mg-line-x"></div><div class="mg-line-y"></div>
+            <div class="mg-pt" id="mg1_pt"></div>
+          </div>
+
+        </div>
+        <div class="game-opts" id="g1_opts"></div>
+        <div class="game-fb" id="g1_fb"></div>
+        <button class="game-next-btn" id="g1_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g1_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g1_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g1_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame1()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Cuadrantes -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Experto en Cuadrantes</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g2_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g2_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g2_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g2_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g2_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿En qué cuadrante está el siguiente punto?</div>
+          <div class="game-number" id="g2_n" style="margin:15px 0;">(-4, 5)</div>
+        </div>
+        <div class="game-opts" id="g2_opts"></div>
+        <div class="game-fb" id="g2_fb"></div>
+        <button class="game-next-btn" id="g2_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g2_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g2_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g2_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame2()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🚶</div>
+      <h4>Primero camina, luego sube</h4>
+      <p>Para no confundirte con las coordenadas (x, y), recuerda la regla de oro: <strong>Primero te mueves en horizontal (X) como caminando por el piso, y luego en vertical (Y) como subiendo en un ascensor.</strong></p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">⭕</div>
+      <h4>Los puntos en los ejes</h4>
+      <p>Si la coordenada X es 0 (ej: (0, 5)), el punto se queda clavado sobre el Eje Y. Si la coordenada Y es 0 (ej: (4, 0)), el punto se queda sobre el Eje X.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Invertir las coordenadas: Ubicar (2, 5) moviendo 5 a la derecha y 2 arriba.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>El primer número es SIEMPRE la X (derecha/izquierda). El segundo número es SIEMPRE la Y (arriba/abajo). El punto (2, 5) es 2 a la derecha y 5 arriba.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Pensar que el Cuadrante II está a la derecha.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Los cuadrantes se cuentan en sentido antihorario. El I es arriba-derecha, y el II es arriba-izquierda.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="construccion-de-angulos.html"><small>← Tema anterior</small>Construcción de ángulos</a><a href="poligonos.html"><small>Siguiente tema →</small>Polígonos</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">⚛️ VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── UI BÁSICA ── */
+function ytLoadEmbed(id) {
+  document.getElementById('ytThumbCard').style.display = 'none';
+  document.getElementById('ytEmbedFrame').classList.add('visible');
+  document.getElementById('ytIframe').src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&color=white';
+}
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#0096c7','#48cae4','#0077b6','rgba(72,202,228,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};position:absolute;border-radius:50%;`;
+    layer.appendChild(d);
+  }
+})();
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ── SIMULADOR PLANO CARTESIANO ── */
+(function() {
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  const wrap = document.getElementById('planeWrap');
+  
+  let w, h, cx, cy;
+  const gridSize = 10; // -10 to 10
+  let step = 0;
+
+  let currentPoint = {x: 0, y: 0};
+
+  function resize() {
+    w = wrap.clientWidth;
+    h = wrap.clientHeight;
+    canvas.width = w;
+    canvas.height = h;
+    cx = w / 2;
+    cy = h / 2;
+    step = w / (gridSize * 2);
+    drawPlane();
+  }
+
+  window.addEventListener('resize', resize);
+
+  function getQuad(x, y) {
+    if(x === 0 && y === 0) return "Origen";
+    if(x === 0) return "Eje Y";
+    if(y === 0) return "Eje X";
+    if(x > 0 && y > 0) return "Cuadrante I";
+    if(x < 0 && y > 0) return "Cuadrante II";
+    if(x < 0 && y < 0) return "Cuadrante III";
+    if(x > 0 && y < 0) return "Cuadrante IV";
+    return "";
+  }
+
+  function drawPlane() {
+    ctx.clearRect(0, 0, w, h);
+    
+    // Grid
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    for(let i = -gridSize; i <= gridSize; i++) {
+      let px = cx + i * step;
+      let py = cy - i * step;
+      
+      // vertical lines
+      ctx.beginPath();
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px, h);
+      ctx.stroke();
+
+      // horizontal lines
+      ctx.beginPath();
+      ctx.moveTo(0, py);
+      ctx.lineTo(w, py);
+      ctx.stroke();
+    }
+
+    // Axes
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+    ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke(); // Y
+    ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke(); // X
+
+    // Labels
+    ctx.fillStyle = "rgba(255,255,255,0.5)";
+    ctx.font = "10px sans-serif";
+    ctx.fillText("X", w - 15, cy - 5);
+    ctx.fillText("-X", 5, cy - 5);
+    ctx.fillText("Y", cx + 5, 12);
+    ctx.fillText("-Y", cx + 5, h - 5);
+
+    // Draw Point
+    const px = cx + currentPoint.x * step;
+    const py = cy - currentPoint.y * step;
+
+    // Dashed lines to point
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#48cae4";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, py); ctx.lineTo(px, py); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // The point
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, Math.PI*2);
+    ctx.fillStyle = "#48cae4";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#fff";
+    ctx.stroke();
+
+    // Update UI
+    document.getElementById('coordDisplay').textContent = `(${currentPoint.x}, ${currentPoint.y})`;
+    document.getElementById('quadDisplay').textContent = getQuad(currentPoint.x, currentPoint.y);
+  }
+
+  wrap.addEventListener('mousedown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    // snap to nearest integer coordinate
+    let logicalX = Math.round((mx - cx) / step);
+    let logicalY = Math.round((cy - my) / step);
+
+    logicalX = Math.max(-gridSize, Math.min(gridSize, logicalX));
+    logicalY = Math.max(-gridSize, Math.min(gridSize, logicalY));
+
+    currentPoint = {x: logicalX, y: logicalY};
+    drawPlane();
+  });
+
+  setTimeout(resize, 100);
+})();
+
+
+/* ── JUEGOS BÁSICOS ── */
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+// Juego 1: Lector Coordenadas
+let g1 = { r:1, s:0, m:0 };
+function initGame1() {
+  g1 = { r:1, s:0, m:0 };
+  document.getElementById('g1_result').classList.remove('show');
+  document.getElementById('g1_body').style.display = 'flex';
+  nextG1();
+}
+function nextG1() {
+  if(g1.r > 10) { showRes1(); return; }
+  document.getElementById('g1_round').textContent = g1.r;
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_lbl').textContent = `Ronda ${g1.r}/10`;
+  document.getElementById('g1_next').style.display = 'none';
+  document.getElementById('g1_fb').innerHTML = '';
+
+  let tgtX = rnd(-5, 5);
+  let tgtY = rnd(-5, 5);
+
+  // set pt in CSS grid (grid goes from -5 to 5, so left % is (x+5)/10)
+  const mgPt = document.getElementById('mg1_pt');
+  mgPt.style.left = `${((tgtX + 5) / 10) * 100}%`;
+  mgPt.style.top = `${((5 - tgtY) / 10) * 100}%`;
+
+  let tgtStr = `(${tgtX}, ${tgtY})`;
+  
+  let opts = [ {str: tgtStr, ok: true} ];
+  while(opts.length < 4) {
+    let rx = rnd(-5, 5);
+    let ry = rnd(-5, 5);
+    let rs = `(${rx}, ${ry})`;
+    if(!opts.find(o => o.str === rs)) opts.push({str: rs, ok: false});
+  }
+  // Maybe specifically add common mistakes (inverted)
+  let invStr = `(${tgtY}, ${tgtX})`;
+  if(tgtX !== tgtY && opts.length===4) {
+     opts[1] = {str: invStr, ok:false}; // override one random with inverted
+  }
+
+  opts.sort(() => Math.random() - 0.5);
+
+  const c = document.getElementById('g1_opts');
+  c.innerHTML = '';
+  opts.forEach(opt => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    btn.style.fontFamily = "'Consolas', monospace";
+    btn.textContent = opt.str;
+    btn.onclick = () => checkG1(btn, opt.ok, opts);
+    c.appendChild(btn);
+  });
+}
+function checkG1(btn, isOk, opts) {
+  let c = document.getElementById('g1_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g1.s++;
+    document.getElementById('g1_fb').className = 'game-fb ok';
+    document.getElementById('g1_fb').textContent = '¡Correcto!';
+  } else {
+    btn.classList.add('wrong');
+    g1.m++;
+    document.getElementById('g1_fb').className = 'game-fb err';
+    document.getElementById('g1_fb').textContent = 'Incorrecto.';
+    Array.from(c.children).forEach(b => {
+      let idx = Array.from(c.children).indexOf(b);
+      if(opts[idx].ok) b.classList.add('correct');
+    });
+  }
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_next').style.display = 'block';
+  document.getElementById('g1_next').onclick = () => { g1.r++; nextG1(); };
+}
+function showRes1() {
+  document.getElementById('g1_body').style.display = 'none';
+  let p = document.getElementById('g1_result');
+  p.classList.add('show');
+  document.getElementById('g1_resScore').textContent = `${g1.s}/10`;
+  document.getElementById('g1_resMsg').textContent = g1.s >= 8 ? '¡Excelente lectura de coordenadas!' : 'Sigue practicando, fíjate bien en el orden (x, y).';
+}
+
+// Juego 2: Cuadrantes
+let g2 = { r:1, s:0, m:0 };
+function initGame2() {
+  g2 = { r:1, s:0, m:0 };
+  document.getElementById('g2_result').classList.remove('show');
+  document.getElementById('g2_body').style.display = 'flex';
+  nextG2();
+}
+function nextG2() {
+  if(g2.r > 10) { showRes2(); return; }
+  document.getElementById('g2_round').textContent = g2.r;
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_lbl').textContent = `Ronda ${g2.r}/10`;
+  document.getElementById('g2_next').style.display = 'none';
+  document.getElementById('g2_fb').innerHTML = '';
+
+  let quad = rnd(1, 4);
+  let x, y;
+  if(quad === 1) { x = rnd(1,9); y = rnd(1,9); }
+  else if(quad === 2) { x = rnd(-9,-1); y = rnd(1,9); }
+  else if(quad === 3) { x = rnd(-9,-1); y = rnd(-9,-1); }
+  else { x = rnd(1,9); y = rnd(-9,-1); }
+
+  let targetStr = ["Cuadrante I", "Cuadrante II", "Cuadrante III", "Cuadrante IV"][quad-1];
+
+  document.getElementById('g2_n').textContent = `(${x}, ${y})`;
+  
+  let opts = ["Cuadrante I", "Cuadrante II", "Cuadrante III", "Cuadrante IV"];
+
+  let c = document.getElementById('g2_opts');
+  c.innerHTML = '';
+  opts.forEach(opt => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    btn.textContent = opt;
+    btn.onclick = () => checkG2(btn, opt === targetStr, opts.indexOf(targetStr));
+    c.appendChild(btn);
+  });
+}
+function checkG2(btn, isOk, correctIdx) {
+  let c = document.getElementById('g2_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g2.s++;
+    document.getElementById('g2_fb').className = 'game-fb ok';
+    document.getElementById('g2_fb').textContent = '¡Correcto!';
+  } else {
+    btn.classList.add('wrong');
+    g2.m++;
+    document.getElementById('g2_fb').className = 'game-fb err';
+    document.getElementById('g2_fb').textContent = 'Incorrecto.';
+    Array.from(c.children)[correctIdx].classList.add('correct');
+  }
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_next').style.display = 'block';
+  document.getElementById('g2_next').onclick = () => { g2.r++; nextG2(); };
+}
+function showRes2() {
+  document.getElementById('g2_body').style.display = 'none';
+  let p = document.getElementById('g2_result');
+  p.classList.add('show');
+  document.getElementById('g2_resScore').textContent = `${g2.s}/10`;
+  document.getElementById('g2_resMsg').textContent = g2.s >= 8 ? '¡Experto en cuadrantes!' : 'Recuerda que se cuentan en sentido antihorario.';
+}
+
+initGame1();
+initGame2();
+
+/* ── QUIZ BÁSICO ── */
+const qData = [
+  {
+    q: "El Eje X en el plano cartesiano también recibe el nombre de eje de las:",
+    opts: ["Ordenadas", "Abscisas", "Positivas", "Verticales"],
+    ans: 1, fbOk: "¡Correcto! El Eje X es el de las abscisas.", fbErr: "Incorrecto. Se llama eje de las abscisas."
+  },
+  {
+    q: "Si ubicas el punto (4, -3), ¿en qué cuadrante se encuentra?",
+    opts: ["Cuadrante I", "Cuadrante II", "Cuadrante III", "Cuadrante IV"],
+    ans: 3, fbOk: "¡Exacto! X positiva y Y negativa corresponden al Cuadrante IV.", fbErr: "Incorrecto. X positiva (derecha), Y negativa (abajo) = Cuadrante IV."
+  },
+  {
+    q: "El punto de cruce exacto entre el Eje X y el Eje Y se llama:",
+    opts: ["Vértice", "Centro", "Origen", "Abscisa central"],
+    ans: 2, fbOk: "¡Muy bien! Se llama Origen y sus coordenadas son (0,0).", fbErr: "Se le llama Origen (0,0)."
+  },
+  {
+    q: "¿Cuáles son las coordenadas de un punto que no se movió en el eje horizontal, pero subió 5 espacios en el vertical?",
+    opts: ["(5, 0)", "(0, 5)", "(5, 5)", "(-5, 0)"],
+    ans: 1, fbOk: "¡Correcto! X=0, Y=5.", fbErr: "Recuerda: primero X (horizontal), luego Y (vertical). Si no se mueve en horizontal, X=0."
+  },
+  {
+    q: "Si en las coordenadas (x, y), ambos números son negativos, el punto pertenece al:",
+    opts: ["Cuadrante I", "Cuadrante II", "Cuadrante III", "Cuadrante IV"],
+    ans: 2, fbOk: "¡Así es! Izquierda y abajo significa Cuadrante III.", fbErr: "Izquierda (X negativa) y abajo (Y negativa) corresponde al Cuadrante III."
+  }
+];
+
+let qI=0, qS=0;
+function loadQ() {
+  document.getElementById('quizFill').style.width = ((qI/qData.length)*100)+'%';
+  document.getElementById('quizCnt').textContent = `Pregunta ${qI+1} de ${qData.length}`;
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('qFb').innerHTML = '';
+  document.getElementById('qFb').className = 'quiz-fb';
+  
+  const q = qData[qI];
+  document.getElementById('qText').textContent = q.q;
+  
+  const c = document.getElementById('qOpts');
+  c.innerHTML = '';
+  const ltrs = ['A','B','C','D'];
+  q.opts.forEach((op, i) => {
+    const b = document.createElement('button');
+    b.className = 'v2-btn quiz-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span><span style="flex:1;text-align:left;">${op}</span>`;
+    b.onclick = () => checkQ(b, i===q.ans);
+    c.appendChild(b);
+  });
+}
+function checkQ(btn, isOk) {
+  const c = document.getElementById('qOpts');
+  Array.from(c.children).forEach(b => { b.disabled=true; b.classList.add('answered'); });
+  const q = qData[qI];
+  if(isOk) {
+    btn.classList.add('correct'); qS++;
+    document.getElementById('qFb').textContent = q.fbOk;
+    document.getElementById('qFb').classList.add('ok');
+  } else {
+    btn.classList.add('wrong');
+    Array.from(c.children)[q.ans].classList.add('correct');
+    document.getElementById('qFb').textContent = q.fbErr;
+    document.getElementById('qFb').classList.add('err');
+  }
+  document.getElementById('qNext').style.display = 'inline-flex';
+}
+document.getElementById('qNext').onclick = () => {
+  qI++;
+  if(qI < qData.length) loadQ();
+  else showQRes();
+};
+function showQRes() {
+  document.getElementById('quizFill').style.width = '100%';
+  document.getElementById('quizTop').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'none';
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'flex';
+  document.getElementById('scoreBig').textContent = `${qS}/${qData.length}`;
+  let m, h;
+  if(qS===5){ m='¡Excelente!'; h='Dominas completamente el plano cartesiano.'; }
+  else if(qS>=3){ m='¡Buen trabajo!'; h='Has comprendido la mayor parte del tema.'; }
+  else { m='Sigue practicando'; h='Te recomendamos repasar la teoría.'; }
+  document.getElementById('scoreMsg').textContent = m;
+  document.getElementById('scoreHint').textContent = h;
+}
+document.getElementById('qRestart').onclick = () => {
+  qI=0; qS=0;
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizTop').style.display = 'flex';
+  document.getElementById('quizBody').style.display = 'block';
+  loadQ();
+};
+setTimeout(() => { if(document.getElementById('qOpts')) loadQ(); }, 100);
+document.getElementById('quizBox').querySelector('.quiz-top').id = 'quizTop';
+
+</script>
+</body>
+</html>

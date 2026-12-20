@@ -1,0 +1,187 @@
+{
+  "matematicas": {
+    "sexto": [
+      "contar-comparar-y-operar",
+      "sistemas-de-numeracion",
+      "multiplos-y-divisores",
+      "factores-primos",
+      "mcm-y-mcd",
+      "ecuaciones-e-inecuaciones",
+      "fracciones",
+      "numeros-decimales",
+      "razones-y-porcentajes"
+    ],
+    "septimo": [
+      "enteros-y-recta-numerica",
+      "fracciones",
+      "numeros-decimales",
+      "razones-y-porcentajes",
+      "proporcionalidad-directa-e-inversa",
+      "ecuaciones-e-inecuaciones"
+    ],
+    "octavo": [
+      "potencias-raices-y-numeros-reales",
+      "lenguaje-algebraico-y-polinomios",
+      "productos-notables-y-factorizacion",
+      "ecuaciones-e-inecuaciones",
+      "funciones-racionales-y-restricciones"
+    ],
+    "noveno": [
+      "potencias-raices-y-numeros-reales",
+      "funciones-y-graficas",
+      "funcion-lineal-y-pendiente",
+      "sistemas-de-ecuaciones",
+      "ecuaciones-y-funciones-cuadraticas",
+      "funciones-exponenciales-y-logaritmos",
+      "sucesiones-y-patrones"
+    ],
+    "decimo": [
+      "funciones-y-graficas",
+      "funciones-racionales-y-restricciones",
+      "funciones-exponenciales-y-logaritmos"
+    ],
+    "undecimo": [
+      "ecuaciones-e-inecuaciones",
+      "limites-y-continuidad",
+      "derivadas-y-tasas-de-cambio",
+      "area-y-acumulacion-introduccion-a-la-integral"
+    ]
+  },
+  "geometria": {
+    "sexto": [
+      "conceptos-basicos-de-geometria",
+      "construccion-de-rectas",
+      "conceptos-y-clasificacion-de-angulos",
+      "construccion-de-angulos",
+      "plano-cartesiano",
+      "poligonos",
+      "transformaciones-geometricas"
+    ],
+    "septimo": [
+      "poligonos",
+      "perimetros-y-areas",
+      "cuerpos-volumenes-y-unidades"
+    ],
+    "octavo": [
+      "conceptos-basicos-de-geometria",
+      "construccion-de-rectas",
+      "congruencia-y-teorema-de-pitagoras",
+      "semejanza-y-escala",
+      "cuerpos-volumenes-y-unidades"
+    ],
+    "noveno": [
+      "congruencia-y-teorema-de-pitagoras",
+      "semejanza-y-escala",
+      "circunferencia-y-circulo",
+      "cuerpos-volumenes-y-unidades",
+      "razones-trigonometricas"
+    ],
+    "decimo": [
+      "razones-trigonometricas",
+      "radianes-y-funciones-trigonometricas",
+      "leyes-del-seno-y-del-coseno",
+      "distancia-punto-medio-y-rectas",
+      "secciones-conicas"
+    ],
+    "undecimo": [
+      "distancia-punto-medio-y-rectas",
+      "secciones-conicas"
+    ]
+  },
+  "estadistica": {
+    "sexto": [
+      "introduccion-a-la-estadistica",
+      "tablas-y-graficos",
+      "estadistica-y-aleatoriedad",
+      "probabilidad-y-conjuntos"
+    ],
+    "septimo": [
+      "tablas-y-graficos",
+      "media-mediana-y-moda",
+      "dispersion-y-comparacion-de-datos"
+    ],
+    "octavo": [
+      "tablas-y-graficos",
+      "poblacion-muestra-y-sesgos",
+      "media-mediana-y-moda",
+      "cuartiles-y-datos-agrupados"
+    ],
+    "noveno": [
+      "cuartiles-y-datos-agrupados",
+      "dispersion-y-comparacion-de-datos",
+      "probabilidad-y-conjuntos",
+      "conteo-y-combinatoria"
+    ],
+    "decimo": [
+      "poblacion-muestra-y-sesgos",
+      "cuartiles-y-datos-agrupados",
+      "conteo-y-combinatoria",
+      "probabilidad-condicional-e-independencia"
+    ],
+    "undecimo": [
+      "poblacion-muestra-y-sesgos",
+      "probabilidad-y-conjuntos",
+      "probabilidad-condicional-e-independencia",
+      "correlacion-e-interpretacion-critica"
+    ]
+  },
+  "fisica": {
+    "sexto": [
+      "la-fisica-en-la-vida-cotidiana",
+      "medir-longitud-masa-y-tiempo",
+      "luz-sonido-y-circuitos-primeros-pasos"
+    ],
+    "septimo": [
+      "describir-el-movimiento",
+      "fuerzas-y-energia-primeros-pasos",
+      "trabajo-y-energia",
+      "magnetismo",
+      "luz-sonido-y-circuitos-primeros-pasos"
+    ],
+    "octavo": [
+      "magnetismo",
+      "electromagnetismo",
+      "materia-volumen-y-densidad",
+      "hidrostatica",
+      "hidrodinamica",
+      "temperatura-y-calor",
+      "termodinamica"
+    ],
+    "noveno": [
+      "medir-longitud-masa-y-tiempo",
+      "magnitudes-unidades-y-vectores",
+      "describir-el-movimiento",
+      "cinematica",
+      "dinamica-y-equilibrio",
+      "impulso-y-gravitacion"
+    ],
+    "decimo": [
+      "introduccion-a-la-fisica",
+      "magnitudes-unidades-y-vectores",
+      "cinematica",
+      "dinamica-y-equilibrio",
+      "trabajo-y-energia",
+      "impulso-y-gravitacion",
+      "hidrostatica",
+      "hidrodinamica",
+      "ecuacion-de-bernoulli",
+      "temperatura-y-calor",
+      "calorimetria-y-cambios-de-fase",
+      "termodinamica",
+      "proyecto-calor-y-energia"
+    ],
+    "undecimo": [
+      "movimiento-armonico-simple",
+      "ondas-y-sonido",
+      "sismica-y-ondas-sismicas",
+      "naturaleza-de-la-luz",
+      "refraccion-e-instrumentos-opticos",
+      "electrostatica",
+      "electrodinamica",
+      "magnetismo",
+      "electromagnetismo",
+      "materia-y-fisica-moderna",
+      "proyecto-ondas-y-campos"
+    ]
+  }
+}

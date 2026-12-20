@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="geometria6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformaciones geométricas | Geometría · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #0096c7;
+      --accent-b: #0077b6;
+      --accent-c: #48cae4;
+      --accent-grad: linear-gradient(135deg, #0096c7 0%, #48cae4 100%);
+      --hero-c1: #48cae4;
+      --hero-c2: #0096c7;
+    }
+    .v2-badge      { background:rgba(0,150,199,.12); border-color:rgba(0,150,199,.35); color:#48cae4; }
+    .badge-dot     { background:#48cae4; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(0,150,199,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(0,150,199,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#0096c7;box-shadow:0 0 14px #0096c7; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(72,202,228,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#48cae4;box-shadow:0 0 14px #48cae4; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(0,119,182,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#0077b6;box-shadow:0 0 14px #0077b6;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(0,150,199,.18) !important; border-color:#0096c7 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#0096c7,#0077b6) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(0,150,199,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#0096c7;box-shadow:0 0 8px #0096c7;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    
+    /* Plano Cartesiano Interactivo (Simulador de Transformaciones) */
+    .t-grid-container { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; align-items:center; }
+    .t-controls { flex:1; min-width:220px; display:flex; flex-direction:column; gap:15px; background:rgba(255,255,255,.03); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,.05); }
+    .sn-label { font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px; }
+    .sn-slider { width:100%;accent-color:#0096c7;cursor:pointer; }
+    .t-btn-group { display:flex; gap:10px; flex-wrap:wrap; }
+    .t-btn { padding:8px 15px; border-radius:20px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:var(--text); font-size:.8rem; cursor:pointer; transition:all .2s; }
+    .t-btn:hover { background:rgba(255,255,255,.1); }
+    .t-btn.active { background:var(--accent-a); color:#fff; border-color:var(--accent-c); }
+    
+    .t-canvas-wrap { position:relative; width:260px; height:260px; background:#fff; border-radius:8px; overflow:hidden; border:2px solid rgba(0,150,199,.4); }
+    .t-svg-grid { width:100%; height:100%; }
+    .t-axis { stroke:#aaa; stroke-width:1.5; }
+    .t-grid-line { stroke:#eee; stroke-width:0.5; }
+    .t-poly-orig { fill:rgba(0,150,199,.3); stroke:#0077b6; stroke-width:2; stroke-dasharray:4; transition:all .3s; }
+    .t-poly-trans { fill:rgba(72,202,228,.7); stroke:#0096c7; stroke-width:2; transition:all .3s; }
+    .t-point { fill:#000; font-size:10px; font-family:sans-serif; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#48cae4;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.85rem;color:var(--text);text-align:center;margin-bottom:4px; font-weight:700; line-height:1.4; }
+    .game-number { font-size:2rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;text-align:center; }
+    .game-base-lbl { font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:3px; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:'Consolas','Courier New',monospace;font-size:1.1rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(0,150,199,.15);border-color:rgba(0,150,199,.4);color:#48cae4;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,150,199,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,150,199,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+
+    /* SVG para juegos visuales */
+    .g-svg-box { width:100%; height:120px; background:rgba(255,255,255,.9); border-radius:8px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; }
+    .g-svg-box svg { width:100%; height:100%; }
+
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+    @media(max-width:600px) {
+      .game-number { font-size:1.6rem; }
+      .yt-big-play { width:60px;height:60px;font-size:1.3rem; }
+    }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-2">Ver ruta de Geometría · Medir y transformar</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Geometría</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-2" style="color:inherit;text-decoration:none;">Medir y transformar</a>
+        &nbsp;·&nbsp; Tema 1
+      </div>
+      <h1>Transformaciones geométricas</h1>
+      <p class="hero-sub">
+        Aprende cómo las figuras pueden moverse por el plano cartesiano sin perder su esencia. Explora la traslación, rotación y reflexión para entender la magia de la isometría.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🔄 Traslación</span>
+        <span class="h-tag">🔁 Rotación</span>
+        <span class="h-tag">🪞 Reflexión</span>
+        <span class="h-tag">📐 Isometría</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-intro">📐 Isometría</button>
+    <button class="v2-tab"        data-tab="t-traslacion">🔄 Traslación</button>
+    <button class="v2-tab"        data-tab="t-rotacion">🔁 Rotación</button>
+    <button class="v2-tab"        data-tab="t-reflexion">🪞 Reflexión</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- ── Isometría ── -->
+    <div id="t-intro" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-intro">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-intro">
+        <h3>¿Qué es una Transformación Isométrica?</h3>
+        <p>En geometría, transformar una figura significa aplicarle un movimiento en el plano. Cuando hablamos de transformaciones <strong>isométricas</strong> (del griego <em>isos</em>: igual, <em>metría</em>: medida), nos referimos a movimientos donde la figura original y la nueva conservan exactamente el mismo <strong>tamaño y forma</strong>.</p>
+        <div class="key-box">💡 <strong>Regla de oro:</strong> Si a un triángulo le aplicas traslación, rotación o reflexión, los lados medirán lo mismo y sus ángulos no cambiarán. ¡Sigue siendo el mismo triángulo, solo que en otro lugar o posición!</div>
+        <h3>¿Cuáles son?</h3>
+        <ul>
+          <li><strong>Traslación:</strong> Deslizar la figura.</li>
+          <li><strong>Rotación:</strong> Girar la figura sobre un punto.</li>
+          <li><strong>Reflexión:</strong> Voltear la figura como si fuera un espejo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Traslación ── -->
+    <div id="t-traslacion" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-traslacion">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-traslacion">
+        <h3>Traslación</h3>
+        <p>Una traslación es el movimiento directo de una figura a lo largo de una línea recta. Todos los puntos de la figura se mueven en la <strong>misma dirección</strong> y a la <strong>misma distancia</strong>.</p>
+        <div class="key-box">🔄 <strong>En el plano cartesiano:</strong><br>
+        La traslación se guía por un vector de movimiento (X, Y).<br>
+        - Si X es positivo, se mueve a la <strong>derecha</strong>.<br>
+        - Si Y es positivo, se mueve hacia <strong>arriba</strong>.<br>
+        Por ejemplo, si un vértice está en (2,3) y le aplicas una traslación de (+4, -1), el nuevo punto estará en (6, 2).</div>
+        <p>Recuerda: la figura no se voltea ni se gira, solo se desliza como una caja por el suelo.</p>
+      </div>
+    </div>
+
+    <!-- ── Rotación ── -->
+    <div id="t-rotacion" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-rotacion">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-rotacion">
+        <h3>Rotación</h3>
+        <p>Es el giro de una figura alrededor de un punto fijo llamado <strong>centro de rotación</strong>.</p>
+        <div class="key-box">🔁 <strong>Para rotar necesitas 3 cosas:</strong><br>
+        1. <strong>El centro de rotación:</strong> Puede ser el origen (0,0) u otro punto.<br>
+        2. <strong>El ángulo de giro:</strong> Por ejemplo, 90° (un cuarto de vuelta), 180° (media vuelta), 270°, o 360° (vuelta completa, quedas igual).<br>
+        3. <strong>El sentido:</strong> Horario (como las manecillas del reloj) o antihorario (en contra).</div>
+        <p>Si rotas tu celular 90 grados, sigue siendo el mismo celular, pero su orientación cambió totalmente. Eso es la rotación.</p>
+      </div>
+    </div>
+
+    <!-- ── Reflexión ── -->
+    <div id="t-reflexion" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-reflexion">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-reflexion">
+        <h3>Reflexión (Simetría Axial)</h3>
+        <p>La reflexión es voltear una figura a través de una línea recta, la cual actúa como un espejo. A esta línea se le llama <strong>eje de simetría</strong>.</p>
+        <div class="key-box">🪞 <strong>Características de la reflexión:</strong><br>
+        - La distancia de cualquier punto de la figura original al "espejo" es exactamente igual a la distancia del punto reflejado a ese mismo espejo.<br>
+        - La figura reflejada queda "al revés" (como cuando te miras en un espejo y levantas tu mano derecha, pero el reflejo levanta su mano izquierda).</div>
+        <p>En el plano cartesiano, los ejes de simetría más comunes son el <strong>Eje X</strong> (se refleja hacia arriba/abajo) o el <strong>Eje Y</strong> (se refleja de izquierda a derecha).</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Transforma figuras en el Plano</h2>
+    <p class="v2-sec-desc">Aplica traslaciones, rotaciones y reflexiones al triángulo azul y observa qué ocurre.</p>
+  </div>
+
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Laboratorio de Transformaciones Geométricas</div>
+    </div>
+    <div class="sim-body">
+      <div class="t-grid-container">
+        
+        <!-- Controls -->
+        <div class="t-controls">
+          <div>
+            <div class="sn-label">Tipo de Transformación</div>
+            <div class="t-btn-group">
+              <button class="t-btn active" onclick="setMode('T')">Traslación</button>
+              <button class="t-btn" onclick="setMode('R')">Rotación</button>
+              <button class="t-btn" onclick="setMode('F')">Reflexión</button>
+            </div>
+          </div>
+          
+          <div id="ctrl-traslacion">
+            <div class="sn-label" style="margin-top:10px;">Movimiento en X ( <span id="valTx">0</span> )</div>
+            <input type="range" class="sn-slider" id="slTx" min="-5" max="5" value="0">
+            <div class="sn-label" style="margin-top:10px;">Movimiento en Y ( <span id="valTy">0</span> )</div>
+            <input type="range" class="sn-slider" id="slTy" min="-5" max="5" value="0">
+          </div>
+          
+          <div id="ctrl-rotacion" style="display:none;">
+            <div class="sn-label" style="margin-top:10px;">Ángulo (Centro 0,0) ( <span id="valRot">0°</span> )</div>
+            <input type="range" class="sn-slider" id="slRot" min="0" max="270" step="90" value="0">
+            <div style="font-size:.7rem; color:var(--text-dim); margin-top:5px;">Antihorario (+).</div>
+          </div>
+          
+          <div id="ctrl-reflexion" style="display:none;">
+            <div class="sn-label" style="margin-top:10px;">Eje de Reflexión</div>
+            <div class="t-btn-group">
+              <button class="t-btn" id="btnRefX" onclick="setRef('X')">Eje X</button>
+              <button class="t-btn" id="btnRefY" onclick="setRef('Y')">Eje Y</button>
+            </div>
+            <div style="font-size:.7rem; color:var(--text-dim); margin-top:5px;">El triángulo azul claro se volteará como espejo.</div>
+          </div>
+          
+          <div style="margin-top:10px; font-size:.8rem; color:var(--accent-c); font-weight:bold;">
+            Figura Original: (1,1), (3,1), (2,4)
+          </div>
+        </div>
+        
+        <!-- Canvas Plano -->
+        <div class="t-canvas-wrap">
+          <svg class="t-svg-grid" viewBox="-10 -10 20 20" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid Lines -->
+            <g class="t-grid-line">
+              <line x1="-10" y1="-8" x2="10" y2="-8"/><line x1="-10" y1="-6" x2="10" y2="-6"/><line x1="-10" y1="-4" x2="10" y2="-4"/><line x1="-10" y1="-2" x2="10" y2="-2"/>
+              <line x1="-10" y1="2" x2="10" y2="2"/><line x1="-10" y1="4" x2="10" y2="4"/><line x1="-10" y1="6" x2="10" y2="6"/><line x1="-10" y1="8" x2="10" y2="8"/>
+              <line y1="-10" x1="-8" y2="10" x2="-8"/><line y1="-10" x1="-6" y2="10" x2="-6"/><line y1="-10" x1="-4" y2="10" x2="-4"/><line y1="-10" x1="-2" y2="10" x2="-2"/>
+              <line y1="-10" x1="2" y2="10" x2="2"/><line y1="-10" x1="4" y2="10" x2="4"/><line y1="-10" x1="6" y2="10" x2="6"/><line y1="-10" x1="8" y2="10" x2="8"/>
+            </g>
+            <!-- Ejes -->
+            <line x1="-10" y1="0" x2="10" y2="0" class="t-axis"/>
+            <line x1="0" y1="-10" x2="0" y2="10" class="t-axis"/>
+            
+            <!-- Poligono Original (Recordar viewBox invierte Y matematico, hay que mapear) -->
+            <!-- Original cartesian: A(1,1), B(3,1), C(2,4) -->
+            <!-- In SVG: Y goes down. So (x, -y) -->
+            <polygon class="t-poly-orig" points="1,-1 3,-1 2,-4"/>
+            
+            <!-- Poligono Transformado -->
+            <polygon class="t-poly-trans" id="polyTrans" points="1,-1 3,-1 2,-4"/>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytPlayerWrap">
+    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('OMGw1_kGmjI')">
+      <img class="yt-thumb-img"
+           src="https://img.youtube.com/vi/OMGw1_kGmjI/hqdefault.jpg"
+           onerror="this.src='https://img.youtube.com/vi/OMGw1_kGmjI/mqdefault.jpg'"
+           alt="Transformaciones Geométricas">
+      <div class="yt-thumb-overlay">
+        <div class="yt-big-play">&#9654;</div>
+      </div>
+      <div class="yt-info-bar">
+        <div class="yt-title-bar">
+          Transformaciones Geométricas — Docente Luis Miguel Cabrera<br>
+          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Traslación, Rotación y Reflexión · Toca para reproducir</span>
+        </div>
+        <a class="yt-ext-btn"
+           href="https://youtu.be/OMGw1_kGmjI"
+           target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytEmbedFrame">
+      <iframe id="ytIframe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Identifica transformaciones de forma visual.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: Identifica la Transformación -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — Adivina la Transformación</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="pGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="pGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="pGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="pGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="pGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-base-lbl">Observa la figura de inicio (negro) y final (azul)</div>
+          
+          <div class="g-svg-box">
+            <svg viewBox="-5 -5 10 10" id="pgSvg">
+              <!-- Grid -->
+              <line x1="-5" y1="0" x2="5" y2="0" stroke="#ccc" stroke-width="0.2"/>
+              <line x1="0" y1="-5" x2="0" y2="5" stroke="#ccc" stroke-width="0.2"/>
+              <!-- Figuras se insertan por JS -->
+            </svg>
+          </div>
+          
+        </div>
+        <div class="game-opts" id="pGame_opts" style="grid-template-columns:1fr; gap:8px;">
+          <!-- Generado dinámicamente -->
+        </div>
+        <div class="game-fb" id="pGame_fb"></div>
+        <button class="game-next-btn" id="pGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="pGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="pGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="pGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="pGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Letras y Simetría -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Ejes de Simetría</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="fGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="fGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="fGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="fGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="fGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl" style="min-height:30px;">¿Esta letra tiene un eje de simetría (se puede reflejar perfectamente por la mitad)?</div>
+          <div class="game-number" id="fGame_n" style="font-size:4rem; color:#0096c7; margin:10px 0;">A</div>
+        </div>
+        <div class="game-opts" id="fGame_opts" style="grid-template-columns:1fr 1fr;"></div>
+        <div class="game-fb" id="fGame_fb"></div>
+        <button class="game-next-btn" id="fGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="fGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="fGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="fGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="fGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">📏</div>
+      <h4>Isometría = Cero cambios de tamaño</h4>
+      <p>Trasladar, rotar o reflejar NUNCA cambia el tamaño de los lados ni la medida de los ángulos. Si la figura se vuelve más grande, entonces es una "Semejanza" (que veremos en el próximo tema), no una isometría.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📍</div>
+      <h4>Centro de Rotación</h4>
+      <p>Es el punto fijo que sirve de "clavo". Toda rotación necesita un centro y un ángulo. Girar alrededor del origen (0,0) es lo más común, pero puedes rotar usando la punta de la misma figura como centro.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">↔️</div>
+      <h4>La Distancia del Espejo</h4>
+      <p>En una reflexión (simetría axial), si un punto está a 3 cuadritos del Eje Y, su reflejo DEBE estar exactamente a 3 cuadritos del lado contrario del Eje Y.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔄</div>
+      <h4>Rotación de 360°</h4>
+      <p>Si rotas cualquier figura 360°, darás una vuelta completa y la figura quedará exactamente en la misma posición y orientación original. ¡Es como no haber hecho nada!</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir traslación con reflexión (voltear).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La traslación solo mueve la figura como si fuera una pieza de tetris que cae recta. La reflexión la voltea al revés. Fíjate siempre hacia dónde apunta la figura.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Aplicar mal los signos al trasladar.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>En X: positivo es derecha, negativo es izquierda. En Y: positivo es arriba, negativo es abajo. Si el vector es (-2, 3), es izquierda y arriba.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Pensar que rotar 180° crea un espejo.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Rotar 180° pone la figura "de cabeza" (simetría central), pero NO es una reflexión (simetría axial). El espejo voltea de un solo lado, rotar voltea en ambos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="cuerpos-volumenes-y-unidades.html"><small>← Tema anterior</small>Cuerpos, volúmenes y unidades</a><a href="semejanza-y-escala.html"><small>Siguiente tema →</small>Semejanza y Escala</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">⚛️ VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── VIDEO ── */
+function ytLoadEmbed(id) {
+  document.getElementById('ytThumbCard').style.display = 'none';
+  document.getElementById('ytEmbedFrame').classList.add('visible');
+  document.getElementById('ytIframe').src =
+    'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&color=white';
+}
+
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── PARTÍCULAS ── */
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#0096c7','#48cae4','#0077b6','rgba(72,202,228,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};`;
+    layer.appendChild(d);
+  }
+})();
+
+/* ── SCROLL ANIMATIONS ── */
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* ── TABS ── */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   SIMULADOR: TRANSFORMACIONES
+══════════════════════════════════════ */
+let mode = 'T'; // T: Traslacion, R: Rotacion, F: Reflexion
+let refAxis = ''; // X o Y
+const pBase = [ {x:1, y:1}, {x:3, y:1}, {x:2, y:4} ];
+
+function getTransPoints(pts) {
+  return pts.map(p => `${p.x},${-p.y}`).join(' '); // Y matematico -> Y svg
+}
+
+const pTransEl = document.getElementById('polyTrans');
+const ctrlT = document.getElementById('ctrl-traslacion');
+const ctrlR = document.getElementById('ctrl-rotacion');
+const ctrlF = document.getElementById('ctrl-reflexion');
+const btnsMode = document.querySelectorAll('.t-btn-group:first-child .t-btn');
+
+function setMode(m) {
+  mode = m;
+  btnsMode.forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  ctrlT.style.display = 'none';
+  ctrlR.style.display = 'none';
+  ctrlF.style.display = 'none';
+  
+  if (m === 'T') ctrlT.style.display = 'block';
+  if (m === 'R') ctrlR.style.display = 'block';
+  if (m === 'F') { ctrlF.style.display = 'block'; refAxis = ''; document.getElementById('btnRefX').classList.remove('active'); document.getElementById('btnRefY').classList.remove('active'); }
+  
+  updateCanvas();
+}
+
+function setRef(axis) {
+  refAxis = axis;
+  document.getElementById('btnRefX').classList.remove('active');
+  document.getElementById('btnRefY').classList.remove('active');
+  if(axis === 'X') document.getElementById('btnRefX').classList.add('active');
+  if(axis === 'Y') document.getElementById('btnRefY').classList.add('active');
+  updateCanvas();
+}
+
+function updateCanvas() {
+  let newPts = [];
+  if (mode === 'T') {
+    let tx = parseInt(document.getElementById('slTx').value);
+    let ty = parseInt(document.getElementById('slTy').value);
+    document.getElementById('valTx').textContent = tx;
+    document.getElementById('valTy').textContent = ty;
+    newPts = pBase.map(p => ({ x: p.x + tx, y: p.y + ty }));
+  } 
+  else if (mode === 'R') {
+    let deg = parseInt(document.getElementById('slRot').value);
+    document.getElementById('valRot').textContent = deg + '°';
+    // Math logic for 90, 180, 270 clockwise or anti. Since antihorario:
+    // 90: (-y, x), 180: (-x, -y), 270: (y, -x)
+    newPts = pBase.map(p => {
+      if (deg === 90) return { x: -p.y, y: p.x };
+      if (deg === 180) return { x: -p.x, y: -p.y };
+      if (deg === 270) return { x: p.y, y: -p.x };
+      return { x: p.x, y: p.y }; // 0
+    });
+  } 
+  else if (mode === 'F') {
+    if (refAxis === 'X') {
+      newPts = pBase.map(p => ({ x: p.x, y: -p.y }));
+    } else if (refAxis === 'Y') {
+      newPts = pBase.map(p => ({ x: -p.x, y: p.y }));
+    } else {
+      newPts = pBase.map(p => ({ x: p.x, y: p.y })); // default
+    }
+  }
+  
+  pTransEl.setAttribute('points', getTransPoints(newPts));
+}
+
+document.getElementById('slTx').addEventListener('input', updateCanvas);
+document.getElementById('slTy').addEventListener('input', updateCanvas);
+document.getElementById('slRot').addEventListener('input', updateCanvas);
+
+updateCanvas();
+
+/* ══════════════════════════════════════
+   JUEGO 1: Adivina la Transformación
+══════════════════════════════════════ */
+let pG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+
+const j1Scenarios = [
+  { t: 0, p: '<polygon points="1,-1 3,-1 2,-3" fill="none" stroke="#333" stroke-width="0.3"/><polygon points="-2,1 0,1 -1,-1" fill="rgba(72,202,228,.8)" stroke="#0096c7" stroke-width="0.3"/>' }, // Traslacion (mantiene orientacion)
+  { t: 2, p: '<polygon points="1,-1 3,-1 2,-3" fill="none" stroke="#333" stroke-width="0.3"/><polygon points="-1,-1 -3,-1 -2,-3" fill="rgba(72,202,228,.8)" stroke="#0096c7" stroke-width="0.3"/>' }, // Reflexion Y
+  { t: 1, p: '<polygon points="1,-1 3,-1 2,-3" fill="none" stroke="#333" stroke-width="0.3"/><polygon points="-1,1 -3,1 -2,3" fill="rgba(72,202,228,.8)" stroke="#0096c7" stroke-width="0.3"/>' }, // Rotacion 180
+  { t: 0, p: '<rect x="1" y="-3" width="2" height="1" fill="none" stroke="#333" stroke-width="0.3"/><rect x="-3" y="1" width="2" height="1" fill="rgba(72,202,228,.8)" stroke="#0096c7" stroke-width="0.3"/>' }, // Traslacion rectangulo
+  { t: 1, p: '<rect x="1" y="-3" width="2" height="1" fill="none" stroke="#333" stroke-width="0.3"/><rect x="-3" y="-3" width="1" height="2" fill="rgba(72,202,228,.8)" stroke="#0096c7" stroke-width="0.3"/>' }, // Rotacion 90 (volteado)
+  { t: 2, p: '<polygon points="1,-1 4,-1 1,-4" fill="none" stroke="#333" stroke-width="0.3"/><polygon points="-1,-1 -4,-1 -1,-4" fill="rgba(72,202,228,.8)" stroke="#0096c7" stroke-width="0.3"/>' } // Reflexion
+];
+
+function pGameNext() {
+  document.getElementById('pGame_fb').textContent = '';
+  document.getElementById('pGame_next').style.display = 'none';
+  document.getElementById('pGame_round').textContent = pG.round;
+  
+  let q = j1Scenarios[Math.floor(Math.random() * j1Scenarios.length)];
+  
+  const svgInner = `
+    <line x1="-5" y1="0" x2="5" y2="0" stroke="#ccc" stroke-width="0.2"/>
+    <line x1="0" y1="-5" x2="0" y2="5" stroke="#ccc" stroke-width="0.2"/>
+    ${q.p}
+  `;
+  document.getElementById('pgSvg').innerHTML = svgInner;
+  pG.correctIdx = q.t;
+  
+  let html = `
+    <button class="game-btn" onclick="pGameAns(0)">Traslación (Deslizamiento)</button>
+    <button class="game-btn" onclick="pGameAns(1)">Rotación (Giro)</button>
+    <button class="game-btn" onclick="pGameAns(2)">Reflexión (Espejo)</button>
+  `;
+  document.getElementById('pGame_opts').innerHTML = html;
+}
+
+function pGameAns(idx) {
+  let btns = document.getElementById('pGame_opts').querySelectorAll('button');
+  btns.forEach(b => b.disabled = true);
+  
+  if(idx === pG.correctIdx) {
+    btns[idx].classList.add('correct');
+    document.getElementById('pGame_fb').innerHTML = '<span class="ok">¡Correcto!</span> Excelente análisis visual.';
+    pG.score++;
+    document.getElementById('pGame_score').textContent = pG.score;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[pG.correctIdx].classList.add('correct');
+    document.getElementById('pGame_fb').innerHTML = '<span class="err">¡Error!</span> Fíjate en cómo cambió la orientación de la figura.';
+    document.getElementById('pGame_miss').textContent = pG.round - pG.score;
+  }
+  
+  if(pG.round < pG.maxRounds) {
+    document.getElementById('pGame_next').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.getElementById('pGame_body').style.display = 'none';
+      document.getElementById('pGame_result').classList.add('show');
+      document.getElementById('pGame_resScore').textContent = `${pG.score}/10`;
+      let m = pG.score === 10 ? '¡Eres experto en isometría!' :
+              pG.score >= 7 ? 'Muy buen ojo geométrico.' : 'Repasa las reglas del plano cartesiano.';
+      document.getElementById('pGame_resMsg').textContent = m;
+    }, 1200);
+  }
+}
+
+document.getElementById('pGame_next').onclick = () => { pG.round++; pGameNext(); };
+
+function pGameRestart() {
+  pG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+  document.getElementById('pGame_score').textContent = '0';
+  document.getElementById('pGame_miss').textContent = '0';
+  document.getElementById('pGame_result').classList.remove('show');
+  document.getElementById('pGame_body').style.display = 'flex';
+  pGameNext();
+}
+
+pGameRestart();
+
+/* ══════════════════════════════════════
+   JUEGO 2: Simetría
+══════════════════════════════════════ */
+let fG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+
+const sLetras = [
+  { L: 'A', S: true }, { L: 'H', S: true }, { L: 'M', S: true }, { L: 'T', S: true },
+  { L: 'F', S: false }, { L: 'J', S: false }, { L: 'R', S: false }, { L: 'L', S: false },
+  { L: 'O', S: true }, { L: 'Q', S: false }, { L: 'Z', S: false }, { L: 'W', S: true }
+];
+
+function fGameNext() {
+  document.getElementById('fGame_fb').textContent = '';
+  document.getElementById('fGame_next').style.display = 'none';
+  document.getElementById('fGame_round').textContent = fG.round;
+  
+  let q = sLetras[Math.floor(Math.random() * sLetras.length)];
+  document.getElementById('fGame_n').textContent = q.L;
+  fG.correctIdx = q.S ? 0 : 1; // 0=Sí, 1=No
+  
+  let html = `
+    <button class="game-btn" onclick="fGameAns(0)">SÍ tiene Simetría</button>
+    <button class="game-btn" onclick="fGameAns(1)">NO tiene Simetría</button>
+  `;
+  document.getElementById('fGame_opts').innerHTML = html;
+}
+
+function fGameAns(idx) {
+  let btns = document.getElementById('fGame_opts').querySelectorAll('button');
+  btns.forEach(b => b.disabled = true);
+  
+  if(idx === fG.correctIdx) {
+    btns[idx].classList.add('correct');
+    document.getElementById('fGame_fb').innerHTML = '<span class="ok">¡Correcto!</span> Buen análisis.';
+    fG.score++;
+    document.getElementById('fGame_score').textContent = fG.score;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[fG.correctIdx].classList.add('correct');
+    document.getElementById('fGame_fb').innerHTML = '<span class="err">¡Error!</span> Intenta "doblar" la letra en tu mente.';
+    document.getElementById('fGame_miss').textContent = fG.round - fG.score;
+  }
+  
+  if(fG.round < fG.maxRounds) {
+    document.getElementById('fGame_next').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.getElementById('fGame_body').style.display = 'none';
+      document.getElementById('fGame_result').classList.add('show');
+      document.getElementById('fGame_resScore').textContent = `${fG.score}/10`;
+      let m = fG.score === 10 ? '¡Perfecto reconocimiento visual!' : fG.score >= 7 ? 'Muy buen trabajo.' : 'Observa con más cuidado los ejes centrales.';
+      document.getElementById('fGame_resMsg').textContent = m;
+    }, 1200);
+  }
+}
+
+document.getElementById('fGame_next').onclick = () => { fG.round++; fGameNext(); };
+
+function fGameRestart() {
+  fG = { score:0, round:1, maxRounds:10, correctIdx:0 };
+  document.getElementById('fGame_score').textContent = '0';
+  document.getElementById('fGame_miss').textContent = '0';
+  document.getElementById('fGame_result').classList.remove('show');
+  document.getElementById('fGame_body').style.display = 'flex';
+  fGameNext();
+}
+
+fGameRestart();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+const questions = [
+  {
+    q: '¿Qué es una transformación ISOMÉTRICA?',
+    opts: ['Una que cambia el tamaño', 'Una que conserva forma y tamaño', 'Una que borra la figura', 'Una que cambia el color'],
+    ans: 1,
+    fb: 'Isométrico significa "misma medida". La figura no cambia de tamaño ni de forma.'
+  },
+  {
+    q: 'Si mueves una figura 4 cuadros a la derecha y 2 arriba, aplicaste una:',
+    opts: ['Traslación', 'Rotación', 'Reflexión', 'Ampliación'],
+    ans: 0,
+    fb: 'Mover (deslizar) una figura en líneas rectas es Traslación.'
+  },
+  {
+    q: 'En una REFLEXIÓN, la figura original y la nueva se comportan como si hubiera un:',
+    opts: ['Centro gravitacional', 'Vector de empuje', 'Espejo (eje de simetría)', 'Agujero negro'],
+    ans: 2,
+    fb: 'La reflexión usa un Eje de Simetría, que funciona exactamente como un espejo.'
+  },
+  {
+    q: 'Si aplicas una Rotación de 360°, la figura:',
+    opts: ['Queda de cabeza', 'Queda igual a la original', 'Se vuelve el doble de grande', 'Se refleja'],
+    ans: 1,
+    fb: '360° es una vuelta completa, por lo que regresas exactamente al punto de inicio.'
+  },
+  {
+    q: 'Al realizar una traslación, ¿la figura se voltea de cabeza?',
+    opts: ['Sí, siempre', 'Solo si se traslada hacia abajo', 'No, nunca se voltea', 'Solo si se cruza el eje X'],
+    ans: 2,
+    fb: 'La traslación SOLO desliza. No gira ni voltea la figura.'
+  }
+];
+
+let qState = { idx:0, score:0, answered:false };
+const qOptsEl = document.getElementById('qOpts');
+const qNextBtn = document.getElementById('qNext');
+
+function renderQ() {
+  const q = questions[qState.idx];
+  document.getElementById('quizCnt').textContent = `Pregunta ${qState.idx+1} de ${questions.length}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFb').textContent = '';
+  document.getElementById('qFb').className = 'quiz-fb';
+  qNextBtn.style.display = 'none';
+  qState.answered = false;
+  qOptsEl.innerHTML = '';
+  const ltrs = ['A','B','C','D'];
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span>${o}`;
+    b.onclick = () => submitQ(i);
+    qOptsEl.appendChild(b);
+  });
+  document.getElementById('quizFill').style.width = ((qState.idx)/questions.length*100) + '%';
+}
+
+function submitQ(i) {
+  if (qState.answered) return;
+  qState.answered = true;
+  const q = questions[qState.idx];
+  const btns = qOptsEl.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.classList.add('answered'));
+  
+  if (i === q.ans) {
+    btns[i].classList.add('correct');
+    document.getElementById('qFb').innerHTML = `<span class="ok">¡Correcto!</span> ${q.fb}`;
+    qState.score++;
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    document.getElementById('qFb').innerHTML = `<span class="err">Incorrecto.</span> ${q.fb}`;
+  }
+  
+  qNextBtn.style.display = 'block';
+  if (qState.idx === questions.length - 1) {
+    qNextBtn.textContent = 'Ver resultados finales';
+  }
+}
+
+qNextBtn.onclick = () => {
+  if (qState.idx < questions.length - 1) {
+    qState.idx++;
+    renderQ();
+  } else {
+    document.getElementById('quizBody').style.display = 'none';
+    document.getElementById('quizCnt').style.display = 'none';
+    qNextBtn.style.display = 'none';
+    document.getElementById('quizFill').style.width = '100%';
+    const resEl = document.getElementById('quizResult');
+    resEl.style.display = 'flex';
+    document.getElementById('scoreBig').textContent = `${qState.score}/${questions.length}`;
+    
+    let m = '', h = '';
+    if (qState.score === 5) { m = '¡Excelente!'; h = 'Dominas los conceptos de isometría.'; }
+    else if (qState.score >= 3) { m = '¡Buen trabajo!'; h = 'Entendiste lo básico, pero repasa la diferencia entre rotar y reflejar.'; }
+    else { m = '¡Puedes mejorar!'; h = 'Vuelve a revisar los conceptos de Traslación, Rotación y Reflexión.'; }
+    
+    document.getElementById('scoreMsg').textContent = m;
+    document.getElementById('scoreHint').textContent = h;
+  }
+};
+
+document.getElementById('qRestart').onclick = () => {
+  qState = { idx:0, score:0, answered:false };
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizCnt').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  qNextBtn.textContent = 'Siguiente →';
+  renderQ();
+};
+
+renderQ();
+
+</script>
+</body>
+</html>

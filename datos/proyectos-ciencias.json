@@ -1,0 +1,5292 @@
+{
+  "residuos-escolares": {
+    "title": "Construye una estación para plásticos",
+    "intro": "Pon a prueba un recipiente hecho con materiales que ya hay en el colegio. ¿El diseño ayuda a que lleguen más plásticos limpios y menos residuos equivocados?",
+    "summary": "Construye un recipiente con materiales reutilizados, prueba su señal y mide qué tan bien se separan los plásticos.",
+    "accent": "menta",
+    "duration": "2 clases y 4 revisiones cortas",
+    "product": "Recipiente, rótulo y comparación antes–después",
+    "supplies": [
+      "Caja de cartón firme, balde con tapa o canasta en buen estado.",
+      "Papel blanco para la identificación, marcadores, cinta, regla y tijeras escolares.",
+      "Botellas y envases de muestra, limpios y secos, que el colegio realmente reciba."
+    ],
+    "choices": [
+      [
+        "Caja para un lugar cubierto",
+        "Cartón firme, cinta ancha, hoja blanca y marcador.",
+        "Refuerza el fondo con cinta. Deja la parte superior abierta y pega el rótulo adelante. Prueba con cinco botellas vacías. Si la caja se dobla o se humedece, cámbiala por un balde."
+      ],
+      [
+        "Balde con tapa removible",
+        "Balde limpio de uso conocido, su tapa, papel blanco y cinta.",
+        "Comprueba que la tapa se pueda quitar sin esfuerzo. Marca el balde y deja el rótulo a la vista cuando esté abierto. Úsalo en un lugar autorizado y prueba que no vuelque al depositar botellas."
+      ],
+      [
+        "Canasta con bolsa blanca",
+        "Canasta estable, bolsa blanca y rótulo con dibujos.",
+        "Ajusta la bolsa por dentro para que no sobresalga. Pon dibujos de los envases admitidos en el frente. Comprueba que un adulto pueda retirar la bolsa y que queden libres los pasillos."
+      ]
+    ],
+    "sources": [
+      [
+        "Guía nacional de separación de residuos",
+        "Qué significa el color blanco y qué materiales pueden aprovecharse.",
+        "https://economiacircular.minambiente.gov.co/wp-content/uploads/2022/06/guia-nacional-para-la-adecuada-gestion-de-residuos-colombia-2022.pdf#page=11"
+      ],
+      [
+        "Clasificación de la materia",
+        "Una entrada de Química para distinguir tipos de materiales y mezclas.",
+        "quimica/index.html#clasificacion-materia"
+      ],
+      [
+        "Proyecto Ambiental Escolar (PRAE)",
+        "Con tu docente, consulta la ruta del colegio y pregunta al equipo ambiental qué plásticos recibe el reciclador."
+      ]
+    ],
+    "video": [
+      "YB389ZH43pE",
+      "El nuevo código de colores para separar residuos",
+      "Organización VID",
+      "Identifica el color que corresponde al material aprovechable y úsalo al diseñar el rótulo."
+    ],
+    "steps": [
+      [
+        "Encuentra el lugar y registra el punto de partida",
+        "Con el docente, elige un punto de residuos ya autorizado. En dos revisiones del mismo recreo, cuenta los objetos que se alcancen a ver en la estación. Chequea cuáles coinciden con la lista de plásticos aceptados. Deja una nota si parte del contenido quedó fuera de vista."
+      ],
+      [
+        "Diseña y arma el prototipo",
+        "Elige una de las tres opciones y haz un boceto con la posición del rótulo. Escribe «Solo plásticos limpios y secos» y dibuja dos ejemplos que acepte el colegio. Prueba que el recipiente se mantenga firme, se vacíe con facilidad y quede fuera de las rutas de paso."
+      ],
+      [
+        "Prueba el rótulo con otro equipo",
+        "Presenta cuatro objetos de muestra limpios o tarjetas con dibujos. Pide a tus compañeros que decidan qué va en el recipiente. Si dos personas se confunden con el mismo objeto, cambia el dibujo o el texto y vuelve a probar."
+      ],
+      [
+        "Instala, observa y mejora",
+        "Instala con autorización en el mismo lugar. Repite dos observaciones en el mismo horario. Calcula el porcentaje de objetos aceptados sobre todos los objetos visibles y presenta un cambio que mantendrías o probarías."
+      ]
+    ],
+    "care": "Usa objetos de muestra limpios. Observa los residuos del colegio desde fuera del recipiente. Deja vidrios, pilas, envases con químicos, cortopunzantes y residuos sucios a cargo del personal autorizado. Los recortes en plástico rígido, si hacen falta, quedan a cargo de un adulto.",
+    "question": "Un compañero trae un envase con restos de comida. ¿Qué decisión mejora la separación?",
+    "options": [
+      [
+        "Depositarlo porque el envase es plástico.",
+        "Los restos pueden contaminar el material aprovechable. El tipo de plástico por sí solo no decide."
+      ],
+      [
+        "Consultar cómo manejarlo y reservar el recipiente para plástico aceptado, limpio y seco.",
+        "Correcto. La regla del recipiente debe coincidir con lo que pueda recibir el colegio."
+      ],
+      [
+        "Ocultar el envase al fondo para que no se vea.",
+        "El registro debe mostrar qué está ocurriendo para que el equipo pueda mejorar la señal."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Momento",
+        "select",
+        [
+          "Antes",
+          "Después"
+        ]
+      ],
+      [
+        "Lugar y hora",
+        "text"
+      ],
+      [
+        "Objetos visibles",
+        "number",
+        0,
+        500
+      ],
+      [
+        "Plásticos aceptados",
+        "number",
+        0,
+        500
+      ],
+      [
+        "Qué observamos",
+        "text"
+      ]
+    ],
+    "relation": [
+      3,
+      2
+    ],
+    "example": {
+      "unit": "% de objetos aceptados",
+      "values": [
+        60,
+        80
+      ],
+      "labels": [
+        "Antes",
+        "Después"
+      ],
+      "max": 100,
+      "reading": "Ejemplo de práctica: antes se aceptaron 12 de 20 objetos y después 16 de 20. El porcentaje pasó de 60 % a 80 %, 20 puntos porcentuales más. Anota lo que queda fuera de vista."
+    },
+    "evidence": [
+      "Boceto o foto del recipiente sin personas, con materiales y rótulo visibles.",
+      "Tabla de cuatro revisiones y cálculo del porcentaje antes y después.",
+      "Una modificación concreta, explicada con una observación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Construcción",
+        "El recipiente queda firme, se identifica con claridad y puede vaciarse."
+      ],
+      [
+        "Registro",
+        "Se hicieron dos revisiones antes y dos después en condiciones comparables."
+      ],
+      [
+        "Análisis",
+        "Los porcentajes usan el total observado e indican el cambio correcto."
+      ],
+      [
+        "Mejora",
+        "El grupo ajustó el diseño a partir de las respuestas de otros estudiantes."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "figure": [
+      "tres-recipientes",
+      "Una caja de cartón reforzada, un balde con tapa removible y una canasta forrada con bolsa blanca.",
+      "De izquierda a derecha, caja para un sitio cubierto, balde con tapa removible y canasta con bolsa blanca. Agrega un rótulo que explique qué plásticos recibe el colegio."
+    ],
+    "extra": "Para calcular el porcentaje, divide los plásticos aceptados por todos los objetos visibles y multiplica por 100. Si no viste ningún objeto, registra que no hay datos para calcular el porcentaje.",
+    "materia": "",
+    "tema": "ambiente"
+  },
+  "agua-y-recursos": {
+    "title": "Detectives del agua",
+    "intro": "Organiza una brigada de observación para descubrir en qué puntos queda corriendo el agua y qué cambios ayudan a cuidarla.",
+    "summary": "Haz un recorrido breve, distingue uso normal de goteos y reporta hallazgos al equipo responsable.",
+    "accent": "agua",
+    "duration": "1 clase y 6 rondas de 5 minutos",
+    "product": "Mapa de puntos, bitácora y aviso de seguimiento",
+    "supplies": [
+      "Hoja o bitácora digital, lápiz y reloj.",
+      "Croquis sencillo de los lavamanos o bebederos autorizados.",
+      "Tarjetas de identificación como patio P1 o corredor P2, sin nombres de personas."
+    ],
+    "choices": [
+      [
+        "Ronda de observación",
+        "Para comparar lugares.",
+        "Elige dos o tres puntos. Una persona observa, otra registra y una tercera verifica que cada punto tenga hora y estado."
+      ],
+      [
+        "Recordatorio de uso",
+        "Para una llave que queda abierta después del uso.",
+        "Con permiso, coloca cerca una señal breve. Mientras te enjabonas, cierra la llave si el tipo de grifo lo permite. Ábrela de nuevo para enjuagarte."
+      ],
+      [
+        "Reporte de mantenimiento",
+        "Para un goteo persistente o agua en el piso.",
+        "Anota código, lugar, hora y tipo de hallazgo. Entrega el reporte a un adulto y vuelve a observar en la siguiente ronda para registrar el estado."
+      ]
+    ],
+    "sources": [
+      [
+        "Cómo evitar el desperdicio de agua",
+        "Consulta hábitos cotidianos y qué hacer cuando hay goteos.",
+        "https://www.culturarecreacionydeporte.gov.co/es/bogotanitos/biodiverciudad/que-puedes-hacer-para-no-desperdiciar-mas-el-agua-potable"
+      ],
+      [
+        "Tablas y gráficos",
+        "Organiza las rondas y compara los recuentos.",
+        "estadistica/tablas-y-graficos.html"
+      ],
+      [
+        "Equipo responsable del agua",
+        "Averigua qué llaves son automáticas, dónde se reporta una avería y cuándo se puede hacer el recorrido."
+      ]
+    ],
+    "video": [
+      "TOD_9kWu3bA",
+      "Trucos para ahorrar agua",
+      "Smile and Learn Español",
+      "Escoge dos hábitos que puedas observar en el colegio. Decide en qué punto y horario los registrarías."
+    ],
+    "steps": [
+      [
+        "Traza la ruta",
+        "Elige dos o tres puntos públicos autorizados. Asigna códigos y registra la hora del recorrido. Haz la ronda cuando puedas observar sin interrumpir a quienes se lavan las manos."
+      ],
+      [
+        "Observa durante tres días",
+        "Cada día, revisa los mismos puntos en un horario equivalente. Marca una sola situación por punto: uso normal, cerrada, quedó abierta sin uso, goteo aun cerrada o no observable. Anota por separado cuántos puntos tenían goteo."
+      ],
+      [
+        "Actúa según la causa",
+        "Si queda abierta sin uso, compartan un recordatorio de cierre y consulten con el docente quién puede cerrar una llave de uso normal. Si gotea después del cierre, reporta a mantenimiento. Indica si el equipo recibió confirmación de la reparación."
+      ],
+      [
+        "Repite y explica",
+        "Haz tres rondas posteriores con los mismos puntos y horarios. Compara los casos con agua corriendo sin uso por cada 10 observaciones. Si hubo una reparación, aclara que puede explicar parte del cambio."
+      ]
+    ],
+    "care": "Realiza las rondas en zonas públicas autorizadas. Registra puntos y horarios sin nombres ni fotos de personas. Avisa a un adulto ante charcos o fugas. Las reparaciones y llaves de paso quedan a cargo de mantenimiento.",
+    "question": "La llave está cerrada y sigue goteando. ¿Qué debe hacer el equipo?",
+    "options": [
+      [
+        "Apretarla con herramientas.",
+        "La revisión de la instalación corresponde a mantenimiento."
+      ],
+      [
+        "Contarla como alguien que dejó la llave abierta.",
+        "Un goteo con la llave cerrada se registra por separado y puede requerir reparación."
+      ],
+      [
+        "Registrar el punto y avisar a la persona responsable.",
+        "Correcto. Anota lugar, hora y estado. En la próxima ronda comprueba si el goteo continúa."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Momento",
+        "select",
+        [
+          "Antes",
+          "Después"
+        ]
+      ],
+      [
+        "Fecha y franja",
+        "text"
+      ],
+      [
+        "Puntos observados",
+        "number",
+        0,
+        30
+      ],
+      [
+        "Agua corriendo sin uso",
+        "number",
+        0,
+        30
+      ],
+      [
+        "Puntos con goteo",
+        "number",
+        0,
+        30
+      ],
+      [
+        "Aviso o seguimiento",
+        "text"
+      ]
+    ],
+    "relation": [
+      3,
+      2,
+      4
+    ],
+    "example": {
+      "unit": "casos por cada 10 observaciones",
+      "values": [
+        4,
+        2
+      ],
+      "labels": [
+        "Antes",
+        "Después"
+      ],
+      "max": 10,
+      "reading": "Ejemplo de práctica: 4 de 10 observaciones tenían agua corriendo sin uso. Después fueron 2 de 10. Los puntos con goteo se registraron por separado."
+    },
+    "evidence": [
+      "Croquis con códigos y horarios de las seis rondas.",
+      "Bitácora, un reporte de ejemplo o real y estado de seguimiento.",
+      "Comparación por el mismo número de observaciones y una propuesta para sostener la mejora."
+    ],
+    "rubric": [
+      [
+        "Recorrido",
+        "El equipo mantuvo puntos, criterios y horarios equivalentes."
+      ],
+      [
+        "Clasificación",
+        "Separó los casos de uso normal, llave abierta sin uso y goteo."
+      ],
+      [
+        "Seguimiento",
+        "El reporte incluye lugar, hora y estado, con una revisión posterior."
+      ],
+      [
+        "Conclusión",
+        "Usó datos comparables y explicó una causa posible del cambio."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "figure": [
+      "ronda-del-agua",
+      "Una persona anota mientras otra señala una gota en una llave de un lavamanos exterior.",
+      "Durante la ronda, apunta el código del punto, la hora y si el goteo continúa con la llave cerrada."
+    ],
+    "extra": "Para comparar por cada 10, multiplica los casos de agua corriendo sin uso por 10 y divide por todos los puntos observados. Si no pudiste observar ningún punto, deja esa ronda sin tasa.",
+    "materia": "",
+    "tema": "ambiente"
+  },
+  "energia-en-el-aula": {
+    "title": "¿Luces y ventiladores a qué hora?",
+    "intro": "Investiga cuándo un salón necesita ayuda de la luz o el ventilador. Propón un acuerdo para usar cada equipo cuando sirva y apagarlo al salir si queda vacío.",
+    "summary": "Observa ocupación, luz natural y comodidad térmica. Prueba un acuerdo de aula y compara el uso antes y después.",
+    "accent": "sol",
+    "duration": "2 clases y 6 días de registros breves",
+    "product": "Regla para el aula, bitácora y gráfica comparativa",
+    "supplies": [
+      "Reloj, cuaderno o bitácora digital y un plano simple del salón.",
+      "Una hoja y el tablero para comprobar la lectura desde dos puestos habituales.",
+      "Recibo de energía o potencia nominal disponible con el docente, solo si van a hacer la estimación opcional."
+    ],
+    "choices": [
+      [
+        "Salón ocupado y se lee bien",
+        "Compruébalo desde un puesto cercano a la ventana y otro más al fondo.",
+        "Usa la luz natural mientras permita leer la hoja y el tablero con comodidad. Pide al docente que ajuste las luces necesarias si cambian las condiciones."
+      ],
+      [
+        "Salón ocupado y hace calor",
+        "Escucha a quienes ocupan distintos puestos y registra el momento.",
+        "Acuerden con el docente si se puede usar el ventilador o mejorar la circulación del aire. Las horas son pistas para observar, porque el clima y la ocupación cambian."
+      ],
+      [
+        "El grupo sale y nadie queda dentro",
+        "Confirma la ocupación con quien esté a cargo.",
+        "Quien tenga permiso revisa el interruptor de uso habitual y apaga luces y ventiladores del aula que ya no se necesiten. Si otra clase entra, entrega el turno."
+      ]
+    ],
+    "sources": [
+      [
+        "Apagar Paga",
+        "Campaña del Ministerio de Educación con ideas de ahorro para colegios.",
+        "https://mineducacion.gov.co/portal/micrositios-institucionales/Apagar-Paga/"
+      ],
+      [
+        "Potencia y consumo eléctrico",
+        "Usa esta lección de Física para estimar energía a partir de potencia y tiempo.",
+        "fisica/electrodinamica.html#sec-teoria"
+      ],
+      [
+        "Docente y mantenimiento",
+        "Averigua cuáles son los interruptores que usa el aula, qué equipos deben seguir funcionando y quién puede operarlos."
+      ]
+    ],
+    "video": [
+      "yHyTzjmsvAE",
+      "Consejos para ahorrar energía en el colegio y el hogar",
+      "Ministerio de Educación Nacional",
+      "Escoge una de las acciones que sirva para observar o mejorar el uso de energía en el salón."
+    ],
+    "steps": [
+      [
+        "Acuerda las franjas de observación",
+        "Durante tres días, observa el mismo salón en la primera hora, cerca del recreo y al salir. Si el salón está ocupado, prueba si se lee con comodidad y consulta cómo se siente el grupo. Registra el estado de la luz y del ventilador por separado."
+      ],
+      [
+        "Dibuja un mapa de decisiones",
+        "Marca qué puestos reciben menos luz y en qué franjas se reporta calor. Decide con el docente cuándo conviene repetir la comprobación. Si una luz es necesaria para leer o existe una indicación de ventilación, regístrala como uso necesario."
+      ],
+      [
+        "Prueba un acuerdo",
+        "Durante tres días, usa una tarjeta de salida con dos preguntas: ¿queda alguien? ¿quedó encendido algún equipo innecesario? Define quién le avisa al docente y vuelve a registrar las mismas franjas."
+      ],
+      [
+        "Presenta la comparación",
+        "Calcula el porcentaje de revisiones del aula vacía con las luces encendidas y haz lo mismo para los ventiladores. Anota si cambiaron el clima, el horario o el número de personas. Propón una regla que pueda adaptarse a esos cambios."
+      ]
+    ],
+    "care": "Usa solo el interruptor de uso habitual con permiso del docente. Los cables, tomas, tableros, luminarias y soportes quedan a cargo de mantenimiento. Las luces de emergencia, equipos que deban seguir conectados y medidas de ventilación se manejan según las indicaciones del colegio.",
+    "question": "A las 11:00 el salón está ocupado y el grupo reporta calor. A la salida queda vacío. ¿Qué acuerdo sirve?",
+    "options": [
+      [
+        "Encender el ventilador y dejarlo funcionando toda la jornada.",
+        "El estado del salón cambia. Lo útil es comprobar ocupación y comodidad en cada momento."
+      ],
+      [
+        "Consultar al docente mientras el salón esté ocupado y revisar el apagado al quedar vacío.",
+        "Correcto. La necesidad se decide al observar las condiciones. Al salir se aplica el acuerdo de quien está autorizado."
+      ],
+      [
+        "Apagar siempre el ventilador, incluso si el aula está ocupada y calurosa.",
+        "El acuerdo busca ahorrar energía teniendo en cuenta la comodidad y las indicaciones del colegio."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Momento",
+        "select",
+        [
+          "Antes",
+          "Después"
+        ]
+      ],
+      [
+        "Hora y aula",
+        "text"
+      ],
+      [
+        "Ocupación",
+        "select",
+        [
+          "Ocupada",
+          "Vacía"
+        ]
+      ],
+      [
+        "Luz natural",
+        "select",
+        [
+          "Suficiente",
+          "Insuficiente",
+          "No evaluada"
+        ]
+      ],
+      [
+        "Cómo se siente el aula",
+        "select",
+        [
+          "Cómoda",
+          "Calurosa",
+          "No evaluada"
+        ]
+      ],
+      [
+        "Luces",
+        "select",
+        [
+          "Encendidas",
+          "Apagadas",
+          "No hay"
+        ]
+      ],
+      [
+        "Ventiladores",
+        "select",
+        [
+          "Encendidos",
+          "Apagados",
+          "No hay"
+        ]
+      ],
+      [
+        "Decisión o nota",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "% de revisiones en aula vacía con luces encendidas",
+      "values": [
+        75,
+        25
+      ],
+      "labels": [
+        "Antes",
+        "Después"
+      ],
+      "max": 100,
+      "reading": "Ejemplo de práctica: las luces quedaron encendidas en 3 de 4 revisiones del aula vacía antes, y en 1 de 4 después. Eso equivale a 75 % y 25 %. Calcula el dato del ventilador aparte. Si no hubo revisiones del aula vacía, registra que falta información. Si un aula carece de alguno de los equipos, excluye esa revisión del cálculo de ese equipo."
+    },
+    "extra": "Para estimar energía, usa potencia en vatios ÷ 1.000 × horas de uso. Ejemplo ilustrativo: un equipo de 60 W funcionando 30 minutos usa aproximadamente 0,03 kWh. El valor de 60 W es de ejemplo, consulta la potencia real con mantenimiento.",
+    "evidence": [
+      "Tabla con ocupación, lectura, comodidad y estado de equipos en las franjas acordadas.",
+      "Tarjeta o acuerdo de aula y dos comparaciones, una para luces y otra para ventiladores.",
+      "Explicación de cuándo se justifica usarlos y de qué conviene revisar al salir."
+    ],
+    "rubric": [
+      [
+        "Observación",
+        "El registro permite identificar horarios, ocupación y condiciones de uso."
+      ],
+      [
+        "Decisión",
+        "El acuerdo cuida la lectura y la comodidad en el salón."
+      ],
+      [
+        "Comparación",
+        "Las cifras se calculan para revisiones del aula vacía y se muestran por equipo."
+      ],
+      [
+        "Conclusión",
+        "La regla se justifica con datos y contempla que el horario puede cambiar."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "figure": [
+      "luz-y-ventilacion",
+      "Aula vacía con luz natural que entra por los ventanales, ventiladores de techo y puestos al fondo.",
+      "Compara la lectura cerca de la ventana y al fondo. Revisa qué equipos necesita el salón cuando está ocupado."
+    ],
+    "materia": "",
+    "tema": "ambiente"
+  },
+  "biodiversidad-escolar": {
+    "title": "Exploradores del patio",
+    "intro": "Haz un mapa de los seres vivos que logras observar en dos rincones del colegio. Con los datos, decide qué rincón merece una señal de cuidado.",
+    "summary": "Compara dos rincones con el mismo tiempo de observación y construye un mapa de encuentros con seres vivos.",
+    "accent": "menta",
+    "duration": "1 clase y 3 salidas de 10 minutos",
+    "product": "Mapa ilustrado, tabla y propuesta de cuidado",
+    "supplies": [
+      "Croquis del patio, papel, lápiz y reloj.",
+      "Lupa o binoculares solo si el colegio los presta.",
+      "Tarjetas con dibujos o fotos de referencia que autorice el docente."
+    ],
+    "choices": [
+      [
+        "Punto con vegetación",
+        "Si el patio tiene jardín, árbol o materas.",
+        "Delimita un lugar que puedas observar desde un camino seguro. Dibuja en el croquis el borde de tu zona."
+      ],
+      [
+        "Punto con poca vegetación",
+        "Si hay un corredor, cancha o patio pavimentado.",
+        "Elige otra zona de área parecida. Busca desde una posición segura y aplica el mismo tiempo de observación."
+      ],
+      [
+        "Alternativa desde el aula",
+        "Si llueve o hay acceso limitado al patio.",
+        "Acuerden dos ventanas o lugares techados con campos de visión parecidos. Anota que la comparación se hizo desde allí."
+      ]
+    ],
+    "sources": [
+      [
+        "Avistamiento como estrategia de indagación",
+        "Experiencia escolar con observación de aves y preguntas científicas.",
+        "https://contactomaestro.colombiaaprende.edu.co/experiencias-significativas/avistamiento-de-aves-como-estrategia-didactica"
+      ],
+      [
+        "Clasificación de los seres vivos",
+        "Ubica la unidad de Biología y sus temas relacionados.",
+        "biologia/index.html#clasificacion-seres-vivos"
+      ],
+      [
+        "Docente o biblioteca",
+        "Pide una guía de aves o plantas del Huila y pregunta dónde se puede observar sin interrumpir el recreo."
+      ]
+    ],
+    "video": [
+      "CrFgteohdbg",
+      "Observar aves y hacer preguntas científicas",
+      "Informativo CVC",
+      "Fíjate en cómo una observación puede convertirse en una pregunta sobre el entorno."
+    ],
+    "steps": [
+      [
+        "Delimita los dos puntos",
+        "Dibuja dos sitios permitidos y fija la misma duración, por ejemplo, cinco minutos por sitio. Decide si contarás plantas, aves o insectos visibles. Usa las mismas categorías todo el tiempo."
+      ],
+      [
+        "Observa y registra",
+        "En cada visita, cuenta los tipos que puedes distinguir. Si desconoces el nombre, describe un rasgo o haz un dibujo, como «ave pequeña de pecho claro». Registra hora y condiciones del día."
+      ],
+      [
+        "Repite y revisa tus registros",
+        "Vuelve otros dos días en horarios parecidos. Si una observación es dudosa, consérvala como «sin identificar». Cuenta tipos distintos de un punto una sola vez cuando hagas la lista final."
+      ],
+      [
+        "Haz un mapa y comparte una decisión",
+        "Ilustra dos hallazgos de cada sitio y muestra qué viste con más frecuencia. Explica por qué tus visitas no representan todos los seres vivos que hay en el colegio. Sugiere un cartel, un límite de paso u otra acción acordada."
+      ]
+    ],
+    "care": "Observa desde los caminos y deja los animales, nidos y plantas en su sitio. Evita zonas restringidas. Usa dibujos o fotografías del hallazgo sin personas si el docente lo autoriza.",
+    "question": "Pasaron 10 minutos en el jardín y 2 en el patio. En el jardín anotaron más tipos. ¿Qué deberías hacer?",
+    "options": [
+      [
+        "Repetir con el mismo tiempo y los mismos criterios en ambos lugares.",
+        "Correcto. Así puedes comparar lo que se registró con un esfuerzo similar."
+      ],
+      [
+        "Decir que el patio no tiene seres vivos.",
+        "El tiempo de búsqueda fue diferente. El resultado solo muestra lo que alcanzaron a observar."
+      ],
+      [
+        "Sumar las dos listas y ponerle el nombre del jardín.",
+        "Conserva el lugar de cada registro para que el mapa responda a tu pregunta."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Lugar",
+        "select",
+        [
+          "Sitio A",
+          "Sitio B"
+        ]
+      ],
+      [
+        "Fecha y hora",
+        "text"
+      ],
+      [
+        "Minutos de observación",
+        "number",
+        1,
+        60
+      ],
+      [
+        "Tipos distintos observados",
+        "number",
+        0,
+        200
+      ],
+      [
+        "Rasgos o condiciones",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "tipos visibles en 5 minutos",
+      "values": [
+        5,
+        3
+      ],
+      "labels": [
+        "Jardín A",
+        "Patio B"
+      ],
+      "max": 6,
+      "reading": "Ejemplo de práctica: en una ronda de cinco minutos se distinguieron cinco tipos en el sitio A y tres en el B. Compara cada ronda y evita sumar el mismo tipo varias veces en la lista final."
+    },
+    "evidence": [
+      "Croquis con dos zonas y un registro de tres visitas a cada una.",
+      "Dibujos o descripciones que permitan reconocer los hallazgos.",
+      "Una propuesta de cuidado y una limitación de las observaciones."
+    ],
+    "rubric": [
+      [
+        "Método",
+        "Se observó el mismo tiempo y con las mismas categorías en ambos puntos."
+      ],
+      [
+        "Registro",
+        "Las visitas y los hallazgos se distinguen claramente."
+      ],
+      [
+        "Interpretación",
+        "El equipo explica lo que pudo observar y reconoce un límite."
+      ],
+      [
+        "Propuesta",
+        "La acción de cuidado se relaciona con una evidencia del mapa."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "materia": "",
+    "tema": "ambiente"
+  },
+  "medicion-en-el-colegio": {
+    "title": "¿Dónde da el mejor recreo a la sombra?",
+    "intro": "Busca dos rincones del patio y compara condiciones de sol y sombra. Usa las mediciones para proponer dónde ubicar una actividad de descanso.",
+    "summary": "Haz un mapa de sol y sombra, mide con un protocolo común y propone dónde aprovechar mejor el patio.",
+    "accent": "sol",
+    "duration": "1 clase y 3 mediciones dobles",
+    "product": "Mapa de sombra y recomendación razonada",
+    "supplies": [
+      "Croquis, reloj y lápiz.",
+      "Termómetro ambiental si está disponible. Usa el mismo instrumento o dos comprobados juntos.",
+      "Regla o cinta del colegio para mantener la altura de medición si se usa termómetro."
+    ],
+    "choices": [
+      [
+        "Mapa de sombra",
+        "Versión que funciona sin instrumento.",
+        "Marca cuatro puntos y si están completamente al sol, parcialmente a la sombra o a la sombra. Repite a la misma hora en distintos días."
+      ],
+      [
+        "Temperatura del aire",
+        "Si puedes pedir prestado un termómetro.",
+        "Ubica dos puntos a la misma altura y protege el sensor de la radiación directa con una cubierta ventilada que no lo encierre. Espera que la lectura se estabilice y anota en °C."
+      ],
+      [
+        "Comparación de horarios",
+        "Para proponer el mejor momento de una actividad.",
+        "Repite el mismo recorrido en dos franjas autorizadas y registra cuándo hay más puntos a la sombra. En cada franja, conserva el orden y el criterio de observación."
+      ]
+    ],
+    "sources": [
+      [
+        "Medir longitud, masa y tiempo",
+        "Repasa cómo fijar unidades y repetir mediciones.",
+        "fisica/medir-longitud-masa-y-tiempo.html"
+      ],
+      [
+        "Temperatura y calor",
+        "Distingue temperatura, transferencia de energía y sensación.",
+        "fisica/temperatura-y-calor.html#transferencia"
+      ],
+      [
+        "Temperatura y sensación térmica",
+        "Consulta la explicación y ejemplos de ANEP.",
+        "https://uruguayeduca.anep.edu.uy/sites/default/files/exelearning/06-2026/15576/y_cmo_la_medimos.html"
+      ]
+    ],
+    "video": [
+      "RDOnnSdB7n8",
+      "Física en una taza de café",
+      "Luis Miguel Cabrera",
+      "Relaciona el calor y la temperatura con una medida que puedas hacer en tu recorrido."
+    ],
+    "steps": [
+      [
+        "Elige la pregunta y la versión",
+        "Pregunta qué punto queda a la sombra en la franja del recreo o si hay diferencia de temperatura del aire entre dos puntos. Decide qué versión permiten los materiales disponibles."
+      ],
+      [
+        "Define la forma de medir",
+        "Mantén los puntos, la franja y el criterio de sombra. Si mides temperatura, usa la misma altura, protege el sensor del sol directo y registra las dos lecturas con poca diferencia de tiempo. Anota si cambia la nubosidad."
+      ],
+      [
+        "Haz tres comparaciones",
+        "Mide u observa ambos lugares tres veces. Registra las condiciones de cada comparación. Para la temperatura, resta la lectura de la sombra a la del otro punto solo entre medidas de la misma ronda."
+      ],
+      [
+        "Recomienda un lugar",
+        "Marca en el mapa la zona y el horario recomendados. Si solo observaste sombra, usa ese resultado para justificar el lugar. Si la temperatura salió similar, informa ese resultado y considera también el tamaño o el acceso de la zona."
+      ]
+    ],
+    "care": "Haz observaciones breves con el docente. Busca un recorrido seguro, sin subir a muros ni mirar directamente al Sol. Si hace demasiado calor o llueve, cambia a un punto cubierto y descríbelo en tu registro.",
+    "question": "Un termómetro quedó al sol directo y el otro protegido. ¿Qué cambiarías para comparar la temperatura del aire?",
+    "options": [
+      [
+        "Usar solo el valor más alto.",
+        "El valor mayor puede deberse a que el sensor absorbió radiación."
+      ],
+      [
+        "Proteger ambos sensores del sol directo y usar la misma altura.",
+        "Correcto. También hay que esperar a que se estabilicen y anotar el horario."
+      ],
+      [
+        "Quitar la unidad °C para comparar solamente los números.",
+        "La unidad hace falta para saber qué se midió y comparar los resultados."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Zona",
+        "select",
+        [
+          "Punto A",
+          "Punto B"
+        ]
+      ],
+      [
+        "Fecha y hora",
+        "text"
+      ],
+      [
+        "Estado de sombra",
+        "select",
+        [
+          "Sol",
+          "Sombra parcial",
+          "Sombra"
+        ]
+      ],
+      [
+        "Temperatura (°C)",
+        "number",
+        -20,
+        60,
+        "optional"
+      ],
+      [
+        "Condiciones o nota",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "horarios con sombra (de cuatro observados)",
+      "values": [
+        1,
+        3
+      ],
+      "labels": [
+        "Punto A",
+        "Punto B"
+      ],
+      "max": 4,
+      "reading": "Ejemplo de práctica: en cuatro horarios, el punto A tuvo sombra en uno y el B en tres. El conteo permite preferir B para esas franjas. No informa cuántos grados cambió la temperatura."
+    },
+    "evidence": [
+      "Mapa con zonas y horario de cada observación.",
+      "Tres pares de registros en la misma franja o una comparación de franjas claramente identificada.",
+      "Recomendación con cifras o recuentos y una nota sobre condiciones que pueden cambiar."
+    ],
+    "rubric": [
+      [
+        "Instrumento y unidad",
+        "Usa un criterio de sombra explícito o lecturas con °C y sensor protegido."
+      ],
+      [
+        "Comparación",
+        "Las observaciones se ordenan por zona y franja, con repeticiones."
+      ],
+      [
+        "Conclusión",
+        "La recomendación usa solo lo que midió el grupo."
+      ],
+      [
+        "Comunicación",
+        "El mapa facilita ubicar el lugar y entender cuándo es conveniente."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "materia": "",
+    "tema": "medicion"
+  },
+  "tablas-y-graficas": {
+    "title": "Que los datos cuenten qué cambió",
+    "intro": "Elige un reto del colegio y conviértelo en un gráfico que otro curso pueda interpretar y usar para tomar una decisión.",
+    "summary": "Transforma observaciones del colegio en una tabla y un gráfico de barras, y presenta una mejora que se pueda comprobar.",
+    "accent": "lila",
+    "duration": "2 clases y al menos 2 tomas de datos",
+    "product": "Un cartel con tabla, gráfica y conclusión",
+    "supplies": [
+      "Datos de un proyecto, cuaderno, lápiz, regla y papel para el afiche.",
+      "Si aún faltan datos, una ficha de conteo y tiempo en clase para observar un punto autorizado.",
+      "Calculadora o la tabla digital de esta página, si está disponible."
+    ],
+    "choices": [
+      [
+        "Compara dos momentos",
+        "Usa datos de residuos, agua o energía.",
+        "Conserva el mismo indicador y registra el número de observaciones antes y después. Si cambia el número de observaciones, compara proporciones con sus denominadores."
+      ],
+      [
+        "Compara dos lugares",
+        "Usa registros de sombra o biodiversidad.",
+        "Usa el mismo tiempo, franja y criterio. En el gráfico, indica si contaste lugares a la sombra, tipos vistos u otra medida."
+      ],
+      [
+        "Haz un conteo rápido en clase",
+        "Si no tienes datos previos.",
+        "Durante cinco minutos, cuenta cuántos objetos de muestra limpios se clasifican correctamente con un rótulo A. Repite con un rótulo B y otro grupo de tamaño similar."
+      ]
+    ],
+    "sources": [
+      [
+        "Tablas y gráficos",
+        "Repasa cómo elegir un gráfico según la pregunta.",
+        "estadistica/tablas-y-graficos.html"
+      ],
+      [
+        "Población, muestra y sesgos",
+        "Reconoce qué estudiantes, lugares u horarios representan tus datos.",
+        "estadistica/poblacion-muestra-y-sesgos.html"
+      ],
+      [
+        "Bitácoras de Aplicaciones",
+        "Toma las observaciones de los proyectos del colegio.",
+        "ciencias/aplicaciones/index.html#temas"
+      ]
+    ],
+    "video": [
+      "CvVZpYZcZls",
+      "Tablas y diagramas de barras",
+      "Aula chachi",
+      "Revisa cómo pasar de una tabla a las barras y cómo rotular los ejes."
+    ],
+    "steps": [
+      [
+        "Formula una pregunta que admita respuesta con datos",
+        "Escribe qué comparas y qué mediste. Ejemplo: ¿aumentó el porcentaje de envases aceptados cuando se cambió el rótulo?"
+      ],
+      [
+        "Revisa los registros originales",
+        "Conserva la fecha, el lugar, el total observado y el número de casos. Distingue el cero de un dato que falta. Si tomas datos de otra guía, pregunta cómo se contaron."
+      ],
+      [
+        "Construye la tabla y el gráfico",
+        "Agrupa por momento o lugar. Pon el título y la unidad en el eje vertical. Empieza el eje de barras en cero y conserva una escala común. Si usas porcentajes, escribe también «casos de total»."
+      ],
+      [
+        "Prueba el cartel con otra persona",
+        "Pide a otro equipo que lea tu gráfica antes de oír tu explicación. Pregunta qué cambió, en cuánto y qué falta saber. Añade una propuesta que se pueda volver a medir."
+      ]
+    ],
+    "care": "Usa totales o códigos de puntos. Deja los nombres y las fotos personales fuera del afiche. Conserva los registros reales y marca por separado cualquier ejemplo inventado para practicar.",
+    "question": "Viste 4 casos en 10 observaciones antes y 4 en 20 después. ¿Qué debería mostrar la gráfica?",
+    "options": [
+      [
+        "Dos barras iguales porque ambos recuentos son 4.",
+        "Los totales son distintos. Dos barras de recuentos no describen un cambio de proporción."
+      ],
+      [
+        "40 % antes y 20 % después, con 4 de 10 y 4 de 20 en la tabla.",
+        "Correcto. Puedes comparar la proporción y mantener visibles los totales."
+      ],
+      [
+        "Un porcentaje de 4 % para ambos.",
+        "El porcentaje se obtiene al dividir los casos por el total y multiplicar por 100."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Momento o lugar",
+        "text"
+      ],
+      [
+        "Fecha y fuente",
+        "text"
+      ],
+      [
+        "Total observado",
+        "number",
+        1,
+        10000
+      ],
+      [
+        "Casos que cumplen",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Unidad o nota",
+        "text"
+      ]
+    ],
+    "relation": [
+      3,
+      2
+    ],
+    "example": {
+      "unit": "% de casos del total observado",
+      "values": [
+        40,
+        20
+      ],
+      "labels": [
+        "Antes",
+        "Después"
+      ],
+      "max": 100,
+      "reading": "Ejemplo de práctica: 4 de 10 equivale a 40 %, mientras que 4 de 20 equivale a 20 %. El recuento se mantuvo, pero la proporción se redujo a la mitad."
+    },
+    "evidence": [
+      "Pregunta original y tabla con el número de casos y el total.",
+      "Gráfico con título, categorías, unidad y eje desde cero.",
+      "Conclusión de dos oraciones, dato que la apoya y próximo cambio que se podría medir."
+    ],
+    "rubric": [
+      [
+        "Tabla",
+        "Indica dónde salieron los datos, casos y totales, y señala si faltan observaciones."
+      ],
+      [
+        "Gráfica",
+        "Usa categorías legibles, unidad, escala coherente y eje desde cero."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde con cifras y reconoce un límite."
+      ],
+      [
+        "Comunicación",
+        "Otro equipo pudo leer el gráfico y el autor ajustó su presentación."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "materia": "",
+    "tema": "medicion"
+  },
+  "termo-reutilizado": {
+    "materia": "fisica",
+    "tema": "transferencia-calor",
+    "title": "Un termo con segunda vida",
+    "intro": "Compara fundas reutilizadas para descubrir cuál retrasa el enfriamiento.",
+    "summary": "Compara fundas reutilizadas para descubrir cuál retrasa el enfriamiento.",
+    "accent": "sol",
+    "duration": "2 clases",
+    "product": "Dos vasos etiquetados y una gráfica de enfriamiento",
+    "supplies": [
+      "Dos vasos iguales con tapa",
+      "Agua tibia, termómetro escolar y reloj",
+      "Tela o papel seco y cinta"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Sin funda y Con funda",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Tapas y volumen de agua.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Descenso de temperatura (°C)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/temperatura-y-calor.html#transferencia"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/proyecto-calor-y-energia.html#ideas"
+      ]
+    ],
+    "video": [
+      "RDOnnSdB7n8",
+      "Física en una taza de café",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Agua a 40 °C como máximo, con supervisión. Trabaja con vasos estables y seca los derrames.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Prepara dos vasos iguales. Recubre uno con una funda seca de tela o papel y deja el otro sin funda. Etiquétalos."
+      ],
+      [
+        "Haz la primera prueba",
+        "Agrega la misma cantidad de agua tibia a ambos. Usa tapas equivalentes y mide la temperatura inicial."
+      ],
+      [
+        "Compara y repite",
+        "Mide cada vaso cada cinco minutos durante veinte minutos. Conserva el lugar, sensor y profundidad de lectura."
+      ],
+      [
+        "Explica lo que observaste",
+        "Repite intercambiando las posiciones. Calcula cuánto bajó cada temperatura y grafica temperatura contra tiempo."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Vaso de control, sin funda",
+        "Vaso con funda seca del mismo tamaño",
+        "Termómetro al centro del agua"
+      ],
+      "arrangement": "Deja los dos vasos juntos, separados unos centímetros, a la sombra. Ambos tienen tapa igual. La funda cubre el cuerpo de uno de los vasos y deja libre el punto de lectura.",
+      "result": "El equipo compara curvas que parten de temperaturas parecidas. La curva con menor descenso durante el mismo tiempo corresponde al recipiente que conservó mejor la temperatura."
+    },
+    "question": "¿Es justa una prueba con el vaso con funda tapado y el de control abierto?",
+    "options": [
+      [
+        "Sí, si los dos vasos son iguales.",
+        "Los vasos iguales ayudan, pero la tapa también cambia el enfriamiento."
+      ],
+      [
+        "No. Hay que usar tapas equivalentes y variar solo la funda.",
+        "Correcto. Así la comparación permite estudiar el material de la funda."
+      ],
+      [
+        "Sí, porque el agua parte de la misma temperatura.",
+        "Además de la temperatura inicial, conviene igualar las tapas y el volumen."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Descenso de temperatura (°C)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Descenso de temperatura (°C)",
+      "labels": [
+        "Sin funda",
+        "Con funda"
+      ],
+      "values": [
+        8,
+        4
+      ],
+      "max": 10,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Dos vasos etiquetados y una gráfica de enfriamiento.",
+      "Anota las temperaturas cada cinco minutos, la diferencia final y qué mantuviste igual.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/temperatura-y-calor.html#transferencia",
+      "fisica/proyecto-calor-y-energia.html#ideas"
+    ],
+    "figure": [
+      "montaje-termo",
+      "Dos vasos iguales, uno con una funda de tela, junto a un termómetro.",
+      "Prototipo de comparación con vasos del mismo tamaño. La funda cubre solo uno de ellos."
+    ]
+  },
+  "hielera-escolar": {
+    "materia": "fisica",
+    "tema": "calorimetria",
+    "title": "Hielera para una salida",
+    "intro": "Compara dos cajas y mide cuál deja menos agua de fusión en el mismo tiempo.",
+    "summary": "Compara dos cajas y mide cuál deja menos agua de fusión en el mismo tiempo.",
+    "accent": "agua",
+    "duration": "1 clase y una repetición",
+    "product": "Dos cajas comparables y tabla de agua fundida",
+    "supplies": [
+      "Dos cajas iguales y dos vasos con tapa",
+      "Hielo del mismo molde, agua y reloj",
+      "Papel, cartón o tela seca y vaso graduado"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Caja de control y Caja con funda",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Masa inicial, ubicación y tiempo.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Agua fundida en 20 minutos (mL)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/calorimetria-y-cambios-de-fase.html#laboratorio-fases"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/proyecto-calor-y-energia.html#ideas"
+      ]
+    ],
+    "video": [
+      "RDOnnSdB7n8",
+      "Física en una taza de café",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa bandejas para los derrames y evita sostener hielo mucho tiempo. El hielo del experimento se desecha.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Forra solo una caja con un material seco, sin cambiar su forma ni su tamaño."
+      ],
+      [
+        "Haz la primera prueba",
+        "Pon masas iguales de hielo del mismo molde en vasos iguales. Sitúa un vaso en cada caja y cúbrelas de la misma manera."
+      ],
+      [
+        "Compara y repite",
+        "Espera veinte minutos sin abrir las cajas. Al final mide el agua líquida de cada vaso en mililitros y anota si queda hielo."
+      ],
+      [
+        "Explica lo que observaste",
+        "Repite cambiando de posición las cajas. Compara los mililitros fundidos y explica qué diseño probarías después."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Caja sin aislante adicional",
+        "Caja revestida con papel o tela",
+        "Vaso graduado para el agua de fusión"
+      ],
+      "arrangement": "Las cajas quedan cerradas bajo la misma sombra. Dentro de cada una, un vaso igual contiene hielo. Al final, se ve por separado el hielo restante y el agua líquida recogida.",
+      "result": "Con masas iniciales iguales, el diseño que deje menos agua fundida en veinte minutos retrasó más la fusión en esa prueba. Puede haber temperaturas muy similares mientras queda hielo."
+    },
+    "question": "Al final, los dos vasos están casi a la misma temperatura. ¿Qué otro dato ayuda a comparar el hielo?",
+    "options": [
+      [
+        "El volumen de agua de fusión tras el mismo intervalo.",
+        "Correcto. Mientras quede hielo, la temperatura puede cambiar poco aunque se funda una cantidad distinta."
+      ],
+      [
+        "El color de las cajas.",
+        "El color puede afectar un montaje, pero no mide cuánto hielo se fundió."
+      ],
+      [
+        "Medir un vaso hoy y otro mañana.",
+        "Conserva el mismo intervalo y la misma masa inicial de hielo."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Agua fundida en 20 minutos (mL)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Agua fundida en 20 minutos (mL)",
+      "labels": [
+        "Caja de control",
+        "Caja con funda"
+      ],
+      "values": [
+        17,
+        9
+      ],
+      "max": 20,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Dos cajas comparables y tabla de agua fundida.",
+      "Dibuja la caja por dentro y compara cuánto hielo permaneció o cuánta agua se formó.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/calorimetria-y-cambios-de-fase.html#laboratorio-fases",
+      "fisica/proyecto-calor-y-energia.html#ideas"
+    ]
+  },
+  "aire-que-ocupa-mas": {
+    "materia": "fisica",
+    "tema": "termodinamica",
+    "title": "Aire que ocupa más espacio",
+    "intro": "Compara cómo cambia un globo sobre una botella al pasar de agua fresca a tibia.",
+    "summary": "Compara cómo cambia un globo sobre una botella al pasar de agua fresca a tibia.",
+    "accent": "lila",
+    "duration": "1 clase",
+    "product": "Comparación de dos baños con dibujos y medidas",
+    "supplies": [
+      "Dos botellas rígidas iguales y dos globos del mismo tipo",
+      "Dos recipientes abiertos, agua fresca y agua tibia",
+      "Hilo, regla y termómetro escolar"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Baño fresco y Baño tibio",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Botella, globo y tiempo.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Contorno del globo (cm)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/termodinamica.html#investigar-termodinamica"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/proyecto-calor-y-energia.html#ideas"
+      ]
+    ],
+    "video": [
+      "Z6JGLOWXkg4",
+      "Termodinámica. Las reglas de la energía",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa bandejas abiertas y agua templada con el docente. Evita botellas tapadas herméticamente y fuentes directas de calor.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Pon un globo en cada botella y comprueba que la unión quede ajustada. Marca la misma profundidad de inmersión."
+      ],
+      [
+        "Haz la primera prueba",
+        "Pon una botella en agua fresca y otra en agua tibia a 40 °C como máximo. Mantén el mismo tiempo de exposición."
+      ],
+      [
+        "Compara y repite",
+        "Mide el contorno de los globos con hilo sin apretarlos. Si un globo apenas se mueve, toma nota y revisa si hubo fuga."
+      ],
+      [
+        "Explica lo que observaste",
+        "Cambia las botellas de baño y repite tras volver a las condiciones iniciales. Registra la temperatura de cada baño y el contorno, que sirve de indicador indirecto."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Botella en baño fresco",
+        "Botella en baño tibio",
+        "Hilo alrededor de la parte ancha del globo"
+      ],
+      "arrangement": "Las botellas están verticales de modo que los globos quedan por encima del agua. Las dos bandejas tienen igual profundidad. El hilo permite comparar el contorno de los globos.",
+      "result": "El globo del baño tibio puede ensancharse algo más si la unión está bien sellada y el globo cede. Un cambio pequeño también es un resultado que se puede discutir."
+    },
+    "question": "El globo del baño tibio apenas cambió. ¿Qué conviene hacer primero?",
+    "options": [
+      [
+        "Acercar la botella al fuego.",
+        "El proyecto solo usa baños frescos o tibios supervisados."
+      ],
+      [
+        "Revisar la unión, anotar el resultado y repetir manteniendo tiempos.",
+        "Correcto. Una fuga, un globo muy rígido u otra condición puede explicar un cambio pequeño."
+      ],
+      [
+        "Escribir que se infló el doble.",
+        "Registra la medida real, aunque el cambio sea menor que el esperado."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Contorno del globo (cm)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Contorno del globo (cm)",
+      "labels": [
+        "Baño fresco",
+        "Baño tibio"
+      ],
+      "values": [
+        5,
+        12
+      ],
+      "max": 15,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Comparación de dos baños con dibujos y medidas.",
+      "Explica de dónde recibe energía el aire y qué impide que el contorno se lea como un volumen.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/termodinamica.html#investigar-termodinamica",
+      "fisica/proyecto-calor-y-energia.html#ideas"
+    ],
+    "figure": [
+      "montaje-aire",
+      "Dos botellas en baños de agua abiertos, una con el globo más abultado y otra con el globo caído.",
+      "Botellas en baños abiertos. El globo puede cambiar de tamaño al variar la temperatura del aire."
+    ]
+  },
+  "gas-presion-volumen": {
+    "materia": "fisica",
+    "tema": "termodinamica",
+    "title": "Presiona un gas en el simulador",
+    "intro": "Cambia el volumen a temperatura constante y averigua cómo responde la presión.",
+    "summary": "Cambia el volumen a temperatura constante y averigua cómo responde la presión.",
+    "accent": "lila",
+    "duration": "1 clase",
+    "product": "Tabla de presión y volumen y gráfica",
+    "supplies": [
+      "Computador o tableta con acceso a PhET",
+      "Cuaderno o bitácora digital",
+      "Papel cuadriculado"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Volumen V y Volumen V/2",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Temperatura y número de partículas.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Presión ilustrativa (kPa)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/termodinamica.html#investigar-termodinamica"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "https://phet.colorado.edu/es/simulations/gas-properties"
+      ]
+    ],
+    "video": [
+      "Z6JGLOWXkg4",
+      "Termodinámica. Las reglas de la energía",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Haz la compresión únicamente en el simulador. Las lecturas son datos simulados.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Abre Propiedades de los Gases, agrega partículas y elige temperatura constante. No bombee partículas después de iniciar."
+      ],
+      [
+        "Haz la primera prueba",
+        "Registra temperatura, presión y volumen. Si solo aparece el ancho, anótalo como ancho y aclara que representa el cambio de volumen con la otra dimensión fija."
+      ],
+      [
+        "Compara y repite",
+        "Reduce la cámara en tres ajustes moderados. Espera que la lectura se estabilice y anota los valores en las mismas unidades."
+      ],
+      [
+        "Explica lo que observaste",
+        "Dibuja presión contra volumen o ancho. Compara proporciones aproximadas y explica por qué las lecturas de presión pueden fluctuar."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Cantidad fija de partículas",
+        "Cámara con pared móvil",
+        "Lecturas de volumen y presión estabilizadas"
+      ],
+      "arrangement": "El registro muestra una cámara a dos tamaños, con la misma cantidad de gas y temperatura. Al lado de cada dibujo quedan escritas la presión y la medida disponible del tamaño de la cámara.",
+      "result": "A temperatura constante, con la misma cantidad de gas, una cámara más pequeña da mayor presión media. Si se aproxima a la mitad del volumen, se espera aproximadamente el doble de presión."
+    },
+    "question": "Si comprimes el mismo gas a temperatura constante, ¿qué esperas que ocurra con su presión media?",
+    "options": [
+      [
+        "Que baje.",
+        "A menor volumen, en este modelo el gas ejerce mayor presión media."
+      ],
+      [
+        "Que se mantenga siempre igual.",
+        "La que se mantiene fija es la temperatura."
+      ],
+      [
+        "Que suba.",
+        "Correcto. Eso se comprueba con las lecturas estabilizadas del simulador."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Presión ilustrativa (kPa)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Presión ilustrativa (kPa)",
+      "labels": [
+        "Volumen V",
+        "Volumen V/2"
+      ],
+      "values": [
+        100,
+        200
+      ],
+      "max": 220,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Tabla de presión y volumen y gráfica.",
+      "Adjunta tres pares de datos simulados, con la temperatura y la cantidad de gas que mantuviste.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/termodinamica.html#investigar-termodinamica"
+    ]
+  },
+  "barcos-carga": {
+    "materia": "fisica",
+    "tema": "mecanica-de-fluidos",
+    "title": "Un barco que aguante más carga",
+    "intro": "Con el mismo material, crea dos formas y compara cuánta carga sostienen antes de que entre agua.",
+    "summary": "Con el mismo material, crea dos formas y compara cuánta carga sostienen antes de que entre agua.",
+    "accent": "agua",
+    "duration": "1 clase y tres pruebas",
+    "product": "Dos cascos y tabla de carga máxima",
+    "supplies": [
+      "Dos hojas iguales de aluminio y recipiente plástico con agua",
+      "Fichas iguales que puedan recuperarse",
+      "Regla, paño y bandeja"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Casco angosto y Casco ancho",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Tamaño de hoja y fichas.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Carga ilustrativa (fichas)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/hidrostatica.html#sec-teoria"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/hidrostatica.html#sec-sim"
+      ]
+    ],
+    "video": [
+      "f7FL-1vsw3M",
+      "Fluidos. El misterio del barco",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Pliega los bordes del aluminio, usa un recipiente plástico estable y seca el área al terminar.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Reparte dos hojas de igual tamaño. Modela un casco ancho y otro angosto, con bordes que impidan la entrada de agua."
+      ],
+      [
+        "Haz la primera prueba",
+        "Pon el primero en el recipiente. Coloca las fichas de una en una en el centro hasta que aparezca la primera entrada de agua. Cuenta cuántas sostenía justo antes."
+      ],
+      [
+        "Compara y repite",
+        "Repite con el otro casco. Realiza tres intentos por forma y conserva la profundidad del agua, peso de las fichas y método de carga."
+      ],
+      [
+        "Explica lo que observaste",
+        "Calcula la mediana de cada grupo. Dibuja el casco ganador y relaciona su forma con el volumen de agua que pudo desplazar."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Casco angosto de borde alto",
+        "Casco ancho con bordes firmes",
+        "Fichas colocadas de una en una en el centro"
+      ],
+      "arrangement": "Los dos barcos son del mismo material, pero tienen formas distintas. Cada casco sostiene fichas en el centro y se prueban por turnos en el mismo recipiente.",
+      "result": "Se muestran dos cascos y la carga de cada uno. El mejor desempeño es el que se repite en el grupo de ensayos. La forma y la estabilidad pueden influir a la vez."
+    },
+    "question": "¿En qué momento debes anotar la carga que consiguió sostener el barco?",
+    "options": [
+      [
+        "Justo antes de la primera entrada de agua.",
+        "Correcto. Usa ese criterio para las dos formas y todas las pruebas."
+      ],
+      [
+        "Cuando ya está lleno de agua.",
+        "En ese momento el barco ya superó el límite acordado."
+      ],
+      [
+        "Cuando se inclina, aunque siga flotando.",
+        "La inclinación se puede registrar aparte. Aquí el criterio elegido es la primera entrada de agua."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Carga ilustrativa (fichas)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Carga ilustrativa (fichas)",
+      "labels": [
+        "Casco angosto",
+        "Casco ancho"
+      ],
+      "values": [
+        6,
+        11
+      ],
+      "max": 12,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Dos cascos y tabla de carga máxima.",
+      "Entrega dibujos comparables y el recuento justo antes de que entrara agua en cada ensayo.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/hidrostatica.html#sec-teoria",
+      "fisica/hidrostatica.html#sec-sim"
+    ]
+  },
+  "tuberia-estrecha": {
+    "materia": "fisica",
+    "tema": "mecanica-de-fluidos",
+    "title": "La tubería que se estrecha",
+    "intro": "Diseña una maqueta de una tubería y compara velocidades en el simulador con caudal fijo.",
+    "summary": "Diseña una maqueta de una tubería y compara velocidades en el simulador con caudal fijo.",
+    "accent": "agua",
+    "duration": "1 clase",
+    "product": "Maqueta de papel y comparación de radios y velocidades",
+    "supplies": [
+      "Dos rollos de cartón de distinto ancho",
+      "Cinta, papel para rótulos y regla",
+      "Simulador de Hidrodinámica de VirtualLab"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Radios iguales y Salida de radio r/2",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Caudal y radio de entrada.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Rapidez relativa a la entrada",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/hidrodinamica.html#sec-sim"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/ecuacion-de-bernoulli.html#sec-formulas"
+      ]
+    ],
+    "video": [
+      "hHEd6rfc6xg",
+      "Los secretos del agua",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "La maqueta es seca. No conectes mangueras a la red del colegio ni presurices recipientes.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Arma una maqueta seca con dos rollos de cartón conectados mediante un embudo de papel. Señala entrada y salida."
+      ],
+      [
+        "Haz la primera prueba",
+        "En el simulador de Hidrodinámica, conserva el caudal y el radio de entrada. Primero iguala los radios y anota las velocidades."
+      ],
+      [
+        "Compara y repite",
+        "Reduce el radio de salida a la mitad y compara las velocidades. Prueba otro radio intermedio sin cambiar el caudal."
+      ],
+      [
+        "Explica lo que observaste",
+        "Representa todas las lecturas en la maqueta o en una tabla. Explica qué sucede con el área y por qué la comparación supone un caudal fijo."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Tramo ancho, radio r₁",
+        "Estrechamiento de cartón",
+        "Tramo angosto, radio r₂ y flecha de velocidad"
+      ],
+      "arrangement": "La maqueta tiene dos secciones conectadas, ambas con su radio señalado. Dibuja una flecha más larga en la sección que el modelo muestre con mayor rapidez.",
+      "result": "Con el mismo caudal, reducir el radio a la mitad reduce el área a la cuarta parte y multiplica la rapidez por cuatro. La maqueta muestra geometría, mientras que los valores salen del simulador."
+    },
+    "question": "Con caudal fijo, si reduces el radio a la mitad, ¿qué pasa con la rapidez en esa sección?",
+    "options": [
+      [
+        "Se reduce a la mitad.",
+        "Al estrecharse, el modelo necesita mayor rapidez para mantener el caudal."
+      ],
+      [
+        "Se duplica.",
+        "El área cambia con el cuadrado del radio, no en la misma proporción."
+      ],
+      [
+        "Se multiplica por cuatro.",
+        "Correcto. Con una cuarta parte del área, la rapidez es cuatro veces mayor en este modelo."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Rapidez relativa a la entrada",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Rapidez relativa a la entrada",
+      "labels": [
+        "Radios iguales",
+        "Salida de radio r/2"
+      ],
+      "values": [
+        1,
+        4
+      ],
+      "max": 4,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Maqueta de papel y comparación de radios y velocidades.",
+      "Anota tres pares de radios y velocidades del modelo y rotula la relación en el dibujo.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/hidrodinamica.html#sec-sim",
+      "fisica/ecuacion-de-bernoulli.html#sec-formulas"
+    ]
+  },
+  "rampa-prueba-justa": {
+    "materia": "fisica",
+    "tema": "mecanica",
+    "title": "Una rampa, dos inclinaciones",
+    "intro": "Mide el tiempo de bajada del mismo carrito en una rampa baja y elige cómo mejorar la prueba.",
+    "summary": "Mide el tiempo de bajada del mismo carrito en una rampa baja y elige cómo mejorar la prueba.",
+    "accent": "menta",
+    "duration": "1 clase",
+    "product": "Rampa con marcas y tabla de tiempos",
+    "supplies": [
+      "Cartón rígido, libros y superficie despejada",
+      "Carrito pequeño y cronómetro",
+      "Papel para marcas y tope blando"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Inclinación baja y Inclinación mayor",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Carrito, recorrido y manera de soltarlo.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Tiempo ilustrativo (s)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/la-fisica-en-la-vida-cotidiana.html#prueba"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/describir-el-movimiento.html#laboratorio"
+      ]
+    ],
+    "video": [
+      "wcHoWdWvceY",
+      "La física en la vida cotidiana",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa una rampa baja y un recorrido despejado. Ningún objeto debe salir del montaje.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Coloca una rampa sobre un apoyo bajo. Marca salida y meta sobre el cartón y pon un tope después de la meta."
+      ],
+      [
+        "Haz la primera prueba",
+        "Suelta el carrito sin empujarlo desde la marca. Cronometra su paso por la meta y registra tres intentos."
+      ],
+      [
+        "Compara y repite",
+        "Cambia solo la altura del apoyo. Repite con el mismo carrito, recorrido y modo de soltar."
+      ],
+      [
+        "Explica lo que observaste",
+        "Compara la mediana de los tres tiempos por condición y discute cómo puede afectar el tiempo de reacción."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Salida fija en el cartón",
+        "Dos alturas, mismo recorrido",
+        "Meta y tope blando"
+      ],
+      "arrangement": "Un extremo del cartón queda sobre libros firmes. Las dos marcas de la rampa y el tope permanecen en el mismo lugar al cambiar la altura.",
+      "result": "Se conservan las marcas y el carrito. La mayor inclinación suele acortar el tiempo si las ruedas y la superficie se mantienen iguales."
+    },
+    "question": "¿Qué cambios permiten comprobar el efecto de la inclinación?",
+    "options": [
+      [
+        "Cambiar la inclinación y el carrito.",
+        "Si cambias el carrito, el tiempo puede variar también por sus ruedas o su masa."
+      ],
+      [
+        "Cambiar solo la altura del apoyo.",
+        "Correcto. Conserva el carrito, las marcas y el modo de soltarlo."
+      ],
+      [
+        "Cambiar la salida al subir la rampa.",
+        "Mantén el recorrido para que el tiempo represente la diferencia de inclinación."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Tiempo ilustrativo (s)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Tiempo ilustrativo (s)",
+      "labels": [
+        "Inclinación baja",
+        "Inclinación mayor"
+      ],
+      "values": [
+        4,
+        2
+      ],
+      "max": 5,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Rampa con marcas y tabla de tiempos.",
+      "Presenta los seis tiempos, la mediana de cada inclinación y el punto donde mediste.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/la-fisica-en-la-vida-cotidiana.html#prueba",
+      "fisica/describir-el-movimiento.html#laboratorio"
+    ]
+  },
+  "interruptor-circuito": {
+    "materia": "fisica",
+    "tema": "electricidad",
+    "title": "Un interruptor que decide si hay luz",
+    "intro": "Construye y prueba un circuito en el simulador. Explica por qué enciende al cerrar el interruptor.",
+    "summary": "Construye y prueba un circuito en el simulador. Explica por qué enciende al cerrar el interruptor.",
+    "accent": "sol",
+    "duration": "1 clase",
+    "product": "Dos esquemas y lecturas de corriente",
+    "supplies": [
+      "Simulador de circuitos de VirtualLab",
+      "Cuaderno, lápiz y regla",
+      "Tarjetas de cartón para dibujar los componentes"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Abierto y Cerrado a 3 Ω",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Pila y resistencia al comparar el interruptor.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Corriente del modelo (A)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/luz-sonido-y-circuitos-primeros-pasos.html#laboratorio"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/electrodinamica.html#sec-teoria"
+      ]
+    ],
+    "video": [
+      "xw1wZaNmZOI",
+      "Misterio eléctrico",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Trabaja en el simulador. No manipules enchufes ni aparatos del colegio.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Abre el laboratorio de circuitos de la lección de primeros pasos y localiza pila, interruptor y resistencia."
+      ],
+      [
+        "Haz la primera prueba",
+        "Fija 6 V y 3 Ω en el modelo. Cierra el circuito virtual y registra la corriente."
+      ],
+      [
+        "Compara y repite",
+        "Abre el interruptor sin cambiar pila ni resistencia. Registra la corriente y dibuja el circuito abierto."
+      ],
+      [
+        "Explica lo que observaste",
+        "Vuelve a cerrar y duplica la resistencia. Compara con el primer dato y explica qué mantuviste constante."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Pila virtual de baja tensión",
+        "Interruptor virtual abierto o cerrado",
+        "Resistor virtual"
+      ],
+      "arrangement": "El dibujo muestra dos circuitos con los mismos componentes. Uno tiene camino completo y el otro tiene una separación visible en el interruptor.",
+      "result": "Con 6 V y 3 Ω el circuito cerrado indica 2 A. Abierto indica cero. Cerrado con 6 Ω indica 1 A."
+    },
+    "question": "¿Qué ocurre al abrir el interruptor en el circuito virtual?",
+    "options": [
+      [
+        "La corriente cae a cero porque el camino queda interrumpido.",
+        "Correcto. La pila puede mantener diferencia de potencial, pero el camino está abierto."
+      ],
+      [
+        "La pila deja de tener voltaje de inmediato.",
+        "La pila puede mantener voltaje aunque no circule corriente en este circuito."
+      ],
+      [
+        "La corriente se duplica.",
+        "Abrir el interruptor rompe el recorrido de la corriente."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Corriente del modelo (A)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Corriente del modelo (A)",
+      "labels": [
+        "Abierto",
+        "Cerrado a 3 Ω"
+      ],
+      "values": [
+        0,
+        2
+      ],
+      "max": 2,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Dos esquemas y lecturas de corriente.",
+      "Entrega dos esquemas y las lecturas en amperios.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/luz-sonido-y-circuitos-primeros-pasos.html#laboratorio",
+      "fisica/electrodinamica.html#sec-teoria"
+    ]
+  },
+  "manivela-generadora": {
+    "materia": "fisica",
+    "tema": "electricidad",
+    "title": "Electricidad al girar una manivela",
+    "intro": "Compara el voltaje de un pequeño motor usado como generador al girarlo a mano.",
+    "summary": "Compara el voltaje de un pequeño motor usado como generador al girarlo a mano.",
+    "accent": "sol",
+    "duration": "2 clases",
+    "product": "Prototipo de mano y tabla de voltajes",
+    "supplies": [
+      "Motor pequeño de corriente continua prestado, suelto y desconectado",
+      "Rueda ligera de cartón o manivela y cinta",
+      "Multímetro escolar y cables protegidos"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Eje quieto y Giro uniforme",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Motor, manivela y conexiones.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Voltaje ilustrativo (V)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/electromagnetismo.html#motores"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/proyecto-ondas-y-campos.html#ideas"
+      ]
+    ],
+    "video": [
+      "emwwqCn5Rcw",
+      "Telaraña electromagnética",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa un motor pequeño ya suelto y prestado. No abras aparatos ni conectes el motor a pilas o a la red eléctrica. Fija bien la rueda.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Con el docente, fija el motor pequeño a una base. Pon una manivela ligera en el eje y prepara el multímetro en tensión continua."
+      ],
+      [
+        "Haz la primera prueba",
+        "Conecta los dos terminales al medidor. Anota lo que indica con el eje quieto."
+      ],
+      [
+        "Compara y repite",
+        "Gira despacio y luego un poco más rápido. Cuenta vueltas en diez segundos y registra el voltaje y su signo. Repite al menos tres veces."
+      ],
+      [
+        "Explica lo que observaste",
+        "Invierte el giro a rapidez parecida en una prueba aparte. Anota si cambia el signo y explica el recorrido de la energía."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Manivela de cartón",
+        "Motor sujeto a la base",
+        "Multímetro en tensión continua"
+      ],
+      "arrangement": "El motor queda firme en la base. Dos cables van del motor al medidor. La manivela se gira a mano.",
+      "result": "El voltaje aparece al girar y suele aumentar con la rapidez. Al invertir el giro, se espera invertir el signo con las mismas conexiones."
+    },
+    "question": "¿Qué medición sirve mejor como control para saber si el voltaje aparece al girar?",
+    "options": [
+      [
+        "El motor desconectado del multímetro.",
+        "Así no puedes medir el circuito que quieres comparar."
+      ],
+      [
+        "El mismo motor conectado, con su eje quieto.",
+        "Correcto. Usa el mismo medidor y las mismas conexiones."
+      ],
+      [
+        "Girar un motor distinto.",
+        "Un motor distinto cambia otras características."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Voltaje ilustrativo (V)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Voltaje ilustrativo (V)",
+      "labels": [
+        "Eje quieto",
+        "Giro uniforme"
+      ],
+      "values": [
+        0,
+        0.5
+      ],
+      "max": 1,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Prototipo de mano y tabla de voltajes.",
+      "Presenta voltajes, vueltas por diez segundos y un dibujo de las conexiones.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/electromagnetismo.html#motores",
+      "fisica/proyecto-ondas-y-campos.html#ideas"
+    ]
+  },
+  "laberinto-de-imanes": {
+    "materia": "fisica",
+    "tema": "magnetismo",
+    "title": "Un laberinto que se mueve sin tocarlo",
+    "intro": "Haz avanzar una ficha con un imán grande y prueba qué pasa al añadir capas de cartón.",
+    "summary": "Haz avanzar una ficha con un imán grande y prueba qué pasa al añadir capas de cartón.",
+    "accent": "lila",
+    "duration": "1 clase",
+    "product": "Laberinto, ficha guiada y recuento de recorridos",
+    "supplies": [
+      "Cartón, cinta y marcador",
+      "Imán grande de ferrita prestado",
+      "Clip de acero completamente cubierto con papel y cinta"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Una capa y Tres capas",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Imán, ficha, trazado y número de intentos.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Recorridos completos de 5 intentos",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/magnetismo.html#sec-teoria"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/proyecto-ondas-y-campos.html#ideas"
+      ]
+    ],
+    "video": [
+      "h-Fh01heexM",
+      "Magnetismo. Superpoder",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa un imán grande de ferrita. Mantén cubierto el clip y devuelve los materiales al finalizar.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Dibuja el trayecto y sujeta el cartón a dos apoyos estables."
+      ],
+      [
+        "Haz la primera prueba",
+        "Cubre el clip por completo con papel y úsalo como ficha. Guíalo con el imán desde debajo."
+      ],
+      [
+        "Compara y repite",
+        "Haz cinco intentos con una capa de cartón y cinco con tres capas. Registra recorridos completos y lugares donde se perdió la ficha."
+      ],
+      [
+        "Explica lo que observaste",
+        "Pide a otro equipo que use el laberinto. Anota qué parte del diseño le ayudó o dónde necesitó indicaciones."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Ficha sobre el trayecto",
+        "Laberinto de cartón",
+        "Imán por debajo de la base"
+      ],
+      "arrangement": "La ficha queda encima del camino dibujado. El imán se mueve por debajo sin tocar la ficha. Dos apoyos bajos dejan espacio a la mano.",
+      "result": "La ficha sigue al imán si la separación es pequeña. El equipo busca un espesor que permita guiarla con facilidad."
+    },
+    "question": "¿Qué conviene mantener igual para comparar una y tres capas de cartón?",
+    "options": [
+      [
+        "Cambiar de imán para cada grosor.",
+        "Así se mezclan el efecto del cartón y el del imán."
+      ],
+      [
+        "Usar la misma ficha, el mismo imán y el mismo recorrido.",
+        "Correcto. Las capas son la variable que se compara."
+      ],
+      [
+        "Hacer cinco intentos con una capa y uno con tres.",
+        "Usa el mismo número de intentos para comparar el recuento directamente."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Recorridos completos de 5 intentos",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Recorridos completos de 5 intentos",
+      "labels": [
+        "Una capa",
+        "Tres capas"
+      ],
+      "values": [
+        5,
+        2
+      ],
+      "max": 5,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Laberinto, ficha guiada y recuento de recorridos.",
+      "Muestra las dos configuraciones, los resultados por intento y una mejora del recorrido.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/magnetismo.html#sec-teoria",
+      "fisica/proyecto-ondas-y-campos.html#ideas"
+    ],
+    "figure": [
+      "montaje-laberinto",
+      "Un laberinto de cartón con una ficha arriba y una mano que sostiene un imán grande bajo la base.",
+      "La ficha se mueve por encima del cartón mientras el imán se desplaza por debajo."
+    ]
+  },
+  "sombras-en-escena": {
+    "materia": "fisica",
+    "tema": "optica",
+    "title": "Un teatro de sombras para investigar",
+    "intro": "Construye una pantalla y comprueba cómo cambia la sombra al acercar la silueta a la linterna.",
+    "summary": "Construye una pantalla y comprueba cómo cambia la sombra al acercar la silueta a la linterna.",
+    "accent": "sol",
+    "duration": "1 clase",
+    "product": "Teatro, dos sombras trazadas y tabla de anchos",
+    "supplies": [
+      "Linterna común, hoja blanca y cartón",
+      "Regla y cinta",
+      "Dos soportes de cartón"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Objeto lejos de la luz y Objeto cerca de la luz",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Fuente, pantalla y silueta.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Ancho ilustrativo de la sombra (cm)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/luz-sonido-y-circuitos-primeros-pasos.html#prueba"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/naturaleza-de-la-luz.html#sec-teoria"
+      ]
+    ],
+    "video": [
+      "i8Tg4-6Wxlw",
+      "Naturaleza de la luz",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa una linterna común apuntada hacia la pantalla. No emplees láseres ni ilumines directamente los ojos.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Pega una hoja a un marco de cartón para hacer la pantalla. Coloca una linterna a unos cincuenta centímetros."
+      ],
+      [
+        "Haz la primera prueba",
+        "Pon una silueta de cartón entre la linterna y la pantalla, a veinte centímetros de la fuente. Dibuja el borde de la sombra."
+      ],
+      [
+        "Compara y repite",
+        "Acerca la silueta a la pantalla sin cambiar su tamaño ni mover la linterna. Dibuja el segundo borde y mide los anchos."
+      ],
+      [
+        "Explica lo que observaste",
+        "Repite, compara y explica los dos tamaños con un dibujo del camino de la luz."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Linterna fija",
+        "Silueta opaca desplazable",
+        "Pantalla con la sombra trazada"
+      ],
+      "arrangement": "La linterna ilumina una silueta entre ella y la pantalla. Las tres piezas quedan alineadas y la pantalla tiene una regla junto a la base.",
+      "result": "Con la misma pantalla y la misma silueta, la sombra suele ser mayor cuando el objeto se acerca a una fuente de luz pequeña."
+    },
+    "question": "¿Qué moverías para comparar el efecto de la posición de la silueta?",
+    "options": [
+      [
+        "La linterna y la pantalla al mismo tiempo.",
+        "Cambiar dos posiciones impide saber qué causó la diferencia."
+      ],
+      [
+        "La silueta solamente, con la linterna y la pantalla fijas.",
+        "Correcto. Así el cambio se relaciona con la posición de la silueta."
+      ],
+      [
+        "Cambiar la silueta por otra más grande.",
+        "Cambiar su tamaño también cambia la sombra y haría difícil interpretar la prueba."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Ancho ilustrativo de la sombra (cm)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Ancho ilustrativo de la sombra (cm)",
+      "labels": [
+        "Objeto lejos de la luz",
+        "Objeto cerca de la luz"
+      ],
+      "values": [
+        8,
+        13
+      ],
+      "max": 15,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Teatro, dos sombras trazadas y tabla de anchos.",
+      "Entrega el dibujo de rayos, las distancias y el ancho de las dos sombras.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/luz-sonido-y-circuitos-primeros-pasos.html#prueba",
+      "fisica/naturaleza-de-la-luz.html#sec-teoria"
+    ]
+  },
+  "pulso-en-una-cuerda": {
+    "materia": "fisica",
+    "tema": "ondas",
+    "title": "El pulso que viaja y vuelve",
+    "intro": "Dibuja cómo se refleja un pulso en una cuerda con un extremo fijo y con un extremo libre.",
+    "summary": "Dibuja cómo se refleja un pulso en una cuerda con un extremo fijo y con un extremo libre.",
+    "accent": "agua",
+    "duration": "1 clase",
+    "product": "Tira de dibujos y registro de la simulación",
+    "supplies": [
+      "Simulador PhET Onda en una cuerda",
+      "Cuadrícula del simulador",
+      "Cuaderno y lápiz"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Extremo fijo y Extremo libre",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Tensión, amplitud y amortiguamiento.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Pulso invertido (0 = no, 1 = sí)",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/ondas-y-sonido.html#sec-phet"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "https://phet.colorado.edu/es/simulations/wave-on-a-string"
+      ]
+    ],
+    "video": [
+      "_D7zaQN-M6Y",
+      "Ondas y sonido. El universo en vibración",
+      "Luis Miguel Cabrera",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa el simulador para controlar el extremo. Esta práctica no necesita equipos de sonido.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Abre Onda en una cuerda. Selecciona Pulso, un extremo fijo y amortiguamiento bajo."
+      ],
+      [
+        "Haz la primera prueba",
+        "Genera un pulso y pausa antes y después del rebote. Dibuja si la cresta queda arriba o abajo de la línea de equilibrio."
+      ],
+      [
+        "Compara y repite",
+        "Cambia a extremo libre sin variar la tensión, amplitud o amortiguamiento. Repite y dibuja el resultado con la misma escala."
+      ],
+      [
+        "Explica lo que observaste",
+        "Pide a otra persona que identifique el extremo mirando tu tira de dibujos. Explica cuál pulso se invirtió."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Pulso de entrada",
+        "Extremo fijo o libre",
+        "Pulso reflejado y línea de equilibrio"
+      ],
+      "arrangement": "La tira de dibujos sigue el pulso antes y después de llegar al extremo. En cada dibujo se distingue la línea de equilibrio y el sentido de avance.",
+      "result": "Un pulso se invierte al volver desde un extremo fijo. Desde un extremo libre vuelve del mismo lado en este modelo sin pérdidas apreciables."
+    },
+    "question": "¿Qué marca en el dibujo te ayuda a saber si el pulso se invirtió?",
+    "options": [
+      [
+        "La línea de equilibrio y si la cresta vuelve del otro lado.",
+        "Correcto. Compara el lado al que se desplaza la cuerda antes y después del reflejo."
+      ],
+      [
+        "El ancho de la hoja.",
+        "Ese ancho no indica cómo se desplazó la cuerda."
+      ],
+      [
+        "Únicamente una flecha hacia la izquierda.",
+        "La flecha indica el viaje de la perturbación. Falta señalar arriba o abajo respecto al equilibrio."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Pulso invertido (0 = no, 1 = sí)",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Pulso invertido (0 = no, 1 = sí)",
+      "labels": [
+        "Extremo fijo",
+        "Extremo libre"
+      ],
+      "values": [
+        1,
+        0
+      ],
+      "max": 1,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Tira de dibujos y registro de la simulación.",
+      "Identifica en cada dibujo si el pulso regresó invertido y señala cómo se reconoce en la gráfica.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/ondas-y-sonido.html#sec-phet"
+    ]
+  },
+  "semivida-con-fichas": {
+    "materia": "fisica",
+    "tema": "fisica-moderna",
+    "title": "Un reloj de semividas con fichas",
+    "intro": "Simula la desintegración al azar y observa cómo aparece un patrón al reunir muchos resultados.",
+    "summary": "Simula la desintegración al azar y observa cómo aparece un patrón al reunir muchos resultados.",
+    "accent": "menta",
+    "duration": "1 clase",
+    "product": "Bandeja, gráfica y tarjeta sobre la semivida",
+    "supplies": [
+      "Al menos 40 fichas iguales de dos caras distinguibles o monedas prestadas",
+      "Bandeja con bordes y vaso",
+      "Hoja cuadriculada y lápiz"
+    ],
+    "choices": [
+      [
+        "Variable que comparas",
+        "Ronda 0 y Ronda 1",
+        "Escribe la condición junto a cada registro para poder reconstruir la comparación."
+      ],
+      [
+        "Qué mantienes igual",
+        "Cantidad inicial, forma de lanzar y cara de retiro.",
+        "Usa el mismo criterio de lectura y registra cualquier cambio entre ensayos."
+      ],
+      [
+        "Qué registras",
+        "Fichas esperadas",
+        "Si un detalle del montaje cambió, anótalo junto a la medición."
+      ]
+    ],
+    "sources": [
+      [
+        "Lección de origen",
+        "Revisa el concepto y el ensayo que dieron origen a la guía.",
+        "fisica/materia-y-fisica-moderna.html#modelo-semivida"
+      ],
+      [
+        "Lectura, simulador o banco de partida",
+        "Consulta el recurso que acompaña el montaje.",
+        "fisica/proyecto-ondas-y-campos.html#ideas"
+      ]
+    ],
+    "video": [
+      "mbq1-QKtIYs",
+      "Modelos atómicos. De Dalton al modelo cuántico",
+      "Elena Profe Física",
+      "Usa el video para relacionar el resultado con la idea física."
+    ],
+    "care": "Usa únicamente fichas o monedas. No se usan sustancias ni fuentes radiactivas.",
+    "steps": [
+      [
+        "Prepara el montaje",
+        "Coloca 40 fichas en el vaso y acuerda qué cara quedará fuera del modelo. Registra la ronda cero."
+      ],
+      [
+        "Haz la primera prueba",
+        "Vuelca con cuidado las fichas en la bandeja. Retira las de la cara acordada y cuenta las restantes."
+      ],
+      [
+        "Compara y repite",
+        "Repite con las que quedan durante cuatro rondas. Vuelve a empezar con 40 fichas y realiza otra serie."
+      ],
+      [
+        "Explica lo que observaste",
+        "Grafica ambas series y compáralas con 40, 20, 10, 5 y 2,5. Explica por qué 2,5 es un promedio esperado."
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Ronda inicial con todas las fichas",
+        "Retiro de una cara acordada",
+        "Curva de fichas restantes frente a rondas"
+      ],
+      "arrangement": "Usa una zona de la bandeja para las fichas activas y otra para las que salieron del modelo. En el gráfico, dibuja series reales junto a los valores esperados.",
+      "result": "Las series suelen bajar, con diferencias entre repeticiones. Los valores de referencia indican lo esperado en muchas pruebas."
+    },
+    "question": "Si empiezas con 40 fichas, ¿deben quedar exactamente 20 tras la primera ronda?",
+    "options": [
+      [
+        "Sí, en cada intento.",
+        "El lanzamiento al azar puede producir más o menos de 20 fichas restantes."
+      ],
+      [
+        "No, 20 es el promedio esperado en muchas repeticiones.",
+        "Correcto. Cada serie puede dar un resultado distinto."
+      ],
+      [
+        "No, deben quedar siempre 10.",
+        "De 40 a 10 corresponde a dos rondas en la secuencia esperada."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición",
+        "text"
+      ],
+      [
+        "Número de intento",
+        "number",
+        1,
+        50
+      ],
+      [
+        "Fichas esperadas",
+        "number",
+        -300,
+        10000,
+        "optional"
+      ],
+      [
+        "Observación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Fichas esperadas",
+      "labels": [
+        "Ronda 0",
+        "Ronda 1"
+      ],
+      "values": [
+        40,
+        20
+      ],
+      "max": 40,
+      "reading": "Estos valores son de ejemplo o del modelo. Registra los de tu equipo y explica cualquier diferencia."
+    },
+    "evidence": [
+      "Bandeja, gráfica y tarjeta sobre la semivida.",
+      "Entrega dos series, una curva de referencia y una tarjeta que explique el promedio.",
+      "Una conclusión apoyada en tus datos y una limitación de la prueba."
+    ],
+    "rubric": [
+      [
+        "Montaje",
+        "Se reconoce dónde empieza la prueba, qué se cambió y qué se midió."
+      ],
+      [
+        "Registro",
+        "El equipo conserva las condiciones, unidades y repeticiones."
+      ],
+      [
+        "Interpretación",
+        "La conclusión responde a la pregunta del proyecto con datos."
+      ],
+      [
+        "Comunicación",
+        "El esquema y los resultados permiten que otro equipo repita la prueba."
+      ],
+      [
+        "Evolución del proyecto",
+        "Las imágenes con fecha muestran la primera prueba, una dificultad o mejora, el ajuste y la nueva prueba. Cada paso se explica con el aporte del equipo."
+      ]
+    ],
+    "origen": [
+      "fisica/materia-y-fisica-moderna.html#modelo-semivida",
+      "fisica/proyecto-ondas-y-campos.html#ideas"
+    ]
+  },
+  "frijoles-y-luz": {
+    "title": "Semillas que despiertan",
+    "intro": "¿El fríjol necesita luz para germinar y para desarrollar hojas verdes?",
+    "summary": "¿El fríjol necesita luz para germinar y para desarrollar hojas verdes?",
+    "grade": "Sexto",
+    "materia": "biologia",
+    "tema": "plantas",
+    "accent": "menta",
+    "duration": "2 clases y 10 días",
+    "product": "Ficha de siembra con recuento y observaciones",
+    "supplies": [
+      "20 fríjoles crudos del mismo lote",
+      "4 vasos transparentes reutilizados",
+      "Algodón o papel absorbente, caja ventilada, regla y agua"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿El fríjol necesita luz para germinar y para desarrollar hojas verdes?",
+      "theory": "La semilla germina usando reservas. Más adelante, el brote requiere luz para hacer fotosíntesis. Cuenta la aparición de la radícula y describe el color del brote por separado.",
+      "hypothesis": "Si ambos grupos tienen agua, aire y temperatura similares, podrán brotar. Los brotes iluminados tenderán a verse verdes al desarrollar hojas.",
+      "variables": "Cambia la luz. Cuenta raíces visibles y compara color y altura. Mantén iguales semilla, sustrato, agua, tiempo y condiciones de ventilación."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Prepara cuatro vasos con cinco semillas cada uno. Coloca dos en luz indirecta y dos bajo una caja ventilada, cerca de los primeros."
+      ],
+      [
+        "Compara las condiciones",
+        "Añade 5 mL de agua a cada vaso al empezar y, si se seca el sustrato, acuerda un ajuste igual para los cuatro. Registra cada día cuántas semillas muestran raíz y cómo se ven los brotes. Observa los vasos cubiertos brevemente y a la misma hora."
+      ],
+      [
+        "Repite y analiza",
+        "Compara primero los duplicados y después las condiciones. Si hubo un vaso seco, identifícalo y repite la comparación con un riego más parejo."
+      ]
+    ],
+    "sources": [
+      [
+        "Nutrición en los seres vivos",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "biologia/index.html#nutricion"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Vasos por duplicado",
+        "Caja ventilada",
+        "Regla junto a los brotes"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Si ambos grupos tienen agua, aire y temperatura similares, podrán brotar. Los brotes iluminados tenderán a verse verdes al desarrollar hojas."
+    },
+    "care": "No pruebes las semillas del experimento. Si ves moho, avisa al docente y deja el vaso cerrado para su disposición.",
+    "question": "¿Qué observación permite contar una germinación?",
+    "options": [
+      [
+        "Ver salir la raíz inicial.",
+        "La aparición de la raíz es el mismo criterio para ambas condiciones."
+      ],
+      [
+        "Ver que el vaso está iluminado.",
+        "La iluminación es la condición que cambias, no el resultado."
+      ],
+      [
+        "Esperar a que todas las hojas estén verdes.",
+        "La hoja verde describe un desarrollo posterior."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Día",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Raíces visibles (de 5)",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Altura del brote (cm)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Color y humedad",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Semillas germinadas al día 7",
+      "labels": [
+        "Luz indirecta",
+        "Oscuridad"
+      ],
+      "values": [
+        8,
+        7
+      ],
+      "max": 10,
+      "reading": "Ambos grupos germinaron. La diferencia de una semilla no basta para atribuir un efecto a la luz. Registra aparte si las hojas cambiaron de color."
+    },
+    "evidence": [
+      "Ficha de siembra con recuento y observaciones.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "pulso-y-recuperacion": {
+    "title": "El pulso de la pausa activa",
+    "intro": "¿Cómo cambia el pulso durante el regreso al reposo?",
+    "summary": "¿Cómo cambia el pulso durante el regreso al reposo?",
+    "grade": "Séptimo",
+    "materia": "biologia",
+    "tema": "cuerpo",
+    "accent": "menta",
+    "duration": "1 clase",
+    "product": "Gráfica de recuperación con una interpretación",
+    "supplies": [
+      "Papel cuadriculado o hoja de cálculo",
+      "Lápiz y regla",
+      "Dos series ilustrativas de frecuencias"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Cómo cambia el pulso durante el regreso al reposo?",
+      "theory": "Pulso y frecuencia cardíaca se relacionan. Graficar las mediciones en orden permite describir una recuperación individual.",
+      "hypothesis": "En el conjunto de datos entregado se espera una subida tras la caminata y una tendencia descendente durante el descanso.",
+      "variables": "Compara momentos de una misma serie y usa siempre latidos por minuto. No mezcles conteos de diferente duración sin convertirlos."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Copia la serie A: reposo 72, tras caminar 96, a 1 min 84 y a 2 min 76 lpm. Traza la línea de reposo como referencia."
+      ],
+      [
+        "Compara las condiciones",
+        "Calcula cuánto supera cada punto al reposo. Repite con la serie B: 76, 92, 86 y 80 lpm. Conserva la misma escala para ambas."
+      ],
+      [
+        "Repite y analiza",
+        "Explica cómo cambia cada serie. Pide a un compañero reproducir tu cálculo de diferencia y ajusta el rótulo o la escala si causa confusión."
+      ]
+    ],
+    "sources": [
+      [
+        "Circulación en los seres vivos",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "biologia/index.html#circulacion"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Tabla por momento",
+        "Ejes con unidades",
+        "Línea de reposo"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "En el conjunto de datos entregado se espera una subida tras la caminata y una tendencia descendente durante el descanso."
+    },
+    "care": "Trabaja con las series ilustrativas de esta guía. Registra las diferencias como parte del análisis escolar.",
+    "question": "¿Con qué valor se compara una medición para saber cuánto supera el reposo?",
+    "options": [
+      [
+        "Con el mayor valor de la otra serie.",
+        "La otra serie parte de un valor distinto."
+      ],
+      [
+        "Con el reposo de su propia serie.",
+        "El reposo de la misma serie da una referencia comparable."
+      ],
+      [
+        "Con cero latidos por minuto.",
+        "Cero no representa el valor de referencia de la serie."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Momento",
+        "text"
+      ],
+      [
+        "Frecuencia (lpm)",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Diferencia con reposo (lpm)",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Observación",
+        "text",
+        "optional"
+      ]
+    ],
+    "example": {
+      "unit": "Latidos por minuto, serie A",
+      "labels": [
+        "Reposo",
+        "Tras caminar",
+        "Descanso 1 min",
+        "Descanso 2 min"
+      ],
+      "values": [
+        72,
+        96,
+        84,
+        76
+      ],
+      "max": 120,
+      "reading": "Al minuto, 84 − 72 = 12 lpm por encima del reposo. A los dos minutos quedan 4 lpm de diferencia."
+    },
+    "evidence": [
+      "Gráfica de recuperación con una interpretación.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "reaccion-con-regla": {
+    "title": "¿Oído o vista? Un reto de reacción",
+    "intro": "¿Cuánto cae una regla antes de atraparla al mirar o al oír una señal?",
+    "summary": "¿Cuánto cae una regla antes de atraparla al mirar o al oír una señal?",
+    "grade": "Octavo",
+    "materia": "biologia",
+    "tema": "cuerpo",
+    "accent": "menta",
+    "duration": "1–2 clases",
+    "product": "Tabla por tipo de señal y nota sobre el error de sincronización",
+    "supplies": [
+      "Una regla plástica liviana de 30 cm",
+      "Mesa y silla",
+      "Papel para registrar cinco pares de ensayos"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Cuánto cae una regla antes de atraparla al mirar o al oír una señal?",
+      "theory": "La respuesta requiere percibir una señal y mover la mano. Con la misma regla y altura inicial, una caída más larga indica más tiempo transcurrido.",
+      "hypothesis": "Podrían aparecer diferencias entre las señales. Importa comprobar si se repiten al alternar el orden de ensayo.",
+      "variables": "Cambia la señal. Mide caída en centímetros. Mantén misma regla, mano, persona y altura. Compara cada persona consigo misma."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Siéntense. Alineen el cero de la regla con el inicio de la pinza de los dedos. Suelten sin empujar y registren dónde se atrapa."
+      ],
+      [
+        "Compara las condiciones",
+        "Alternen cinco intentos mirando con cinco usando una señal oral al soltar, con la vista apartada. Anoten si no se atrapó y evite contarlo como 30 cm."
+      ],
+      [
+        "Repite y analiza",
+        "Comparen medianas de los intentos válidos y cuenten intentos fallidos. Repitan si detecta que el aviso se dijo antes o después de la suelta."
+      ]
+    ],
+    "sources": [
+      [
+        "Sistema nervioso",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "biologia/index.html#sistema-nervioso"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Regla liviana",
+        "Mano a la altura del cero",
+        "Registro por intento"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Podrían aparecer diferencias entre las señales. Importa comprobar si se repiten al alternar el orden de ensayo."
+    },
+    "care": "Hazlo sentado sobre la mesa, lejos del rostro. Permite que quien prefiera observar se quede a cargo del registro.",
+    "question": "¿Qué cuenta como una limitación de la prueba?",
+    "options": [
+      [
+        "Que ambas condiciones usan la misma regla.",
+        "Usar una sola regla ayuda a comparar."
+      ],
+      [
+        "Que las distancias se midan en centímetros.",
+        "La unidad consistente permite comparar."
+      ],
+      [
+        "Que la voz y la mano pueden no iniciar la señal al mismo tiempo.",
+        "Un desfase cambia el tiempo disponible para reaccionar."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Intento",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Caída (cm)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Intento válido",
+        "text"
+      ],
+      [
+        "Motivo si falló",
+        "text",
+        "optional"
+      ]
+    ],
+    "example": {
+      "unit": "Mediana de caída (cm)",
+      "labels": [
+        "Señal visual",
+        "Señal oral"
+      ],
+      "values": [
+        14,
+        17
+      ],
+      "max": 30,
+      "reading": "La diferencia ilustrativa es de 3 cm. La sincronización de la voz y la soltada puede influir, además del tipo de señal."
+    },
+    "evidence": [
+      "Tabla por tipo de señal y nota sobre el error de sincronización.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "seleccion-en-dos-fondos": {
+    "title": "Semillas que se esconden",
+    "intro": "¿Cómo cambia el color más frecuente cuando las fichas se buscan sobre fondos distintos?",
+    "summary": "¿Cómo cambia el color más frecuente cuando las fichas se buscan sobre fondos distintos?",
+    "grade": "Noveno",
+    "materia": "biologia",
+    "tema": "evolucion",
+    "accent": "menta",
+    "duration": "2 clases",
+    "product": "Gráfica de proporciones por generación",
+    "supplies": [
+      "80 fichas de dos colores y del mismo tamaño",
+      "Dos cartulinas contrastantes",
+      "Reloj y papel cuadriculado"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Cómo cambia el color más frecuente cuando las fichas se buscan sobre fondos distintos?",
+      "theory": "La selección natural cambia la frecuencia de rasgos heredables cuando esos rasgos influyen en la supervivencia y la reproducción. Las fichas modelan ese mecanismo con reglas simples.",
+      "hypothesis": "En el fondo claro podrían quedar más fichas claras y, si sus copias conservan el color, aumentar su proporción.",
+      "variables": "Cambia el fondo. Mide la proporción de un color. Mantén número inicial, tiempo, regla de búsqueda y regla de reproducción."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Empieza en cada fondo con 10 fichas claras y 10 oscuras. Una persona recoge 10 fichas una a una, mientras otra registra las restantes."
+      ],
+      [
+        "Compara las condiciones",
+        "Duplica cada ficha restante con una del mismo color. Registra el recuento y repite el ciclo cuatro veces. Alterna el orden de los fondos."
+      ],
+      [
+        "Repite y analiza",
+        "Vuelve a iniciar con otra persona. Compara las dos gráficas y explica cómo afectan el tamaño de la población y la regla del juego."
+      ]
+    ],
+    "sources": [
+      [
+        "Origen y evolución de las especies",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "biologia/index.html#origen-evolucion"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Fichas de dos colores",
+        "Fondos contrastantes",
+        "Tabla por generación"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "En el fondo claro podrían quedar más fichas claras y, si sus copias conservan el color, aumentar su proporción."
+    },
+    "care": "Usa papel o tapas de muestra. Haz una prueba con fichas grandes y contraste visible antes del registro.",
+    "question": "¿Qué acción del modelo representa la herencia?",
+    "options": [
+      [
+        "Añadir una copia del mismo color por cada superviviente.",
+        "Con esa regla cada copia conserva el rasgo del superviviente."
+      ],
+      [
+        "Cambiar de fondo.",
+        "El fondo representa el ambiente."
+      ],
+      [
+        "Contar cuántas fichas se recogieron.",
+        "El recuento mide resultados, no la transmisión del color."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Generación",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Fichas claras",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Fichas totales",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Proporción clara (%)",
+        "number",
+        0,
+        100,
+        "decimal"
+      ]
+    ],
+    "example": {
+      "unit": "Fichas claras al final (%)",
+      "labels": [
+        "Fondo claro",
+        "Fondo oscuro"
+      ],
+      "values": [
+        75,
+        30
+      ],
+      "max": 100,
+      "reading": "15 de 20 fichas claras representan 75 %. La comparación describe este modelo con sus reglas."
+    },
+    "evidence": [
+      "Gráfica de proporciones por generación.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "sal-y-temperatura": {
+    "title": "La sal que desaparece a la vista",
+    "intro": "¿En qué condición tarda menos en dejar de verse la misma cantidad de sal?",
+    "summary": "¿En qué condición tarda menos en dejar de verse la misma cantidad de sal?",
+    "grade": "Sexto",
+    "materia": "quimica",
+    "tema": "mezclas",
+    "accent": "lila",
+    "duration": "1 clase",
+    "product": "Tabla de tiempos y protocolo de comparación",
+    "supplies": [
+      "Dos vasos transparentes iguales",
+      "Sal de mesa y cucharita",
+      "200 mL de agua fría y tibia, reloj y termómetro si hay"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿En qué condición tarda menos en dejar de verse la misma cantidad de sal?",
+      "theory": "Cuando la sal se disuelve, queda distribuida en el agua. El tiempo de disolución y la cantidad máxima que puede disolverse son propiedades distintas.",
+      "hypothesis": "Con porciones pequeñas e iguales, el agua tibia podría disolver la sal más rápido que el agua fría.",
+      "variables": "Cambia temperatura inicial. Mide segundos hasta que no se vean granos. Mantén volumen, porción, tipo de sal y ritmo de agitación."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Pon 100 mL de agua en cada vaso. Si no hay termómetro, registra cómo preparaste ambas condiciones y descríbelas como fría y tibia."
+      ],
+      [
+        "Compara las condiciones",
+        "Agrega la misma porción medida de sal y agita con el mismo ritmo. Registra cuándo dejan de verse granos bajo la misma luz."
+      ],
+      [
+        "Repite y analiza",
+        "Repite tres veces con agua y sal nuevas. Intercambia los vasos y compara los tiempos típicos. Si un ensayo no termina, escribe «sin finalizar» y el tiempo de corte."
+      ]
+    ],
+    "sources": [
+      [
+        "Clasificación de la materia",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "quimica/index.html#clasificacion-materia"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Vasos iguales",
+        "Porciones de sal iguales",
+        "Reloj y termómetro disponibles"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Con porciones pequeñas e iguales, el agua tibia podría disolver la sal más rápido que el agua fría."
+    },
+    "care": "Usa agua apenas tibia preparada por un adulto. Mantén secos el borde de la mesa y el piso.",
+    "question": "¿Qué dato responde a esta pregunta?",
+    "options": [
+      [
+        "La cantidad máxima de sal que admite cada vaso.",
+        "Eso correspondería a un estudio distinto, de solubilidad."
+      ],
+      [
+        "El tiempo que tarda la misma porción en disolverse.",
+        "El tiempo compara la rapidez bajo las condiciones elegidas."
+      ],
+      [
+        "La altura exterior de cada vaso.",
+        "La altura ayuda a controlar el montaje, pero no mide disolución."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Intento",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Tiempo (s)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Temperatura inicial (°C, si se midió)",
+        "number",
+        0,
+        100000,
+        "optional",
+        "decimal"
+      ],
+      [
+        "Detalle de agitación",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Tiempo de disolución (s)",
+      "labels": [
+        "Agua fría",
+        "Agua tibia"
+      ],
+      "values": [
+        72,
+        43
+      ],
+      "max": 100,
+      "reading": "La diferencia del ejemplo es 29 s. Se comparó la velocidad del proceso para una cantidad fija de sal."
+    },
+    "evidence": [
+      "Tabla de tiempos y protocolo de comparación.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "metales-y-magnetismo": {
+    "title": "Imanes y metales",
+    "intro": "¿Todos los objetos metálicos responden igual al mismo imán?",
+    "summary": "¿Todos los objetos metálicos responden igual al mismo imán?",
+    "grade": "Séptimo",
+    "materia": "quimica",
+    "tema": "materia",
+    "accent": "lila",
+    "duration": "1 clase",
+    "product": "Fichero de materiales y resultados por objeto",
+    "supplies": [
+      "Un imán escolar grande",
+      "Un clip de acero común, una pieza de aluminio sin filo, cartón y madera",
+      "Regla y tarjetas"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Todos los objetos metálicos responden igual al mismo imán?",
+      "theory": "La composición de un material influye en su respuesta al imán. La apariencia metálica por sí sola no indica cómo responderá.",
+      "hypothesis": "El clip de acero común responderá más visiblemente que una pieza de aluminio.",
+      "variables": "Cambia objeto. Registra si se mueve desde la misma distancia. Mantén el imán, separación inicial, superficie y criterio de respuesta."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Marca una separación inicial de 1 cm. Predice qué ocurrirá con cada objeto y explica cómo lo clasificaste."
+      ],
+      [
+        "Compara las condiciones",
+        "Acerca el imán hasta la marca y observa si el objeto se mueve. Repite tres veces por objeto. Usa cartón o madera como referencia."
+      ],
+      [
+        "Repite y analiza",
+        "Presenta proporciones de respuestas por objeto. Si un objeto parece hecho de varias piezas, registra esa duda y prueba otra muestra de material conocido."
+      ]
+    ],
+    "sources": [
+      [
+        "Tabla periódica",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "quimica/index.html#tabla-periodica"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Imán escolar",
+        "Marca de distancia",
+        "Muestras separadas"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "El clip de acero común responderá más visiblemente que una pieza de aluminio."
+    },
+    "care": "Usa piezas sin bordes filosos y un imán escolar grande. Mantén el montaje alejado de equipos o dispositivos sensibles.",
+    "question": "¿Qué prueba que una superficie plateada sea de aluminio?",
+    "options": [
+      [
+        "Que se vea brillante.",
+        "El brillo por sí solo no identifica la composición."
+      ],
+      [
+        "Que no se mueva con un imán.",
+        "Diversos materiales pueden mostrar poca respuesta a este imán."
+      ],
+      [
+        "Hace falta identificar el material por otra evidencia.",
+        "Varias superficies plateadas pueden tener composiciones distintas."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Intento",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Respuesta visible",
+        "text"
+      ],
+      [
+        "Distancia inicial (cm)",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Material identificado",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Respuestas visibles en tres ensayos",
+      "labels": [
+        "Clip de acero",
+        "Aluminio"
+      ],
+      "values": [
+        3,
+        0
+      ],
+      "max": 3,
+      "reading": "El clip respondió en los tres ensayos. El resultado corresponde al imán y las muestras empleados."
+    },
+    "evidence": [
+      "Fichero de materiales y resultados por objeto.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "evaporacion-y-superficie": {
+    "title": "Agua que se va del plato",
+    "intro": "¿En cuál recipiente se evapora más agua, en uno ancho o uno estrecho?",
+    "summary": "¿En cuál recipiente se evapora más agua, en uno ancho o uno estrecho?",
+    "grade": "Octavo",
+    "materia": "quimica",
+    "tema": "materia",
+    "accent": "lila",
+    "duration": "2 observaciones",
+    "product": "Tabla de pérdida de agua y explicación del cambio de estado",
+    "supplies": [
+      "Dos recipientes plásticos de boca distinta",
+      "100 mL de agua por recipiente",
+      "Jarra graduada o jeringa oral sin aguja; bandeja"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿En cuál recipiente se evapora más agua, en uno ancho o uno estrecho?",
+      "theory": "En la evaporación, parte del agua pasa del líquido al aire. Una superficie expuesta mayor puede favorecer la evaporación bajo las mismas condiciones.",
+      "hypothesis": "Con el mismo volumen inicial y ambiente, el recipiente de boca ancha perderá más agua.",
+      "variables": "Cambia el área expuesta. Mide volumen de agua restante al final. Mantén material del recipiente, lugar, tiempo y volumen inicial."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Mide 100 mL para cada recipiente y registra el ancho de cada boca. Ponlos juntos en una bandeja de un lugar seguro y ventilado."
+      ],
+      [
+        "Compara las condiciones",
+        "Después de 24 h, mide una sola vez el volumen restante con el mismo instrumento. Anota si hubo salpicaduras, movimiento o cambios de ambiente."
+      ],
+      [
+        "Repite y analiza",
+        "Repite con agua nueva e intercambia las posiciones. Compara pérdidas en mL y describe la incertidumbre de lectura."
+      ]
+    ],
+    "sources": [
+      [
+        "Estados y cambios de la materia",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "quimica/index.html#estados-cambios"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Recipientes en bandeja",
+        "Bocas de distinto ancho",
+        "Medidor de volumen"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Con el mismo volumen inicial y ambiente, el recipiente de boca ancha perderá más agua."
+    },
+    "care": "Usa solo agua. Coloca la bandeja estable y lejos de puntos eléctricos y rutas de paso.",
+    "question": "¿Qué comparación ayuda a aislar el efecto del área?",
+    "options": [
+      [
+        "Medir ambos recipientes durante el mismo tiempo y en el mismo lugar.",
+        "Controla dos condiciones que podrían cambiar la evaporación."
+      ],
+      [
+        "Poner uno al sol y otro a la sombra.",
+        "La exposición al sol también puede alterar la pérdida."
+      ],
+      [
+        "Poner más agua en el ancho sin registrarlo.",
+        "El volumen inicial debe ser igual y quedar registrado."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Tanda",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Volumen restante (mL)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Volumen perdido (mL)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Hora y condiciones",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Agua perdida en 24 h (mL)",
+      "labels": [
+        "Boca ancha",
+        "Boca estrecha"
+      ],
+      "values": [
+        15,
+        6
+      ],
+      "max": 25,
+      "reading": "Si quedan 85 y 94 mL, se perdieron 15 y 6 mL respectivamente. Compara ambas pérdidas con el margen de lectura."
+    },
+    "evidence": [
+      "Tabla de pérdida de agua y explicación del cambio de estado.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "ph-con-repollo": {
+    "title": "Detectives del pH",
+    "intro": "¿Qué colores aparecen cuando el indicador de repollo se mezcla con muestras conocidas?",
+    "summary": "¿Qué colores aparecen cuando el indicador de repollo se mezcla con muestras conocidas?",
+    "grade": "Noveno",
+    "materia": "quimica",
+    "tema": "acidos",
+    "accent": "lila",
+    "duration": "2 clases",
+    "product": "Carta de colores y clasificación cualitativa de muestras",
+    "supplies": [
+      "Indicador de repollo filtrado y frío preparado por el docente",
+      "Agua, vinagre de cocina y bicarbonato disuelto por separado",
+      "Seis vasos transparentes, cucharitas y cartulina blanca"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Qué colores aparecen cuando el indicador de repollo se mezcla con muestras conocidas?",
+      "theory": "Las antocianinas del repollo cambian de color según el medio. Una carta con referencias permite una clasificación cualitativa, con límites para distinguir muestras de color parecido.",
+      "hypothesis": "El vinagre y la solución diluida de bicarbonato producirán colores diferentes al control con agua.",
+      "variables": "Cambia la muestra. Registra color y categoría estimada. Mantén volumen, indicador, luz, fondo y tiempo de lectura."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Rotula dos vasos por muestra. Pon igual volumen de agua, vinagre o solución de bicarbonato en los vasos correspondientes."
+      ],
+      [
+        "Compara las condiciones",
+        "Añade igual volumen de indicador a cada vaso con cucharas separadas. Tras un minuto describe el color a la misma luz."
+      ],
+      [
+        "Repite y analiza",
+        "Compara duplicados y dibuja tu carta. Si hay dudas, repite con vasos limpios y presenta ambas observaciones."
+      ]
+    ],
+    "sources": [
+      [
+        "Ácidos y bases",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "quimica/index.html#acidos-bases"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Tres muestras por separado",
+        "Fondo blanco",
+        "Carta de colores rotulada"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "El vinagre y la solución diluida de bicarbonato producirán colores diferentes al control con agua."
+    },
+    "care": "Usa únicamente las muestras indicadas, con el docente. No pruebes las mezclas y mantén fuera los productos de limpieza.",
+    "question": "¿Qué se puede concluir si dos muestras se ven del mismo color?",
+    "options": [
+      [
+        "Que tienen exactamente el mismo pH.",
+        "La escala no tiene resolución para afirmarlo."
+      ],
+      [
+        "Que entran en la misma categoría aproximada de esta carta.",
+        "El indicador visual permite una estimación cualitativa."
+      ],
+      [
+        "Que tienen la misma composición.",
+        "Distintas sustancias pueden producir un color parecido."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Duplicado",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Color observado",
+        "text"
+      ],
+      [
+        "Categoría aproximada",
+        "text"
+      ],
+      [
+        "Condiciones de luz",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Duplicados que coinciden por muestra",
+      "labels": [
+        "Agua",
+        "Vinagre",
+        "Bicarbonato"
+      ],
+      "values": [
+        2,
+        2,
+        2
+      ],
+      "max": 2,
+      "reading": "Dos observaciones del mismo color dan concordancia en la muestra. Una coincidencia de color permite una clasificación aproximada."
+    },
+    "evidence": [
+      "Carta de colores y clasificación cualitativa de muestras.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "torre-de-densidades": {
+    "title": "La torre de los líquidos",
+    "intro": "¿Qué líquido tiene mayor masa si se comparan volúmenes iguales?",
+    "summary": "¿Qué líquido tiene mayor masa si se comparan volúmenes iguales?",
+    "grade": "Sexto",
+    "materia": "fisica",
+    "tema": "mecanica-de-fluidos",
+    "accent": "agua",
+    "duration": "1 clase",
+    "product": "Dibujo de las capas y tabla de masa por volumen",
+    "supplies": [
+      "100 mL de agua y 100 mL de aceite de cocina",
+      "Vasos transparentes y recipiente graduado",
+      "Balanza escolar para masa; alternativa de comparación visual"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Qué líquido tiene mayor masa si se comparan volúmenes iguales?",
+      "theory": "La densidad es masa dividida por volumen. En líquidos que no se mezclan, el más denso suele quedar por debajo.",
+      "hypothesis": "A igual volumen, el agua tendrá mayor masa que el aceite de cocina y formará la capa inferior.",
+      "variables": "Cambia el líquido. Mide la masa neta del mismo volumen y observa la posición. Mantén el volumen y la tara."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Pesa el recipiente vacío y después con 50 mL de cada líquido por separado. Resta la tara y repite una vez con el recipiente limpio."
+      ],
+      [
+        "Compara las condiciones",
+        "Vierte lentamente un poco de aceite sobre agua y deja reposar. Dibuja qué capa quedó arriba. Si no hay balanza, registra solo el orden de capas."
+      ],
+      [
+        "Repite y analiza",
+        "Repite invirtiendo el orden de vertido y deja reposar. Contrasta las capas con el orden de masas si lograste medirlas."
+      ]
+    ],
+    "sources": [
+      [
+        "Materia, volumen y densidad",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "fisica/materia-volumen-y-densidad.html"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Recipiente graduado",
+        "Balanza o comparación de capas",
+        "Capas en vaso estable"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "A igual volumen, el agua tendrá mayor masa que el aceite de cocina y formará la capa inferior."
+    },
+    "care": "Recoge el aceite usado en un recipiente. Limpia de inmediato cualquier derrame con ayuda del docente.",
+    "question": "¿Por qué hay que usar el mismo volumen?",
+    "options": [
+      [
+        "Para que los líquidos se mezclen por completo.",
+        "Agua y aceite se separan al reposar."
+      ],
+      [
+        "Para borrar el efecto del peso del vaso.",
+        "La tara del recipiente se descuenta por separado."
+      ],
+      [
+        "Así las diferencias de masa permiten comparar las densidades.",
+        "La densidad relaciona masa con volumen."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Tanda",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Masa neta (g, si se midió)",
+        "number",
+        0,
+        100000,
+        "optional",
+        "decimal"
+      ],
+      [
+        "Volumen (mL)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Capa observada",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Masa de 50 mL (g)",
+      "labels": [
+        "Agua",
+        "Aceite"
+      ],
+      "values": [
+        50,
+        46
+      ],
+      "max": 60,
+      "reading": "50 ÷ 50 = 1,00 g/mL y 46 ÷ 50 = 0,92 g/mL. En la comparación visual, el aceite queda arriba."
+    },
+    "evidence": [
+      "Dibujo de las capas y tabla de masa por volumen.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "energia-en-un-rebote": {
+    "title": "¿Rebota o se apaga?",
+    "intro": "¿La misma pelota regresa a la misma altura sobre dos superficies distintas?",
+    "summary": "¿La misma pelota regresa a la misma altura sobre dos superficies distintas?",
+    "grade": "Séptimo",
+    "materia": "fisica",
+    "tema": "mecanica",
+    "accent": "agua",
+    "duration": "1 clase",
+    "product": "Gráfica de alturas y comparación del rebote",
+    "supplies": [
+      "Una pelota liviana",
+      "Regla larga o marcas de altura",
+      "Una base rígida y una tela firme"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿La misma pelota regresa a la misma altura sobre dos superficies distintas?",
+      "theory": "Al rebotar, parte de la energía se transfiere por deformación, calor y sonido. La altura alcanzada permite comparar el rebote bajo condiciones controladas.",
+      "hypothesis": "Una superficie más rígida podría dar un rebote más alto que una blanda con la misma pelota.",
+      "variables": "Cambia superficie. Mide altura del primer rebote. Mantén pelota, altura de caída, posición de la regla y forma de soltar."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Marca 60 cm desde cada superficie de impacto. Suelta la pelota sin empujar y registra la altura máxima del primer rebote."
+      ],
+      [
+        "Compara las condiciones",
+        "Repite tres veces por superficie. Usa un observador a la altura de la escala o un video lateral del montaje sin personas."
+      ],
+      [
+        "Repite y analiza",
+        "Calcula la mediana y el porcentaje de la altura inicial. Repite desde otra altura y explica si se mantiene el orden."
+      ]
+    ],
+    "sources": [
+      [
+        "Trabajo y energía",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "fisica/trabajo-y-energia.html"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Superficies intercambiables",
+        "Escala vertical",
+        "Zona de caída despejada"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Una superficie más rígida podría dar un rebote más alto que una blanda con la misma pelota."
+    },
+    "care": "Usa pelota liviana, evita zonas de paso y suelta desde una altura que puedas alcanzar sin subirte a objetos.",
+    "question": "¿Dónde empieza la medición de 60 cm?",
+    "options": [
+      [
+        "En la superficie donde chocará la pelota.",
+        "Así la distancia de caída es igual en ambas pruebas."
+      ],
+      [
+        "En el suelo aunque la superficie esté más alta.",
+        "Medir desde el suelo puede cambiar la distancia real."
+      ],
+      [
+        "En el punto más alto del rebote.",
+        "El rebote es el resultado, no el punto de partida."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Intento",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Altura de caída (cm)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Altura de rebote (cm)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Observación",
+        "text",
+        "optional"
+      ]
+    ],
+    "example": {
+      "unit": "Altura típica del primer rebote (cm)",
+      "labels": [
+        "Base rígida",
+        "Base blanda"
+      ],
+      "values": [
+        42,
+        24
+      ],
+      "max": 60,
+      "reading": "El primer rebote de 42 cm equivale a 70 % de 60 cm. Ambos valores expresan alturas."
+    },
+    "evidence": [
+      "Gráfica de alturas y comparación del rebote.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "chorros-y-profundidad": {
+    "title": "El chorro que se esconde",
+    "intro": "¿Cómo cambia el alcance de un chorro al variar el nivel de agua sobre el mismo orificio?",
+    "summary": "¿Cómo cambia el alcance de un chorro al variar el nivel de agua sobre el mismo orificio?",
+    "grade": "Octavo",
+    "materia": "fisica",
+    "tema": "mecanica-de-fluidos",
+    "accent": "agua",
+    "duration": "2 clases",
+    "product": "Tabla de alcance y explicación de presión y altura",
+    "supplies": [
+      "Una botella plástica con un orificio preparado por el docente",
+      "Bandeja amplia, cinta removible y regla",
+      "Agua y dos marcas de llenado"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Cómo cambia el alcance de un chorro al variar el nivel de agua sobre el mismo orificio?",
+      "theory": "La presión del agua aumenta con la profundidad. Usar un solo orificio también conserva la altura de salida y ayuda a separar sus efectos.",
+      "hypothesis": "Con mayor altura de agua sobre el mismo orificio, el chorro inicial tenderá a llegar más lejos.",
+      "variables": "Cambia el nivel de llenado. Mide alcance horizontal. Mantén orificio, recipiente, posición y nivel del plano de llegada."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Elige dos marcas sobre el mismo orificio. Cubre el orificio con cinta y llena hasta la primera marca. Ubica el cero de distancia debajo del punto de salida."
+      ],
+      [
+        "Compara las condiciones",
+        "Retira la cinta, marca dónde cae el chorro al inicio y vuelve a tapar. Seca la bandeja y repite tres veces para cada marca de nivel."
+      ],
+      [
+        "Repite y analiza",
+        "Compara medianas. Pide a otro equipo repetir la medición y describe el error de identificar el punto de caída."
+      ]
+    ],
+    "sources": [
+      [
+        "Hidrostática",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "fisica/hidrostatica.html"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Botella con una salida",
+        "Marcas de nivel",
+        "Bandeja con escala horizontal"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Con mayor altura de agua sobre el mismo orificio, el chorro inicial tenderá a llegar más lejos."
+    },
+    "care": "El docente prepara la botella. Haz la prueba sin tapar la boca superior y lejos de enchufes. Seca el piso si se moja.",
+    "question": "¿Por qué conviene mantener el mismo orificio?",
+    "options": [
+      [
+        "Para que todos los alcances salgan iguales.",
+        "El alcance puede cambiar con el nivel de agua."
+      ],
+      [
+        "Así se conserva la altura de salida y el tamaño de la abertura.",
+        "Ambas condiciones podrían afectar el alcance."
+      ],
+      [
+        "Para evitar registrar el nivel de llenado.",
+        "El nivel de llenado es lo que se compara."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Intento",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Nivel sobre el orificio (cm)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Alcance horizontal (cm)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Observación",
+        "text",
+        "optional"
+      ]
+    ],
+    "example": {
+      "unit": "Alcance inicial típico (cm)",
+      "labels": [
+        "Nivel bajo",
+        "Nivel alto"
+      ],
+      "values": [
+        13,
+        22
+      ],
+      "max": 30,
+      "reading": "Con el orificio fijo, el nivel alto alcanzó 9 cm más en el ejemplo. Describe también cuánto variaron las repeticiones."
+    },
+    "evidence": [
+      "Tabla de alcance y explicación de presión y altura.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "materiales-y-sonido": {
+    "title": "Muros contra el ruido",
+    "intro": "¿Qué recubrimiento reduce más la lectura de un sonido fijo al cubrir una caja?",
+    "summary": "¿Qué recubrimiento reduce más la lectura de un sonido fijo al cubrir una caja?",
+    "grade": "Noveno",
+    "materia": "fisica",
+    "tema": "ondas",
+    "accent": "agua",
+    "duration": "2 clases",
+    "product": "Comparación de niveles y límites del modelo",
+    "supplies": [
+      "Caja de cartón con tapa",
+      "Cartón liso y tela o fieltro del mismo tamaño",
+      "Fuente sonora a volumen bajo y medidor disponible del docente"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Qué recubrimiento reduce más la lectura de un sonido fijo al cubrir una caja?",
+      "theory": "El sonido puede reflejarse, transmitirse o absorberse. El nivel medido fuera de la caja depende de todo el montaje, incluidas juntas y aberturas.",
+      "hypothesis": "Un recubrimiento poroso podría reducir más la lectura que uno liso en este montaje.",
+      "variables": "Cambia el recubrimiento. Mide el mismo tramo de sonido con el mismo instrumento. Conserva fuente, volumen, caja y distancias."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Coloca la fuente dentro de la caja y marca la posición del medidor fuera. Toma una lectura de fondo con la fuente apagada y una de referencia con ella encendida."
+      ],
+      [
+        "Compara las condiciones",
+        "Alterna los recubrimientos por dentro, sin mover los equipos. Haz tres lecturas por condición. Si no hay medidor, usa una escala de percepción con observador que no vea el material y registra esa limitación."
+      ],
+      [
+        "Repite y analiza",
+        "Compara medianas y repite al cubrir una unión de la tapa. Explica si el orden se mantiene y si el ruido de fondo puede influir."
+      ]
+    ],
+    "sources": [
+      [
+        "Ondas y sonido",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "fisica/ondas-y-sonido.html"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Caja con tapa",
+        "Recubrimiento removible",
+        "Posiciones marcadas"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Un recubrimiento poroso podría reducir más la lectura que uno liso en este montaje."
+    },
+    "care": "Usa un sonido cómodo y breve. Mantén la fuente lejos del oído y evita interferir con otras clases.",
+    "question": "¿Por qué se mide el fondo con la fuente apagada?",
+    "options": [
+      [
+        "Para calibrar un instrumento de forma profesional.",
+        "Una lectura del ambiente no calibra el instrumento."
+      ],
+      [
+        "Para hacer todos los registros arriba del mismo valor.",
+        "No se ajustan datos para forzar coincidencias."
+      ],
+      [
+        "Para identificar cuánto ruido del entorno puede influir en las lecturas.",
+        "El entorno puede limitar la interpretación de diferencias pequeñas."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Intento",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Nivel (dB, si se midió)",
+        "number",
+        0,
+        100000,
+        "optional",
+        "decimal"
+      ],
+      [
+        "Observación o percepción",
+        "text",
+        "optional"
+      ],
+      [
+        "Ruido de fondo",
+        "number",
+        0,
+        10000
+      ]
+    ],
+    "example": {
+      "unit": "Nivel aproximado fuera de la caja (dB)",
+      "labels": [
+        "Sin recubrimiento",
+        "Tela"
+      ],
+      "values": [
+        56,
+        49
+      ],
+      "max": 70,
+      "reading": "En el ejemplo la lectura baja 7 dB. La escala es logarítmica, así que esa resta no es un porcentaje de reducción."
+    },
+    "evidence": [
+      "Comparación de niveles y límites del modelo.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "infiltracion-en-el-patio": {
+    "title": "¿Dónde se queda el agua de la lluvia?",
+    "intro": "¿Qué tipo de suelo del colegio absorbe más rápido una cantidad igual de agua?",
+    "summary": "¿Qué tipo de suelo del colegio absorbe más rápido una cantidad igual de agua?",
+    "grade": "Sexto a noveno",
+    "materia": "",
+    "tema": "ambiente",
+    "accent": "menta",
+    "duration": "1 clase y una repetición",
+    "product": "Mapa de zonas y tabla de infiltración",
+    "supplies": [
+      "Dos aros plásticos de bordes lisos",
+      "Dos zonas de suelo autorizadas",
+      "Agua, recipiente graduado y reloj"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Qué tipo de suelo del colegio absorbe más rápido una cantidad igual de agua?",
+      "theory": "La infiltración describe la entrada del agua al suelo. El tamaño de los poros, la cobertura y la humedad previa influyen en la observación.",
+      "hypothesis": "Un suelo con hojarasca y poros abiertos podría infiltrar más rápido que una superficie de suelo pisado.",
+      "variables": "Compara tipo de suelo. Mide segundos hasta que desaparezca la lámina visible. Usa igual volumen, aro y criterio de lectura."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Elige dos zonas planas y registra cobertura y humedad previa. Presiona los aros lo necesario para limitar fugas superficiales."
+      ],
+      [
+        "Compara las condiciones",
+        "Vierte el mismo volumen de agua en cada aro y mide los segundos hasta que la lámina desaparezca. Si se sale por el borde, registra la fuga y repite."
+      ],
+      [
+        "Repite y analiza",
+        "Haz tres pruebas por zona en puntos cercanos sin reutilizar el suelo recién mojado. Compara medianas y ubica los puntos en el mapa."
+      ]
+    ],
+    "sources": [
+      [
+        "Ecosistemas",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "biologia/index.html#ecosistemas"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Aros iguales",
+        "Dos zonas marcadas",
+        "Jarra graduada y reloj"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Un suelo con hojarasca y poros abiertos podría infiltrar más rápido que una superficie de suelo pisado."
+    },
+    "care": "Elige zonas autorizadas fuera de áreas de paso. Usa un volumen pequeño que el piso pueda absorber.",
+    "question": "¿Cómo reinicias una repetición en condiciones comparables?",
+    "options": [
+      [
+        "Mueves el aro a un punto cercano del mismo tipo de suelo.",
+        "Así evitas que el agua de la primera medición cambie la segunda."
+      ],
+      [
+        "Vuelves a usar inmediatamente el suelo empapado.",
+        "La humedad inicial cambiaría entre ensayos."
+      ],
+      [
+        "Cambias el volumen sin anotarlo.",
+        "Cambiar volumen dificulta comparar los tiempos."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Punto",
+        "text"
+      ],
+      [
+        "Volumen vertido (mL)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Tiempo (s)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Humedad y cobertura",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Tiempo de infiltración (s)",
+      "labels": [
+        "Suelo cubierto",
+        "Suelo pisado"
+      ],
+      "values": [
+        48,
+        94
+      ],
+      "max": 120,
+      "reading": "La mediana del segundo suelo fue 46 s mayor en el ejemplo. El resultado depende también de la humedad inicial."
+    },
+    "evidence": [
+      "Mapa de zonas y tabla de infiltración.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "papel-por-ambas-caras": {
+    "title": "La segunda cara del papel",
+    "intro": "¿Una bandeja bien rotulada permite recuperar más hojas limpias para borradores?",
+    "summary": "¿Una bandeja bien rotulada permite recuperar más hojas limpias para borradores?",
+    "grade": "Sexto a noveno",
+    "materia": "",
+    "tema": "ambiente",
+    "accent": "menta",
+    "duration": "2 clases y 4 recuentos",
+    "product": "Prototipo de bandeja y balance de hojas recuperadas",
+    "supplies": [
+      "Bandeja o caja reutilizada",
+      "Rótulo de papel y marcadores",
+      "Hojas de muestra sin información personal"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Una bandeja bien rotulada permite recuperar más hojas limpias para borradores?",
+      "theory": "Contar proporciones permite comparar aun si cambia la cantidad de hojas que aparecen cada día.",
+      "hypothesis": "Con un rótulo que muestre ejemplos, subirá la proporción de hojas aptas que llega a la bandeja.",
+      "variables": "Cambia el rótulo. Compara hojas aptas entre hojas depositadas, con mismo lugar y horarios."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Prepara una bandeja sin rótulo detallado y haz dos recuentos en días equivalentes."
+      ],
+      [
+        "Compara las condiciones",
+        "Añade instrucciones con ejemplos de hojas permitidas. Mantén el lugar y repite dos recuentos a la misma hora."
+      ],
+      [
+        "Repite y analiza",
+        "Calcula porcentajes por etapa. Si aparece una confusión, adapta la señal y repite un recuento."
+      ]
+    ],
+    "sources": [
+      [
+        "Tablas y gráficos",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "estadistica/tablas-y-graficos.html"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Bandeja estable",
+        "Rótulo con ejemplos",
+        "Tabla por etapa"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Con un rótulo que muestre ejemplos, subirá la proporción de hojas aptas que llega a la bandeja."
+    },
+    "care": "Recoge únicamente papel de descarte que haya sido aprobado y evita fotografiar hojas con nombres.",
+    "question": "¿Qué haces si una hoja trae datos personales?",
+    "options": [
+      [
+        "Usarla como ejemplo en la foto.",
+        "Una foto puede divulgar información personal."
+      ],
+      [
+        "Dejarla fuera de la bandeja y avisar al responsable.",
+        "La reutilización debe preservar la privacidad."
+      ],
+      [
+        "Contarla como hoja apta si tiene una cara libre.",
+        "La cara libre no elimina lo que está escrito en la otra."
+      ]
+    ],
+    "correct": 1,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Fecha",
+        "text"
+      ],
+      [
+        "Hojas aptas",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Hojas depositadas",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Proporción apta (%)",
+        "number",
+        0,
+        100,
+        "decimal"
+      ]
+    ],
+    "example": {
+      "unit": "Proporción de hojas aptas (%)",
+      "labels": [
+        "Rótulo inicial",
+        "Rótulo ilustrado"
+      ],
+      "values": [
+        55,
+        80
+      ],
+      "max": 100,
+      "reading": "11 de 20 y 16 de 20 representan 55 % y 80 %. El cambio es de 25 puntos porcentuales."
+    },
+    "evidence": [
+      "Prototipo de bandeja y balance de hojas recuperadas.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "dos-formas-de-medir": {
+    "title": "¿Cuánto cambia al medir dos veces?",
+    "intro": "¿Qué método da resultados más parecidos al medir la misma distancia?",
+    "summary": "¿Qué método da resultados más parecidos al medir la misma distancia?",
+    "grade": "Sexto a noveno",
+    "materia": "",
+    "tema": "medicion",
+    "accent": "sol",
+    "duration": "1 clase",
+    "product": "Tabla de medidas repetidas y recomendación de un método",
+    "supplies": [
+      "Cinta métrica o regla larga",
+      "Cinta de papel para marcar extremos",
+      "Calculadora o cuaderno"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Qué método da resultados más parecidos al medir la misma distancia?",
+      "theory": "La repetibilidad indica qué tan próximas salen varias medidas bajo condiciones similares. La cercanía al valor de referencia es otra cuestión.",
+      "hypothesis": "La cinta alineada con el trayecto dará menos dispersión que estimar la distancia con pasos.",
+      "variables": "Cambia el método. Mide distancia en cm y calcula rango. Usa el mismo recorrido, extremos y persona."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Marca un segmento seguro en el piso. Mide tu paso medio en otro trayecto antes de empezar."
+      ],
+      [
+        "Compara las condiciones",
+        "Estima el segmento tres veces con pasos y registra cada resultado en cm. Repite tres veces con cinta tensada desde la misma marca."
+      ],
+      [
+        "Repite y analiza",
+        "Calcula máximo menos mínimo para cada método. Intercambia observador y comprueba si el orden se mantiene."
+      ]
+    ],
+    "sources": [
+      [
+        "Medir longitud, masa y tiempo",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "fisica/medir-longitud-masa-y-tiempo.html"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Dos marcas de extremo",
+        "Cinta bien alineada",
+        "Registro en centímetros"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "La cinta alineada con el trayecto dará menos dispersión que estimar la distancia con pasos."
+    },
+    "care": "Marca un tramo fuera de escaleras y pasillos ocupados. Retira las marcas al terminar.",
+    "question": "¿Qué indica directamente un rango menor?",
+    "options": [
+      [
+        "Que todas son exactas.",
+        "Para evaluar exactitud hace falta una referencia."
+      ],
+      [
+        "Que se midió un trayecto más corto.",
+        "El trayecto no cambia entre los métodos."
+      ],
+      [
+        "Que las mediciones salieron más cercanas entre sí.",
+        "El rango mide la separación de los extremos."
+      ]
+    ],
+    "correct": 2,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Intento",
+        "number",
+        0,
+        10000
+      ],
+      [
+        "Longitud (cm)",
+        "number",
+        0,
+        100000,
+        "decimal"
+      ],
+      [
+        "Instrumento",
+        "text"
+      ],
+      [
+        "Observación",
+        "text",
+        "optional"
+      ]
+    ],
+    "example": {
+      "unit": "Rango de resultados (cm)",
+      "labels": [
+        "Pasos",
+        "Cinta"
+      ],
+      "values": [
+        24,
+        2
+      ],
+      "max": 30,
+      "reading": "En tres pruebas por método se obtuvieron rangos de 24 y 2 cm. El rango pequeño indica mejor repetibilidad en esta muestra."
+    },
+    "evidence": [
+      "Tabla de medidas repetidas y recomendación de un método.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  },
+  "acuerdo-entre-observadores": {
+    "title": "Dos equipos, ¿el mismo recuento?",
+    "intro": "¿Un criterio con ejemplos hace que dos personas clasifiquen de forma más parecida?",
+    "summary": "¿Un criterio con ejemplos hace que dos personas clasifiquen de forma más parecida?",
+    "grade": "Sexto a noveno",
+    "materia": "",
+    "tema": "medicion",
+    "accent": "sol",
+    "duration": "1–2 clases",
+    "product": "Protocolo de clasificación y tabla de acuerdo",
+    "supplies": [
+      "Veinte tarjetas con dibujos geométricos o de hojas",
+      "Dos hojas de registro",
+      "Lápiz y ejemplos preparados"
+    ],
+    "choices": [],
+    "investigation": {
+      "question": "¿Un criterio con ejemplos hace que dos personas clasifiquen de forma más parecida?",
+      "theory": "El acuerdo mide cuántas decisiones coinciden entre observadores. También hace falta revisar si las dos personas aplicaron bien la regla.",
+      "hypothesis": "Con ejemplos de casos claros y dudosos, aumentará el acuerdo.",
+      "variables": "Cambia la pauta de clasificación. Mide coincidencias sobre el total. Conserva observadores y dificultad de las tarjetas."
+    },
+    "steps": [
+      [
+        "Prepara y registra el punto de partida",
+        "Dos personas clasifican por separado diez tarjetas según una regla breve. Numeren las tarjetas y comparen las respuestas al final."
+      ],
+      [
+        "Compara las condiciones",
+        "Escriban ejemplos de inclusión y exclusión. Prueben la nueva pauta con diez tarjetas parecidas, en otro orden."
+      ],
+      [
+        "Repite y analiza",
+        "Calculen el porcentaje de coincidencias y revisen los desacuerdos. Intercambien las tandas en otro equipo para explorar si influyó su dificultad."
+      ]
+    ],
+    "sources": [
+      [
+        "Tablas y gráficos",
+        "Usa esta lección para explicar la idea del proyecto.",
+        "estadistica/tablas-y-graficos.html"
+      ]
+    ],
+    "expected": {
+      "parts": [
+        "Tarjetas numeradas",
+        "Registros independientes",
+        "Pauta compartida con ejemplos"
+      ],
+      "arrangement": "Organiza el material con estas referencias visibles.",
+      "result": "Con ejemplos de casos claros y dudosos, aumentará el acuerdo."
+    },
+    "care": "Usa dibujos u objetos preparados. Registra decisiones por número de tarjeta y evita nombres de estudiantes.",
+    "question": "¿Qué falta comprobar si ambos observadores coincidieron en todas las tarjetas?",
+    "options": [
+      [
+        "Que las decisiones concuerden con la regla acordada.",
+        "Es posible coincidir en una clasificación que no sigue la pauta."
+      ],
+      [
+        "Que usaron bolígrafos del mismo color.",
+        "El color del bolígrafo no cambia el acuerdo."
+      ],
+      [
+        "Que leyeron las respuestas del otro antes de elegir.",
+        "Ver la elección de otra persona impide evaluar el acuerdo independiente."
+      ]
+    ],
+    "correct": 0,
+    "fields": [
+      [
+        "Condición o grupo",
+        "text"
+      ],
+      [
+        "Tarjeta",
+        "text"
+      ],
+      [
+        "Decisión A",
+        "text"
+      ],
+      [
+        "Decisión B",
+        "text"
+      ],
+      [
+        "¿Coinciden?",
+        "text"
+      ]
+    ],
+    "example": {
+      "unit": "Acuerdo entre observadores (%)",
+      "labels": [
+        "Regla breve",
+        "Regla con ejemplos"
+      ],
+      "values": [
+        60,
+        90
+      ],
+      "max": 100,
+      "reading": "6 de 10 coincidencias dan 60 %, y 9 de 10 dan 90 %. Eso indica más acuerdo en el ejemplo."
+    },
+    "evidence": [
+      "Protocolo de clasificación y tabla de acuerdo.",
+      "Registros por condición, con unidades, repeticiones y observaciones.",
+      "Una conclusión apoyada en datos y una propuesta para mejorar o verificar el resultado."
+    ],
+    "rubric": [
+      [
+        "Prueba justa",
+        "Identificamos qué cambió, qué medimos y qué mantuvimos igual."
+      ],
+      [
+        "Registro",
+        "Cada dato se puede asociar con una condición, una unidad y un ensayo."
+      ],
+      [
+        "Explicación",
+        "Comparamos los resultados y señalamos un límite del procedimiento."
+      ],
+      [
+        "Mejora",
+        "Mostramos una corrección, una repetición o una comprobación independiente."
+      ]
+    ]
+  }
+}

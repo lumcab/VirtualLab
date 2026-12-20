@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Cuartiles y datos agrupados · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <script defer src="../js/rutas.js"></script>
+  </head>
+  <body class="vl-page estadistica">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-lesson">
+        <a class="vl-back" href="index.html">← Ruta de Estadística</a>
+        <p class="vl-eyebrow">Describir y comparar / GUÍA INICIAL</p>
+        <h1>Cuartiles y datos agrupados</h1>
+        <p class="vl-intro">Leer posiciones y resumir datos organizados en intervalos.</p>
+        <p class="vl-prerequisite">Antes de empezar, repasa <a href="dispersion-y-comparacion-de-datos.html">Dispersión y comparación de datos</a>.</p>
+
+        <!-- Explicación principal -->
+        <section>
+          <h2>La idea principal</h2>
+          <p>Los cuartiles dividen datos ordenados en cuatro partes; Q2 es la mediana. El rango intercuartílico es Q3 − Q1. Los procedimientos de cálculo de cuartiles pueden variar, así que conviene declarar el utilizado. Con intervalos, la media se estima usando marcas de clase y frecuencias: suma de marca × frecuencia, dividida por el total.</p>
+        </section>
+
+        <!-- Ejemplo resuelto -->
+        <section class="vl-example">
+          <p class="vl-eyebrow">PASO A PASO</p>
+          <h2>Un ejemplo para entenderlo</h2>
+          <p>Con marcas de clase 5 y 15, y frecuencias 2 y 6, la media estimada es (5 × 2 + 15 × 6)/8 = 12,5.</p>
+        </section>
+
+        <!-- Práctica con comprobación -->
+        <section class="vl-practice">
+          <h2>Ahora prueba tú</h2>
+          <form data-answer="7" data-explanation="Q3 − Q1 = 11 − 4 = 7.">
+            <label for="respuesta">Si Q1 = 4 y Q3 = 11, ¿cuánto vale el rango intercuartílico?</label>
+            <div class="vl-answer">
+              <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+              <button class="vl-button" type="submit">Comprobar</button>
+            </div>
+            <p class="vl-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>Q3 − Q1 = 11 − 4 = 7.</p>
+          </details>
+        </section>
+        <aside class="vl-help">Esta guía es una primera aproximación al tema. Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.</aside>
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="dispersion-y-comparacion-de-datos.html"><small>← Tema anterior</small>Dispersión y comparación de datos</a>
+          <a href="estadistica-y-aleatoriedad.html"><small>Siguiente tema →</small>Estadística y Aleatoriedad</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

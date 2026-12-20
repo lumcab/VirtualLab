@@ -1,216 +1,54 @@
-<div align="center">
-
 # VirtualLab
 
-**Laboratorio Virtual de Ciencias y Matemáticas**
+Nueva organización temática para el recorrido de sexto a once, preparada en esta carpeta el 15 de octubre de 2026. Las rutas de Matemáticas, Estadística, Geometría y Física se organizan por etapas. Biología y Química siguen la secuencia por grado de Paulo VI.
 
-![Estado](https://img.shields.io/badge/Estado-Activo-22c55e?style=for-the-badge)
-![Arquitectura](https://img.shields.io/badge/Arquitectura-HTML%20%2B%20CSS%20%2B%20JS-7c3aed?style=for-the-badge)
-![Licencia](https://img.shields.io/badge/Licencia-MIT-f59e0b?style=for-the-badge)
-![Año](https://img.shields.io/badge/Año-2026-0ea5e9?style=for-the-badge)
+## Estado
 
-Recursos interactivos para apoyar el aprendizaje de **Matemáticas**, **Geometría** y **Física** en distintos grados y períodos académicos.
+La portada organiza dos áreas. [Matemáticas](areas/matematicas/index.html) reúne Matemáticas, Geometría y Estadística. [Ciencias Naturales y Educación Ambiental](ciencias/index.html) reúne [Biología](biologia/index.html), [Química](quimica/index.html) y [Física](fisica/index.html). Los índices de Biología y Química reúnen las unidades documentadas de sexto a once. [Aplicaciones](ciencias/aplicaciones/index.html) reúne 35 guías entre aplicaciones escolares de sexto a noveno y proyectos de Física, Biología y Química. Incluye cómo aplicar el método científico y presentar el informe. Consulta [Tareas por desarrollar](Tareas%20por%20desarrollar.md) para ver qué recursos están disponibles y qué páginas faltan.
 
-</div>
+- 82 temas: 24 de Matemáticas, 11 de Estadística, 17 de Geometría y 30 de Física.
+- 44 recursos importados de VirtualLab-3.0, con sus actividades, videos y simuladores existentes; incluye dos páginas de proyectos.
+- 29 guías iniciales con objetivo, explicación, ejemplo, ejercicio con comprobación y solución razonada. «Contar, comparar y operar», «Enteros y recta numérica» y «Potencias, raíces y números reales» tienen laboratorios interactivos, práctica con pistas y videos de apoyo.
+- Las 30 páginas de Física tienen portadas ilustradas, navegación por secciones y acceso a un video. Hay 139 ejercicios propuestos en las lecciones de décimo y once. [Ondas y Sonido](fisica/ondas-y-sonido.html#osciloscopio) incluye un generador de tono con osciloscopio, y [Movimiento Armónico Simple](fisica/movimiento-armonico-simple.html#pendulo) incluye un péndulo con gráfica sincronizada. Ambos simuladores funcionan al abrir la página localmente.
+- Portada, búsqueda global y por área, secuencia anterior/siguiente y diseño adaptable a celulares.
 
----
+## Abrir y editar
 
-## Descripción
-
-**VirtualLab** es un sitio educativo estático creado por **Luis Miguel Cabrera** para organizar contenidos por materia, período y tema, con una experiencia visual moderna y ligera.
-
-El proyecto está pensado para:
-
-- presentar teoría de forma clara
-- incluir interacciones en `canvas` y herramientas visuales
-- acompañar cada tema con un mini quiz
-- funcionar bien sin dependencias pesadas
-- poder editarse fácilmente archivo por archivo
-
----
-
-## Materias Disponibles
-
-### Matemáticas 6°
-
-- Período 1: Sistemas de numeración, Ecuaciones e inecuaciones, Introducción a la estadística
-- Período 2: Múltiplos y divisores, Factores primos, MCM y MCD, Tablas y gráficos
-- Período 3: Fracciones, Estadística y experimentos aleatorios
-- Período 4: Decimales, Razones y porcentajes, Probabilidad y conjuntos
-
-### Geometría 6°
-
-- Período 1: Conceptos básicos de geometría, Construcción de rectas
-- Período 2: Ángulos y construcción de ángulos
-- Período 3: Plano cartesiano y polígonos
-- Período 4: Transformaciones geométricas
-
-### Física 10°
-
-- Período 1: Introducción a la física, Magnitudes unidades y vectores, Cinemática
-- Período 2: Estática y dinámica, Trabajo y energía, Impulso y gravitación
-- Período 3: Hidrostática, Hidrodinámica, Ecuación de Bernoulli
-- Período 4: Temperatura y calor, Termodinámica
-
-### Física 11°
-
-- Período 1: Movimiento armónico simple, Ondas y sonido, Sísmica y ondas sísmicas
-- Período 2: Naturaleza de la luz, Refracción e instrumentos ópticos
-- Período 3: Electrostática, Electrodinámica
-- Período 4: Magnetismo, Electromagnetismo
-
----
-
-## Qué Incluye Cada Tema
-
-La estructura pedagógica del proyecto sigue una línea común:
-
-- cabecera y contexto del tema
-- teoría esencial
-- interacción o simulador
-- aplicación pedagógica o lectura guiada
-- quiz corto
-- navegación pedagógica entre temas
-
----
-
-## Interacciones Destacadas
-
-Algunas páginas ya incluyen experiencias interactivas como:
-
-- conversor decimal, romano y binario
-- flor mandala con regla, compás y transportador
-- construcción de rectas paralelas, perpendiculares y secantes
-- notación científica con lectura visual de escala
-- suma de 2 o 3 vectores en forma gráfica y analítica
-- conversor de magnitudes entre SI y sistema inglés/escolar
-- comparador de MRU, MRUV y caída libre
-- simulador de MAS, ondas y sonido
-- sismograma didáctico con ondas `P`, `S` y superficiales
-
----
-
-## Tecnologías
-
-El proyecto usa una base simple y fácil de mantener:
-
-- **HTML5** para la estructura
-- **CSS3** para estilos globales, layout, componentes y temas
-- **JavaScript vanilla** para navegación, quizzes y simulaciones
-- **Canvas API** para visualizaciones e interacciones
-
-No usa frameworks pesados ni procesos de build obligatorios.
-
----
-
-## Estructura del Proyecto
-
-```text
-VirtualLab/
-├── index.html
-├── css/
-│   ├── global.css
-│   ├── layout.css
-│   ├── components.css
-│   └── themes.css
-├── js/
-│   ├── config.js
-│   ├── main.js
-│   ├── navigation.js
-│   ├── router.js
-│   ├── site-map.js
-│   ├── storage.js
-│   ├── theme-toggle.js
-│   ├── quiz-engine.js
-│   ├── graph-engine.js
-│   └── simulator-engine.js
-├── components/
-│   ├── navbar.html
-│   ├── sidebar.html
-│   ├── footer.html
-│   └── quiz-template.html
-├── matematicas6/
-├── geometria6/
-├── fisica10/
-└── fisica11/
-```
-
----
-
-## Navegación y Configuración
-
-La información principal de materias, períodos y temas vive en:
-
-- [js/site-map.js](./js/site-map.js)
-
-La configuración general de marca vive en:
-
-- [js/config.js](./js/config.js)
-
-La shell compartida del sitio se renderiza desde:
-
-- [js/navigation.js](./js/navigation.js)
-
----
-
-## Diseño Actual
-
-El sitio usa un sistema visual por temas:
-
-- **Matemáticas**: ámbar
-- **Geometría**: azul/cian
-- **Física 10**: violeta pizarra
-- **Física 11**: violeta/magenta
-
-Además cuenta con:
-
-- modo claro y oscuro
-- fondos dinámicos suaves
-- tarjetas con relieve y animaciones ligeras
-- interacciones adaptadas a la paleta de cada materia
-
----
-
-## Uso Local
-
-Como es un proyecto estático, basta con abrir `index.html` en el navegador o servir la carpeta con un servidor local simple.
-
-Ejemplo:
+La portada es `index.html`. Se puede abrir directamente; para previsualización mediante HTTP, desde esta carpeta:
 
 ```bash
-python3 -m http.server
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Luego abre en el navegador:
+Visitar http://127.0.0.1:8765. Es una web estática, sin instalación de dependencias ni proceso de empaquetado. Videos y recursos externos requieren conexión.
 
-```text
-http://localhost:8000
+- `datos/fisica-lecciones.json`: explicaciones, ejemplos, experimentos y cuestionarios de las seis lecciones de entrada de Física.
+- `scripts/fisica.py`: renderiza esas lecciones y añade acompañamiento a las lecciones conservadas, de forma idempotente.
+- `css/fisica-lab.css`, `js/fisica-modelos.js` y `js/fisica-lab.js`: presentación, modelos y controles de los laboratorios.
+- `VIDEOS.md`: temas y demostraciones propuestos para los videos del docente.
+- `datos/catalogo.json`: orden de temas, etapas y contenido de las guías.
+- `scripts/construir.py`: genera portada, índices de áreas y guías. Ejecutarlo tras editar el catálogo.
+- `scripts/migrar_recursos.py`: importación inicial desde la carpeta hermana VirtualLab-3.0. **No ejecutarlo para cambios rutinarios**, porque reemplaza las lecciones interactivas importadas y perdería cambios posteriores realizados en esas copias.
+- `matematicas/`, `estadistica/`, `geometria/`, `fisica/`: páginas por tema.
+- `css/rutas.css` y `js/rutas.js`: interfaz nueva, búsqueda y prácticas.
+- `css/tema-v2.css`, `css/visual-refresh.css`, `css/periodo4.css`, `js/theme.js` y `js/periodo4.js`: recursos compartidos conservados para las lecciones existentes. Los nombres históricos de estos archivos no son categorías de navegación.
+
+```bash
+python3 scripts/construir.py
+python3 scripts/verificar.py
+node tests/fisica.cjs
 ```
 
----
+El verificador requiere Python 3 y Node.js. Comprueba destinos y anclas locales, sintaxis JavaScript y coherencia del catálogo. La regeneración de guías no modifica las lecciones interactivas existentes.
 
-## Convenciones del Proyecto
+## Alcance pedagógico y siguientes ampliaciones
 
-Para mantener consistencia:
+La estructura es una propuesta docente progresiva. Se consultaron los [Estándares Básicos de Competencias del MEN](https://www.mineducacion.gov.co/1621/article-116042.html) y los [estándares de Matemáticas](https://www.mineducacion.gov.co/1780/articles-116042_archivo_pdf2.pdf) como referencia de organización. Esto no constituye una validación completa de alineación con DBA o con la malla institucional.
 
-- no inventar rutas fuera de `js/site-map.js`
-- cada tema debe conservar teoría, interacción, quiz y navegación
-- priorizar rendimiento y compatibilidad
-- reutilizar los motores compartidos de simulación y gráfica cuando sea posible
+La Física de sexto a once sigue la indicación del docente. La secuencia comienza con observación, medición y materia, incorpora movimiento y fuerzas básicos, y enlaza con la física previamente desarrollada.
 
-Referencia interna:
+La [verificación por tema de Física](VERIFICACION.md#revisión-de-las-30-páginas-de-física-del-19-de-diciembre-de-2026) registra el contenido, los cuestionarios y las actividades comprobadas. Los temas de Biología, Química y Aplicaciones pendientes de desarrollar están en [Tareas por desarrollar](Tareas%20por%20desarrollar.md).
 
-- [Copilot.md](./Copilot.md)
+Consulta [el mapa temático](ESTRUCTURA.md), [la verificación](VERIFICACION.md) y [la guía de continuidad](CONTINUIDAD.md).
 
----
-
-## Autor
-
-**Luis Miguel Cabrera**  
-Proyecto educativo 2026
-
----
-
-## Licencia
-
-Este proyecto se distribuye bajo licencia **MIT**.
+Para generar únicamente Física y reflejar sus etiquetas en la portada: `python3 scripts/construir.py --area fisica`. Los títulos y nombres de las páginas se mantienen. Los laboratorios se inician por acción del estudiante, tienen pausa y reinicio, y muestran el resultado sin animación cuando se prefiere movimiento reducido.

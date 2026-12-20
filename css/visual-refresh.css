@@ -1,0 +1,95 @@
+/* VirtualLab · Laboratorio claro. Shared visual layer for every existing lesson. */
+:root, html[data-theme="light"] {
+  color-scheme: light;
+  --bg:#f7f8fa; --bg2:#edf2f5; --surface:#fff; --surface-hover:#edf3f5;
+  --border:#dce4ec; --border-accent:#99bac2; --text:#17243a;
+  --text-muted:#596980; --text-dim:#65738a;
+  --accent-a:#087f8c; --accent-b:#066773; --accent-c:#087f8c;
+  --accent-grad:linear-gradient(var(--accent-a),var(--accent-a));
+  --green:#147454; --red:#bb3043; --yellow:#96600e; --info:#087f8c;
+  --r-sm:8px; --r-md:12px; --r-lg:14px; --r-xl:20px;
+  --shadow-sm:0 4px 16px #17243a08; --shadow-md:0 8px 24px #17243a0c; --shadow-lg:0 12px 36px #17243a12;
+}
+html[data-subject="fisica10"] { --accent-a:#087f8c; --accent-b:#066773; --accent-c:#087f8c; }
+html[data-subject="fisica11"] { --accent-a:#285da8; --accent-b:#234e8b; --accent-c:#285da8; }
+html[data-subject="matematicas6"] { --accent-a:#a9560e; --accent-b:#8d470c; --accent-c:#a9560e; }
+html[data-subject="geometria6"] { --accent-a:#7952b3; --accent-b:#644095; --accent-c:#7952b3; }
+html:not([data-theme="light"]) {
+  color-scheme:dark; --bg:#111827; --bg2:#182235; --surface:#1f2937; --surface-hover:#29374a;
+  --border:#364457; --border-accent:#7096a2; --text:#edf2f8; --text-muted:#b4c1d3; --text-dim:#a2b1c6;
+  --accent-c:#5eead4; --green:#6ed4a6; --red:#ff8d9a; --yellow:#f3c879; --info:#75dce7;
+}
+body { font-family:Inter,'Segoe UI',system-ui,sans-serif; line-height:1.65; }
+html { scroll-padding-top:100px; }
+a,button,input,select,textarea { -webkit-tap-highlight-color:transparent; }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid var(--accent-c); outline-offset:4px; }
+.skip-link { position:fixed; top:-100px; left:20px; z-index:9999; background:var(--surface); padding:12px 20px; }
+.skip-link:focus { top:12px; }
+html[data-theme] .v2-nav { padding:0; background:var(--bg); border-bottom:1px solid var(--border); backdrop-filter:none; }
+.v2-nav .inner { max-width:1328px; min-height:72px; gap:20px; padding:12px 24px; }
+html .nav-logo { gap:12px; color:var(--accent-c); }
+html .logo-text { background:none; -webkit-text-fill-color:var(--text); color:var(--text); font-size:24px; letter-spacing:-1px; }
+html .logo-atom { width:36px; height:36px; animation:none; }
+.v2-btn { border-radius:8px; min-height:44px; box-shadow:none; }
+html .theme-toggle { width:44px; height:44px; font-size:24px!important; background:var(--bg2); color:var(--text); }
+.nav-crumbs { min-width:0; }
+html .v2-footer, .mini-footer { background:var(--bg); border-top:1px solid var(--border); }
+html .footer-avatar, .mf-av { background:var(--accent-a); box-shadow:none; }
+html .footer-badge { color:var(--accent-c); background:var(--bg2); border-color:var(--border); }
+html .footer-tag { color:var(--text-muted); }
+html .v2-hero { min-height:unset; padding:64px 0 48px; }
+html .v2-hero h1, html .per-title { color:var(--text); background:none; -webkit-text-fill-color:var(--text); letter-spacing:-.035em; }
+html .per-hero { min-height:unset; padding:56px 24px 36px; }
+html .per-hero::before, .hero-bg-glow, .hero-particles-layer, .particle { display:none; }
+html .v2-badge, html .per-badge, html .topic-tag, html .topic-ready, html .h-tag { background:var(--bg2); color:var(--accent-c); border-color:var(--border); }
+html .sec-label, html .v2-sec-label, html .topic-go, html .pnc-arr, html .f-eq, html .f-sym { color:var(--accent-c); }
+html .topic-num, html .pcard-num, html .sc-icon { background:var(--accent-a); box-shadow:none; border-radius:10px; }
+html .subject-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; margin-top:32px; }
+html .sc-name { font-size:28px; letter-spacing:-.025em; }
+html .sc-school { font-size:14px; }
+html .chip { background:var(--bg2); border-color:var(--border); font-size:13px; }
+html .pcard { border:1px solid var(--border); border-left:3px solid var(--accent-a); border-radius:12px; }
+html .pcard-head { background:var(--bg2); border-bottom:1px solid var(--border); padding:20px; }
+html .pcard-title { white-space:normal; }
+html .pcard-row { padding:12px 20px; }
+html .pcard-row + .pcard-row { border-color:var(--border); }
+html .row-name { font-size:15px; }
+html .row-dot { box-shadow:none; }
+html .topic-card:hover, html .pcard:hover, html .v2-card:hover { box-shadow:var(--shadow-sm); border-color:var(--accent-c); transform:translateY(-2px); }
+html .topic-card { border-radius:12px; }
+html .topics-wrap { padding-top:24px; }
+html .teoria-body { font-size:17px; line-height:1.8; }
+html .formula-card { background:var(--surface); border-color:var(--border); }
+html .key-box { background:var(--bg2); border-color:var(--accent-c); }
+html .v2-tab.active { background:var(--accent-a); color:white; }
+html .v2-tab { min-height:44px; }
+html .o-core { box-shadow:none; }
+html .anim-scroll { opacity:1; transform:none; }
+@media(min-width:900px) { html .subject-card,html .sec-label,html .periods,html .mini-footer { max-width:1040px; } }
+@media(max-width:640px) {
+ .v2-nav .inner { padding:10px 20px; gap:10px; flex-wrap:wrap; }
+ html .logo-text { font-size:21px; }
+ .nav-right { margin-left:auto; flex-wrap:wrap; }
+ .nav-crumbs { order:3; width:100%; overflow-x:auto; padding-bottom:4px; }
+ html .v2-hero { padding:32px 0; }
+ html .subject-card { margin:20px; padding:20px; }
+ html .sc-name { font-size:25px; }
+ html .per-hero { padding:36px 20px 24px; }
+ .period-nav-card { min-width:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+ html { scroll-behavior:auto; }
+ *,*::before,*::after { animation:none!important; transition:none!important; }
+}
+/* Legacy lessons contain inline high-priority quiz colors. Keep feedback visible in both themes. */
+html[data-theme] .quiz-opt { color:var(--text)!important; background:var(--surface)!important; border-color:var(--border)!important; }
+html[data-theme] .quiz-opt:hover:not(.answered) { background:var(--bg2)!important; border-color:var(--accent-c)!important; }
+html[data-theme] .quiz-opt.correct { background:color-mix(in srgb,var(--green) 12%,var(--surface))!important; border-color:var(--green)!important; }
+html[data-theme] .quiz-opt.wrong { background:color-mix(in srgb,var(--red) 12%,var(--surface))!important; border-color:var(--red)!important; }
+html[data-theme] .opt-ltr { background:var(--accent-a)!important; box-shadow:none; }
+html .prefix-sym,html .uc-result,html .uc-sci-val,html .uc-equiv-val,html .uc-sci-out .big { color:var(--accent-c); }
+html select option { background:var(--surface); color:var(--text); }
+html .v2-hero h1 { font-size:clamp(36px,4.2vw,58px); }
+html .v2-hero > .v2-wrap { width:100%; }
+html .hero-content-wrap { animation:none; }
+html .hero-visual-wrap { opacity:.65; }

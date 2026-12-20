@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Potencias, raíces y números reales · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/contar-comparar-y-operar.css">
+    <link rel="stylesheet" href="../css/laboratorios-numeros.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/laboratorios-numeros.js"></script>
+    <script defer src="../js/fisica-video.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-lesson nl">
+        <a class="nl-back" href="index.html#etapa-1">← Números y operaciones</a>
+        <header class="nl-hero">
+          <div class="nl-hero-copy">
+            <h1>Potencias, raíces y números reales</h1>
+            <p>Construye cuadrados para relacionar potencias y raíces, y distingue números racionales e irracionales.</p>
+            <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="nl-hero-art nv-hero-grid" role="img" aria-label="Tres filas de tres fichas forman un cuadrado de nueve fichas.">
+            <div class="nv-square nv-hero-square" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="nl-equation" aria-hidden="true"><strong>3²</strong> <span>=</span> <strong>9</strong></div>
+          </div>
+        </header>
+
+        <nav class="nl-jump" aria-label="Secciones de la lección">
+          <a href="#laboratorio">Explora</a>
+          <a href="#conceptos">Comprende</a>
+          <a href="#video">Mira el video</a>
+          <a href="#practica">Practica</a>
+        </nav>
+
+        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+          <div class="nl-lab-copy">
+            <h2 id="nl-lab-title">¿Cuántas baldosas cubren un cuadrado?</h2>
+            <p>Imagina un piso cuadrado con cuatro baldosas en cada fila y cuatro filas. Estima cuántas baldosas necesitas y compruébalo en el tablero. Luego intenta el camino al revés: si tienes 16 baldosas, ¿cuántas van por lado?</p>
+            <details>
+              <summary>Ver un ejemplo resuelto</summary>
+              <p>2³ = 8; √49 = 7. Al multiplicar potencias de igual base se suman exponentes: 2² × 2³ = 2⁵ = 32.</p>
+            </details>
+          </div>
+          <div class="nl-console nv-console" data-number-lab="square" hidden>
+            <div class="nl-control">
+              <label for="nl-side">Fichas por lado</label>
+              <output for="nl-side">4</output>
+            </div>
+            <input id="nl-side" type="range" min="1" max="8" value="4" aria-describedby="nl-prediction">
+            <div class="nl-scale" aria-hidden="true"><span>1</span><span>8</span></div>
+            <p id="nl-prediction">Predice cuántas fichas hay en todo el cuadrado. Después, comprueba la potencia y su raíz.</p>
+            <div class="nv-square nv-lab-square" aria-hidden="true"></div>
+            <button class="vl-button nv-check" type="button">Contar las fichas</button>
+            <div class="nl-result" role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+
+        <section class="nl-concepts" id="conceptos">
+          <h2>Conceptos esenciales</h2>
+          <p>Cuando multiplicas varias veces un mismo número, una potencia permite escribir la cuenta de forma breve. Los cuadrados perfectos ayudan a ver la relación entre una potencia y una raíz.</p>
+          <div class="nl-concept-grid">
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">3³ = 3 × 3 × 3</span>
+              <h3>Base y exponente</h3>
+              <p>En 3³, la base 3 se repite tres veces como factor. El resultado es 27. En 3² hay dos factores iguales a 3, por eso 3² vale 9 y representa el número de fichas de un cuadrado de lado 3.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">√49 = 7</span>
+              <h3>La raíz responde por el lado</h3>
+              <p>Si un cuadrado ocupa 49 unidades cuadradas, su lado mide 7 unidades porque 7 × 7 = 49. √49 es 7, la raíz cuadrada principal. En cambio, la ecuación x² = 49 admite 7 y −7. Dentro de los números reales, una raíz cuadrada requiere un número mayor o igual a cero.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">1/2 · √2</span>
+              <h3>Racionales, irracionales y reales</h3>
+              <p>Un racional puede escribirse como fracción de enteros con denominador distinto de cero. Por ejemplo, 0,5 = 1/2. Un irracional no puede escribirse como esa clase de fracción. √2 es irracional y está entre 1 y 2 porque 1² &lt; 2 &lt; 2². Los racionales y los irracionales forman los reales.</p>
+            </div>
+            <div class="nl-concept">
+              <span class="nl-concept-mark" aria-hidden="true">2² × 2³ = 2⁵</span>
+              <h3>Para ir más allá: leyes de las potencias</h3>
+              <p>Al multiplicar potencias con la misma base, suma sus exponentes: 2² × 2³ = 2⁵ porque hay cinco factores iguales a 2. Si la base a es distinta de cero, a⁰ = 1 y a⁻ⁿ = 1/aⁿ para un entero positivo n.</p>
+            </div>
+          </div>
+          <div class="nl-example">
+            <h3>Ejemplos explicados</h3>
+            <details>
+              <summary>Potencia y raíz en una misma expresión</summary>
+              <p>En √36 + 2³, la raíz vale 6 y la potencia vale 8. Entonces √36 + 2³ = 6 + 8 = 14.</p>
+            </details>
+            <details>
+              <summary>Exponentes cero y negativos</summary>
+              <p>Toda base no nula elevada a cero vale 1: 5⁰ = 1. Un exponente negativo indica el inverso: 2⁻³ = 1/2³ = 1/8 = 0,125.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="nl-video" id="video">
+          <div class="nl-video-copy">
+            <h2>Mira cómo se obtiene una raíz</h2>
+            <p>Mientras miras el video, elige un ejemplo. Pausa al ver el número e intenta hallar qué número multiplicado por sí mismo lo produce.</p>
+            <a href="https://www.youtube.com/watch?v=gPV5VqQ3Ajg" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+            <p class="nl-video-help" data-video-help></p>
+            <details>
+              <summary>Repasar por escrito</summary>
+              <ul>
+                <li>7² = 7 × 7 = 49.</li>
+                <li>√49 = 7 porque el cuadrado de 7 es 49.</li>
+                <li>Si una cantidad queda entre dos cuadrados perfectos, su raíz queda entre los dos lados correspondientes.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="nl-video-art">
+            <div class="nl-video-symbols" aria-hidden="true"><span>²</span><span>×</span><span>√</span><span>=</span></div>
+            <div class="nl-player" data-video-id="gPV5VqQ3Ajg">
+              <button type="button" aria-label="Reproducir Raíz cuadrada, de Daniel Carreón" hidden>▶</button>
+              <div class="ph-video-frame" hidden>
+                <iframe title="Raíz cuadrada, de Daniel Carreón" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="nl-practice" id="practica">
+            <!-- Práctica con comprobación -->
+            <section class="vl-practice">
+              <h2>Ahora prueba tú</h2>
+              <form data-answer="9" data-explanation="9 × 9 = 81; la raíz cuadrada principal es 9.">
+                <label for="respuesta">Calcula √81.</label>
+                <div class="vl-answer">
+                  <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                  <button class="vl-button" type="submit">Comprobar</button>
+                </div>
+                <p class="vl-feedback" role="status" aria-live="polite"></p>
+              </form>
+              <details>
+                <summary>Ver la solución razonada</summary>
+                <p>9 × 9 = 81; la raíz cuadrada principal es 9.</p>
+              </details>
+            </section>
+          <section class="vl-practice">
+            <p class="vl-eyebrow">PRÁCTICA GRADUADA</p>
+            <h2>Ejercicios para avanzar</h2>
+            <p>Resuelve cada ejercicio y comprueba tu respuesta. Intenta resolverlo antes de abrir la solución razonada.</p>
+          <div class="vl-example">
+            <h3>Una potencia como producto</h3>
+            <form data-answer="64" data-explanation="4³ = 4 × 4 × 4 = 16 × 4 = 64." data-hint="Escribe tres factores iguales a 4.">
+              <label for="potencias-raices-y-numeros-reales-ejercicio-1">Calcula 4³.</label>
+              <div class="vl-answer">
+                <input id="potencias-raices-y-numeros-reales-ejercicio-1" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>4³ = 4 × 4 × 4 = 16 × 4 = 64.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Área de un cuadrado</h3>
+            <form data-answer="49" data-explanation="Hay 7 filas con 7 fichas en cada una: 7² = 49." data-hint="Multiplica el número de filas por el de fichas en cada fila.">
+              <label for="potencias-raices-y-numeros-reales-ejercicio-2">Un mosaico cuadrado tiene 7 fichas por lado. ¿Cuántas fichas lo cubren?</label>
+              <div class="vl-answer">
+                <input id="potencias-raices-y-numeros-reales-ejercicio-2" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>Hay 7 filas con 7 fichas en cada una: 7² = 49.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>De fichas a lado</h3>
+            <form data-answer="6" data-explanation="√36 = 6 porque 6 × 6 = 36." data-hint="Busca un número que dé 36 al multiplicarlo por sí mismo.">
+              <label for="potencias-raices-y-numeros-reales-ejercicio-3">Se pueden acomodar 36 fichas en un cuadrado. ¿Cuántas fichas quedan por lado?</label>
+              <div class="vl-answer">
+                <input id="potencias-raices-y-numeros-reales-ejercicio-3" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>√36 = 6 porque 6 × 6 = 36.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Ubicar una raíz</h3>
+            <form data-answer="4" data-explanation="4² = 16 y 5² = 25, de modo que 4 &lt; √20 &lt; 5." data-hint="Busca dos cuadrados perfectos consecutivos que encierren al 20.">
+              <label for="potencias-raices-y-numeros-reales-ejercicio-4">Escribe el entero que está inmediatamente por debajo de √20.</label>
+              <div class="vl-answer">
+                <input id="potencias-raices-y-numeros-reales-ejercicio-4" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>4² = 16 y 5² = 25, de modo que 4 &lt; √20 &lt; 5.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Para ir más allá: misma base</h3>
+            <form data-answer="5" data-explanation="Aparecen dos factores iguales a 3 y después tres más. En total hay cinco: n = 5." data-hint="Cuenta todos los factores iguales a 3.">
+              <label for="potencias-raices-y-numeros-reales-ejercicio-5">Si 3² × 3³ = 3 elevado a n, ¿qué valor tiene n?</label>
+              <div class="vl-answer">
+                <input id="potencias-raices-y-numeros-reales-ejercicio-5" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>Aparecen dos factores iguales a 3 y después tres más. En total hay cinco: n = 5.</p>
+            </details>
+          </div>
+          <div class="vl-example">
+            <h3>Para ir más allá: exponente negativo</h3>
+            <form data-answer="0.125" data-explanation="2⁻³ = 1/2³ = 1/8 = 0,125." data-hint="Calcula primero 2³ y luego divide 1 por ese resultado.">
+              <label for="potencias-raices-y-numeros-reales-ejercicio-6">Escribe 2⁻³ como número decimal.</label>
+              <div class="vl-answer">
+                <input id="potencias-raices-y-numeros-reales-ejercicio-6" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+                <button class="vl-button" type="submit">Comprobar</button>
+              </div>
+              <p class="vl-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details>
+              <summary>Ver la solución razonada</summary>
+              <p>2⁻³ = 1/2³ = 1/8 = 0,125.</p>
+            </details>
+          </div>
+          </section>
+        </div>
+
+        <section class="vl-note">
+          <h2>Error frecuente</h2>
+          <p>Escribir √81 = ±9 mezcla dos preguntas. √81 es la raíz principal: 9. Si te preguntan qué números cumplen x² = 81, puedes responder 9 y −9.</p>
+        </section>
+        <section class="vl-note">
+          <h2>Actividad contextualizada</h2>
+          <p>Un tablero cuadrado tiene 81 cm² de área. Halla la medida de su lado y explica si es un número racional. Después calcula el volumen de un cubo de 3 cm de arista y compara el tipo de operación usada en cada caso.</p>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>El tablero tiene lado de 9 cm porque √81 = 9. Nueve es racional: se escribe como 9/1. El cubo ocupa 3 × 3 × 3 = 27 cm³. Para hallar el lado a partir del área usamos una raíz cuadrada. Para hallar el volumen a partir de la arista usamos una potencia de exponente 3.</p>
+          </details>
+        </section>
+        <p class="nl-ending">Si conoces el lado entero de un cuadrado, elévalo al cuadrado para saber cuántas fichas lo cubren. Si conoces cuántas fichas lo cubren, usa la raíz cuadrada para hallar el lado.</p>
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="numeros-decimales.html"><small>← Tema anterior</small>Números Decimales</a>
+          <a href="razones-y-porcentajes.html"><small>Siguiente tema →</small>Razones y Porcentajes</a>
+        </nav>
+      </article>
+
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

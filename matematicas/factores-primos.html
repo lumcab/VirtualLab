@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6" data-lesson="factores-primos">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factores Primos | Matemáticas · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#f77f00;box-shadow:0 0 8px #f77f00;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    .sn-label { font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px; }
+    .sn-slider { width:100%;accent-color:#f77f00;cursor:pointer; }
+    .sn-hint   { display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-dim);margin-top:2px; }
+    .sn-big    { text-align:center;font-size:3rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;padding:4px 0; }
+    .decomp-box { background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:14px 16px; }
+    .decomp-ttl { font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:12px; }
+
+    /* ── CRIBA DE ERATÓSTENES ── */
+    .sieve-grid { display:grid;grid-template-columns:repeat(10,1fr);gap:4px; }
+    .sg-cell { aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:var(--text-muted);transition:all .25s;font-family:'Consolas',monospace;position:relative; }
+    .sg-cell.prime-num { background:rgba(6,214,160,.2);border-color:#06d6a0;color:#06d6a0;box-shadow:0 0 10px rgba(6,214,160,.3);transform:scale(1.06); }
+    .sg-cell.composite-num { background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.04);color:rgba(255,255,255,.18);text-decoration:line-through; }
+    .sg-cell.special-num { background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.45);font-style:italic; }
+    .sg-cell.current-prime { background:rgba(247,127,0,.25);border-color:#f77f00;color:#fcbf49;box-shadow:0 0 14px rgba(247,127,0,.5);transform:scale(1.1); }
+    .sieve-info { background:rgba(247,127,0,.07);border:1px solid rgba(247,127,0,.2);border-radius:12px;padding:12px 16px;font-size:.84rem;color:var(--text);line-height:1.5;min-height:56px; }
+    .sieve-controls { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sieve-btn { padding:8px 18px;border-radius:50px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--text);font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s; }
+    .sieve-btn:hover:not(:disabled) { border-color:rgba(247,127,0,.5);color:#fcbf49;background:rgba(247,127,0,.1); }
+    .sieve-btn.primary { background:var(--accent-grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(247,127,0,.35); }
+    .sieve-btn.primary:hover { box-shadow:0 6px 20px rgba(247,127,0,.5); }
+    .sieve-btn:disabled { opacity:.35;cursor:default; }
+    .sieve-step-cnt { font-size:.74rem;color:var(--text-dim);margin-left:auto; }
+    .sieve-legend { display:flex;gap:12px;flex-wrap:wrap;margin-top:4px; }
+    .leg-item { display:flex;align-items:center;gap:5px;font-size:.72rem;color:var(--text-muted); }
+    .leg-dot { width:10px;height:10px;border-radius:3px; }
+
+    /* ── ESCALERA DE FACTORIZACIÓN ── */
+    .stair-box { background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:16px 20px; }
+    .stair-rows { display:flex;flex-direction:column;gap:2px;font-family:'Consolas','Courier New',monospace; }
+    .stair-row { display:flex;align-items:center;animation:fadeInUp .12s ease both; }
+    .stair-num { min-width:70px;text-align:right;padding-right:12px;color:var(--text);font-weight:700;font-size:.95rem; }
+    .stair-div { color:rgba(247,127,0,.45);font-size:1rem; }
+    .stair-p { padding-left:12px;color:#fcbf49;font-weight:900;font-size:.95rem; }
+    .stair-end { color:var(--text-dim);padding-left:12px;font-size:.85rem;font-style:italic; }
+    .stair-result { margin-top:12px;padding:10px 15px;background:rgba(247,127,0,.09);border:1px solid rgba(247,127,0,.22);border-radius:9px;font-size:.9rem;color:#fcbf49;font-family:'Consolas',monospace;line-height:1.6;word-break:break-word; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#fcbf49;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.78rem;color:var(--text-muted);text-align:center;margin-bottom:4px; }
+    .game-number { font-size:4rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;text-align:center; }
+    .game-base-lbl { font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:3px; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:'Consolas','Courier New',monospace;font-size:.97rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15);border-color:rgba(247,127,0,.4);color:#fcbf49;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(247,127,0,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(247,127,0,.12);border:1px solid rgba(247,127,0,.28);font-size:.73rem;font-weight:700;color:#fcbf49; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .sg-cell { font-size:.6rem;border-radius:5px; }
+      .game-number { font-size:3rem; }
+      .sn-big { font-size:2.2rem; }
+      .footer-role { display:none; }
+      .sieve-controls { gap:7px; }
+      .sieve-btn { padding:7px 12px;font-size:.75rem; }
+    }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+  <link rel="stylesheet" href="../css/contar-comparar-y-operar.css">
+  <link rel="stylesheet" href="../css/factores-primos.css">
+  <script defer src="../js/pestanas-leccion.js"></script>
+  <script defer src="../js/fisica-video.js"></script>
+</head>
+<body class="vl-migrated fp-page">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Matemáticas · Números y operaciones</a>
+
+<!-- HERO -->
+<main id="contenido">
+<div class="vl-lesson nl fp-intro">
+  <header class="nl-hero">
+    <div class="nl-hero-copy">
+      <h1>Factores Primos</h1>
+      <p>Distingue los números primos de los compuestos y descompón un número con un árbol o una escalera de divisiones.</p>
+      <a class="nl-action" href="#sec-sim">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="nl-hero-art fp-hero-art" role="img" aria-label="Árbol de 60. Se divide en 6 por 10. El 6 se abre en 2 y 3, y el 10 en 2 y 5. Los cuatro factores primos son 2, 3, 2 y 5.">
+      <div class="fp-tree" aria-hidden="true">
+        <strong class="fp-node fp-root">60</strong>
+        <div class="fp-branches">
+          <div class="fp-branch">
+            <strong class="fp-node">6</strong>
+            <div class="fp-leaves"><strong class="fp-node">2</strong><strong class="fp-node">3</strong></div>
+          </div>
+          <div class="fp-branch">
+            <strong class="fp-node">10</strong>
+            <div class="fp-leaves"><strong class="fp-node">2</strong><strong class="fp-node">5</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="nl-equation" aria-hidden="true"><strong>2² × 3 × 5</strong><span>=</span><strong>60</strong></div>
+    </div>
+  </header>
+  <nav class="nl-jump" aria-label="Secciones de la lección">
+    <a href="#sec-teoria">Comprende</a>
+    <a href="#sec-sim">Explora</a>
+    <a href="#sec-video">Mira el video</a>
+    <a href="#sec-juegos">Juega</a>
+    <a href="#sec-quiz">Practica</a>
+  </nav>
+  <section class="fp-mission" aria-labelledby="fp-mission-title">
+    <h2 id="fp-mission-title">¿Y si empiezas por 4 × 15?</h2>
+    <p>El árbol de la portada empieza por 6 × 10. Dibuja otro que empiece por 4 × 15 y divide cada factor hasta llegar a los primos. ¿Cuáles se repiten?</p>
+    <details>
+      <summary>Ver el otro camino</summary>
+      <p>Como 4 = 2 × 2 y 15 = 3 × 5, obtienes 2, 2, 3 y 5. Son los mismos factores primos del árbol inicial. Después de ordenarlos y agrupar los dos doses, queda 60 = 2² × 3 × 5.</p>
+    </details>
+  </section>
+</div>
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Empieza por reconocer primos y compuestos. Después compara un árbol con la escalera y descubre cómo funciona la criba.</p>
+  </div>
+
+  <div class="v2-tabs" data-lesson-tabs="Formas de reconocer primos y descomponer números">
+    <button class="v2-tab active" data-tab="t-primos">🔢 Primos y compuestos</button>
+    <button class="v2-tab"        data-tab="t-descomp">✖️ Descomposición factorial</button>
+    <button class="v2-tab"        data-tab="t-arbol">🌳 Árbol de factores</button>
+    <button class="v2-tab"        data-tab="t-criba">🔍 Criba de Eratóstenes</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- ── Primos y compuestos ── -->
+    <div id="t-primos" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-primos">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-primos">
+        <h3>¿Qué es un número primo?</h3>
+        <p>Un número natural es <strong>primo</strong> si cumple exactamente dos condiciones: es mayor que 1 y <strong>solo tiene dos divisores positivos</strong>: el 1 y él mismo. No puede dividirse exactamente entre ningún otro número.</p>
+        <div class="key-box">💡 <strong>Definición clave:</strong> Un número mayor que 1 es primo si sus únicos divisores positivos son 1 y él mismo. Por ejemplo, el 7 solo puede dividirse entre 1 y entre 7. Si intentas dividirlo entre 2, 3, 4, 5 o 6, siempre queda residuo.</div>
+        <h3>Los primeros números primos</h3>
+        <p>Los primeros 25 números primos (todos los menores de 100) son:</p>
+        <ul>
+          <li>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97</li>
+        </ul>
+        <p><strong>Datos importantes:</strong></p>
+        <ul>
+          <li>El <strong>2 es el único número primo par</strong>. Todos los pares mayores que 2 son divisibles entre 2, por eso son compuestos.</li>
+          <li>El <strong>1 no es primo</strong>: solo tiene un divisor (él mismo), no dos.</li>
+          <li>Los primos son los "átomos" de los números naturales.</li>
+        </ul>
+        <h3>¿Qué es un número compuesto?</h3>
+        <p>Un número natural mayor que 1 es <strong>compuesto</strong> si tiene <em>más de dos divisores positivos</em>. Es decir, puede dividirse exactamente entre algún número distinto del 1 y él mismo. Todo número compuesto puede expresarse como producto de números primos.</p>
+        <ul>
+          <li>12 es compuesto: divisores → {1, 2, 3, 4, 6, 12} (tiene 6 divisores)</li>
+          <li>15 es compuesto: divisores → {1, 3, 5, 15} (tiene 4 divisores)</li>
+          <li>25 es compuesto: divisores → {1, 5, 25} (tiene 3 divisores)</li>
+        </ul>
+        <h3>El caso especial del 1</h3>
+        <p>El número <strong>1 no es primo ni compuesto</strong>. Es un caso único: solo tiene un divisor (él mismo). Por eso se clasifica aparte. Esta distinción es importante en el Teorema Fundamental de la Aritmética.</p>
+        <h3>¿Cómo verificar si un número es primo?</h3>
+        <p>Si el número es mayor que 1, prueba con los primos menores o iguales a su raíz cuadrada. Si ninguno divide exactamente, es primo:</p>
+        <ul>
+          <li>¿Es primo el 37? √37 ≈ 6,1. Prueba: 37÷2✗, 37÷3✗, 37÷5✗ → ¡Es primo!</li>
+          <li>¿Es primo el 91? √91 ≈ 9,5. Prueba: 91÷7=13 ✓ → No es primo (91=7×13)</li>
+        </ul>
+        <h3>De la clase al patio</h3>
+        <p>Al organizar 29 fichas en filas iguales, solo puedes formar una fila con todas las fichas o 29 filas de una ficha. Con 30, también puedes formar 5 filas de 6, porque 30 = 5 × 6.</p>
+      </div>
+    </div>
+
+    <!-- ── Descomposición factorial ── -->
+    <div id="t-descomp" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-descomp">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-descomp">
+        <h3>¿Qué es la descomposición factorial?</h3>
+        <p>La <strong>factorización prima</strong> expresa un número mayor que 1 como un producto de primos. Si el número ya es primo, aparece como único factor.</p>
+        <div class="key-box">🔑 <strong>Teorema Fundamental de la Aritmética:</strong> Todo número natural mayor que 1 puede expresarse como producto de números primos de manera <strong>única</strong> (el orden de los factores no importa). Esta es una de las leyes más importantes de las matemáticas.</div>
+        <h3>Método de la escalera (divisiones sucesivas)</h3>
+        <p>En la escalera, divide entre el menor primo que lo divida exactamente y repite con el nuevo cociente hasta llegar a 1:</p>
+        <ul>
+          <li><strong>Paso 1:</strong> Escribe el número a la izquierda de una línea vertical.</li>
+          <li><strong>Paso 2:</strong> Divide entre el menor primo que lo divida exactamente (empieza con 2).</li>
+          <li><strong>Paso 3:</strong> Escribe el resultado debajo y repite hasta llegar a 1.</li>
+          <li><strong>Resultado:</strong> Multiplica los primos de la columna derecha para recuperar el número inicial. El 1 de la última fila indica que terminaste.</li>
+        </ul>
+        <h3>Ejemplo: factorizar 60</h3>
+        <ul>
+          <li>60 | 2 → 60÷2=30</li>
+          <li>30 | 2 → 30÷2=15</li>
+          <li>15 | 3 → 15÷3=5</li>
+          <li> 5 | 5 → 5÷5=1</li>
+          <li> 1 ← fin</li>
+          <li>Resultado: <strong>60 = 2 × 2 × 3 × 5 = 2² × 3 × 5</strong></li>
+        </ul>
+        <h3>Notación con potencias</h3>
+        <p>Cuando un factor primo se repite, se escribe con exponente:</p>
+        <ul>
+          <li>72 = 2 × 2 × 2 × 3 × 3 = <strong>2³ × 3²</strong></li>
+          <li>180 = 2 × 2 × 3 × 3 × 5 = <strong>2² × 3² × 5</strong></li>
+          <li>100 = 2 × 2 × 5 × 5 = <strong>2² × 5²</strong></li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>Imagina que preparas 120 fichas para clase. Como 120 = 2³ × 3 × 5, puedes comprobar que alcanza para 24 grupos de 5 o para 15 grupos de 8 sin que sobre ninguna ficha.</p>
+      </div>
+    </div>
+
+    <!-- ── Árbol de factores ── -->
+    <div id="t-arbol" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-arbol">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-arbol">
+        <h3>¿Qué es el árbol de factores?</h3>
+        <p>El <strong>árbol de factores</strong> es un método visual para encontrar la descomposición factorial de un número. En lugar de usar una escalera, se dibuja como un árbol donde cada rama representa una multiplicación, y las hojas finales son todos números primos.</p>
+        <div class="key-box">🌳 La ventaja del árbol es que puedes empezar con <em>un par de factores mayores que 1</em>. Al final, siempre llegas al mismo resultado (gracias al Teorema Fundamental de la Aritmética).</div>
+        <h3>¿Cómo se construye?</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Escribe el número en la parte superior (la "raíz").</li>
+          <li><strong>Paso 2:</strong> Dibuja dos ramas que lleguen a un par de factores cuyo producto sea el número.</li>
+          <li><strong>Paso 3:</strong> Si un factor es primo, enciérralo en un círculo (es una "hoja" del árbol). Si no es primo, sigue ramificando.</li>
+          <li><strong>Paso 4:</strong> Continúa hasta que todas las hojas sean números primos.</li>
+          <li><strong>Resultado:</strong> El producto de todas las hojas (primas) es la descomposición factorial.</li>
+        </ul>
+        <h3>Ejemplo: árbol de 36</h3>
+        <ul>
+          <li>36 → 4 × 9</li>
+          <li>4 → 2 × 2 (ambos primos ✓)</li>
+          <li>9 → 3 × 3 (ambos primos ✓)</li>
+          <li>Hojas: 2, 2, 3, 3 → <strong>36 = 2² × 3²</strong></li>
+        </ul>
+        <h3>Otro ejemplo con la misma respuesta: árbol de 36 empezando diferente</h3>
+        <ul>
+          <li>36 → 6 × 6</li>
+          <li>6 → 2 × 3 (ambos primos ✓)</li>
+          <li>6 → 2 × 3 (ambos primos ✓)</li>
+          <li>Hojas: 2, 3, 2, 3 → <strong>36 = 2² × 3²</strong> (¡mismo resultado!)</li>
+        </ul>
+        <h3>Diferencia con la escalera</h3>
+        <p>En esta escalera probamos primero el menor primo que divida exactamente. El árbol permite elegir distintos pares de factores mayores que 1. Ambos métodos llegan al <strong>mismo resultado</strong> gracias al Teorema Fundamental.</p>
+      </div>
+    </div>
+
+    <!-- ── Criba de Eratóstenes ── -->
+    <div id="t-criba" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-criba">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-criba">
+        <h3>¿Qué es la Criba de Eratóstenes?</h3>
+        <p>Es un método antiguo y elegante para encontrar <strong>todos los números primos</strong> hasta un límite N. Fue inventado por el matemático griego <strong>Eratóstenes de Cirene</strong> (276–194 a.C.), quien también calculó la circunferencia de la Tierra con notable precisión.</p>
+        <div class="key-box">🔍 <strong>Idea central:</strong> Si un número mayor que 1 no es divisible por ningún primo menor o igual a su raíz cuadrada, es primo. La criba "elimina" todos los múltiplos de los primos conocidos, y lo que queda son primos.</div>
+        <h3>Paso a paso (para encontrar primos hasta 100)</h3>
+        <ul>
+          <li><strong>Paso 1:</strong> Escribe todos los números del 1 al 100. Marca el 1 como caso especial (no es primo).</li>
+          <li><strong>Paso 2:</strong> Conserva el 2 y tacha sus múltiplos mayores que él: 4, 6, 8, 10, … hasta 100.</li>
+          <li><strong>Paso 3:</strong> El siguiente número no eliminado es el 3. Es primo. Elimina sus múltiplos: 9, 15, 21, 27, … (los que no fueron eliminados en el paso anterior).</li>
+          <li><strong>Paso 4:</strong> El siguiente no eliminado es el 5. Es primo. Elimina: 25, 35, 55, 65, 85, 95.</li>
+          <li><strong>Paso 5:</strong> El siguiente no eliminado es el 7. Es primo. Elimina: 49, 77, 91.</li>
+          <li><strong>Paso 6:</strong> El siguiente no eliminado sería 11, pero 11² = 121 > 100. ¡Ya terminamos! Todos los números que quedan son primos.</li>
+        </ul>
+        <h3>Resultado</h3>
+        <p>Hay exactamente <strong>25 números primos</strong> entre el 1 y el 100. El método es eficiente porque solo necesitas eliminar múltiplos de primos hasta √100 = 10.</p>
+        <h3>Comprueba con el 49</h3>
+        <p>El 49 sigue en el tablero después de revisar 2, 3 y 5. Se tacha al llegar al 7 porque 49 = 7 × 7. Eso muestra por qué también se revisa un primo igual a la raíz cuadrada del número.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Experimenta en tiempo real</h2>
+    <p class="v2-sec-desc">Usa la criba para descubrir los primos hasta 100 y la escalera para descomponer números de 2 a 300.</p>
+  </div>
+
+  <!-- Simulador 1: Criba de Eratóstenes -->
+  <div class="sim-card" style="margin-bottom:24px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Criba de Eratóstenes interactiva (1 – 100)</div>
+    </div>
+    <div class="sim-body">
+      <div class="sieve-info" id="sieveInfo" role="status" aria-atomic="true">Pulsa <strong>Siguiente paso →</strong> para comenzar la criba. Verás cómo se van eliminando los números compuestos hasta que solo queden los primos.</div>
+      <div class="sieve-grid" id="sieveGrid" aria-hidden="true"></div>
+      <div class="sieve-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:#06d6a0;"></div>Número primo</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);"></div>Caso especial (1)</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.05);"></div>Número compuesto</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(247,127,0,.25);border:1px solid #f77f00;"></div>Primo actual</div>
+      </div>
+      <div class="sieve-controls">
+        <button class="sieve-btn" id="sievePrev" disabled>← Anterior</button>
+        <button class="sieve-btn primary" id="sieveNext">Siguiente paso →</button>
+        <button class="sieve-btn" id="sieveAuto" aria-pressed="false">▶ Automático</button>
+        <button class="sieve-btn" id="sieveReset">↺ Reiniciar</button>
+        <span class="sieve-step-cnt" id="sieveStepCnt">Paso 0 / 6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulador 2: Descomposición factorial (escalera) -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Descomposición Factorial — Método de la Escalera</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <label class="sn-label" for="slFactor">Número a descomponer (2 a 300)</label>
+        <input type="range" class="sn-slider" id="slFactor" min="2" max="300" value="60">
+        <div class="sn-hint" aria-hidden="true"><span>2</span><span>150</span><span>300</span></div>
+        <div class="sn-big" id="factorN">60</div>
+        <form class="fp-exact" id="factorExact">
+          <label for="factorNumber">Número exacto
+            <input id="factorNumber" name="numero" type="number" inputmode="numeric" min="2" max="300" step="1" required value="60">
+          </label>
+          <button class="v2-btn v2-btn-primary" type="submit">Descomponer</button>
+        </form>
+      </div>
+      <div class="stair-box">
+        <div class="decomp-ttl">📐 Escalera de divisiones por primos</div>
+        <div class="stair-rows" id="stairRows"></div>
+        <div class="stair-result" id="stairResult" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<section class="v2-section v2-wrap" id="sec-video">
+  <div class="nl fp-video-wrap">
+    <div class="nl-video">
+      <div class="nl-video-copy">
+        <h2>Los átomos matemáticos</h2>
+        <p>Mientras ves la clase del docente Luis Miguel Cabrera, fíjate en qué momento puedes dejar de descomponer un número y cómo compruebas el resultado.</p>
+        <a href="https://www.youtube.com/watch?v=w0khd7qpw7I" target="_blank" rel="noopener">Abrir video en YouTube <span aria-hidden="true">↗</span></a>
+        <p class="nl-video-help" data-video-help></p>
+        <details>
+          <summary>Repasar por escrito</summary>
+          <p>En un árbol, detente cuando todas las hojas sean primas. En la escalera, divide entre primos hasta que el cociente sea 1. Multiplica los factores obtenidos para recuperar el número inicial.</p>
+        </details>
+      </div>
+      <div class="nl-video-art">
+        <div class="nl-video-symbols" aria-hidden="true"><span>2</span><span>3</span><span>5</span><span>7</span></div>
+        <div class="nl-player" data-video-id="w0khd7qpw7I">
+          <button type="button" aria-label="Reproducir Los átomos matemáticos" hidden>▶</button>
+          <div class="ph-video-frame" hidden>
+            <iframe title="Los átomos matemáticos, de Luis Miguel Cabrera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">¿Cuál es primo? ¿Cuál es la factorización correcta? 10 rondas cada juego.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: ¿Cuál es PRIMO? -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — ¿Cuál es PRIMO?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="pGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="pGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="pGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="pGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="pGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Cuál de estos números es PRIMO?</div>
+          <div class="game-base-lbl" style="font-size:.8rem;margin-top:0;">Solo uno de los cuatro es primo</div>
+        </div>
+        <div class="game-opts" id="pGame_opts"></div>
+        <div class="game-fb"      id="pGame_fb" role="status"></div>
+        <button class="game-next-btn" id="pGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="pGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="pGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="pGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="pGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: ¿Cuál es la factorización? -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Factorización prima</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="fGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="fGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="fGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="fGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="fGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Cuál es la descomposición factorial de…?</div>
+          <div class="game-number" id="fGame_n">60</div>
+          <div class="game-base-lbl">Selecciona la factorización correcta</div>
+        </div>
+        <div class="game-opts" id="fGame_opts" style="grid-template-columns:1fr 1fr;"></div>
+        <div class="game-fb" id="fGame_fb" role="status"></div>
+        <button class="game-next-btn" id="fGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="fGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="fGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="fGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="fGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">2️⃣</div>
+      <h4>El 2 siempre es el primer factor a probar</h4>
+      <p>Al descomponer un número, <strong>prueba primero si es divisible entre 2</strong>. Si es par, divide entre 2 y repite mientras el cociente siga siendo par. Luego prueba con 3, 5, 7, 11… Solo necesitas probar primos, nunca compuestos.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">√</div>
+      <h4>Solo prueba hasta la raíz cuadrada</h4>
+      <p>Para verificar si N es primo, solo necesitas probar divisores hasta <strong>√N</strong>. Si ningún primo menor o igual a √N lo divide, entonces N es primo. Para el 97: √97 ≈ 9,8 → prueba 2, 3, 5, 7 → ninguno divide → ¡97 es primo!</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔑</div>
+      <h4>La factorización es única (Teorema Fundamental)</h4>
+      <p>No importa cómo empieces la descomposición (escalera o árbol), el resultado siempre es los <strong>mismos factores primos con las mismas repeticiones</strong>. Esto se garantiza por el Teorema Fundamental de la Aritmética, una de las leyes más poderosas de las matemáticas.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">1️⃣</div>
+      <h4>El 1 no es primo: recuérdalo siempre</h4>
+      <p>El número 1 <strong>no es primo ni compuesto</strong>. Es un error muy común en los exámenes. Un número primo debe tener exactamente 2 divisores; el 1 solo tiene uno (él mismo). Si te preguntan cuántos primos hay entre 1 y 10, la respuesta es 4: {2, 3, 5, 7}.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Decir que 1 es un número primo.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>El 1 <strong>no es primo</strong>. Un primo necesita tener exactamente 2 divisores. El 1 solo tiene uno (él mismo). La definición correcta excluye explícitamente al 1.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Escribir 12 = 2 × 6 y llamarlo "descomposición factorial".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La descomposición factorial exige que todos los factores sean <strong>primos</strong>. El 6 no es primo (6=2×3). La correcta es 12 = 2² × 3.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que 91 es primo porque no termina en 2, 4, 5, 6, 8 o 0.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>No basta revisar criterios sencillos. 91 = 7 × 13 (¡es compuesto!). Siempre debes probar división entre todos los primos hasta √91 ≈ 9,5. Prueba: 91÷7=13 exacto → compuesto.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Usar números compuestos en la escalera (dividir 24 entre 4).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>En la escalera de divisiones, <strong>solo se divide entre primos</strong>: 2, 3, 5, 7, 11… El 4 es compuesto. Si divides entre 4, obtienes factores no primos y no llegas a la descomposición canónica.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb" role="status"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="multiplos-y-divisores.html"><small>← Tema anterior</small>Múltiplos y Divisores</a><a href="mcm-y-mcd.html"><small>Siguiente tema →</small>MCM y MCD</a></nav>
+</main>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">🔢 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    if (!navigator.clipboard) {
+      btn.textContent = 'Copia manualmente el texto';
+      return;
+    }
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   CRIBA DE ERATÓSTENES
+══════════════════════════════════════ */
+(function () {
+  const gridEl = document.getElementById('sieveGrid');
+  const infoEl = document.getElementById('sieveInfo');
+  const cntEl  = document.getElementById('sieveStepCnt');
+  const btnPrev = document.getElementById('sievePrev');
+  const btnNext = document.getElementById('sieveNext');
+  const btnAuto = document.getElementById('sieveAuto');
+  const btnRst  = document.getElementById('sieveReset');
+
+  const STEPS = [
+    {
+      prime: null,
+      info: 'Comenzamos con todos los números del 1 al 100. Ninguno ha sido clasificado todavía. Pulsa <strong>Siguiente paso →</strong> para iniciar la criba.'
+    },
+    {
+      prime: null,
+      info: 'El <strong>1 es un caso especial</strong>: no es primo ni compuesto. Solo tiene un divisor (él mismo). Lo marcamos aparte y lo excluimos del proceso.',
+      action(st) { st[1] = 'special'; }
+    },
+    {
+      prime: 2,
+      info: '<strong>2 es PRIMO</strong> (solo divisible entre 1 y 2). Tachamos sus múltiplos mayores que él: 4, 6, 8, 10, … hasta 100. El 2 es el único primo par.',
+      action(st) {
+        st[2] = 'prime';
+        for (let i = 4; i <= 100; i += 2) if (st[i] === 'neutral') st[i] = 'composite';
+      }
+    },
+    {
+      prime: 3,
+      info: '<strong>3 es PRIMO</strong> (no fue eliminado). Eliminamos sus múltiplos aún no tachados: 9, 15, 21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93, 99.',
+      action(st) {
+        st[3] = 'prime';
+        for (let i = 9; i <= 100; i += 3) if (st[i] === 'neutral') st[i] = 'composite';
+      }
+    },
+    {
+      prime: 5,
+      info: '<strong>5 es PRIMO</strong> (no fue eliminado). Eliminamos sus múltiplos no tachados: 25, 35, 55, 65, 85, 95. Los demás ya estaban marcados.',
+      action(st) {
+        st[5] = 'prime';
+        for (let i = 25; i <= 100; i += 5) if (st[i] === 'neutral') st[i] = 'composite';
+      }
+    },
+    {
+      prime: 7,
+      info: '<strong>7 es PRIMO</strong> (no fue eliminado). Eliminamos sus múltiplos no tachados: 49, 77, 91. Ya terminamos porque el siguiente primo es 11, y 11² = 121 > 100.',
+      action(st) {
+        st[7] = 'prime';
+        for (let i = 49; i <= 100; i += 7) if (st[i] === 'neutral') st[i] = 'composite';
+      }
+    },
+    {
+      prime: null,
+      info: '🎉 <strong>¡Criba completa!</strong> Todos los números que quedaron sin tachar son <strong>números primos</strong>. Hay exactamente <strong>25 primos</strong> entre 1 y 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.',
+      action(st) { for (let i = 2; i <= 100; i++) if (st[i] === 'neutral') st[i] = 'prime'; }
+    }
+  ];
+
+  const TOTAL_STEPS = STEPS.length - 1;
+  let step = 0;
+  let state = new Array(101).fill('neutral');
+  let autoTimer = null;
+
+  for (let i = 1; i <= 100; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'sg-cell'; cell.id = 'sg' + i; cell.textContent = i;
+    gridEl.appendChild(cell);
+  }
+
+  function applyState() {
+    const currentPrime = STEPS[step].prime;
+    for (let i = 1; i <= 100; i++) {
+      const cell = document.getElementById('sg' + i);
+      cell.className = 'sg-cell';
+      if (state[i] === 'prime') cell.classList.add('prime-num');
+      else if (state[i] === 'composite') cell.classList.add('composite-num');
+      else if (state[i] === 'special') cell.classList.add('special-num');
+      if (i === currentPrime) cell.classList.add('current-prime');
+    }
+    infoEl.innerHTML = STEPS[step].info;
+    cntEl.textContent = `Paso ${step} / ${TOTAL_STEPS}`;
+    btnPrev.disabled = step === 0;
+    btnNext.disabled = step === TOTAL_STEPS;
+    btnAuto.disabled = step === TOTAL_STEPS;
+    if (step === TOTAL_STEPS) stopAuto();
+  }
+
+  function goNext() {
+    if (step >= TOTAL_STEPS) return;
+    step++;
+    if (STEPS[step].action) STEPS[step].action(state);
+    applyState();
+  }
+
+  function goPrev() {
+    if (step <= 0) return;
+    step--;
+    state = new Array(101).fill('neutral');
+    for (let s = 1; s <= step; s++) if (STEPS[s].action) STEPS[s].action(state);
+    applyState();
+  }
+
+  function stopAuto() {
+    clearInterval(autoTimer); autoTimer = null;
+    btnAuto.textContent = '▶ Automático';
+    btnAuto.setAttribute('aria-pressed', 'false');
+  }
+
+  btnNext.addEventListener('click', () => { stopAuto(); goNext(); });
+  btnPrev.addEventListener('click', () => { stopAuto(); goPrev(); });
+  btnAuto.addEventListener('click', () => {
+    if (autoTimer) { stopAuto(); return; }
+    btnAuto.textContent = '⏸ Pausar';
+    btnAuto.setAttribute('aria-pressed', 'true');
+    autoTimer = setInterval(() => { if (step >= TOTAL_STEPS) { stopAuto(); return; } goNext(); }, 1600);
+    goNext();
+  });
+  btnRst.addEventListener('click', () => {
+    stopAuto(); step = 0; state = new Array(101).fill('neutral'); applyState();
+  });
+
+  applyState();
+})();
+
+/* ══════════════════════════════════════
+   ESCALERA DE DESCOMPOSICIÓN FACTORIAL
+══════════════════════════════════════ */
+(function () {
+  const sl = document.getElementById('slFactor');
+  const nEl = document.getElementById('factorN');
+  const form = document.getElementById('factorExact');
+  const exact = form.elements.numero;
+  const rowsEl = document.getElementById('stairRows');
+  const resultEl = document.getElementById('stairResult');
+
+  const PRIMES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293];
+
+  function sup(n) { return String(n).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]); }
+
+  function factorize(n) {
+    const steps = [];
+    let num = n;
+    for (const p of PRIMES) {
+      while (num % p === 0) { steps.push({ num, prime: p }); num /= p; }
+      if (num === 1) break;
+    }
+    if (num > 1) steps.push({ num, prime: num });
+    return steps;
+  }
+
+  function update() {
+    const n = +sl.value;
+    nEl.textContent = n;
+    const steps = factorize(n);
+    let html = '';
+    steps.forEach(s => {
+      html += `<div class="stair-row"><span class="stair-num">${s.num}</span><span class="stair-div">│</span><span class="stair-p">${s.prime}</span></div>`;
+    });
+    html += `<div class="stair-row"><span class="stair-num">1</span><span class="stair-end">← fin</span></div>`;
+    rowsEl.innerHTML = html;
+
+    const counts = {};
+    steps.forEach(s => { counts[s.prime] = (counts[s.prime] || 0) + 1; });
+    const factStr = Object.entries(counts).map(([p, e]) => e > 1 ? `${p}${sup(e)}` : p).join(' × ');
+    const expandStr = steps.map(s => s.prime).join(' × ');
+    resultEl.innerHTML = `<strong>${n}</strong> = ${expandStr} = <strong>${factStr}</strong>`;
+  }
+
+  sl.addEventListener('input', () => {
+    exact.value = sl.value;
+    update();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    sl.value = exact.value;
+    update();
+  });
+  update();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1: ¿CUÁL ES PRIMO?
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  const PRIMES_POOL = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+  const COMPOSITES  = [4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30,32,33,34,35,36,38,39,40,42,44,45,46,48,49,50,51,52,54,55,56,57,58,60,62,63,64,65,66,68,69,70,72,74,75,76,77,78,80,81,82,84,85,86,87,88,90,91,92,93,94,95,96,98,99,100];
+  let round = 0, score = 0, misses = 0, answered = false;
+  let correctAns;
+
+  const $ = id => document.getElementById(id);
+  function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+  function renderRound() {
+    answered = false;
+    correctAns = PRIMES_POOL[rnd(0, PRIMES_POOL.length - 1)];
+    const wrongs = new Set();
+    while (wrongs.size < 3) {
+      const w = COMPOSITES[rnd(0, COMPOSITES.length - 1)];
+      if (w !== correctAns) wrongs.add(w);
+    }
+    const opts = [correctAns, ...[...wrongs]].sort(() => Math.random() - .5);
+    $('pGame_lbl').textContent = `Ronda ${round + 1}/10`;
+    $('pGame_round').textContent = round + 1;
+    $('pGame_fb').textContent = ''; $('pGame_fb').className = 'game-fb';
+    $('pGame_next').style.display = 'none';
+    $('pGame_opts').innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('pGame_opts').querySelectorAll('.game-btn').forEach(b => b.disabled = true);
+        if (opt === correctAns) {
+          btn.classList.add('correct'); score++;
+          $('pGame_score').textContent = score;
+          $('pGame_fb').textContent = `✓ ¡Correcto! ${correctAns} es primo: solo tiene 2 divisores (1 y ${correctAns}).`;
+          $('pGame_fb').className = 'game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('pGame_miss').textContent = misses;
+          $('pGame_opts').querySelectorAll('.game-btn').forEach(b => { if (+b.textContent === correctAns) b.classList.add('correct'); });
+          $('pGame_fb').textContent = `✗ El primo era ${correctAns}. El ${opt} es compuesto (tiene más de 2 divisores).`;
+          $('pGame_fb').className = 'game-fb err';
+        }
+        round++;
+        if (round >= TOTAL) setTimeout(showResult, 1100);
+        else $('pGame_next').style.display = 'inline-block';
+      });
+      $('pGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    $('pGame_body').style.display = 'none'; $('pGame_result').classList.add('show');
+    $('pGame_resScore').textContent = score + '/10';
+    const p = score / TOTAL;
+    $('pGame_resMsg').textContent = p === 1 ? '🏆 ¡Perfecto! Reconoces primos sin dudar.' :
+      p >= .7 ? '👍 ¡Muy bien! Sigue practicando con la criba.' :
+      p >= .5 ? '📖 Buen inicio, estudia la lista de primos hasta 100.' :
+      '💪 Usa la Criba de Eratóstenes y vuelve a intentarlo.';
+  }
+
+  window.pGameRestart = () => {
+    round = 0; score = 0; misses = 0;
+    $('pGame_score').textContent = 0; $('pGame_miss').textContent = 0;
+    $('pGame_result').classList.remove('show'); $('pGame_body').style.display = '';
+    renderRound();
+  };
+  $('pGame_next').addEventListener('click', () => { $('pGame_next').style.display = 'none'; renderRound(); });
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 2: FACTORIZACIÓN PRIMA
+══════════════════════════════════════ */
+(function () {
+  const TOTAL = 10;
+  const POOL = [
+    { n:12,  c:'2² × 3',       w:['2 × 3²','2³','2 × 6']        },
+    { n:18,  c:'2 × 3²',       w:['2² × 3','3 × 6','2 × 9']     },
+    { n:20,  c:'2² × 5',       w:['2 × 10','4 × 5','2³ × 5']    },
+    { n:24,  c:'2³ × 3',       w:['2² × 3','2⁴','2 × 12']       },
+    { n:30,  c:'2 × 3 × 5',    w:['2² × 5','2 × 15','3 × 10']   },
+    { n:36,  c:'2² × 3²',      w:['2 × 3²','2³ × 3','4 × 9']    },
+    { n:45,  c:'3² × 5',       w:['3 × 5²','9 × 5','3 × 15']    },
+    { n:48,  c:'2⁴ × 3',       w:['2³ × 3','2² × 12','2⁵']      },
+    { n:60,  c:'2² × 3 × 5',   w:['2 × 3 × 5','2² × 15','4 × 15'] },
+    { n:72,  c:'2³ × 3²',      w:['2² × 3²','2³ × 9','2⁴ × 3'] },
+    { n:84,  c:'2² × 3 × 7',   w:['2 × 3 × 7','2² × 21','2³ × 7'] },
+    { n:90,  c:'2 × 3² × 5',   w:['2² × 3 × 5','2 × 9 × 5','3 × 30'] },
+    { n:100, c:'2² × 5²',      w:['2 × 5²','4 × 25','2³ × 5']   },
+    { n:54,  c:'2 × 3³',       w:['2 × 3²','2² × 3','3² × 6']   },
+    { n:80,  c:'2⁴ × 5',       w:['2³ × 5','2² × 20','2⁵']      },
+  ];
+
+  let round = 0, score = 0, misses = 0, answered = false;
+  let pool = [...POOL].sort(() => Math.random() - .5);
+  let currentItem;
+
+  const $ = id => document.getElementById(id);
+  function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+  function renderRound() {
+    answered = false;
+    if (pool.length === 0) pool = [...POOL].sort(() => Math.random() - .5);
+    currentItem = pool.pop();
+    const opts = [currentItem.c, ...currentItem.w.sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
+    $('fGame_n').textContent = currentItem.n;
+    $('fGame_lbl').textContent = `Ronda ${round + 1}/10`;
+    $('fGame_round').textContent = round + 1;
+    $('fGame_fb').textContent = ''; $('fGame_fb').className = 'game-fb';
+    $('fGame_next').style.display = 'none';
+    $('fGame_opts').innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('fGame_opts').querySelectorAll('.game-btn').forEach(b => b.disabled = true);
+        if (opt === currentItem.c) {
+          btn.classList.add('correct'); score++;
+          $('fGame_score').textContent = score;
+          $('fGame_fb').textContent = `✓ ¡Correcto! ${currentItem.n} = ${currentItem.c}`;
+          $('fGame_fb').className = 'game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('fGame_miss').textContent = misses;
+          $('fGame_opts').querySelectorAll('.game-btn').forEach(b => { if (b.textContent === currentItem.c) b.classList.add('correct'); });
+          $('fGame_fb').textContent = `✗ Era ${currentItem.c}. Usa la escalera para verificar.`;
+          $('fGame_fb').className = 'game-fb err';
+        }
+        round++;
+        if (round >= TOTAL) setTimeout(showResult, 1100);
+        else $('fGame_next').style.display = 'inline-block';
+      });
+      $('fGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    $('fGame_body').style.display = 'none'; $('fGame_result').classList.add('show');
+    $('fGame_resScore').textContent = score + '/10';
+    const p = score / TOTAL;
+    $('fGame_resMsg').textContent = p === 1 ? '🏆 ¡Perfecto! Dominas la factorización prima.' :
+      p >= .7 ? '👍 ¡Muy bien! Practica con el simulador de escalera.' :
+      p >= .5 ? '📖 Buen inicio, repasa el método de divisiones sucesivas.' :
+      '💪 Usa el simulador de escalera para cada número y vuelve a intentarlo.';
+  }
+
+  window.fGameRestart = () => {
+    round = 0; score = 0; misses = 0;
+    pool = [...POOL].sort(() => Math.random() - .5);
+    $('fGame_score').textContent = 0; $('fGame_miss').textContent = 0;
+    $('fGame_result').classList.remove('show'); $('fGame_body').style.display = '';
+    renderRound();
+  };
+  $('fGame_next').addEventListener('click', () => { $('fGame_next').style.display = 'none'; renderRound(); });
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+(function () {
+  const preguntas = [
+    {
+      q: '¿Cuál de estos números es PRIMO?',
+      opts: ['A) 27','B) 33','C) 37','D) 39'],
+      ans: 2,
+      fb: '37 es primo: √37≈6,1, y 37 no es divisible entre 2, 3 ni 5. En cambio: 27=3³, 33=3×11, 39=3×13 (todos compuestos).'
+    },
+    {
+      q: '¿Cuál es la descomposición factorial correcta de 60?',
+      opts: ['A) 2 × 3 × 10','B) 2² × 3 × 5','C) 4 × 3 × 5','D) 2 × 30'],
+      ans: 1,
+      fb: '60 = 2×2×3×5 = 2²×3×5. Las opciones A, C y D tienen factores compuestos (10, 4, 30) que no están completamente descompuestos en primos.'
+    },
+    {
+      q: 'Al aplicar la Criba de Eratóstenes, ¿cuál es el primer paso después de eliminar los múltiplos de 2?',
+      opts: ['A) Eliminar múltiplos de 4','B) Eliminar múltiplos de 3','C) Eliminar múltiplos de 6','D) Eliminar múltiplos de 9'],
+      ans: 1,
+      fb: 'Después del 2, el siguiente número no eliminado es el 3, que es primo. Se eliminan sus múltiplos: 9, 15, 21… El 4 ya fue eliminado como múltiplo de 2.'
+    },
+    {
+      q: '¿Cuántos números primos hay entre 1 y 20?',
+      opts: ['A) 6','B) 7','C) 8','D) 9'],
+      ans: 2,
+      fb: 'Los primos entre 1 y 20 son: 2, 3, 5, 7, 11, 13, 17, 19 → exactamente 8 números primos. El 1 no es primo y el 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20 son compuestos.'
+    },
+    {
+      q: '¿Cuál es la descomposición factorial de 84?',
+      opts: ['A) 2 × 42','B) 4 × 21','C) 2² × 3 × 7','D) 2³ × 3'],
+      ans: 2,
+      fb: '84 ÷ 2 = 42 → 42 ÷ 2 = 21 → 21 ÷ 3 = 7 → 7 es primo. Resultado: 84 = 2² × 3 × 7. Las opciones A y B tienen factores compuestos (42, 21), y D da 24 ≠ 84.'
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+  const $ = id => document.getElementById(id);
+  const letters = ['A','B','C','D'];
+
+  function render() {
+    answered = false;
+    const p = preguntas[current];
+    $('qText').textContent = p.q;
+    $('quizCnt').textContent = `Pregunta ${current + 1} de ${preguntas.length}`;
+    $('quizFill').style.width = (current / preguntas.length * 100) + '%';
+    $('qFb').className = 'quiz-fb'; $('qFb').textContent = '';
+    $('qNext').style.display = 'none';
+    $('qOpts').innerHTML = '';
+    p.opts.forEach((opt, i) => {
+      const btn = document.createElement('button'); btn.className = 'quiz-opt';
+      btn.style.cssText = 'display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;color:#fff;text-align:left;min-height:54px;transition:all .2s;';
+      const ltr = document.createElement('span'); ltr.className = 'opt-ltr'; ltr.textContent = letters[i];
+      ltr.style.cssText = 'display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#f77f00,#d62828);color:#fff;font-weight:900;font-size:.9rem;box-shadow:0 0 12px rgba(247,127,0,.5);';
+      btn.appendChild(ltr); btn.appendChild(document.createTextNode(opt.replace(/^[ABCD]\) /, '')));
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('qOpts').querySelectorAll('.quiz-opt').forEach(b => b.classList.add('answered'));
+        if (i === p.ans) {
+          btn.classList.add('correct'); btn.style.background = 'rgba(6,214,160,.18)'; btn.style.borderColor = '#06d6a0'; ltr.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          score++; $('qFb').textContent = '✓ Correcto. ' + p.fb; $('qFb').className = 'quiz-fb ok-fb show';
+        } else {
+          btn.classList.add('wrong'); btn.style.background = 'rgba(230,57,70,.18)'; btn.style.borderColor = '#e63946'; ltr.style.background = 'linear-gradient(135deg,#e63946,#9b2226)';
+          const cb = $('qOpts').querySelectorAll('.quiz-opt')[p.ans];
+          cb.classList.add('correct'); cb.style.background = 'rgba(6,214,160,.18)'; cb.style.borderColor = '#06d6a0';
+          const cl = cb.querySelector('.opt-ltr'); if (cl) cl.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          $('qFb').textContent = '✗ Incorrecto. ' + p.fb; $('qFb').className = 'quiz-fb err-fb show';
+        }
+        $('qNext').style.display = 'inline-flex';
+      });
+      $('qOpts').appendChild(btn);
+    });
+  }
+
+  $('qNext').addEventListener('click', () => { current++; if (current >= preguntas.length) showResult(); else render(); });
+
+  function showResult() {
+    $('quizFill').style.width = '100%'; $('quizBody').style.display = 'none';
+    document.querySelector('.quiz-foot').style.display = 'none'; $('quizResult').classList.add('show');
+    $('scoreBig').textContent = score + '/' + preguntas.length;
+    const p = score / preguntas.length;
+    if (p === 1) { $('scoreMsg').textContent = '🏆 ¡Perfecto! Dominaste los factores primos.'; $('scoreHint').textContent = 'Excelente. Estás listo para MCM y MCD.'; }
+    else if (p >= .6) { $('scoreMsg').textContent = '👍 ¡Bien! Vas por buen camino.'; $('scoreHint').textContent = 'Repasa la descomposición factorial y la criba.'; }
+    else { $('scoreMsg').textContent = '📖 Necesitas repasar más.'; $('scoreHint').textContent = 'Usa los simuladores interactivos antes del quiz. ¡Tú puedes!'; }
+  }
+
+  $('qRestart').addEventListener('click', () => { current = 0; score = 0; $('quizBody').style.display = ''; document.querySelector('.quiz-foot').style.display = ''; $('quizResult').classList.remove('show'); render(); });
+  render();
+})();
+</script>
+
+</body>
+</html>

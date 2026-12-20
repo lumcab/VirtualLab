@@ -1,0 +1,83 @@
+<div class="vl-start start-ciencias project-index">
+  <a class="index-back" href="../index.html">← Área de Ciencias</a>
+  <section class="start-hero project-hero">
+    <div class="project-intro">
+      <h1>{title}</h1>
+      <p class="start-intro">{intro}</p>
+      <a class="project-button project-primary" href="#temas">Buscar proyectos <span aria-hidden="true">↓</span></a>
+      <div class="project-hero-links"><a href="#ambiente">Ambiente escolar</a><a href="#medicion">Medición y evidencia</a><a href="#trabajo-escrito">Guía del trabajo escrito</a></div>
+    </div>
+    <figure class="project-cover">
+      <img src="../../assets/proyectos/ciencias-en-el-colegio.webp" width="1280" height="853" alt="Estudiantes preparan una estación de plásticos y una bitácora en un patio escolar.">
+    </figure>
+  </section>
+  <section class="project-section" id="actividad" aria-labelledby="project-overview-title">
+    <h2 id="project-overview-title">Así trabaja tu equipo</h2>
+    <p>Aplica el método científico para responder una pregunta con datos. El ejemplo del termo muestra cómo se conecta cada paso.</p>
+    <ol class="project-steps project-method">
+      <li><article><h3>Observa y formula una pregunta</h3><p>Mira lo que sucede y elige algo que puedas medir. <strong>Ejemplo:</strong> el agua tibia se enfría en el salón. ¿Una funda de tela reduce cuánto baja su temperatura en veinte minutos?</p></article></li>
+      <li><article><h3>Consulta y escribe una hipótesis</h3><p>Busca una explicación en la lección. Escribe qué resultado esperas y por qué. <strong>Ejemplo:</strong> si cubrimos el vaso con tela, la temperatura bajará menos porque la funda dificulta la transferencia de energía al ambiente.</p></article></li>
+      <li><article><h3>Prepara una prueba justa</h3><p>La variable independiente es lo que cambias. La dependiente es lo que mides. Define qué conservas igual y una condición para comparar. <strong>Ejemplo:</strong> cambias la funda y mides el descenso en °C. Conservas el vaso, la tapa, el volumen de agua y el tiempo. El vaso sin funda sirve de control.</p></article></li>
+      <li><article><h3>Mide, repite y registra</h3><p>Anota el procedimiento, las unidades y los resultados de cada prueba. <strong>Ejemplo:</strong> mide ambos vasos cada cinco minutos, repite intercambiando sus posiciones y registra si hubo un derrame o una lectura tardía.</p></article></li>
+      <li><article><h3>Analiza y concluye</h3><p>Usa una tabla o gráfica para comparar. Explica si los datos apoyan la hipótesis y señala un límite. <strong>Ejemplo:</strong> en nuestra prueba el agua con funda bajó 4 °C y la de control 8 °C. La diferencia apoya la hipótesis para esta tela y estas condiciones.</p></article></li>
+      <li><article><h3>Comunica y propone una nueva prueba</h3><p>Explica qué cambiaste, qué viste y qué conviene comprobar después. <strong>Ejemplo:</strong> comparte las curvas y propón repetir con otra tela del mismo espesor.</p></article></li>
+    </ol>
+    <p>Las cifras del ejemplo sirven para practicar. En tu informe usa los datos registrados por el equipo, aunque el resultado sea distinto del que esperabas.</p>
+    <a class="project-button" href="#trabajo-escrito">Ver cómo presentar el informe ↓</a>
+  </section>
+  <section class="project-section start-areas index-route-topics" id="sexto-a-noveno" aria-labelledby="titulo-sexto-a-noveno">
+    <h2 id="titulo-sexto-a-noveno">Aplicaciones de sexto a noveno</h2>
+    <p>Proyectos sencillos que cualquier grupo puede elegir para trabajar con el ambiente y los datos del colegio.</p>
+{lower}
+  </section>
+  <section class="start-areas index-route-topics" id="temas" aria-labelledby="subject-units">
+    <h2 id="subject-units">{units_heading}</h2>
+    <nav class="project-subject-links" aria-label="Proyectos por materia">{shortcuts}</nav>
+    <form class="project-filters project-panel" aria-label="Filtros del catálogo" hidden>
+      <label for="materia-proyecto">Materia
+        <select id="materia-proyecto" name="materia"><option value="">Todas las materias</option>{subjects}</select>
+      </label>
+      <label for="tema-proyecto">Tema
+        <select id="tema-proyecto" name="tema"><option value="">Todos los temas</option>{themes}</select>
+      </label>
+      <label for="buscar-proyecto">Buscar un proyecto
+        <input type="search" id="buscar-proyecto" name="buscar" placeholder="Prueba con sexto, semillas o densidad" autocomplete="off">
+      </label>
+    </form>
+    <p class="project-results" role="status" data-project-results hidden></p>
+{blocks}
+    <p class="project-panel" data-project-empty hidden>Prueba otra búsqueda o cambia los filtros para ver más proyectos.</p>
+  </section>
+  <section class="project-section" id="trabajo-escrito" aria-labelledby="trabajo-escrito-titulo">
+    <h2 id="trabajo-escrito-titulo">Cómo presentar el trabajo escrito</h2>
+    <div class="project-prep">
+      <div class="project-panel"><h3>Formato</h3><p>Escribe en <strong>Arial 11</strong>, con <strong>interlineado de 1,5</strong>. Usa títulos claros, numera las páginas después de la portada y pon título y unidad a cada tabla o gráfica.</p></div>
+      <div class="project-panel"><h3>Ejemplo de portada</h3><p><strong>Un termo con segunda vida</strong><br>Proyecto de Ciencias Naturales<br>Integrantes: [nombres del equipo]<br>Curso: [grado y grupo] · Docente: [nombre]<br>Institución: [nombre] · Fecha: [día, mes y año]</p></div>
+    </div>
+    <ol class="project-steps project-report">
+      <li><article><h3>Portada</h3><p>Identifica el proyecto y a sus autores. Usa el modelo de arriba y cambia los campos por los datos de tu equipo.</p></article></li>
+      <li><article><h3>Introducción y pregunta</h3><p>Cuenta qué observaste, por qué vale la pena investigarlo y qué quieres responder. <strong>Ejemplo:</strong> el agua tibia se enfría en el salón. ¿La tela reduce ese enfriamiento?</p></article></li>
+      <li><article><h3>Objetivo</h3><p>Di qué vas a hacer con un verbo concreto. <strong>Ejemplo:</strong> comparar cuánto baja la temperatura del agua con funda y sin funda durante veinte minutos.</p></article></li>
+      <li><article><h3>Marco teórico</h3><p>Resume con tus palabras la idea científica que explica el proyecto e indica de dónde la sacaste. <strong>Ejemplo:</strong> el calor se transfiere del agua más tibia al entorno más frío. Fuente: la lección Temperatura y calor.</p></article></li>
+      <li><article><h3>Hipótesis y variables</h3><p>Escribe tu predicción razonada. Nombra lo que cambias, lo que mides y lo que mantienes igual. <strong>Ejemplo:</strong> esperamos un menor descenso con la funda. Cambia el recubrimiento, medimos temperatura y usamos tapas y volúmenes iguales.</p></article></li>
+      <li><article><h3>Materiales y procedimiento</h3><p>Enumera materiales con cantidades y describe los pasos para que otro grupo repita la prueba. <strong>Ejemplo:</strong> dos vasos iguales, dos tapas y un termómetro. Mide al inicio y cada cinco minutos.</p></article></li>
+      <li><article><h3>Resultados</h3><p>Presenta lo que mediste en la bitácora, una tabla y, si ayuda a leer los datos, una gráfica. <strong>Ejemplo:</strong> control de 36 °C a 28 °C, vaso con funda de 36 °C a 32 °C. Indica si son datos medidos o simulados.</p></article></li>
+      <li><article><h3>Análisis</h3><p>Compara los datos y explica qué podría influir. <strong>Ejemplo:</strong> la funda redujo el descenso en 4 °C en esta prueba. Un cambio en la posición del vaso o en el momento de lectura podría afectar la comparación.</p></article></li>
+      <li><article><h3>Conclusión</h3><p>Responde la pregunta, indica si los datos apoyan la hipótesis y plantea qué revisarías después. <strong>Ejemplo:</strong> la funda conservó mejor el calor durante veinte minutos. Repetiríamos con otra tela del mismo espesor.</p></article></li>
+      <li><article><h3>Referencias y anexos</h3><p>Escribe autor o institución, título y enlace de lo que consultaste. <strong>Ejemplo:</strong> VirtualLab, <a href="../../fisica/temperatura-y-calor.html#transferencia">Temperatura y calor</a>. En el anexo A incluye la bitácora completa. En el anexo B, las imágenes de la evolución del proyecto con fecha y explicación.</p></article></li>
+    </ol>
+    <aside class="project-panel project-evidence" aria-labelledby="titulo-anexo-imagenes">
+      <h3 id="titulo-anexo-imagenes">Anexo B. Evidencias de cómo evolucionó el proyecto</h3>
+      <p>Incluye imágenes del boceto o plan, del primer intento, del punto donde algo falló o sorprendió al equipo, y del ajuste con su nueva prueba. Usa fotos del montaje, dibujos propios o capturas de la simulación, según el proyecto. Numera cada imagen y escribe cuándo se hizo, qué muestra y qué decisión tomó el equipo.</p>
+      <p><strong>Ejemplo:</strong> Figura 2. En la primera prueba los vasos tenían tapas distintas. Figura 3. Igualamos las tapas y repetimos, para estudiar el efecto de la funda.</p>
+      <p>La evaluación valora cómo trabajó el equipo y qué aprendió. Si recibieron ayuda para construir o medir, expliquen qué apoyo tuvieron y qué planearon, hicieron, registraron y corrigieron ustedes. El producto terminado acompaña esas evidencias del proceso.</p>
+    </aside>
+  </section>
+  <section class="project-section" id="sociedad" aria-labelledby="bancos-fisica">
+    <h2 id="bancos-fisica">Bancos de ideas de Física</h2>
+    <div class="project-prep">
+      <a class="project-panel project-bank-link" id="calor-y-energia-en-el-entorno" href="../../fisica/proyecto-calor-y-energia.html#ideas">Calor y energía <span aria-hidden="true">→</span></a>
+      <a class="project-panel project-bank-link" id="ondas-y-campos-en-el-entorno" href="../../fisica/proyecto-ondas-y-campos.html#ideas">Ondas y campos <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="geometria6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polígonos | Geometría · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #0096c7;
+      --accent-b: #0077b6;
+      --accent-c: #48cae4;
+      --accent-grad: linear-gradient(135deg, #0096c7 0%, #48cae4 100%);
+      --hero-c1: #48cae4;
+      --hero-c2: #0096c7;
+    }
+    .v2-badge      { background:rgba(0,150,199,.12); border-color:rgba(0,150,199,.35); color:#48cae4; }
+    .badge-dot     { background:#48cae4; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(0,150,199,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(0,150,199,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#0096c7;box-shadow:0 0 14px #0096c7; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(72,202,228,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#48cae4;box-shadow:0 0 14px #48cae4; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(0,119,182,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#0077b6;box-shadow:0 0 14px #0077b6;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(0,150,199,.18) !important; border-color:#0096c7 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#0096c7,#0077b6) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(0,150,199,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#0096c7;box-shadow:0 0 8px #0096c7;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    
+    .phet-container { position:relative; width:100%; padding-bottom:70%; overflow:hidden; border-radius:12px; border:1px solid rgba(255,255,255,.1); }
+    .phet-container iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
+
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#48cae4;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.95rem;font-weight:bold;color:var(--text);text-align:center;margin-bottom:4px; }
+    .game-number { font-size:1.5rem;font-weight:900;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;text-align:center; font-family:'Consolas',monospace; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(0,150,199,.15);border-color:rgba(0,150,199,.4);color:#48cae4;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,150,199,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,150,199,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(0,150,199,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(0,150,199,.12);border:1px solid rgba(0,150,199,.28);font-size:.73rem;font-weight:700;color:#48cae4; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .game-number { font-size:1.3rem; }
+      .yt-big-play { width:60px;height:60px;font-size:1.3rem; }
+      .footer-role { display:none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Geometría</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Explorar las formas</a>
+        &nbsp;·&nbsp; Tema 2
+      </div>
+      <h1>Polígonos</h1>
+      <p class="hero-sub">
+        Sumérgete en el mundo de las figuras cerradas. Aprende a clasificar triángulos y cuadriláteros, y descubre las fórmulas para medir su perímetro y área.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🔺 Triángulos</span>
+        <span class="h-tag">🟦 Cuadriláteros</span>
+        <span class="h-tag">⬡ Regulares</span>
+        <span class="h-tag">📐 Área</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-triangulos">🔺 Triángulos</button>
+    <button class="v2-tab"        data-tab="t-cuad">🟦 Cuadriláteros</button>
+    <button class="v2-tab"        data-tab="t-regulares">⬡ Regulares</button>
+    <button class="v2-tab"        data-tab="t-area">📐 Perímetro y Área</button>
+  </div>
+
+  <div class="v2-card">
+    <!-- Triángulos -->
+    <div id="t-triangulos" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-tri">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-tri">
+        <h3>¿Qué es un Polígono?</h3>
+        <p>Un polígono es una figura geométrica plana, completamente cerrada y formada por segmentos de línea recta. El polígono más simple es el de 3 lados: el <strong>triángulo</strong>.</p>
+        
+        <h3>Clasificación de Triángulos</h3>
+        <p>Los triángulos se pueden clasificar según sus lados o según sus ángulos interiores:</p>
+        <ul>
+          <li><strong>Por sus lados:</strong>
+            <ul>
+              <li><em>Equilátero:</em> Sus 3 lados son iguales.</li>
+              <li><em>Isósceles:</em> Tiene 2 lados iguales y 1 distinto.</li>
+              <li><em>Escaleno:</em> Sus 3 lados son distintos.</li>
+            </ul>
+          </li>
+          <li><strong>Por sus ángulos:</strong>
+            <ul>
+              <li><em>Acutángulo:</em> Sus 3 ángulos son agudos (menores a 90°).</li>
+              <li><em>Rectángulo:</em> Tiene un ángulo recto (exactamente 90°).</li>
+              <li><em>Obtusángulo:</em> Tiene un ángulo obtuso (mayor a 90°).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cuadriláteros -->
+    <div id="t-cuad" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-cuad">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-cuad">
+        <h3>Cuadriláteros (4 lados)</h3>
+        <p>Todo polígono que tenga 4 lados es un cuadrilátero. La suma de todos sus ángulos interiores siempre será 360°. Se dividen en tres grandes familias según si sus lados son paralelos entre sí:</p>
+        
+        <div class="key-box">🟦 <strong>Paralelogramos:</strong> Tienen lados paralelos dos a dos.
+        <br>• <em>Cuadrado:</em> 4 lados iguales y 4 ángulos rectos.
+        <br>• <em>Rectángulo:</em> Lados iguales de a dos y 4 ángulos rectos.
+        <br>• <em>Rombo:</em> 4 lados iguales, pero sus ángulos no son rectos.
+        <br>• <em>Romboide:</em> Lados y ángulos iguales de a dos.</div>
+        
+        <ul>
+          <li><strong>Trapecios:</strong> Solo tienen dos lados paralelos (las bases).</li>
+          <li><strong>Trapezoides:</strong> No tienen ningún par de lados paralelos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Regulares -->
+    <div id="t-regulares" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-regulares">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-regulares">
+        <h3>Polígonos Regulares vs Irregulares</h3>
+        <p>A medida que añadimos lados a un polígono (Pentágono = 5, Hexágono = 6, Heptágono = 7, etc.), estos pueden ser regulares o irregulares.</p>
+        
+        <ul>
+          <li><strong>Polígono Regular:</strong> Es aquel en el que TODOS sus lados miden lo mismo y TODOS sus ángulos interiores son exactamente iguales. Es la figura "perfecta". Ej: un hexágono regular, un cuadrado o un triángulo equilátero.</li>
+          <li><strong>Polígono Irregular:</strong> Si al menos uno de sus lados es de distinto tamaño, o uno de sus ángulos es diferente, el polígono se clasifica como irregular.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Perímetro y Área -->
+    <div id="t-area" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-area">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-area">
+        <h3>Perímetro y Área</h3>
+        <p>Son las dos medidas más importantes de cualquier figura plana.</p>
+        
+        <div class="key-box">📏 <strong>Perímetro (El Borde):</strong> Es la suma de la longitud de todos los lados de la figura. Imagina que vas a ponerle una cerca; el perímetro te dice cuánta cerca necesitas.
+        <br>• <em>Ejemplo:</em> Un rectángulo de 5m por 3m tiene de perímetro: 5 + 3 + 5 + 3 = 16m.</div>
+        
+        <div class="key-box">📐 <strong>Área (La Superficie):</strong> Es el espacio interior de la figura. Se mide en unidades cuadradas (cm², m²).
+        <br>• <em>Cuadrado/Rectángulo:</em> Área = base × altura (b × h)
+        <br>• <em>Triángulo:</em> Área = (base × altura) / 2
+        <br>• <em>Rombo:</em> Área = (Diagonal Mayor × Diagonal Menor) / 2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- PHET -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🧪 Laboratorio PhET</div>
+    <h2 class="v2-sec-title">Constructor de Áreas</h2>
+    <p class="v2-sec-desc">Crea tus propias figuras arrastrando los bloques cuadrados. Observa cómo cambian el Área y el Perímetro al modificar la forma. Intenta crear dos figuras con la misma área pero diferente perímetro.</p>
+  </div>
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Laboratorio PhET — Univ. de Colorado</div>
+    </div>
+    <div class="phet-container">
+      <iframe src="https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytPlayerWrap">
+    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('1xJnxcFPSEo')">
+      <img class="yt-thumb-img"
+           src="https://img.youtube.com/vi/1xJnxcFPSEo/hqdefault.jpg"
+           onerror="this.src='../assets/icons/favicon.ico'; this.style.filter='brightness(0.5)';"
+           alt="Polígonos">
+      <div class="yt-thumb-overlay">
+        <div class="yt-big-play">&#9654;</div>
+      </div>
+      <div class="yt-info-bar">
+        <div class="yt-title-bar">
+          Polígonos: Clasificación, Perímetro y Área — Docente Luis Miguel Cabrera<br>
+          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Triángulos, Cuadriláteros y Fórmulas Básicas</span>
+        </div>
+        <a class="yt-ext-btn"
+           href="https://youtu.be/1xJnxcFPSEo"
+           target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytEmbedFrame">
+      <iframe id="ytIframe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Identifica los polígonos y calcula sus dimensiones mentalmente.</p>
+  </div>
+
+  <div class="dual-game-grid">
+    <!-- Juego 1: Identificar Nombre -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — ¿Quién soy?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g1_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g1_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g1_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g1_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g1_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">¿Qué nombre recibe el polígono descrito?</div>
+          <div class="game-number" id="g1_n" style="font-size:1.15rem; margin:15px 0;">"Tengo 6 lados"</div>
+        </div>
+        <div class="game-opts" id="g1_opts"></div>
+        <div class="game-fb" id="g1_fb"></div>
+        <button class="game-next-btn" id="g1_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g1_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g1_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g1_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame1()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Calculadora Area/Perimetro -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Área vs Perímetro</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g2_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g2_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g2_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g2_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g2_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl" id="g2_q">Calcula el Área:</div>
+          <div class="game-number" id="g2_n" style="font-size:1.1rem; margin:15px 0;">"Rectángulo de 5m de base y 3m de altura"</div>
+        </div>
+        <div class="game-opts" id="g2_opts"></div>
+        <div class="game-fb" id="g2_fb"></div>
+        <button class="game-next-btn" id="g2_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g2_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g2_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g2_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame2()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">📐</div>
+      <h4>Área no es lo mismo que Perímetro</h4>
+      <p>Es la confusión número uno en geometría. Repite en voz alta: "Perímetro es el BORDE (se suma). Área es el RELLENO (se multiplica)".</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔺</div>
+      <h4>El triángulo se divide entre dos</h4>
+      <p>La fórmula del área del rectángulo es `b × h`. Como cualquier triángulo es exactamente la mitad de un cuadrilátero, su fórmula es `(b × h) / 2`. ¡Nunca olvides dividir entre 2!</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Decir que un Rombo es lo mismo que un Cuadrado pero "torcido".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Aunque ambos tienen los 4 lados iguales, un Cuadrado tiene ángulos perfectos de 90°. El Rombo NO tiene ángulos rectos (tiene 2 agudos y 2 obtusos).</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que "Regular" significa algo "común o normal".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>En geometría matemática, "Regular" significa "Perfecto". Un polígono regular tiene <strong>todos sus lados</strong> y <strong>todos sus ángulos</strong> idénticos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="plano-cartesiano.html"><small>← Tema anterior</small>Plano Cartesiano</a><a href="perimetros-y-areas.html"><small>Siguiente tema →</small>Perímetros y áreas</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">⚛️ VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── UI BÁSICA ── */
+function ytLoadEmbed(id) {
+  document.getElementById('ytThumbCard').style.display = 'none';
+  document.getElementById('ytEmbedFrame').classList.add('visible');
+  document.getElementById('ytIframe').src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&color=white';
+}
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#0096c7','#48cae4','#0077b6','rgba(72,202,228,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};position:absolute;border-radius:50%;`;
+    layer.appendChild(d);
+  }
+})();
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ── JUEGOS BÁSICOS ── */
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+// Juego 1: Identificador
+const g1_data = [
+  {q:"Triángulo", ans:["3 lados", "4 lados", "5 lados", "6 lados"]},
+  {q:"Cuadrilátero", ans:["4 lados", "3 lados", "5 lados", "7 lados"]},
+  {q:"Pentágono", ans:["5 lados", "6 lados", "4 lados", "8 lados"]},
+  {q:"Hexágono", ans:["6 lados", "5 lados", "7 lados", "8 lados"]},
+  {q:"Heptágono", ans:["7 lados", "6 lados", "8 lados", "9 lados"]},
+  {q:"Octágono", ans:["8 lados", "7 lados", "9 lados", "10 lados"]},
+  {q:"Triángulo Isósceles", ans:["2 lados iguales", "3 lados iguales", "0 lados iguales", "4 lados iguales"]},
+  {q:"Triángulo Escaleno", ans:["0 lados iguales", "2 lados iguales", "3 lados iguales", "1 ángulo de 90°"]},
+  {q:"Triángulo Equilátero", ans:["3 lados iguales", "2 lados iguales", "0 lados iguales", "1 ángulo obtuso"]},
+  {q:"Polígono Regular", ans:["Lados y ángulos iguales", "Lados y ángulos distintos", "Solo lados iguales", "Solo ángulos iguales"]}
+];
+
+let g1 = { r:1, s:0, m:0 };
+function initGame1() {
+  g1 = { r:1, s:0, m:0 };
+  document.getElementById('g1_result').classList.remove('show');
+  document.getElementById('g1_body').style.display = 'flex';
+  nextG1();
+}
+function nextG1() {
+  if(g1.r > 10) { showRes1(); return; }
+  document.getElementById('g1_round').textContent = g1.r;
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_lbl').textContent = `Ronda ${g1.r}/10`;
+  document.getElementById('g1_next').style.display = 'none';
+  document.getElementById('g1_fb').innerHTML = '';
+
+  const qObj = g1_data[rnd(0, g1_data.length-1)];
+  document.getElementById('g1_n').textContent = `"${qObj.q}"`;
+  
+  let opts = [];
+  opts.push({str: qObj.ans[0], ok: true});
+  opts.push({str: qObj.ans[1], ok: false});
+  opts.push({str: qObj.ans[2], ok: false});
+  opts.push({str: qObj.ans[3], ok: false});
+
+  opts.sort(() => Math.random() - 0.5);
+
+  const c = document.getElementById('g1_opts');
+  c.innerHTML = '';
+  opts.forEach(opt => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    btn.textContent = opt.str;
+    btn.onclick = () => checkG1(btn, opt.ok, opts);
+    c.appendChild(btn);
+  });
+}
+function checkG1(btn, isOk, opts) {
+  let c = document.getElementById('g1_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g1.s++;
+    document.getElementById('g1_fb').className = 'game-fb ok';
+    document.getElementById('g1_fb').textContent = '¡Correcto!';
+  } else {
+    btn.classList.add('wrong');
+    g1.m++;
+    document.getElementById('g1_fb').className = 'game-fb err';
+    document.getElementById('g1_fb').textContent = 'Incorrecto.';
+    Array.from(c.children).forEach(b => {
+      let idx = Array.from(c.children).indexOf(b);
+      if(opts[idx].ok) b.classList.add('correct');
+    });
+  }
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_next').style.display = 'block';
+  document.getElementById('g1_next').onclick = () => { g1.r++; nextG1(); };
+}
+function showRes1() {
+  document.getElementById('g1_body').style.display = 'none';
+  let p = document.getElementById('g1_result');
+  p.classList.add('show');
+  document.getElementById('g1_resScore').textContent = `${g1.s}/10`;
+  document.getElementById('g1_resMsg').textContent = g1.s >= 8 ? '¡Excelente clasificación!' : 'Sigue practicando las características de los polígonos.';
+}
+
+// Juego 2: Área o Perímetro
+let g2 = { r:1, s:0, m:0 };
+function initGame2() {
+  g2 = { r:1, s:0, m:0 };
+  document.getElementById('g2_result').classList.remove('show');
+  document.getElementById('g2_body').style.display = 'flex';
+  nextG2();
+}
+function nextG2() {
+  if(g2.r > 10) { showRes2(); return; }
+  document.getElementById('g2_round').textContent = g2.r;
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_lbl').textContent = `Ronda ${g2.r}/10`;
+  document.getElementById('g2_next').style.display = 'none';
+  document.getElementById('g2_fb').innerHTML = '';
+
+  const isArea = rnd(1,2) === 1;
+  const isRect = rnd(1,2) === 1;
+
+  document.getElementById('g2_q').textContent = isArea ? "Calcula el ÁREA:" : "Calcula el PERÍMETRO:";
+
+  let b = rnd(2, 12);
+  let h = rnd(2, 12);
+  let ans = 0;
+  let txt = "";
+
+  if(isRect) {
+     if(b === h) {
+        txt = `"Cuadrado de lado ${b}m"`;
+        ans = isArea ? (b * b) : (b * 4);
+     } else {
+        txt = `"Rectángulo de base ${b}m y altura ${h}m"`;
+        ans = isArea ? (b * h) : (2*b + 2*h);
+     }
+  } else {
+     // triangle
+     b = b % 2 !== 0 ? b + 1 : b; // keep b even to avoid decimals in area sometimes
+     txt = `"Triángulo de base ${b}m y altura ${h}m"`;
+     ans = isArea ? ((b * h)/2) : null; 
+     // we only do Area for Triangles to keep it simple, if perimeter chosen, fallback to rect
+     if(!isArea) {
+        txt = `"Cuadrado de lado ${b}m"`;
+        ans = b * 4;
+     }
+  }
+
+  document.getElementById('g2_n').textContent = txt;
+  
+  let opts = [ {v: ans, ok: true} ];
+  while(opts.length < 4) {
+    let rv = ans + rnd(-10, 15);
+    if(rv < 1) rv = rnd(1, 20);
+    // don't repeat
+    if(!opts.find(o => o.v === rv)) opts.push({v: rv, ok: false});
+  }
+  opts.sort(() => Math.random() - 0.5);
+
+  let c = document.getElementById('g2_opts');
+  c.innerHTML = '';
+  opts.forEach(opt => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    btn.textContent = `${opt.v} ${isArea ? 'm²' : 'm'}`;
+    btn.onclick = () => checkG2(btn, opt.ok, opts);
+    c.appendChild(btn);
+  });
+}
+function checkG2(btn, isOk, opts) {
+  let c = document.getElementById('g2_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g2.s++;
+    document.getElementById('g2_fb').className = 'game-fb ok';
+    document.getElementById('g2_fb').textContent = '¡Correcto!';
+  } else {
+    btn.classList.add('wrong');
+    g2.m++;
+    document.getElementById('g2_fb').className = 'game-fb err';
+    document.getElementById('g2_fb').textContent = 'Incorrecto.';
+    Array.from(c.children).forEach(b => {
+      let idx = Array.from(c.children).indexOf(b);
+      if(opts[idx].ok) b.classList.add('correct');
+    });
+  }
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_next').style.display = 'block';
+  document.getElementById('g2_next').onclick = () => { g2.r++; nextG2(); };
+}
+function showRes2() {
+  document.getElementById('g2_body').style.display = 'none';
+  let p = document.getElementById('g2_result');
+  p.classList.add('show');
+  document.getElementById('g2_resScore').textContent = `${g2.s}/10`;
+  document.getElementById('g2_resMsg').textContent = g2.s >= 8 ? '¡Calculadora veloz!' : 'Recuerda diferenciar Área y Perímetro.';
+}
+
+initGame1();
+initGame2();
+
+/* ── QUIZ BÁSICO ── */
+const qData = [
+  {
+    q: "Un polígono que tiene TODOS sus lados y ángulos iguales se conoce como:",
+    opts: ["Polígono Simple", "Polígono Irregular", "Polígono Regular", "Cuadrilátero Recto"],
+    ans: 2, fbOk: "¡Correcto! Es la definición exacta de un polígono regular.", fbErr: "Incorrecto. Se le llama Polígono Regular."
+  },
+  {
+    q: "Si un triángulo tiene dos lados iguales y uno diferente, se clasifica como:",
+    opts: ["Equilátero", "Isósceles", "Escaleno", "Rectángulo"],
+    ans: 1, fbOk: "¡Exacto! El isósceles tiene 2 lados de igual medida.", fbErr: "Incorrecto. Es el Isósceles (2 lados iguales)."
+  },
+  {
+    q: "Un rectángulo mide 6 metros de largo y 4 metros de ancho. ¿Cuál es su PERÍMETRO?",
+    opts: ["24 m", "10 m", "20 m", "12 m"],
+    ans: 2, fbOk: "¡Muy bien! Se suma el borde: 6+4+6+4 = 20 m.", fbErr: "El perímetro es la suma de los bordes. 6+4+6+4 = 20 m."
+  },
+  {
+    q: "Un rectángulo mide 6 metros de largo y 4 metros de ancho. ¿Cuál es su ÁREA?",
+    opts: ["24 m²", "10 m²", "20 m²", "24 m"],
+    ans: 0, fbOk: "¡Correcto! Base × Altura = 6 × 4 = 24 m².", fbErr: "El área se halla multiplicando base por altura. 6 × 4 = 24 m²."
+  },
+  {
+    q: "¿Por qué la fórmula del área de un triángulo se divide entre dos (b×h / 2)?",
+    opts: ["Porque tiene 3 lados", "Porque es exactamente la mitad de un cuadrilátero o paralelogramo", "Porque es una regla matemática sin explicación", "Porque la altura se reduce a la mitad"],
+    ans: 1, fbOk: "¡Así es! Si trazas una diagonal en un rectángulo, obtienes dos triángulos iguales.", fbErr: "Todo triángulo es la mitad de un cuadrilátero, por eso se divide entre 2."
+  }
+];
+
+let qI=0, qS=0;
+function loadQ() {
+  document.getElementById('quizFill').style.width = ((qI/qData.length)*100)+'%';
+  document.getElementById('quizCnt').textContent = `Pregunta ${qI+1} de ${qData.length}`;
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('qFb').innerHTML = '';
+  document.getElementById('qFb').className = 'quiz-fb';
+  
+  const q = qData[qI];
+  document.getElementById('qText').textContent = q.q;
+  
+  const c = document.getElementById('qOpts');
+  c.innerHTML = '';
+  const ltrs = ['A','B','C','D'];
+  q.opts.forEach((op, i) => {
+    const b = document.createElement('button');
+    b.className = 'v2-btn quiz-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span><span style="flex:1;text-align:left;">${op}</span>`;
+    b.onclick = () => checkQ(b, i===q.ans);
+    c.appendChild(b);
+  });
+}
+function checkQ(btn, isOk) {
+  const c = document.getElementById('qOpts');
+  Array.from(c.children).forEach(b => { b.disabled=true; b.classList.add('answered'); });
+  const q = qData[qI];
+  if(isOk) {
+    btn.classList.add('correct'); qS++;
+    document.getElementById('qFb').textContent = q.fbOk;
+    document.getElementById('qFb').classList.add('ok');
+  } else {
+    btn.classList.add('wrong');
+    Array.from(c.children)[q.ans].classList.add('correct');
+    document.getElementById('qFb').textContent = q.fbErr;
+    document.getElementById('qFb').classList.add('err');
+  }
+  document.getElementById('qNext').style.display = 'inline-flex';
+}
+document.getElementById('qNext').onclick = () => {
+  qI++;
+  if(qI < qData.length) loadQ();
+  else showQRes();
+};
+function showQRes() {
+  document.getElementById('quizFill').style.width = '100%';
+  document.getElementById('quizTop').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'none';
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'flex';
+  document.getElementById('scoreBig').textContent = `${qS}/${qData.length}`;
+  let m, h;
+  if(qS===5){ m='¡Excelente!'; h='Dominas completamente los polígonos y sus áreas.'; }
+  else if(qS>=3){ m='¡Buen trabajo!'; h='Has comprendido la mayor parte del tema.'; }
+  else { m='Sigue practicando'; h='Te recomendamos repasar la teoría.'; }
+  document.getElementById('scoreMsg').textContent = m;
+  document.getElementById('scoreHint').textContent = h;
+}
+document.getElementById('qRestart').onclick = () => {
+  qI=0; qS=0;
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizTop').style.display = 'flex';
+  document.getElementById('quizBody').style.display = 'block';
+  loadQ();
+};
+setTimeout(() => { if(document.getElementById('qOpts')) loadQ(); }, 100);
+document.getElementById('quizBox').querySelector('.quiz-top').id = 'quizTop';
+
+</script>
+</body>
+</html>

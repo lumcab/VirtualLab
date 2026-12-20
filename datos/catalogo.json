@@ -1,0 +1,1258 @@
+{
+  "areas": {
+    "matematicas": {
+      "nombre": "Matemáticas",
+      "icono": "＋",
+      "descripcion": "Del sentido numérico al álgebra, las funciones y el cambio.",
+      "bloques": [
+        "Números y operaciones",
+        "Proporcionalidad y álgebra",
+        "Funciones y modelos",
+        "Variación y cálculo"
+      ]
+    },
+    "estadistica": {
+      "nombre": "Estadística",
+      "icono": "▥",
+      "descripcion": "De las primeras preguntas a los datos, el azar y las decisiones.",
+      "bloques": [
+        "Leer y organizar datos",
+        "Describir y comparar",
+        "Probabilidad",
+        "Interpretar e inferir"
+      ]
+    },
+    "geometria": {
+      "nombre": "Geometría",
+      "icono": "△",
+      "descripcion": "De puntos y figuras a la medida, el espacio y la trigonometría.",
+      "bloques": [
+        "Explorar las formas",
+        "Medir y transformar",
+        "Relacionar figuras",
+        "Geometría analítica"
+      ]
+    },
+    "fisica": {
+      "nombre": "Física",
+      "icono": "≈",
+      "descripcion": "De observar y medir a explicar el movimiento, la energía y la materia.",
+      "bloques": [
+        "Observar y medir",
+        "Movimiento e interacciones",
+        "Fluidos y calor",
+        "Ondas, campos y materia"
+      ]
+    }
+  },
+  "temas": [
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Contar, comparar y operar",
+      "id": "contar-comparar-y-operar",
+      "tipo": "Lección interactiva",
+      "objetivo": "Compara números naturales, elige la operación que responde a una pregunta y comprueba si el resultado tiene sentido.",
+      "teoria": "Los números naturales sirven para contar. En esta lección incluimos el 0 para indicar que no hay elementos. También sirven para ordenar cantidades y expresar cuántas unidades las separan.",
+      "ejemplo": "Cuatro cuadernos a unos $4.000 cada uno cuestan cerca de $16.000. Como $3.500 es menor que $4.000, el gasto exacto será menor que esa estimación. Multiplica 4 × 3.500 = 14.000 y resta 20.000 − 14.000 = 6.000. Quedan $6.000.",
+      "pregunta": "Calcula 8 + 3 × 4.",
+      "respuesta": 20,
+      "explicacion": "Primero 3 × 4 = 12; después 8 + 12 = 20.",
+      "ruta": "matematicas/contar-comparar-y-operar.html",
+      "ejemplos": [
+        {
+          "titulo": "Dos maneras de comparar",
+          "texto": "En dos jornadas se recolectaron 1.408 y 1.480 tapas. Los millares y las centenas coinciden. Al comparar decenas, 0 es menor que 8, así que 1.408 < 1.480. Para saber cuántas tapas más se recolectaron en la segunda jornada, calcula 1.480 − 1.408 = 72."
+        },
+        {
+          "titulo": "Cuando hace falta un grupo adicional",
+          "texto": "Para llevar 29 botellas en cajas de máximo 6, calcula 29 ÷ 6. Llenas 4 cajas y quedan 5 botellas, porque 4 × 6 + 5 = 29. Necesitas 5 cajas en total aunque la última no se llene."
+        },
+        {
+          "titulo": "Paréntesis y jerarquía",
+          "texto": "En 5 + 2 × (9 − 4), empieza con 9 − 4 = 5. El producto es 2 × 5 = 10 y la suma final da 5 + 10 = 15."
+        }
+      ],
+      "ejercicios": [
+        {
+          "nivel": "Comparar cantidades",
+          "pregunta": "¿Cuál es mayor, 4092 o 4029? Escribe el número mayor.",
+          "respuesta": 4092,
+          "explicacion": "Coinciden los millares y las centenas. 9 decenas son más que 2 decenas, así que 4092 es mayor.",
+          "pista": "Compara las cifras de izquierda a derecha y detente en la primera diferencia."
+        },
+        {
+          "nivel": "Repartir y revisar el residuo",
+          "pregunta": "Reparte 29 tarjetas en partes iguales entre 6 estudiantes. ¿Cuántas tarjetas sobran?",
+          "respuesta": 5,
+          "explicacion": "Cada estudiante recibe 4. Como 6 × 4 = 24, sobran 29 − 24 = 5 tarjetas.",
+          "pista": "Busca el mayor múltiplo de 6 que no supera 29. Resta ese múltiplo de 29."
+        },
+        {
+          "nivel": "Operaciones del mismo nivel",
+          "pregunta": "Calcula 36 ÷ 6 × 2.",
+          "respuesta": 12,
+          "explicacion": "De izquierda a derecha, 36 ÷ 6 = 6 y 6 × 2 = 12.",
+          "pista": "La división y la multiplicación tienen la misma prioridad. Empieza por la que aparece primero."
+        },
+        {
+          "nivel": "Paréntesis y varias operaciones",
+          "pregunta": "Calcula (18 − 6) ÷ 3 + 5.",
+          "respuesta": 9,
+          "explicacion": "El paréntesis da 12. Al dividir entre 3 obtienes 4 y al sumar 5 llegas a 9.",
+          "pista": "Calcula primero la resta entre paréntesis y luego decide entre dividir y sumar."
+        },
+        {
+          "nivel": "Elegir operaciones en un problema",
+          "pregunta": "En una feria, 5 entradas cuestan $4.000 cada una y 2 refrescos cuestan $2.500 cada uno. ¿Cuánto se paga en total? Escribe solo las cifras, sin puntos ni signo de pesos.",
+          "respuesta": 25000,
+          "explicacion": "Las entradas cuestan $20.000 y los refrescos $5.000. Al sumar los dos gastos se obtiene $25.000.",
+          "pista": "Calcula por separado el costo de las entradas y el de los refrescos. Suma ambos subtotales."
+        }
+      ],
+      "error_frecuente": "Al calcular 8 + 3 × 4, sumar primero da 44 porque cambia la expresión por (8 + 3) × 4. Sin paréntesis, el producto se calcula primero y el resultado es 20.",
+      "actividad": "Prepara el presupuesto de una salida con 6 cajas de lápices a $3.200 y 4 cartulinas a $1.500. Antes de calcular, estima si alcanzan $30.000. Luego halla el gasto total y el vuelto. Explica por qué conviene usar dos multiplicaciones.",
+      "apertura": {
+        "titulo": "¿Alcanza para los cuadernos del grupo?",
+        "texto": "El curso dispone de $20.000 y necesita cuatro cuadernos de $3.500. Antes de hacer la cuenta exacta, estima el gasto redondeando el precio de cada cuaderno a $4.000. ¿Qué operación te permite saber cuánto dinero quedará?"
+      },
+      "conceptos": [
+        {
+          "titulo": "Comparar y ordenar",
+          "texto": "Un número con más cifras es mayor si ambos se escriben sin ceros a la izquierda. Si tienen la misma cantidad de cifras, compara desde la izquierda. En 3.807 y 3.780 coinciden los millares, pero 8 centenas son más que 7 centenas, así que 3.807 > 3.780. El signo se abre hacia el número mayor y = indica igualdad."
+        },
+        {
+          "titulo": "Elegir la operación",
+          "texto": "Suma para reunir cantidades. Resta para calcular cuánto queda o cuánto separa dos cantidades. Multiplica si conoces el número de grupos iguales y el tamaño de cada grupo. Divide si quieres hallar cuántos grupos caben o cuánto recibe cada grupo. Por ejemplo, con 24 lápices y cajas de 6 lápices necesitas 4 cajas. Si repartes esos mismos 24 lápices entre 6 estudiantes, cada uno recibe 4 lápices."
+        },
+        {
+          "titulo": "Interpretar lo que sobra",
+          "texto": "Si repartes 26 lápices entre 6 estudiantes, cada uno recibe 4 y sobran 2. Comprueba con 6 × 4 + 2 = 26. El residuo debe ser menor que el divisor porque, de lo contrario, todavía podrías dar un lápiz más a cada estudiante. La división entre cero no está definida."
+        },
+        {
+          "titulo": "Leer una expresión con varias operaciones",
+          "texto": "Resuelve lo que está entre paréntesis. Después calcula multiplicaciones y divisiones en el orden en que aparecen. Al final, calcula sumas y restas de izquierda a derecha. Por ejemplo, 24 ÷ 6 × 2 = 4 × 2 = 8."
+        }
+      ],
+      "actividad_solucion": "Cada tipo de material tiene su propio precio. Las cajas cuestan 6 × 3.200 = $19.200 y las cartulinas 4 × 1.500 = $6.000. Se gastan $25.200 y sobran $4.800. Una comprobación es sumar 25.200 + 4.800 = 30.000.",
+      "cierre": "Para comprobar tu estrategia, nombra qué representa cada resultado. En el presupuesto, cada producto es un subtotal, la suma es el gasto y la resta es el dinero que queda.",
+      "plantilla": "operaciones",
+      "video": {
+        "id": "WBqXpj1_96g",
+        "titulo": "Operaciones básicas con números naturales"
+      }
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Sistemas de Numeración",
+      "id": "sistemas-de-numeracion",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo1/1_sistemas_numeracion.html",
+      "ruta": "matematicas/sistemas-de-numeracion.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Enteros y recta numérica",
+      "id": "enteros-y-recta-numerica",
+      "tipo": "Lección interactiva",
+      "objetivo": "Ubica números negativos y positivos, compara sus posiciones y representa cambios en la recta numérica.",
+      "teoria": "Los números enteros son los negativos, el cero y los positivos. Para interpretar un número en una situación real, identifica primero qué representa el cero.",
+      "ejemplo": "La temperatura pasa de −3 °C a 5 °C: el aumento es 5 − (−3) = 8 °C.",
+      "pregunta": "Calcula −7 + 12.",
+      "respuesta": 5,
+      "explicacion": "Desde −7 avanzas 12 unidades a la derecha y llegas a 5.",
+      "ruta": "matematicas/enteros-y-recta-numerica.html",
+      "ejemplos": [
+        {
+          "titulo": "Una deuda que se reduce",
+          "texto": "Una cuenta registra un saldo de −$4.500 por una deuda. Al abonar $7.000, el saldo queda en −4.500 + 7.000 = $2.500 a favor."
+        },
+        {
+          "titulo": "Productos y cocientes con signo",
+          "texto": "Multiplicar dos negativos da positivo: (−6) × (−3) = 18. Dividir con signos distintos da negativo: (−20) ÷ 4 = −5."
+        }
+      ],
+      "ejercicios": [
+        {
+          "nivel": "Orden en la recta",
+          "pregunta": "¿Cuál es mayor, −8 o −3? Escribe ese número.",
+          "respuesta": -3,
+          "explicacion": "−3 está más a la derecha y es mayor que −8.",
+          "pista": "Busca el número más a la derecha entre los dos negativos."
+        },
+        {
+          "nivel": "Distancia al cero",
+          "pregunta": "¿Cuántas unidades separan a −6 del cero?",
+          "respuesta": 6,
+          "explicacion": "La distancia es 6 unidades. El signo de la posición no cambia la distancia.",
+          "pista": "Cuenta las unidades desde −6 hasta 0."
+        },
+        {
+          "nivel": "Suma en la recta",
+          "pregunta": "Calcula −9 + 4.",
+          "respuesta": -5,
+          "explicacion": "Desde −9 avanzas 4 unidades a la derecha: −8, −7, −6 y −5.",
+          "pista": "El 4 es positivo. Muévete cuatro marcas hacia la derecha."
+        },
+        {
+          "nivel": "Resta de negativos",
+          "pregunta": "Calcula 6 − (−8).",
+          "respuesta": 14,
+          "explicacion": "Restar −8 equivale a sumar su opuesto: 6 + 8 = 14.",
+          "pista": "Cambia la resta por una suma con el opuesto del segundo número."
+        },
+        {
+          "nivel": "Signos en productos",
+          "pregunta": "Calcula (−4) × 3.",
+          "respuesta": -12,
+          "explicacion": "4 × 3 = 12. Los factores tienen signos distintos, por eso el producto es −12.",
+          "pista": "Multiplica las magnitudes y revisa si los signos coinciden."
+        },
+        {
+          "nivel": "El recorrido del buzo",
+          "pregunta": "Un buzo está a −12 m respecto a la superficie, sube 5 m y desciende 3 m. ¿Cuál es su posición final en metros?",
+          "respuesta": -10,
+          "explicacion": "−12 + 5 − 3 = −10. El buzo termina a 10 m bajo la superficie.",
+          "pista": "La subida suma 5. El descenso resta 3. Indica el signo de la posición final."
+        }
+      ],
+      "error_frecuente": "Escribir 6 − (−8) = −2 porque se restan los valores absolutos. Restar un negativo es sumar su opuesto: 6 − (−8) = 6 + 8 = 14.",
+      "actividad": "Registra las temperaturas mínimas de tres días: −2 °C, 3 °C y −5 °C. Ordénalas de menor a mayor en una recta numérica y calcula la diferencia entre la mayor y la menor. Explica el desplazamiento que hiciste.",
+      "plantilla": "enteros",
+      "apertura": {
+        "titulo": "¿Dónde termina el ascensor?",
+        "texto": "En este edificio, el piso 0 está al nivel de la calle. Los sótanos tienen números negativos. El ascensor sale del piso −3 y sube 4 pisos. Predice en qué piso termina y compruébalo con la recta."
+      },
+      "conceptos": [
+        {
+          "marca": "−3  <  −1  <  +2",
+          "titulo": "Posición y orden",
+          "texto": "Cada marca de la recta está a una unidad de la siguiente. Hacia la derecha los números aumentan. Como −1 está a la derecha de −3, −1 es mayor, aunque quede más cerca del cero."
+        },
+        {
+          "marca": "|−4| = |+4|",
+          "titulo": "Distancia al cero y opuestos",
+          "texto": "El valor absoluto es la distancia desde un número hasta el cero. Por eso |−4| y |4| valen 4. Los números −4 y 4 son opuestos porque están a la misma distancia del cero en lados distintos. El 0 es su propio opuesto."
+        },
+        {
+          "marca": "−3 + 5 = 2",
+          "titulo": "Sumar y restar en la recta",
+          "texto": "Para sumar un número positivo, avanza a la derecha. Para sumar un número negativo, avanza a la izquierda. Restar equivale a sumar el opuesto. Por ejemplo, −2 − (−3) es −2 + 3 y da 1."
+        },
+        {
+          "marca": "(−3) × (−2) = +6",
+          "titulo": "Multiplicar y dividir con signos",
+          "texto": "En un producto o cociente de dos enteros distintos de cero, signos iguales dan un resultado positivo y signos distintos dan uno negativo. Esta regla no se usa para sumar. Multiplicar por cero da cero. Dividir entre cero no está definido y una división de enteros puede dar un número que no sea entero."
+        }
+      ],
+      "actividad_solucion": "De menor a mayor quedan −5 °C, −2 °C y 3 °C. Desde −5 hasta 0 hay 5 unidades y de 0 a 3 hay 3. La diferencia es 8 °C.",
+      "cierre": "En cada problema, distingue el lugar de partida, el cambio con su signo y la posición final. Si te preguntan por una distancia, cuenta unidades sin signo.",
+      "video": {
+        "id": "NEAl5KeyIuQ",
+        "titulo": "Números enteros en la recta numérica (Sexto Primaria)",
+        "encabezado": "Recorre la recta numérica",
+        "pregunta": "Mientras miras el video, fíjate dónde se ubican el cero, los negativos y los positivos. Luego explica por qué −2 es mayor que −5.",
+        "repaso": [
+          "El cero es la referencia y separa los positivos de los negativos.",
+          "Los números aumentan hacia la derecha: −5 < −2 < 0.",
+          "La distancia al cero de −5 es 5 unidades."
+        ]
+      }
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Múltiplos y Divisores",
+      "id": "multiplos-y-divisores",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo2/1_multiplos_divisores.html",
+      "ruta": "matematicas/multiplos-y-divisores.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Factores Primos",
+      "id": "factores-primos",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo2/2_factores_primos.html",
+      "ruta": "matematicas/factores-primos.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "MCM y MCD",
+      "id": "mcm-y-mcd",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo2/3_mcm_mcd.html",
+      "ruta": "matematicas/mcm-y-mcd.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Fracciones",
+      "id": "fracciones",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo3/1_fracciones.html",
+      "ruta": "matematicas/fracciones.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Números Decimales",
+      "id": "numeros-decimales",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo4/1_decimales.html",
+      "ruta": "matematicas/numeros-decimales.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 0,
+      "titulo": "Potencias, raíces y números reales",
+      "id": "potencias-raices-y-numeros-reales",
+      "tipo": "Lección interactiva",
+      "objetivo": "Construye cuadrados para relacionar potencias y raíces, y distingue números racionales e irracionales.",
+      "teoria": "Cuando multiplicas varias veces un mismo número, una potencia permite escribir la cuenta de forma breve. Los cuadrados perfectos ayudan a ver la relación entre una potencia y una raíz.",
+      "ejemplo": "2³ = 8; √49 = 7. Al multiplicar potencias de igual base se suman exponentes: 2² × 2³ = 2⁵ = 32.",
+      "pregunta": "Calcula √81.",
+      "respuesta": 9,
+      "explicacion": "9 × 9 = 81; la raíz cuadrada principal es 9.",
+      "ruta": "matematicas/potencias-raices-y-numeros-reales.html",
+      "ejemplos": [
+        {
+          "titulo": "Potencia y raíz en una misma expresión",
+          "texto": "En √36 + 2³, la raíz vale 6 y la potencia vale 8. Entonces √36 + 2³ = 6 + 8 = 14."
+        },
+        {
+          "titulo": "Exponentes cero y negativos",
+          "texto": "Toda base no nula elevada a cero vale 1: 5⁰ = 1. Un exponente negativo indica el inverso: 2⁻³ = 1/2³ = 1/8 = 0,125."
+        }
+      ],
+      "ejercicios": [
+        {
+          "nivel": "Una potencia como producto",
+          "pregunta": "Calcula 4³.",
+          "respuesta": 64,
+          "explicacion": "4³ = 4 × 4 × 4 = 16 × 4 = 64.",
+          "pista": "Escribe tres factores iguales a 4."
+        },
+        {
+          "nivel": "Área de un cuadrado",
+          "pregunta": "Un mosaico cuadrado tiene 7 fichas por lado. ¿Cuántas fichas lo cubren?",
+          "respuesta": 49,
+          "explicacion": "Hay 7 filas con 7 fichas en cada una: 7² = 49.",
+          "pista": "Multiplica el número de filas por el de fichas en cada fila."
+        },
+        {
+          "nivel": "De fichas a lado",
+          "pregunta": "Se pueden acomodar 36 fichas en un cuadrado. ¿Cuántas fichas quedan por lado?",
+          "respuesta": 6,
+          "explicacion": "√36 = 6 porque 6 × 6 = 36.",
+          "pista": "Busca un número que dé 36 al multiplicarlo por sí mismo."
+        },
+        {
+          "nivel": "Ubicar una raíz",
+          "pregunta": "Escribe el entero que está inmediatamente por debajo de √20.",
+          "respuesta": 4,
+          "explicacion": "4² = 16 y 5² = 25, de modo que 4 < √20 < 5.",
+          "pista": "Busca dos cuadrados perfectos consecutivos que encierren al 20."
+        },
+        {
+          "nivel": "Para ir más allá: misma base",
+          "pregunta": "Si 3² × 3³ = 3 elevado a n, ¿qué valor tiene n?",
+          "respuesta": 5,
+          "explicacion": "Aparecen dos factores iguales a 3 y después tres más. En total hay cinco: n = 5.",
+          "pista": "Cuenta todos los factores iguales a 3."
+        },
+        {
+          "nivel": "Para ir más allá: exponente negativo",
+          "pregunta": "Escribe 2⁻³ como número decimal.",
+          "respuesta": 0.125,
+          "explicacion": "2⁻³ = 1/2³ = 1/8 = 0,125.",
+          "pista": "Calcula primero 2³ y luego divide 1 por ese resultado."
+        }
+      ],
+      "error_frecuente": "Escribir √81 = ±9 mezcla dos preguntas. √81 es la raíz principal: 9. Si te preguntan qué números cumplen x² = 81, puedes responder 9 y −9.",
+      "actividad": "Un tablero cuadrado tiene 81 cm² de área. Halla la medida de su lado y explica si es un número racional. Después calcula el volumen de un cubo de 3 cm de arista y compara el tipo de operación usada en cada caso.",
+      "plantilla": "potencias",
+      "apertura": {
+        "titulo": "¿Cuántas baldosas cubren un cuadrado?",
+        "texto": "Imagina un piso cuadrado con cuatro baldosas en cada fila y cuatro filas. Estima cuántas baldosas necesitas y compruébalo en el tablero. Luego intenta el camino al revés: si tienes 16 baldosas, ¿cuántas van por lado?"
+      },
+      "conceptos": [
+        {
+          "marca": "3³ = 3 × 3 × 3",
+          "titulo": "Base y exponente",
+          "texto": "En 3³, la base 3 se repite tres veces como factor. El resultado es 27. En 3² hay dos factores iguales a 3, por eso 3² vale 9 y representa el número de fichas de un cuadrado de lado 3."
+        },
+        {
+          "marca": "√49 = 7",
+          "titulo": "La raíz responde por el lado",
+          "texto": "Si un cuadrado ocupa 49 unidades cuadradas, su lado mide 7 unidades porque 7 × 7 = 49. √49 es 7, la raíz cuadrada principal. En cambio, la ecuación x² = 49 admite 7 y −7. Dentro de los números reales, una raíz cuadrada requiere un número mayor o igual a cero."
+        },
+        {
+          "marca": "1/2 · √2",
+          "titulo": "Racionales, irracionales y reales",
+          "texto": "Un racional puede escribirse como fracción de enteros con denominador distinto de cero. Por ejemplo, 0,5 = 1/2. Un irracional no puede escribirse como esa clase de fracción. √2 es irracional y está entre 1 y 2 porque 1² < 2 < 2². Los racionales y los irracionales forman los reales."
+        },
+        {
+          "marca": "2² × 2³ = 2⁵",
+          "titulo": "Para ir más allá: leyes de las potencias",
+          "texto": "Al multiplicar potencias con la misma base, suma sus exponentes: 2² × 2³ = 2⁵ porque hay cinco factores iguales a 2. Si la base a es distinta de cero, a⁰ = 1 y a⁻ⁿ = 1/aⁿ para un entero positivo n."
+        }
+      ],
+      "actividad_solucion": "El tablero tiene lado de 9 cm porque √81 = 9. Nueve es racional: se escribe como 9/1. El cubo ocupa 3 × 3 × 3 = 27 cm³. Para hallar el lado a partir del área usamos una raíz cuadrada. Para hallar el volumen a partir de la arista usamos una potencia de exponente 3.",
+      "cierre": "Si conoces el lado entero de un cuadrado, elévalo al cuadrado para saber cuántas fichas lo cubren. Si conoces cuántas fichas lo cubren, usa la raíz cuadrada para hallar el lado.",
+      "video": {
+        "id": "gPV5VqQ3Ajg",
+        "titulo": "Raíz cuadrada, de Daniel Carreón",
+        "encabezado": "Mira cómo se obtiene una raíz",
+        "pregunta": "Mientras miras el video, elige un ejemplo. Pausa al ver el número e intenta hallar qué número multiplicado por sí mismo lo produce.",
+        "repaso": [
+          "7² = 7 × 7 = 49.",
+          "√49 = 7 porque el cuadrado de 7 es 49.",
+          "Si una cantidad queda entre dos cuadrados perfectos, su raíz queda entre los dos lados correspondientes."
+        ]
+      }
+    },
+    {
+      "area": "matematicas",
+      "bloque": 1,
+      "titulo": "Razones y Porcentajes",
+      "id": "razones-y-porcentajes",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo4/2_razones_porcentajes.html",
+      "ruta": "matematicas/razones-y-porcentajes.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 1,
+      "titulo": "Proporcionalidad directa e inversa",
+      "id": "proporcionalidad-directa-e-inversa",
+      "tipo": "Guía inicial",
+      "objetivo": "Distinguir relaciones con razón constante y producto constante.",
+      "teoria": "Dos magnitudes son directamente proporcionales si y/x es constante: y = kx. Son inversamente proporcionales si xy es constante: y = k/x. No toda relación creciente es proporcional: un costo fijo más un costo por unidad no tiene razón constante.",
+      "ejemplo": "Si 2 kg cuestan $8.000, cada kilogramo cuesta $4.000 y 5 kg cuestan $20.000. Para una distancia fija, duplicar la rapidez reduce el tiempo a la mitad.",
+      "pregunta": "Si 3 lápices cuestan $6.000, ¿cuánto cuestan 5 al mismo precio unitario?",
+      "respuesta": 10000,
+      "explicacion": "Cada lápiz cuesta 6.000 / 3 = 2.000; cinco cuestan 10.000.",
+      "ruta": "matematicas/proporcionalidad-directa-e-inversa.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 1,
+      "titulo": "Lenguaje algebraico y polinomios",
+      "id": "lenguaje-algebraico-y-polinomios",
+      "tipo": "Guía inicial",
+      "objetivo": "Representar cantidades con letras y reunir términos semejantes.",
+      "teoria": "Una variable representa un valor. Un término combina un coeficiente con variables elevadas a exponentes enteros no negativos en un polinomio. Solo sumamos términos con la misma parte literal. La distributiva permite quitar paréntesis: a(b + c) = ab + ac.",
+      "ejemplo": "3x + 2x − 4 = 5x − 4. Si x = 2, el valor es 5(2) − 4 = 6.",
+      "pregunta": "Evalúa 4x + 3 cuando x = 5.",
+      "respuesta": 23,
+      "explicacion": "Sustituye x por 5: 4 × 5 + 3 = 23.",
+      "ruta": "matematicas/lenguaje-algebraico-y-polinomios.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 1,
+      "titulo": "Ecuaciones e Inecuaciones",
+      "id": "ecuaciones-e-inecuaciones",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo1/2_ecuaciones_inecuaciones.html",
+      "ruta": "matematicas/ecuaciones-e-inecuaciones.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 1,
+      "titulo": "Productos notables y factorización",
+      "id": "productos-notables-y-factorizacion",
+      "tipo": "Guía inicial",
+      "objetivo": "Pasar entre una suma algebraica y un producto equivalente.",
+      "teoria": "Factorizar expresa una suma como producto. Primero busca un factor común. El cuadrado de una suma es (a + b)² = a² + 2ab + b². La diferencia de cuadrados cumple a² − b² = (a − b)(a + b). Expandir permite verificar una factorización.",
+      "ejemplo": "x² + 5x + 6 = (x + 2)(x + 3), porque 2 + 3 = 5 y 2 × 3 = 6.",
+      "pregunta": "En x² − 16 = (x − a)(x + a), ¿cuánto vale a positivo?",
+      "respuesta": 4,
+      "explicacion": "16 = 4², por lo tanto x² − 16 = (x − 4)(x + 4).",
+      "ruta": "matematicas/productos-notables-y-factorizacion.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 1,
+      "titulo": "Sistemas de ecuaciones",
+      "id": "sistemas-de-ecuaciones",
+      "tipo": "Guía inicial",
+      "objetivo": "Encontrar dos incógnitas que satisfacen dos ecuaciones simultáneamente.",
+      "teoria": "Una solución de un sistema satisface todas sus ecuaciones. Puedes usar sustitución, igualación o eliminación. Dos rectas que se cruzan tienen una solución; rectas paralelas distintas no tienen ninguna y rectas coincidentes tienen infinitas.",
+      "ejemplo": "x + y = 7 y x − y = 1. Al sumar, 2x = 8, así que x = 4. Luego y = 3.",
+      "pregunta": "Si x + y = 10 y x − y = 2, ¿cuánto vale x?",
+      "respuesta": 6,
+      "explicacion": "Al sumar las ecuaciones se obtiene 2x = 12; entonces x = 6 e y = 4.",
+      "ruta": "matematicas/sistemas-de-ecuaciones.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 2,
+      "titulo": "Funciones y gráficas",
+      "id": "funciones-y-graficas",
+      "tipo": "Guía inicial",
+      "objetivo": "Reconocer una función y relacionar tabla, regla y gráfica.",
+      "teoria": "Una función asigna a cada entrada del dominio una única salida. El rango reúne las salidas obtenidas. Una tabla muestra pares (x, y); una gráfica los ubica en el plano. Para interpretar un modelo, pregunta qué representan las variables y qué valores tienen sentido.",
+      "ejemplo": "f(x) = 2x + 1 produce f(0) = 1, f(1) = 3 y f(2) = 5.",
+      "pregunta": "Si f(x) = 3x − 2, calcula f(4).",
+      "respuesta": 10,
+      "explicacion": "f(4) = 3 × 4 − 2 = 10.",
+      "ruta": "matematicas/funciones-y-graficas.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 2,
+      "titulo": "Función lineal y pendiente",
+      "id": "funcion-lineal-y-pendiente",
+      "tipo": "Guía inicial",
+      "objetivo": "Interpretar la tasa de cambio en una recta.",
+      "teoria": "En y = mx + b, m es la pendiente y b es la ordenada al origen. La pendiente es el cambio vertical dividido entre el cambio horizontal: m = Δy/Δx. Si b = 0 hay proporcionalidad directa. Una pendiente negativa describe una disminución.",
+      "ejemplo": "Un servicio cobra $3.000 fijos y $2.000 por kilómetro: C(x) = 2.000x + 3.000. La pendiente es 2.000 pesos por kilómetro.",
+      "pregunta": "Una recta pasa por (1, 3) y (3, 7). ¿Cuál es su pendiente?",
+      "respuesta": 2,
+      "explicacion": "m = (7 − 3)/(3 − 1) = 4/2 = 2.",
+      "ruta": "matematicas/funcion-lineal-y-pendiente.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 2,
+      "titulo": "Ecuaciones y funciones cuadráticas",
+      "id": "ecuaciones-y-funciones-cuadraticas",
+      "tipo": "Guía inicial",
+      "objetivo": "Relacionar una parábola con sus raíces y su vértice.",
+      "teoria": "Una función cuadrática tiene forma ax² + bx + c, con a distinto de cero. Su gráfica es una parábola. Resolver ax² + bx + c = 0 encuentra sus cortes con el eje horizontal, si existen. El eje de simetría es x = −b/(2a). Las raíces reales se calculan con x = (−b ± √(b² − 4ac))/(2a) si el discriminante es no negativo.",
+      "ejemplo": "x² − 5x + 6 = (x − 2)(x − 3). Sus raíces son 2 y 3.",
+      "pregunta": "¿Cuál es la raíz positiva de x² − 25 = 0?",
+      "respuesta": 5,
+      "explicacion": "x² = 25 implica x = 5 o x = −5. La positiva es 5.",
+      "ruta": "matematicas/ecuaciones-y-funciones-cuadraticas.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 2,
+      "titulo": "Funciones exponenciales y logaritmos",
+      "id": "funciones-exponenciales-y-logaritmos",
+      "tipo": "Guía inicial",
+      "objetivo": "Interpretar un crecimiento multiplicativo y su operación inversa.",
+      "teoria": "En f(x) = a·bˣ, con a positivo y b positivo distinto de uno, la base controla el cambio multiplicativo. Si b > 1 hay crecimiento; si 0 < b < 1 hay decrecimiento. El logaritmo responde qué exponente produce un número: log_b(c) = x significa bˣ = c, con c > 0.",
+      "ejemplo": "Una población ideal que se duplica comienza en 100: después de tres intervalos vale 100 × 2³ = 800.",
+      "pregunta": "Calcula log₂(32).",
+      "respuesta": 5,
+      "explicacion": "2⁵ = 32; por tanto log₂(32) = 5.",
+      "ruta": "matematicas/funciones-exponenciales-y-logaritmos.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 2,
+      "titulo": "Funciones racionales y restricciones",
+      "id": "funciones-racionales-y-restricciones",
+      "tipo": "Guía inicial",
+      "objetivo": "Determinar dónde una expresión racional está definida.",
+      "teoria": "Una función racional es un cociente de polinomios. Los ceros del denominador se excluyen del dominio. Simplificar factores no recupera los valores excluidos de la expresión original. Cerca de algunas exclusiones aparecen asíntotas verticales, pero un factor que se cancela puede producir un hueco.",
+      "ejemplo": "f(x) = (x² − 1)/(x − 1) coincide con x + 1 para x ≠ 1; en x = 1 sigue sin estar definida.",
+      "pregunta": "¿Qué valor se excluye del dominio de f(x) = 1/(x − 3)?",
+      "respuesta": 3,
+      "explicacion": "El denominador se anula cuando x − 3 = 0.",
+      "ruta": "matematicas/funciones-racionales-y-restricciones.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 3,
+      "titulo": "Sucesiones y patrones",
+      "id": "sucesiones-y-patrones",
+      "tipo": "Guía inicial",
+      "objetivo": "Encontrar reglas para secuencias aritméticas y geométricas.",
+      "teoria": "En una sucesión aritmética sumamos una diferencia constante: aₙ = a₁ + (n − 1)d. En una geométrica multiplicamos por una razón constante: aₙ = a₁rⁿ⁻¹. Comprueba la regla en varios términos y especifica desde qué índice cuentas.",
+      "ejemplo": "La sucesión 3, 7, 11, 15 tiene diferencia 4. Su término quinto es 3 + 4 × 4 = 19.",
+      "pregunta": "¿Cuál es el siguiente término de 2, 6, 18, 54?",
+      "respuesta": 162,
+      "explicacion": "Cada término se multiplica por 3: 54 × 3 = 162.",
+      "ruta": "matematicas/sucesiones-y-patrones.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 3,
+      "titulo": "Límites y continuidad",
+      "id": "limites-y-continuidad",
+      "tipo": "Guía inicial",
+      "objetivo": "Describir el valor al que se aproxima una función.",
+      "teoria": "Un límite estudia qué ocurre cuando la entrada se acerca a un valor, aunque la función no esté definida allí. Una función es continua en a si f(a) existe, el límite existe y ambos coinciden. Una tabla ayuda a explorar un límite, pero por sí sola no constituye una demostración.",
+      "ejemplo": "Para f(x) = (x² − 1)/(x − 1), x ≠ 1, simplificamos a x + 1. Su límite cuando x se aproxima a 1 es 2, aunque f(1) no existe.",
+      "pregunta": "Calcula el límite de 3x + 2 cuando x se aproxima a 2.",
+      "respuesta": 8,
+      "explicacion": "Una función polinómica es continua: 3 × 2 + 2 = 8.",
+      "ruta": "matematicas/limites-y-continuidad.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 3,
+      "titulo": "Derivadas y tasas de cambio",
+      "id": "derivadas-y-tasas-de-cambio",
+      "tipo": "Guía inicial",
+      "objetivo": "Relacionar la derivada con la pendiente instantánea.",
+      "teoria": "La tasa promedio es Δy/Δx. La derivada se obtiene como límite de esas tasas cuando el intervalo se hace pequeño: f′(x) = lim[h→0] (f(x+h) − f(x))/h, cuando existe. En una gráfica representa la pendiente de la tangente. Para xⁿ, con n entero positivo, la derivada es nxⁿ⁻¹.",
+      "ejemplo": "Si la posición es s(t) = t² metros, entonces v(t) = 2t metros por segundo. A los 3 segundos, v = 6 m/s.",
+      "pregunta": "Para f(x) = x², ¿cuánto vale f′(4)?",
+      "respuesta": 8,
+      "explicacion": "f′(x) = 2x y f′(4) = 8.",
+      "ruta": "matematicas/derivadas-y-tasas-de-cambio.html"
+    },
+    {
+      "area": "matematicas",
+      "bloque": 3,
+      "titulo": "Área y acumulación: introducción a la integral",
+      "id": "area-y-acumulacion-introduccion-a-la-integral",
+      "tipo": "Guía inicial",
+      "objetivo": "Interpretar la integral definida como acumulación con signo.",
+      "teoria": "Sumar áreas de rectángulos cada vez más estrechos permite construir la integral definida. Sobre el eje horizontal las áreas contribuyen positivamente y debajo, negativamente. Si F′ = f y f es continua, la integral de a a b es F(b) − F(a). La integral de velocidad da desplazamiento; la de rapidez da distancia.",
+      "ejemplo": "Una rapidez constante de 3 m/s durante 4 s produce un área rectangular de 3 × 4 = 12 m.",
+      "pregunta": "Un móvil avanza a 5 m/s durante 6 s. ¿Qué distancia recorre en metros?",
+      "respuesta": 30,
+      "explicacion": "La distancia es el área bajo la gráfica rapidez-tiempo: 5 × 6 = 30 m.",
+      "ruta": "matematicas/area-y-acumulacion-introduccion-a-la-integral.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 0,
+      "titulo": "Introducción a la Estadística",
+      "id": "introduccion-a-la-estadistica",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo1/3_estadistica_intro.html",
+      "ruta": "estadistica/introduccion-a-la-estadistica.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 0,
+      "titulo": "Tablas y Gráficos",
+      "id": "tablas-y-graficos",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo2/4_tablas_graficos.html",
+      "ruta": "estadistica/tablas-y-graficos.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 1,
+      "titulo": "Media, mediana y moda",
+      "id": "media-mediana-y-moda",
+      "tipo": "Guía inicial",
+      "objetivo": "Elegir una medida que describa el centro de los datos.",
+      "teoria": "La media suma los datos y divide por su cantidad. La mediana ocupa el centro de la lista ordenada; con cantidad par se promedian los dos valores centrales. La moda es el valor de mayor frecuencia; puede haber varias. Un valor extremo puede cambiar mucho la media.",
+      "ejemplo": "En 2, 3, 3, 4, 18 la media es 6, la mediana 3 y la moda 3. La mediana describe mejor el centro de este grupo con un valor extremo.",
+      "pregunta": "¿Cuál es la mediana de 1, 4, 5, 8, 12?",
+      "respuesta": 5,
+      "explicacion": "La lista está ordenada; el tercer dato es el central.",
+      "ruta": "estadistica/media-mediana-y-moda.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 1,
+      "titulo": "Dispersión y comparación de datos",
+      "id": "dispersion-y-comparacion-de-datos",
+      "tipo": "Guía inicial",
+      "objetivo": "Distinguir el promedio de la variabilidad.",
+      "teoria": "El rango es máximo menos mínimo. La varianza poblacional es el promedio de los cuadrados de las diferencias respecto a la media. La desviación estándar es su raíz cuadrada y conserva las unidades originales. Al estimar una varianza poblacional desde una muestra se suele dividir por n − 1.",
+      "ejemplo": "Los grupos 5, 5, 5 y 1, 5, 9 tienen media 5. Sus rangos son 0 y 8: el segundo es más disperso.",
+      "pregunta": "¿Cuál es el rango de 3, 7, 8, 13?",
+      "respuesta": 10,
+      "explicacion": "Máximo menos mínimo: 13 − 3 = 10.",
+      "ruta": "estadistica/dispersion-y-comparacion-de-datos.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 1,
+      "titulo": "Cuartiles y datos agrupados",
+      "id": "cuartiles-y-datos-agrupados",
+      "tipo": "Guía inicial",
+      "objetivo": "Leer posiciones y resumir datos organizados en intervalos.",
+      "teoria": "Los cuartiles dividen datos ordenados en cuatro partes; Q2 es la mediana. El rango intercuartílico es Q3 − Q1. Los procedimientos de cálculo de cuartiles pueden variar, así que conviene declarar el utilizado. Con intervalos, la media se estima usando marcas de clase y frecuencias: suma de marca × frecuencia, dividida por el total.",
+      "ejemplo": "Con marcas de clase 5 y 15, y frecuencias 2 y 6, la media estimada es (5 × 2 + 15 × 6)/8 = 12,5.",
+      "pregunta": "Si Q1 = 4 y Q3 = 11, ¿cuánto vale el rango intercuartílico?",
+      "respuesta": 7,
+      "explicacion": "Q3 − Q1 = 11 − 4 = 7.",
+      "ruta": "estadistica/cuartiles-y-datos-agrupados.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 2,
+      "titulo": "Estadística y Aleatoriedad",
+      "id": "estadistica-y-aleatoriedad",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo3/2_estadistica_aleatoria.html",
+      "ruta": "estadistica/estadistica-y-aleatoriedad.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 2,
+      "titulo": "Probabilidad y Conjuntos",
+      "id": "probabilidad-y-conjuntos",
+      "tipo": "Lección interactiva",
+      "origen": "matematicas6/periodo4/3_probabilidad_conjuntos.html",
+      "ruta": "estadistica/probabilidad-y-conjuntos.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 2,
+      "titulo": "Conteo y combinatoria",
+      "id": "conteo-y-combinatoria",
+      "tipo": "Guía inicial",
+      "objetivo": "Decidir si importa el orden al contar posibilidades.",
+      "teoria": "Si una elección tiene m opciones y otra tiene n, cada combinación produce m × n posibilidades. Las permutaciones consideran el orden; las combinaciones no. Elegir r elementos de n sin repetición y sin importar el orden se cuenta con n!/(r!(n − r)!).",
+      "ejemplo": "Con 3 camisetas y 2 pantalones puedes formar 3 × 2 = 6 conjuntos. Elegir 2 estudiantes de 4 produce 4!/(2!2!) = 6 parejas.",
+      "pregunta": "Hay 4 bebidas y 3 platos. ¿Cuántas combinaciones de una bebida y un plato hay?",
+      "respuesta": 12,
+      "explicacion": "Por cada bebida existen 3 platos: 4 × 3 = 12.",
+      "ruta": "estadistica/conteo-y-combinatoria.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 2,
+      "titulo": "Probabilidad condicional e independencia",
+      "id": "probabilidad-condicional-e-independencia",
+      "tipo": "Guía inicial",
+      "objetivo": "Actualizar una probabilidad cuando se conoce información.",
+      "teoria": "P(A dado B) = P(A ∩ B)/P(B), si P(B) > 0. El universo se restringe a B. Dos sucesos son independientes si P(A ∩ B) = P(A)P(B). Ser independientes no significa ser incompatibles: sucesos incompatibles no pueden ocurrir juntos.",
+      "ejemplo": "En un dado justo, si sabemos que salió par, las opciones son 2, 4 y 6. La probabilidad de que haya salido 6 es 1/3.",
+      "pregunta": "Entre los números del 1 al 10 sabemos que salió uno par. ¿Cuántos resultados posibles quedan?",
+      "respuesta": 5,
+      "explicacion": "Quedan 2, 4, 6, 8 y 10: cinco resultados.",
+      "ruta": "estadistica/probabilidad-condicional-e-independencia.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 3,
+      "titulo": "Población, muestra y sesgos",
+      "id": "poblacion-muestra-y-sesgos",
+      "tipo": "Guía inicial",
+      "objetivo": "Valorar si una encuesta permite hablar de toda una población.",
+      "teoria": "La población reúne a quienes queremos estudiar; la muestra contiene a quienes observamos. Una selección aleatoria ayuda a reducir sesgos de selección, pero no elimina problemas como preguntas dirigidas o falta de respuesta. Una muestra grande puede seguir siendo sesgada. Identifica siempre población, método y alcance de una conclusión.",
+      "ejemplo": "Para conocer el transporte de todo el colegio, encuestar solo a quienes llegan en bicicleta excluye otros medios. Conviene seleccionar estudiantes de distintos grupos con un procedimiento definido.",
+      "pregunta": "De 200 estudiantes se encuestan 40. ¿Cuál es el tamaño de la muestra?",
+      "respuesta": 40,
+      "explicacion": "La muestra está formada por las 40 personas observadas; la población tiene 200.",
+      "ruta": "estadistica/poblacion-muestra-y-sesgos.html"
+    },
+    {
+      "area": "estadistica",
+      "bloque": 3,
+      "titulo": "Correlación e interpretación crítica",
+      "id": "correlacion-e-interpretacion-critica",
+      "tipo": "Guía inicial",
+      "objetivo": "Distinguir asociación entre variables de una relación causal.",
+      "teoria": "Un diagrama de dispersión muestra pares de valores. Una tendencia ascendente sugiere asociación positiva. La correlación lineal toma valores entre −1 y 1, pero no demuestra causalidad. Variables externas, valores atípicos y escalas recortadas pueden cambiar la interpretación.",
+      "ejemplo": "Las ventas de helado y el uso de ventiladores pueden subir juntas por el calor. Eso no demuestra que comprar helado cause el uso del ventilador.",
+      "pregunta": "Si una correlación lineal es perfecta y positiva, ¿cuánto vale su coeficiente?",
+      "respuesta": 1,
+      "explicacion": "El valor máximo positivo del coeficiente de correlación lineal es 1.",
+      "ruta": "estadistica/correlacion-e-interpretacion-critica.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 0,
+      "titulo": "Conceptos básicos de geometría",
+      "id": "conceptos-basicos-de-geometria",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo1/1_conceptos_basicos.html",
+      "ruta": "geometria/conceptos-basicos-de-geometria.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 0,
+      "titulo": "Construcción de rectas",
+      "id": "construccion-de-rectas",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo1/2_construccion_rectas.html",
+      "ruta": "geometria/construccion-de-rectas.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 0,
+      "titulo": "Conceptos y clasificación de ángulos",
+      "id": "conceptos-y-clasificacion-de-angulos",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo2/1_angulos_conceptos.html",
+      "ruta": "geometria/conceptos-y-clasificacion-de-angulos.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 0,
+      "titulo": "Construcción de ángulos",
+      "id": "construccion-de-angulos",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo2/2_construccion_angulos.html",
+      "ruta": "geometria/construccion-de-angulos.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 0,
+      "titulo": "Plano Cartesiano",
+      "id": "plano-cartesiano",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo3/1_plano_cartesiano.html",
+      "ruta": "geometria/plano-cartesiano.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 0,
+      "titulo": "Polígonos",
+      "id": "poligonos",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo3/2_poligonos.html",
+      "ruta": "geometria/poligonos.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 1,
+      "titulo": "Perímetros y áreas",
+      "id": "perimetros-y-areas",
+      "tipo": "Guía inicial",
+      "objetivo": "Distinguir longitud de contorno y superficie.",
+      "teoria": "El perímetro mide el contorno en unidades de longitud. El área mide la superficie en unidades cuadradas. En un rectángulo, P = 2(base + altura) y A = base × altura. En un triángulo, A = base × altura / 2; la altura debe ser perpendicular a la base.",
+      "ejemplo": "Un rectángulo de 5 cm por 3 cm tiene perímetro 16 cm y área 15 cm².",
+      "pregunta": "¿Cuál es el área en cm² de un triángulo de base 8 cm y altura 5 cm?",
+      "respuesta": 20,
+      "explicacion": "A = 8 × 5 / 2 = 20 cm².",
+      "ruta": "geometria/perimetros-y-areas.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 1,
+      "titulo": "Cuerpos, volúmenes y unidades",
+      "id": "cuerpos-volumenes-y-unidades",
+      "tipo": "Guía inicial",
+      "objetivo": "Medir espacio ocupado y convertir unidades.",
+      "teoria": "El volumen se expresa en unidades cúbicas. Un prisma tiene volumen área de la base × altura; un cilindro, πr²h. Para una pirámide o cono, divide entre tres el producto del área de la base por la altura. Un litro equivale a 1 dm³ y a 1.000 cm³.",
+      "ejemplo": "Una caja de 2 cm × 3 cm × 4 cm ocupa 24 cm³. Convertir cm³ a m³ requiere dividir por 1.000.000.",
+      "pregunta": "¿Qué volumen en cm³ tiene un cubo de arista 3 cm?",
+      "respuesta": 27,
+      "explicacion": "V = 3 × 3 × 3 = 27 cm³.",
+      "ruta": "geometria/cuerpos-volumenes-y-unidades.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 1,
+      "titulo": "Transformaciones geométricas",
+      "id": "transformaciones-geometricas",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo4/1_transformaciones_intro.html",
+      "ruta": "geometria/transformaciones-geometricas.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 1,
+      "titulo": "Semejanza y Escala",
+      "id": "semejanza-y-escala",
+      "tipo": "Lección interactiva",
+      "origen": "geometria6/periodo4/2_transformaciones_lineales.html",
+      "ruta": "geometria/semejanza-y-escala.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 2,
+      "titulo": "Congruencia y teorema de Pitágoras",
+      "id": "congruencia-y-teorema-de-pitagoras",
+      "tipo": "Guía inicial",
+      "objetivo": "Relacionar los lados de un triángulo rectángulo.",
+      "teoria": "Figuras congruentes tienen la misma forma y tamaño. En un triángulo rectángulo, el lado opuesto al ángulo recto es la hipotenusa. El teorema de Pitágoras establece a² + b² = c², donde a y b son catetos y c la hipotenusa. No se aplica a cualquier triángulo.",
+      "ejemplo": "Si los catetos miden 6 y 8, c = √(36 + 64) = 10.",
+      "pregunta": "Un triángulo rectángulo tiene catetos 3 y 4. ¿Cuánto mide su hipotenusa?",
+      "respuesta": 5,
+      "explicacion": "c = √(3² + 4²) = √25 = 5.",
+      "ruta": "geometria/congruencia-y-teorema-de-pitagoras.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 2,
+      "titulo": "Circunferencia y círculo",
+      "id": "circunferencia-y-circulo",
+      "tipo": "Guía inicial",
+      "objetivo": "Relacionar radio, diámetro, longitud y área.",
+      "teoria": "La circunferencia es el borde; el círculo incluye la región interior. El diámetro es dos veces el radio. La longitud de la circunferencia es 2πr y el área del círculo es πr². Un arco de θ grados ocupa θ/360 de la longitud total.",
+      "ejemplo": "Un círculo de radio 3 cm tiene diámetro 6 cm, longitud 6π cm y área 9π cm².",
+      "pregunta": "Si el radio es 7 cm, ¿cuál es el diámetro en cm?",
+      "respuesta": 14,
+      "explicacion": "El diámetro es 2 × 7 = 14 cm.",
+      "ruta": "geometria/circunferencia-y-circulo.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 2,
+      "titulo": "Razones trigonométricas",
+      "id": "razones-trigonometricas",
+      "tipo": "Guía inicial",
+      "objetivo": "Relacionar ángulos agudos y lados de un triángulo rectángulo.",
+      "teoria": "Para un ángulo agudo, seno = cateto opuesto/hipotenusa, coseno = cateto adyacente/hipotenusa y tangente = opuesto/adyacente. La identificación de los catetos depende del ángulo elegido. Verifica si tu calculadora trabaja en grados o radianes.",
+      "ejemplo": "En un triángulo 3–4–5, para el ángulo opuesto al lado 3, sen(θ) = 3/5 y cos(θ) = 4/5.",
+      "pregunta": "Si el cateto opuesto mide 6 y el adyacente 3, ¿cuánto vale la tangente?",
+      "respuesta": 2,
+      "explicacion": "tan(θ) = 6/3 = 2.",
+      "ruta": "geometria/razones-trigonometricas.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 2,
+      "titulo": "Radianes y funciones trigonométricas",
+      "id": "radianes-y-funciones-trigonometricas",
+      "tipo": "Guía inicial",
+      "objetivo": "Extender seno y coseno usando la circunferencia unitaria.",
+      "teoria": "Una vuelta completa equivale a 360° o 2π radianes. En la circunferencia de radio 1, el punto asociado al ángulo θ tiene coordenadas (cos θ, sen θ). Seno y coseno son periódicos, con período 2π. Su identidad fundamental es sen²θ + cos²θ = 1.",
+      "ejemplo": "180° equivalen a π radianes y 90° a π/2. En θ = 0, el punto es (1, 0).",
+      "pregunta": "¿Cuánto vale cos(0)?",
+      "respuesta": 1,
+      "explicacion": "En cero radianes el punto de la circunferencia unitaria es (1, 0).",
+      "ruta": "geometria/radianes-y-funciones-trigonometricas.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 2,
+      "titulo": "Leyes del seno y del coseno",
+      "id": "leyes-del-seno-y-del-coseno",
+      "tipo": "Guía inicial",
+      "objetivo": "Resolver triángulos que no tienen un ángulo recto.",
+      "teoria": "Si a, b y c son opuestos a A, B y C, la ley del seno dice a/sen A = b/sen B = c/sen C. La ley del coseno establece c² = a² + b² − 2ab cos C. Con dos lados y el ángulo comprendido puedes usar la segunda. Algunos datos de lado-lado-ángulo pueden admitir más de un triángulo.",
+      "ejemplo": "Con lados 3 y 4 y ángulo comprendido de 90°, c² = 9 + 16 − 24 cos 90° = 25.",
+      "pregunta": "En un triángulo, A = 50° y B = 60°. ¿Cuánto vale C en grados?",
+      "respuesta": 70,
+      "explicacion": "Los ángulos interiores suman 180°: 180 − 50 − 60 = 70°.",
+      "ruta": "geometria/leyes-del-seno-y-del-coseno.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 3,
+      "titulo": "Distancia, punto medio y rectas",
+      "id": "distancia-punto-medio-y-rectas",
+      "tipo": "Guía inicial",
+      "objetivo": "Usar coordenadas para estudiar relaciones geométricas.",
+      "teoria": "La distancia entre (x₁,y₁) y (x₂,y₂) es √((x₂−x₁)² + (y₂−y₁)²). El punto medio promedia las coordenadas. Una recta no vertical se escribe y = mx + b; una vertical se escribe x = k. Dos rectas no verticales paralelas tienen la misma pendiente.",
+      "ejemplo": "Entre (0,0) y (6,8) hay distancia 10. Su punto medio es (3,4).",
+      "pregunta": "¿Cuál es la coordenada x del punto medio entre (2, 1) y (8, 5)?",
+      "respuesta": 5,
+      "explicacion": "La coordenada x es (2 + 8)/2 = 5.",
+      "ruta": "geometria/distancia-punto-medio-y-rectas.html"
+    },
+    {
+      "area": "geometria",
+      "bloque": 3,
+      "titulo": "Secciones cónicas",
+      "id": "secciones-conicas",
+      "tipo": "Guía inicial",
+      "objetivo": "Reconocer circunferencias, parábolas, elipses e hipérbolas.",
+      "teoria": "Las cónicas se obtienen al cortar un cono con un plano. Una circunferencia tiene ecuación (x−h)² + (y−k)² = r². Una elipse tiene suma de distancias a dos focos constante; una hipérbola tiene diferencia absoluta constante. Una parábola reúne puntos equidistantes de un foco y una directriz.",
+      "ejemplo": "x² + y² = 25 representa una circunferencia centrada en (0,0), de radio 5.",
+      "pregunta": "¿Cuál es el radio de la circunferencia x² + y² = 49?",
+      "respuesta": 7,
+      "explicacion": "r² = 49 y el radio es positivo, por tanto r = 7.",
+      "ruta": "geometria/secciones-conicas.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 0,
+      "titulo": "La física en la vida cotidiana",
+      "id": "la-fisica-en-la-vida-cotidiana",
+      "tipo": "Lección interactiva",
+      "objetivo": "Reconocer fenómenos físicos y formular preguntas observables.",
+      "teoria": "La física estudia materia, energía e interacciones. Antes de usar fórmulas, observa y describe: qué cambia, qué puedes medir y qué mantendrás igual. Una explicación científica debe poder contrastarse con evidencia. Una hipótesis es una posible explicación, no una conclusión demostrada.",
+      "ejemplo": "Para explorar cómo cambia el tiempo de recorrido en una rampa, cambia solo su inclinación, conserva la misma pelota y la misma distancia, y repite las mediciones.",
+      "pregunta": "Si repites tres veces un recorrido y mides 4, 5 y 6 segundos, ¿cuál es el tiempo promedio en segundos?",
+      "respuesta": 5,
+      "explicacion": "Promedia las mediciones: (4 + 5 + 6)/3 = 5 s.",
+      "ruta": "fisica/la-fisica-en-la-vida-cotidiana.html",
+      "plantilla": "fisica"
+    },
+    {
+      "area": "fisica",
+      "bloque": 0,
+      "titulo": "Medir: longitud, masa y tiempo",
+      "id": "medir-longitud-masa-y-tiempo",
+      "tipo": "Lección interactiva",
+      "objetivo": "Expresar una medida con número y unidad.",
+      "teoria": "Medir es comparar una magnitud con una unidad. El metro mide longitud, el kilogramo masa y el segundo tiempo. Una medida necesita valor y unidad. El instrumento tiene una resolución limitada: no tiene sentido atribuirle más precisión de la que permite. Masa y peso no son lo mismo: el peso es una fuerza gravitatoria.",
+      "ejemplo": "Una mesa de 1,2 m mide 120 cm. Un intervalo de 2 min equivale a 120 s.",
+      "pregunta": "¿Cuántos centímetros hay en 2,5 metros?",
+      "respuesta": 250,
+      "explicacion": "Cada metro tiene 100 centímetros: 2,5 × 100 = 250 cm.",
+      "ruta": "fisica/medir-longitud-masa-y-tiempo.html",
+      "plantilla": "fisica"
+    },
+    {
+      "area": "fisica",
+      "bloque": 0,
+      "titulo": "Materia, volumen y densidad",
+      "id": "materia-volumen-y-densidad",
+      "tipo": "Lección interactiva",
+      "objetivo": "Comparar materiales mediante masa por unidad de volumen.",
+      "teoria": "La materia tiene masa y ocupa espacio. El volumen mide ese espacio. La densidad relaciona masa y volumen: ρ = m/V. Una masa grande no implica densidad grande si también aumenta el volumen. Para comparar densidades usa unidades compatibles y condiciones semejantes.",
+      "ejemplo": "Una pieza de 60 g ocupa 20 cm³: su densidad es 3 g/cm³.",
+      "pregunta": "Una pieza tiene masa 100 g y volumen 25 cm³. ¿Cuál es su densidad en g/cm³?",
+      "respuesta": 4,
+      "explicacion": "ρ = 100/25 = 4 g/cm³.",
+      "ruta": "fisica/materia-volumen-y-densidad.html",
+      "plantilla": "fisica"
+    },
+    {
+      "area": "fisica",
+      "bloque": 0,
+      "titulo": "Introducción a la Física",
+      "id": "introduccion-a-la-fisica",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo1/1_intro_fisica.html",
+      "ruta": "fisica/introduccion-a-la-fisica.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 0,
+      "titulo": "Magnitudes, Unidades y Vectores",
+      "id": "magnitudes-unidades-y-vectores",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo1/2_magnitudes_vectores.html",
+      "ruta": "fisica/magnitudes-unidades-y-vectores.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 1,
+      "titulo": "Describir el movimiento",
+      "id": "describir-el-movimiento",
+      "tipo": "Lección interactiva",
+      "objetivo": "Diferenciar posición, distancia, desplazamiento y rapidez.",
+      "teoria": "Un objeto se mueve respecto a un sistema de referencia. La distancia suma el trayecto recorrido; el desplazamiento conecta posición inicial y final e incluye dirección. La rapidez promedio es distancia/tiempo. La velocidad promedio usa desplazamiento/tiempo.",
+      "ejemplo": "Caminas 3 m hacia la derecha y regresas 3 m. Recorres 6 m, pero tu desplazamiento es cero.",
+      "pregunta": "Recorres 20 m en 5 s. ¿Cuál es tu rapidez promedio en m/s?",
+      "respuesta": 4,
+      "explicacion": "Rapidez promedio = 20/5 = 4 m/s.",
+      "ruta": "fisica/describir-el-movimiento.html",
+      "plantilla": "fisica"
+    },
+    {
+      "area": "fisica",
+      "bloque": 1,
+      "titulo": "Fuerzas y energía: primeros pasos",
+      "id": "fuerzas-y-energia-primeros-pasos",
+      "tipo": "Lección interactiva",
+      "objetivo": "Reconocer interacciones y transformaciones de energía.",
+      "teoria": "Una fuerza es una interacción que puede deformar un cuerpo o cambiar su velocidad. Se mide en newtons. Varias fuerzas pueden equilibrarse. La energía puede transferirse y transformarse; no desaparece. La fricción transforma parte de la energía mecánica en energía interna de los cuerpos.",
+      "ejemplo": "Al levantar un libro aumentas su energía potencial gravitatoria. Al soltarlo, parte se transforma en energía cinética mientras cae.",
+      "pregunta": "Dos fuerzas de 8 N y 3 N actúan en sentidos opuestos. ¿Cuál es la magnitud de la fuerza neta en N?",
+      "respuesta": 5,
+      "explicacion": "Al ser opuestas se restan: 8 − 3 = 5 N, en el sentido de la mayor.",
+      "ruta": "fisica/fuerzas-y-energia-primeros-pasos.html",
+      "plantilla": "fisica"
+    },
+    {
+      "area": "fisica",
+      "bloque": 1,
+      "titulo": "Cinemática",
+      "id": "cinematica",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo1/3_cinematica.html",
+      "ruta": "fisica/cinematica.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 1,
+      "titulo": "Dinámica y Equilibrio",
+      "id": "dinamica-y-equilibrio",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo2/1_dinamica_equilibrio.html",
+      "ruta": "fisica/dinamica-y-equilibrio.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 1,
+      "titulo": "Trabajo y Energía",
+      "id": "trabajo-y-energia",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo2/2_trabajo_energia.html",
+      "ruta": "fisica/trabajo-y-energia.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 1,
+      "titulo": "Impulso y Gravitación",
+      "id": "impulso-y-gravitacion",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo2/3_impulso_gravitacion.html",
+      "ruta": "fisica/impulso-y-gravitacion.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 2,
+      "titulo": "Hidrostática",
+      "id": "hidrostatica",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo3/1_hidrostatica.html",
+      "ruta": "fisica/hidrostatica.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 2,
+      "titulo": "Hidrodinámica",
+      "id": "hidrodinamica",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo3/2_hidrodinamica.html",
+      "ruta": "fisica/hidrodinamica.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 2,
+      "titulo": "Ecuación de Bernoulli",
+      "id": "ecuacion-de-bernoulli",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo3/3_bernoulli.html",
+      "ruta": "fisica/ecuacion-de-bernoulli.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 2,
+      "titulo": "Temperatura y Calor",
+      "id": "temperatura-y-calor",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo4/1_temperatura_calor.html",
+      "ruta": "fisica/temperatura-y-calor.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 2,
+      "titulo": "Calorimetría y cambios de fase",
+      "id": "calorimetria-y-cambios-de-fase",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo4/3_calorimetria_cambios_fase.html",
+      "ruta": "fisica/calorimetria-y-cambios-de-fase.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 2,
+      "titulo": "Termodinámica",
+      "id": "termodinamica",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo4/2_termodinamica.html",
+      "ruta": "fisica/termodinamica.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 2,
+      "titulo": "Proyecto: calor y energía",
+      "id": "proyecto-calor-y-energia",
+      "tipo": "Lección interactiva",
+      "origen": "fisica10/periodo4/proyectos.html",
+      "ruta": "fisica/proyecto-calor-y-energia.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Luz, sonido y circuitos: primeros pasos",
+      "id": "luz-sonido-y-circuitos-primeros-pasos",
+      "tipo": "Lección interactiva",
+      "objetivo": "Diferenciar fenómenos ondulatorios y reconocer un circuito cerrado.",
+      "teoria": "El sonido necesita un medio material para propagarse. La luz puede viajar en el vacío. Un circuito eléctrico simple necesita una trayectoria cerrada para mantener corriente. Para explorar circuitos usa simuladores o pilas de baja tensión; nunca tomas de corriente.",
+      "ejemplo": "Una linterna enciende cuando el interruptor cierra el circuito entre pila y bombilla. Al abrirlo, se interrumpe la corriente.",
+      "pregunta": "Una pila ideal de 6 V alimenta una resistencia de 3 Ω. Usando I = V/R, ¿cuánta corriente circula en amperios?",
+      "respuesta": 2,
+      "explicacion": "I = 6/3 = 2 A en este modelo ideal.",
+      "ruta": "fisica/luz-sonido-y-circuitos-primeros-pasos.html",
+      "plantilla": "fisica"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Movimiento Armónico Simple",
+      "id": "movimiento-armonico-simple",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo1/1_mas.html",
+      "ruta": "fisica/movimiento-armonico-simple.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Ondas y Sonido",
+      "id": "ondas-y-sonido",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo1/2_ondas_sonido.html",
+      "ruta": "fisica/ondas-y-sonido.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Sísmica y Ondas Sísmicas",
+      "id": "sismica-y-ondas-sismicas",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo1/3_sismica.html",
+      "ruta": "fisica/sismica-y-ondas-sismicas.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Naturaleza de la Luz",
+      "id": "naturaleza-de-la-luz",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo2/1_optica_naturaleza.html",
+      "ruta": "fisica/naturaleza-de-la-luz.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Refracción e Instrumentos Ópticos",
+      "id": "refraccion-e-instrumentos-opticos",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo2/2_refraccion_instrumentos.html",
+      "ruta": "fisica/refraccion-e-instrumentos-opticos.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Electrostática",
+      "id": "electrostatica",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo3/1_electrostatica.html",
+      "ruta": "fisica/electrostatica.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Electrodinámica",
+      "id": "electrodinamica",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo3/2_electrodinamica.html",
+      "ruta": "fisica/electrodinamica.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Magnetismo",
+      "id": "magnetismo",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo4/1_magnetismo.html",
+      "ruta": "fisica/magnetismo.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Electromagnetismo",
+      "id": "electromagnetismo",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo4/2_electromagnetismo.html",
+      "ruta": "fisica/electromagnetismo.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Materia y física moderna",
+      "id": "materia-y-fisica-moderna",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo4/3_fisica_moderna.html",
+      "ruta": "fisica/materia-y-fisica-moderna.html"
+    },
+    {
+      "area": "fisica",
+      "bloque": 3,
+      "titulo": "Proyecto: ondas y campos",
+      "id": "proyecto-ondas-y-campos",
+      "tipo": "Lección interactiva",
+      "origen": "fisica11/periodo4/proyectos.html",
+      "ruta": "fisica/proyecto-ondas-y-campos.html"
+    }
+  ]
+}

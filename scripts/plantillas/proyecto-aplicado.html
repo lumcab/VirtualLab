@@ -1,0 +1,113 @@
+<article class="vl-start start-ciencias project-page" data-accent="{accent}">
+  <a class="index-back" href="index.html#{slug}">← Aplicaciones de las ciencias</a>
+  <header class="start-hero project-hero">
+    <div class="project-intro">
+      <p class="project-kicker">{classification}</p>
+      <h1>{title}</h1>
+      <p class="start-intro">{intro}</p>
+      <a class="project-button project-primary" href="#pasos">Ir al paso a paso <span aria-hidden="true">↓</span></a>
+    </div>
+    <aside class="project-brief" aria-label="Plan del proyecto">
+      <div><span>Tiempo</span><strong>{duration}</strong></div>
+      <div><span>Tu equipo entrega</span><strong>{product}</strong></div>
+      <p class="project-team">Repartan tres roles: observar, registrar y comprobar. Rótenlos en cada visita.</p>
+      <ol class="project-cycle" aria-label="Ruta del proyecto">
+        <li>Observa</li><li>Prueba</li><li>Compara</li>
+      </ol>
+    </aside>
+  </header>
+  <nav class="project-nav" aria-label="Secciones del proyecto">
+    {investigation_link}<a href="#prepara">Prepara tu equipo</a><a href="#pasos">Paso a paso</a>
+    {expected_link}<a href="#decision">Toma una decisión</a><a href="#bitacora">Bitácora</a><a href="#entrega">Entrega y evaluación</a>
+  </nav>
+  {investigation}
+  <section class="project-section" id="prepara" aria-labelledby="prepara-titulo">
+    <h2 id="prepara-titulo">Prepara tu equipo</h2>
+    <div class="project-prep">
+      <div class="project-panel"><h3>Materiales</h3>{supplies}</div>
+      <div class="project-panel"><h3>Dónde encontrar la información</h3>{sources}</div>
+    </div>
+    <aside class="project-notice"><h3>Cuidados en el colegio</h3><p>{care}</p></aside>
+    {choice_title}
+    {figure}
+    {choices_block}
+    {video}
+  </section>
+  <section class="project-section" id="pasos" aria-labelledby="pasos-titulo">
+    <h2 id="pasos-titulo">Paso a paso</h2>
+    <ol class="project-steps">{steps}</ol>
+  </section>
+  {expected}
+  <section class="project-section" id="decision" aria-labelledby="decision-titulo">
+    <div class="project-panel">
+      <h2 id="decision-titulo">Toma una decisión</h2>
+      <form class="project-decision" data-correct="{correct}" hidden>
+        <fieldset>
+          <legend>{question}</legend>
+          {options}
+        </fieldset>
+        <button class="project-button project-primary" type="submit">Comprobar mi decisión</button>
+        <p class="project-feedback" data-decision-feedback role="status"></p>
+      </form>
+      <noscript><p>{question}</p><details><summary>Ver una decisión posible</summary><p>{solution}</p></details></noscript>
+    </div>
+  </section>
+  <section class="project-section" id="bitacora" aria-labelledby="bitacora-titulo">
+    <h2 id="bitacora-titulo">Bitácora de campo</h2>
+    <div class="project-panel project-example">
+      <h3>Ejemplo con datos de práctica</h3>
+      <p>{unit}</p>
+      <dl class="project-bars">{bars}</dl>
+      <p>{reading}</p>
+      {extra}
+    </div>
+    <div class="project-panel project-record" data-project-journal="{slug}">
+      <h3>Registro de tu equipo</h3>
+      <p class="project-storage">La bitácora se guarda en este navegador cuando permite almacenamiento local. Descarga una copia para compartirla con tu equipo.</p>
+      <form data-journal-form data-count-check="{relation}" hidden>
+        <div class="project-form-grid">{fields}</div>
+        <button type="submit" class="project-button project-primary">Añadir observación</button>
+      </form>
+      <p data-journal-status class="project-feedback" role="status"></p>
+      <div class="project-table-wrap" data-journal-table tabindex="0" role="region" aria-label="Observaciones registradas" hidden>
+        <table><caption>Observaciones del equipo</caption>
+          <thead><tr>{headers}<th scope="col" class="project-remove-cell">Acción</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="project-actions" data-journal-actions hidden>
+        <button type="button" class="project-button" data-download disabled>Descargar CSV</button>
+        <button type="button" class="project-button" data-print>Imprimir guía</button>
+      </div>
+      <details class="project-paper">
+        <summary>Campos para copiar al cuaderno</summary>
+        {paper}
+      </details>
+    </div>
+  </section>
+  <section class="project-section" id="entrega" aria-labelledby="entrega-titulo">
+    <h2 id="entrega-titulo">Entrega y evaluación</h2>
+    <p><a href="index.html#trabajo-escrito">Consulta el formato y los ejemplos del trabajo escrito.</a></p>
+    <div class="project-panel"><h3>Evidencias para entregar</h3>{evidence}</div>
+    <aside class="project-panel project-evidence" aria-labelledby="proceso-titulo">
+      <h3 id="proceso-titulo">Imágenes del proceso que debes anexar</h3>
+      <ol>
+        <li><strong>Plan y primera versión.</strong> Muestra el boceto, el montaje o el punto de partida de la actividad.</li>
+        <li><strong>Primera prueba y dificultad.</strong> Registra qué ocurrió y señala el error o resultado inesperado. Si no hubo un fallo, señala qué aspecto podía mejorar.</li>
+        <li><strong>Ajuste y nueva prueba.</strong> Muestra qué cambiaste, por qué y qué observaste al intentarlo de nuevo.</li>
+      </ol>
+      <p>Usa imágenes propias y añade fecha y una explicación corta en cada una. Se evalúan las decisiones, los registros y las correcciones del equipo. Si alguien les ayudó, expliquen qué hizo esa persona y qué hizo el equipo.</p>
+      <a href="index.html#titulo-anexo-imagenes">Ver un ejemplo de cómo rotular las imágenes →</a>
+    </aside>
+    <div class="project-panel project-rubric">
+      <h3>Evalúa tu trabajo</h3>
+      <p>Para cada criterio, elige 0 si aún falta, 1 si está en proceso o 2 si puedes mostrar la evidencia. Usa la puntuación para decidir qué vas a mejorar.</p>
+      {rubric}
+      <p data-rubric-result class="project-feedback" role="status"></p>
+    </div>
+  </section>
+  <nav class="vl-sequence" aria-label="Continuar en Aplicaciones">
+    <a href="index.html#temas">← Ver todos los proyectos</a>
+    <a href="{next_url}"><small>Otro proyecto</small>{next_title} →</a>
+  </nav>
+</article>

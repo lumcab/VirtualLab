@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Derivadas y tasas de cambio · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <script defer src="../js/rutas.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-lesson">
+        <a class="vl-back" href="index.html">← Ruta de Matemáticas</a>
+        <p class="vl-eyebrow">Variación y cálculo / GUÍA INICIAL</p>
+        <h1>Derivadas y tasas de cambio</h1>
+        <p class="vl-intro">Relacionar la derivada con la pendiente instantánea.</p>
+        <p class="vl-prerequisite">Antes de empezar, repasa <a href="limites-y-continuidad.html">Límites y continuidad</a>.</p>
+
+        <!-- Explicación principal -->
+        <section>
+          <h2>La idea principal</h2>
+          <p>La tasa promedio es Δy/Δx. La derivada se obtiene como límite de esas tasas cuando el intervalo se hace pequeño: f′(x) = lim[h→0] (f(x+h) − f(x))/h, cuando existe. En una gráfica representa la pendiente de la tangente. Para xⁿ, con n entero positivo, la derivada es nxⁿ⁻¹.</p>
+        </section>
+
+        <!-- Ejemplo resuelto -->
+        <section class="vl-example">
+          <p class="vl-eyebrow">PASO A PASO</p>
+          <h2>Un ejemplo para entenderlo</h2>
+          <p>Si la posición es s(t) = t² metros, entonces v(t) = 2t metros por segundo. A los 3 segundos, v = 6 m/s.</p>
+        </section>
+
+        <!-- Práctica con comprobación -->
+        <section class="vl-practice">
+          <h2>Ahora prueba tú</h2>
+          <form data-answer="8" data-explanation="f′(x) = 2x y f′(4) = 8.">
+            <label for="respuesta">Para f(x) = x², ¿cuánto vale f′(4)?</label>
+            <div class="vl-answer">
+              <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+              <button class="vl-button" type="submit">Comprobar</button>
+            </div>
+            <p class="vl-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>f′(x) = 2x y f′(4) = 8.</p>
+          </details>
+        </section>
+        <aside class="vl-help">Esta guía es una primera aproximación al tema. Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.</aside>
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="limites-y-continuidad.html"><small>← Tema anterior</small>Límites y continuidad</a>
+          <a href="area-y-acumulacion-introduccion-a-la-integral.html"><small>Siguiente tema →</small>Área y acumulación: introducción a la integral</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

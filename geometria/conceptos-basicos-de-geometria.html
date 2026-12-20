@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="geometria6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conceptos básicos de geometría | Geometría · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #0096c7;
+      --accent-b: #0077b6;
+      --accent-c: #48cae4;
+      --accent-grad: linear-gradient(135deg, #0096c7 0%, #48cae4 100%);
+      --hero-c1: #48cae4;
+      --hero-c2: #0096c7;
+    }
+    .v2-badge      { background:rgba(0,150,199,.12); border-color:rgba(0,150,199,.35); color:#bae6fd; }
+    .badge-dot     { background:#48cae4; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(0,150,199,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(0,150,199,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#0096c7;box-shadow:0 0 14px #0096c7; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(72,202,228,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#48cae4;box-shadow:0 0 14px #48cae4; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(0,119,182,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#0077b6;box-shadow:0 0 14px #0077b6;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(0,150,199,.18) !important; border-color:#0096c7 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#0096c7,#0077b6) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(0,150,199,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .video-soon { aspect-ratio:16/9; background:rgba(0,150,199,.05); border:2px dashed rgba(0,150,199,.25); border-radius:var(--r-md); display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem; }
+    .video-soon-icon { font-size:3.5rem; }
+    .video-soon-txt { font-size:1.05rem;font-weight:700;color:var(--text); }
+    .video-soon-sub { font-size:.85rem;color:var(--text-muted);text-align:center;max-width:320px; }
+
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#0096c7;box-shadow:0 0 8px #0096c7;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    .sn-label { font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px; }
+    .sn-slider { width:100%;accent-color:#0096c7;cursor:pointer; }
+    .sn-hint   { display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-dim);margin-top:2px; }
+
+    .geo-canvas { background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden; }
+    .geo-canvas svg { display:block;width:100%;height:auto; }
+    .geo-status { text-align:center;padding:10px 16px;border-radius:10px;font-size:.9rem;font-weight:700;transition:all .3s; }
+    .geo-status.paralelas      { background:rgba(0,150,199,.15);border:1px solid rgba(0,150,199,.35);color:#48cae4; }
+    .geo-status.perpendiculares{ background:rgba(6,214,160,.15);border:1px solid rgba(6,214,160,.35);color:#06d6a0; }
+    .geo-status.secantes       { background:rgba(252,191,73,.12);border:1px solid rgba(252,191,73,.3);color:#fcbf49; }
+    .geo-info-box { background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:12px 16px;font-size:.84rem;color:var(--text);line-height:1.55;min-height:52px; }
+
+    .seg-display { position:relative;height:120px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden; }
+    .seg-display svg { position:absolute;inset:0;width:100%;height:100%; }
+    .seg-stat { font-size:2.5rem;font-weight:900;font-family:'Consolas',monospace;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;line-height:1; }
+    .seg-lbl  { font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:2px; }
+
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(0,150,199,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#48cae4;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.78rem;color:var(--text-muted);text-align:center;margin-bottom:4px; }
+    .game-svg-wrap { width:100%;max-width:320px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden; }
+    .game-svg-wrap svg { display:block;width:100%;height:auto; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-opts-3 { display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(0,150,199,.15);border-color:rgba(0,150,199,.4);color:#48cae4;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,150,199,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,150,199,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(0,150,199,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(0,150,199,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(0,150,199,.12);border:1px solid rgba(0,150,199,.28);font-size:.73rem;font-weight:700;color:#48cae4; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+    @media(max-width:600px) { .footer-role { display:none; } .game-opts-3 { grid-template-columns:1fr; } }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Geometría</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-1" style="color:inherit;text-decoration:none;">Explorar las formas</a>
+        &nbsp;·&nbsp; Tema 1
+      </div>
+      <h1>Conceptos básicos de geometría</h1>
+      <p class="hero-sub">
+        Descubre los elementos fundamentales del espacio geométrico: punto, recta, semirrecta, segmento y plano. Aprende a identificar y clasificar las posiciones relativas de las rectas: paralelas, perpendiculares y secantes.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">📍 Punto y recta</span>
+        <span class="h-tag">✏️ Segmento</span>
+        <span class="h-tag">↗ Semirrecta</span>
+        <span class="h-tag">🔲 Plano geométrico</span>
+        <span class="h-tag">📏 Rectas paralelas</span>
+        <span class="h-tag">🎮 2 Minijuegos</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-punto">📍 Punto, recta y plano</button>
+    <button class="v2-tab"        data-tab="t-segmento">✏️ Segmento y semirrecta</button>
+    <button class="v2-tab"        data-tab="t-posiciones">🔀 Posiciones relativas</button>
+    <button class="v2-tab"        data-tab="t-notacion">📐 Notación y medidas</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- Punto, recta y plano -->
+    <div id="t-punto" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-punto">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-punto">
+        <h3>El punto</h3>
+        <p>El <strong>punto</strong> es el elemento más básico de la geometría. Es un lugar exacto en el espacio, sin dimensiones: no tiene largo, ancho ni alto. Se representa con un puntito y se nombra con una letra mayúscula: <strong>A</strong>, <strong>B</strong>, <strong>P</strong>.</p>
+        <div class="key-box">💡 <strong>Idea clave:</strong> El punto no ocupa espacio. Es solo una posición. En matemáticas el punto es un "ente primitivo": no se puede definir a partir de otros conceptos más simples, simplemente se acepta como algo dado.</div>
+        <h3>La recta</h3>
+        <p>La <strong>recta</strong> es un conjunto infinito de puntos alineados que se extiende en ambas direcciones sin límite. Sus características son:</p>
+        <ul>
+          <li>Tiene <strong>una sola dimensión</strong>: longitud (largo), pero sin ancho ni grosor.</li>
+          <li>Es <strong>infinita</strong>: se extiende sin límite en ambos sentidos.</li>
+          <li>Se representa con una línea con flechas en ambos extremos y se nombra con letras minúsculas: <em>r</em>, <em>s</em>, <em>t</em>. También puede nombrarse con dos puntos: recta <em>AB</em>.</li>
+        </ul>
+        <h3>El plano</h3>
+        <p>El <strong>plano</strong> es una superficie plana que se extiende indefinidamente en todas las direcciones. Tiene dos dimensiones: largo y ancho, pero no tiene grosor. Piensa en una hoja de papel que se extiende infinitamente en todas las direcciones.</p>
+        <ul>
+          <li>Se nombra con letras griegas: α (alfa), β (beta), γ (gamma).</li>
+          <li>Por tres puntos no alineados pasa un único plano.</li>
+          <li>Una recta puede estar <strong>contenida</strong> en el plano, ser <strong>paralela</strong> a él, o <strong>cortarlo</strong> en un punto.</li>
+        </ul>
+        <h3>Relaciones entre punto, recta y plano</h3>
+        <ul>
+          <li>Por dos puntos distintos pasa <strong>exactamente una recta</strong>.</li>
+          <li>Por un solo punto pasan <strong>infinitas rectas</strong>.</li>
+          <li>Por tres puntos no alineados pasa <strong>exactamente un plano</strong>.</li>
+          <li>Si dos puntos están en un plano, la recta que los une también está en ese plano.</li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>En arquitectura, los planos de construcción de edificios en ciudades como Neiva o Bogotá se basan exactamente en estos conceptos: cada pared es un plano, cada borde es una recta y cada esquina es un punto. El trazado de las calles en cuadrícula de muchas ciudades colombianas aplica rectas paralelas y perpendiculares.</p>
+      </div>
+    </div>
+
+    <!-- Segmento y semirrecta -->
+    <div id="t-segmento" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-segmento">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-segmento">
+        <h3>El segmento</h3>
+        <p>Un <strong>segmento</strong> es una parte de la recta limitada por dos puntos llamados <strong>extremos</strong>. A diferencia de la recta, el segmento sí tiene una longitud definida y medible.</p>
+        <div class="key-box">📏 El segmento AB se anota con una barra encima: <strong>AB̄</strong> → es la figura. Su longitud se anota sin barra: <strong>AB</strong> → es el número. Son cosas diferentes: AB̄ es la figura geométrica, AB es la medida.</div>
+        <h3>Elementos del segmento</h3>
+        <ul>
+          <li><strong>Extremos:</strong> los puntos A y B que lo delimitan.</li>
+          <li><strong>Longitud:</strong> la distancia entre los extremos. Se mide en cm, m, km, etc.</li>
+          <li><strong>Punto medio:</strong> el punto M que divide al segmento en dos partes iguales: AM = MB.</li>
+          <li><strong>Mediatriz:</strong> la recta perpendicular al segmento que pasa por su punto medio.</li>
+        </ul>
+        <h3>Aditividad de segmentos</h3>
+        <p>Si M está entre A y B en un segmento: <strong>AM + MB = AB</strong>. Si M es el punto medio: AM = MB = AB ÷ 2.</p>
+        <h3>La semirrecta</h3>
+        <p>Una <strong>semirrecta</strong> (o rayo) es una parte de la recta que tiene un extremo inicial llamado <strong>origen</strong> y se extiende infinitamente en una sola dirección.</p>
+        <ul>
+          <li>Tiene un <strong>inicio</strong> pero no tiene fin.</li>
+          <li>Se nombra indicando su origen y la dirección: semirrecta AB con origen en A.</li>
+          <li>Los rayos de luz del sol son un modelo físico de semirrecta.</li>
+        </ul>
+        <h3>Comparación de los cuatro elementos</h3>
+        <ul>
+          <li><strong>Punto:</strong> sin dimensión, solo posición.</li>
+          <li><strong>Segmento:</strong> tiene inicio y fin definidos → longitud finita.</li>
+          <li><strong>Semirrecta:</strong> tiene inicio, sin fin → infinita en una dirección.</li>
+          <li><strong>Recta:</strong> sin inicio ni fin → infinita en ambas direcciones.</li>
+        </ul>
+        <h3>Segmentos congruentes</h3>
+        <p>Dos segmentos son <strong>congruentes</strong> (iguales) si tienen la misma longitud. Se escribe: AB̄ ≅ CD̄. Se pueden comparar trasladando uno sobre el otro.</p>
+      </div>
+    </div>
+
+    <!-- Posiciones relativas -->
+    <div id="t-posiciones" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-posiciones">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-posiciones">
+        <h3>Posiciones relativas de dos rectas en el plano</h3>
+        <p>Cuando estudiamos dos rectas en el mismo plano, pueden ocurrir tres situaciones posibles:</p>
+        <div class="key-box">🔀 <strong>Las tres posiciones:</strong> Dos rectas en el plano son <em>paralelas</em>, <em>perpendiculares</em> o <em>secantes</em>. Las perpendiculares son un caso especial de secantes.</div>
+        <h3>1. Rectas paralelas</h3>
+        <p>Dos rectas son <strong>paralelas</strong> cuando están en el mismo plano y <strong>nunca se cortan</strong>, sin importar cuánto se prolonguen. Mantienen la misma distancia entre sí en todos sus puntos.</p>
+        <ul>
+          <li>Notación: <em>r ∥ s</em></li>
+          <li>La distancia entre dos rectas paralelas es <strong>constante</strong>.</li>
+          <li>Ejemplo cotidiano: los rieles del tren, los renglones de un cuaderno.</li>
+          <li>Por un punto exterior a una recta pasa <strong>exactamente una</strong> recta paralela (Postulado de Euclides).</li>
+        </ul>
+        <h3>2. Rectas perpendiculares</h3>
+        <p>Dos rectas son <strong>perpendiculares</strong> cuando se cortan formando un ángulo de <strong>90° (ángulo recto)</strong> en los cuatro ángulos de la intersección.</p>
+        <ul>
+          <li>Notación: <em>r ⊥ s</em></li>
+          <li>El cuadradito □ en el vértice indica el ángulo recto.</li>
+          <li>Ejemplo cotidiano: las esquinas de una habitación, la letra T.</li>
+          <li>La perpendicular a una recta por un punto dado es <strong>única</strong>.</li>
+        </ul>
+        <h3>3. Rectas secantes</h3>
+        <p>Dos rectas son <strong>secantes</strong> cuando se cortan en un punto llamado <strong>punto de intersección</strong>, formando ángulos que <em>no son de 90°</em>.</p>
+        <ul>
+          <li>Forman dos pares de ángulos opuestos por el vértice (iguales entre sí).</li>
+          <li>Ejemplo: las manecillas de un reloj, calles diagonales.</li>
+          <li>Las rectas perpendiculares son un caso especial de secantes (con 90°).</li>
+        </ul>
+        <h3>Rectas coincidentes (caso especial)</h3>
+        <p>Dos rectas son <strong>coincidentes</strong> cuando son exactamente la misma recta. Todos sus puntos son comunes. Para fines prácticos se consideran "la misma recta".</p>
+      </div>
+    </div>
+
+    <!-- Notación y medidas -->
+    <div id="t-notacion" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-notacion">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-notacion">
+        <h3>Notación geométrica</h3>
+        <p>En geometría se usan símbolos y convenciones precisas para evitar confusiones. Conocerlos es fundamental para leer y escribir correctamente.</p>
+        <div class="key-box">📐 <strong>Regla de oro:</strong> Los puntos se escriben con letras MAYÚSCULAS. Las rectas con letras minúsculas. Las figuras llevan barra, flecha o ningún símbolo según representen segmento, semirrecta o longitud.</div>
+        <h3>Tabla de notación básica</h3>
+        <ul>
+          <li><strong>Punto A:</strong> letra mayúscula A</li>
+          <li><strong>Recta r:</strong> letra minúscula r (o recta AB con flecha ↔)</li>
+          <li><strong>Segmento AB:</strong> AB̄ con barra encima → la figura</li>
+          <li><strong>Longitud del segmento:</strong> AB sin barra → el número</li>
+          <li><strong>Semirrecta de A hacia B:</strong> AB con flecha → en una dirección</li>
+          <li><strong>Paralelas:</strong> r ∥ s</li>
+          <li><strong>Perpendiculares:</strong> r ⊥ s</li>
+          <li><strong>Ángulo recto:</strong> cuadradito □ en el vértice</li>
+          <li><strong>Congruencia:</strong> AB̄ ≅ CD̄ (misma longitud)</li>
+        </ul>
+        <h3>Medición de segmentos</h3>
+        <p>Para medir un segmento con regla graduada:</p>
+        <ul>
+          <li>Coloca el 0 exactamente sobre el extremo A.</li>
+          <li>Lee la medida en el extremo B.</li>
+          <li>Anota la longitud AB en la unidad indicada (cm, mm, etc.).</li>
+        </ul>
+        <h3>Instrumentos de geometría</h3>
+        <ul>
+          <li><strong>Regla:</strong> trazar y medir segmentos y rectas.</li>
+          <li><strong>Compás:</strong> trazar circunferencias y transportar longitudes.</li>
+          <li><strong>Escuadra:</strong> trazar ángulos rectos y perpendiculares.</li>
+          <li><strong>Transportador:</strong> medir y trazar ángulos.</li>
+        </ul>
+        <h3>Contexto colombiano</h3>
+        <p>En las pruebas Saber del ICFES, el componente espacial y métrico de grado noveno evalúa exactamente estos conceptos. Saber leer notación geométrica correctamente es clave para no perder puntos en preguntas de selección múltiple.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
+    <h2 class="v2-sec-title">Experimenta en tiempo real</h2>
+    <p class="v2-sec-desc">Mueve el deslizador para cambiar el ángulo entre las rectas y observa cómo se clasifican.</p>
+  </div>
+
+  <!-- Simulador 1: Posiciones relativas -->
+  <div class="sim-card" style="margin-bottom:24px;">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Posiciones relativas de dos rectas</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <div class="sn-label">Ángulo entre las rectas: <span id="angleLbl">0°</span></div>
+        <input type="range" class="sn-slider" id="slAngle" min="0" max="90" value="0">
+        <div class="sn-hint"><span>0° — Paralelas</span><span>45° — Secantes</span><span>90° — Perpendiculares</span></div>
+      </div>
+      <div class="geo-canvas">
+        <svg id="recSvg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="geo-status paralelas" id="geoStatus">↔ Rectas PARALELAS — nunca se cortan, distancia constante</div>
+      <div class="geo-info-box" id="geoInfo">Las rectas paralelas mantienen siempre la misma distancia entre sí y nunca se intersectan, sin importar cuánto se prolonguen. Notación: r ∥ s</div>
+    </div>
+  </div>
+
+  <!-- Simulador 2: Segmentos -->
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Medidor de segmentos — punto medio y aditividad</div>
+    </div>
+    <div class="sim-body">
+      <div>
+        <div class="sn-label">Longitud del segmento AB (unidades)</div>
+        <input type="range" class="sn-slider" id="slSeg" min="2" max="20" value="10">
+        <div class="sn-hint"><span>2</span><span>10</span><span>20</span></div>
+      </div>
+      <div class="seg-display">
+        <svg id="segSvg" viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;">
+        <div><div class="seg-stat" id="segAB">10</div><div class="seg-lbl">AB (total)</div></div>
+        <div><div class="seg-stat" id="segAM">5</div><div class="seg-lbl">AM (mitad)</div></div>
+        <div><div class="seg-stat" id="segMB">5</div><div class="seg-lbl">MB (mitad)</div></div>
+      </div>
+      <div class="geo-info-box" id="segInfo">El punto M divide el segmento en dos partes iguales. AM = MB = AB ÷ 2 = 5 u. Aditividad: AM + MB = AB → 5 + 5 = 10 ✓</div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Video del docente explicando los conceptos básicos de geometría.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytWrap" style="position:relative;cursor:pointer;" onclick="document.getElementById('ytWrap').innerHTML='<iframe width=\'100%\' style=\'aspect-ratio:16/9;border:none;display:block;\' src=\'https://www.youtube.com/embed/vbswWk4k34Q?autoplay=1\' allow=\'autoplay;encrypted-media\' allowfullscreen></iframe>'">
+    <img src="https://i.ytimg.com/vi/vbswWk4k34Q/hqdefault.jpg" alt="Video: Conceptos básicos de geometría" loading="lazy"
+         style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"
+         onerror="this.src='https://i.ytimg.com/vi/vbswWk4k34Q/mqdefault.jpg'">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+      <div style="width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.65);border:3px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI-JUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">¿Qué figura es? ¿Cómo se llaman esas rectas? 10 rondas cada juego.</p>
+  </div>
+
+  <div class="dual-game-grid">
+
+    <!-- Juego 1: Identifica la figura -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — ¿Qué figura es?</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="eGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="eGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="eGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="eGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="eGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div class="game-q-lbl">¿Cuál es el nombre de esta figura geométrica?</div>
+        <div class="game-svg-wrap">
+          <svg id="eGame_svg" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="game-opts" id="eGame_opts"></div>
+        <div class="game-fb" id="eGame_fb"></div>
+        <button class="game-next-btn" id="eGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="eGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="eGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="eGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="eGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Posición de las rectas -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Posición de las rectas</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="pGame_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="pGame_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="pGame_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="pGame_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="pGame_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div class="game-q-lbl">¿Cómo se llaman estas dos rectas?</div>
+        <div class="game-svg-wrap">
+          <svg id="pGame_svg" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="game-opts-3" id="pGame_opts"></div>
+        <div class="game-fb" id="pGame_fb"></div>
+        <button class="game-next-btn" id="pGame_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="pGame_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="pGame_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="pGame_resMsg"></div>
+        <button class="game-restart-btn" onclick="pGameRestart()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">📍</div>
+      <h4>El punto no tiene dimensiones</h4>
+      <p>El punto es solo una <strong>posición</strong>: no tiene tamaño, forma ni medida. Cuando dibujamos un punto en el papel, el puntito visible es solo una representación. El punto geométrico real no ocupa ningún espacio.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">∞</div>
+      <h4>La recta es infinita, el segmento no</h4>
+      <p>Una <strong>recta</strong> se extiende sin fin en ambas direcciones (flechas en los dos extremos). Un <strong>segmento</strong> tiene dos extremos y longitud finita (sin flechas). Una <strong>semirrecta</strong> tiene inicio pero se extiende solo en una dirección (flecha en un extremo). Confundirlos es el error más común.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">⊥</div>
+      <h4>Perpendicular siempre es exactamente 90°</h4>
+      <p>Dos rectas son <strong>perpendiculares</strong> solo si el ángulo de corte es <strong>exactamente 90°</strong>. Si se cortan en otro ángulo, son simplemente secantes. El cuadradito □ en el punto de cruce es el símbolo del ángulo recto.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">∥</div>
+      <h4>Paralelas: misma dirección, jamás se tocan</h4>
+      <p>Dos rectas paralelas <strong>nunca se cortan</strong>, sin importar cuánto se prolonguen. Si en algún punto llegan a tocarse, ya <strong>no son paralelas</strong>. La distancia entre ellas es constante en todos sus puntos.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Llamar "segmento" a una línea con dos flechas.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Una línea con flechas en ambos extremos es una <strong>recta</strong> (infinita). Un segmento tiene dos extremos definidos sin flechas, y su longitud es medible.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir "paralelas" con rectas que parecen paralelas en el dibujo.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Dos rectas son paralelas solo si <strong>nunca se cortan</strong> al prolongarlas indefinidamente. En un dibujo pequeño puede parecer que no se cortan, pero si el ángulo entre ellas es diferente de 0°, eventualmente se cruzarán.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Escribir "AB" y decir que es la figura del segmento.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>AB sin barra es la <strong>longitud</strong> (un número). La <strong>figura</strong> se escribe AB con barra encima: AB̄. Tienen significados distintos en geometría: uno es la figura, el otro es su medida.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que la semirrecta tiene dos extremos como el segmento.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La semirrecta tiene <strong>un solo extremo</strong> (el origen). Desde ese punto se extiende infinitamente en una sola dirección. Solo el segmento tiene dos extremos y longitud finita.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="index.html">← Ver la ruta completa</a><a href="construccion-de-rectas.html"><small>Siguiente tema →</small>Construcción de rectas</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">📐 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── BARRA DE PROGRESO ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* ── PARTÍCULAS ── */
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#0096c7','#48cae4','#0077b6','rgba(72,202,228,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};`;
+    layer.appendChild(d);
+  }
+})();
+
+/* ── SCROLL ANIMATIONS ── */
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* ── TABS ── */
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* ── COPIAR TEORÍA ── */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ══════════════════════════════════════
+   SIMULADOR 1: POSICIONES RELATIVAS
+══════════════════════════════════════ */
+(function () {
+  const sl     = document.getElementById('slAngle');
+  const lbl    = document.getElementById('angleLbl');
+  const svgEl  = document.getElementById('recSvg');
+  const status = document.getElementById('geoStatus');
+  const info   = document.getElementById('geoInfo');
+  const ns = 'http://www.w3.org/2000/svg';
+  const W = 560, H = 200, cx = W / 2, cy = H / 2;
+
+  function mk(tag, attrs, parent) {
+    const el = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    (parent || svgEl).appendChild(el);
+    return el;
+  }
+
+  function drawLines(a) {
+    svgEl.innerHTML = '';
+    const len = 230;
+    if (a === 0) {
+      mk('line', { x1:20,y1:cy-36,x2:W-20,y2:cy-36, stroke:'#0096c7','stroke-width':2.5,'stroke-linecap':'round' });
+      mk('line', { x1:20,y1:cy+36,x2:W-20,y2:cy+36, stroke:'#48cae4','stroke-width':2.5,'stroke-linecap':'round' });
+      mk('text', { x:32,y:cy-46, fill:'#0096c7','font-size':13,'font-weight':700,'font-family':'system-ui','text-anchor':'middle' }).textContent = 'r';
+      mk('text', { x:32,y:cy+26, fill:'#48cae4','font-size':13,'font-weight':700,'font-family':'system-ui','text-anchor':'middle' }).textContent = 's';
+      mk('line', { x1:cx,y1:cy-36,x2:cx,y2:cy+36, stroke:'rgba(255,255,255,.2)','stroke-width':1,'stroke-dasharray':'4,3' });
+      mk('text', { x:cx+16,y:cy+4, fill:'rgba(255,255,255,.45)','font-size':11,'font-family':'system-ui' }).textContent = 'd';
+    } else {
+      const rad = a * Math.PI / 180;
+      const dx = Math.cos(rad) * len;
+      const dy = Math.sin(rad) * len;
+      mk('line', { x1:cx-len,y1:cy,x2:cx+len,y2:cy, stroke:'#0096c7','stroke-width':2.5,'stroke-linecap':'round' });
+      mk('text', { x:cx+len+12,y:cy+4, fill:'#0096c7','font-size':14,'font-weight':700,'font-family':'system-ui','text-anchor':'start' }).textContent = 'r';
+      mk('line', { x1:cx-dx,y1:cy+dy,x2:cx+dx,y2:cy-dy, stroke:'#48cae4','stroke-width':2.5,'stroke-linecap':'round' });
+      mk('text', { x:cx+dx+10,y:cy-dy+4, fill:'#48cae4','font-size':14,'font-weight':700,'font-family':'system-ui','text-anchor':'start' }).textContent = 's';
+      mk('circle', { cx, cy, r:5, fill:'#ffffff', opacity:0.9 });
+      mk('text', { x:cx+10,y:cy-10, fill:'rgba(255,255,255,.65)','font-size':12,'font-family':'system-ui' }).textContent = 'P';
+      if (a === 90) {
+        const sq = 14;
+        mk('polyline', { points:`${cx+sq},${cy} ${cx+sq},${cy-sq} ${cx},${cy-sq}`, stroke:'rgba(6,214,160,.85)','stroke-width':1.8,'fill':'none' });
+      } else {
+        const arcR = 30;
+        const x2a = cx + Math.cos(-rad) * arcR;
+        const y2a = cy + Math.sin(-rad) * arcR;
+        mk('path', { d:`M ${cx+arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${x2a} ${y2a}`, stroke:'rgba(252,191,73,.75)','stroke-width':1.8,'fill':'none' });
+        mk('text', { x:cx+arcR+14,y:cy-8, fill:'rgba(252,191,73,.9)','font-size':11,'font-family':'system-ui' }).textContent = a + '°';
+      }
+    }
+  }
+
+  function update() {
+    const a = +sl.value;
+    lbl.textContent = a + '°';
+    drawLines(a);
+    if (a === 0) {
+      status.className = 'geo-status paralelas';
+      status.textContent = '↔ Rectas PARALELAS — nunca se cortan, distancia constante';
+      info.textContent = 'Las rectas paralelas mantienen siempre la misma distancia entre sí y nunca se intersectan, sin importar cuánto se prolonguen. Notación: r ∥ s';
+    } else if (a === 90) {
+      status.className = 'geo-status perpendiculares';
+      status.textContent = '⊥ Rectas PERPENDICULARES — se cortan en ángulo recto (90°)';
+      info.textContent = 'Las rectas perpendiculares se intersectan formando cuatro ángulos rectos de 90°. El cuadradito □ en el vértice indica el ángulo recto. Notación: r ⊥ s';
+    } else {
+      status.className = 'geo-status secantes';
+      status.textContent = `✂ Rectas SECANTES — se cortan en un punto (ángulo: ${a}°)`;
+      info.textContent = `Las rectas secantes se intersectan en el punto P formando ángulos de ${a}° y ${180 - a}°. Los ángulos opuestos por el vértice son iguales. Las perpendiculares son el caso especial con 90°.`;
+    }
+  }
+
+  sl.addEventListener('input', update);
+  update();
+})();
+
+/* ══════════════════════════════════════
+   SIMULADOR 2: SEGMENTOS
+══════════════════════════════════════ */
+(function () {
+  const sl     = document.getElementById('slSeg');
+  const svgEl  = document.getElementById('segSvg');
+  const abEl   = document.getElementById('segAB');
+  const amEl   = document.getElementById('segAM');
+  const mbEl   = document.getElementById('segMB');
+  const infoEl = document.getElementById('segInfo');
+  const ns = 'http://www.w3.org/2000/svg';
+  const W = 560, H = 120, margin = 70;
+
+  function mk(tag, attrs) {
+    const el = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    svgEl.appendChild(el);
+    return el;
+  }
+
+  function update() {
+    const len = +sl.value;
+    const half = len % 2 === 0 ? len / 2 : (len / 2).toFixed(1);
+    svgEl.innerHTML = '';
+    const x1 = margin, x2 = W - margin, y = H / 2, mid = (x1 + x2) / 2;
+
+    mk('line', { x1:x1-40,y1:y,x2:x2+40,y2:y, stroke:'rgba(255,255,255,.08)','stroke-width':1 });
+    mk('line', { x1,y1:y,x2,y2:y, stroke:'#0096c7','stroke-width':3.5,'stroke-linecap':'round' });
+    mk('line', { x1,y1:y,x2:mid,y2:y, stroke:'#48cae4','stroke-width':3.5,'stroke-linecap':'round' });
+    mk('circle', { cx:x1,cy:y,r:7,fill:'#0096c7' });
+    mk('circle', { cx:mid,cy:y,r:5,fill:'#ffffff',opacity:0.85 });
+    mk('circle', { cx:x2,cy:y,r:7,fill:'#0077b6' });
+    mk('text', { x:x1,y:y-16,fill:'#bae6fd','font-size':14,'font-weight':700,'text-anchor':'middle','font-family':'system-ui' }).textContent = 'A';
+    mk('text', { x:mid,y:y-16,fill:'rgba(255,255,255,.7)','font-size':14,'font-weight':700,'text-anchor':'middle','font-family':'system-ui' }).textContent = 'M';
+    mk('text', { x:x2,y:y-16,fill:'#bae6fd','font-size':14,'font-weight':700,'text-anchor':'middle','font-family':'system-ui' }).textContent = 'B';
+    mk('text', { x:(x1+mid)/2,y:y+24,fill:'#48cae4','font-size':12,'font-weight':700,'text-anchor':'middle','font-family':'system-ui' }).textContent = half + ' u';
+    mk('text', { x:(mid+x2)/2,y:y+24,fill:'#48cae4','font-size':12,'font-weight':700,'text-anchor':'middle','font-family':'system-ui' }).textContent = half + ' u';
+
+    abEl.textContent = len;
+    amEl.textContent = half;
+    mbEl.textContent = half;
+    infoEl.textContent = `El punto M divide el segmento en dos partes iguales. AM = MB = ${len} ÷ 2 = ${half} u. Aditividad: AM + MB = AB → ${half} + ${half} = ${len} ✓`;
+  }
+
+  sl.addEventListener('input', update);
+  update();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 1: ¿QUÉ FIGURA ES?
+══════════════════════════════════════ */
+(function () {
+  const ns = 'http://www.w3.org/2000/svg';
+  const TOTAL = 10;
+
+  const FIGURES = [
+    {
+      name: 'Punto',
+      hint: 'Solo una posición en el espacio, sin dimensiones.',
+      draw(svg) {
+        svg.innerHTML = '';
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('cx', 140); c.setAttribute('cy', 50); c.setAttribute('r', 7); c.setAttribute('fill', '#48cae4');
+        svg.appendChild(c);
+        const t = document.createElementNS(ns, 'text');
+        Object.entries({x:158,y:55,fill:'#bae6fd','font-size':14,'font-weight':700,'font-family':'system-ui'}).forEach(([k,v])=>t.setAttribute(k,v));
+        t.textContent = 'A'; svg.appendChild(t);
+      }
+    },
+    {
+      name: 'Recta',
+      hint: 'Se extiende infinitamente en ambas direcciones (flechas en los dos extremos).',
+      draw(svg) {
+        svg.innerHTML = '';
+        const l = document.createElementNS(ns, 'line');
+        Object.entries({x1:15,y1:50,x2:265,y2:50,stroke:'#48cae4','stroke-width':2.5,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));
+        svg.appendChild(l);
+        [['←',18,54,'start'],['→',262,54,'end']].forEach(([txt,x,y,anch])=>{
+          const t=document.createElementNS(ns,'text');
+          Object.entries({x,y,fill:'#48cae4','font-size':16,'font-weight':900,'font-family':'system-ui','text-anchor':anch}).forEach(([k,v])=>t.setAttribute(k,v));
+          t.textContent=txt; svg.appendChild(t);
+        });
+        const lbl=document.createElementNS(ns,'text');
+        Object.entries({x:140,y:35,fill:'#bae6fd','font-size':13,'font-weight':700,'text-anchor':'middle','font-family':'system-ui'}).forEach(([k,v])=>lbl.setAttribute(k,v));
+        lbl.textContent='r'; svg.appendChild(lbl);
+      }
+    },
+    {
+      name: 'Segmento',
+      hint: 'Parte de la recta con dos extremos definidos. Tiene longitud medible.',
+      draw(svg) {
+        svg.innerHTML = '';
+        const l=document.createElementNS(ns,'line');
+        Object.entries({x1:40,y1:50,x2:240,y2:50,stroke:'#48cae4','stroke-width':2.5,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));
+        svg.appendChild(l);
+        [[40,'A'],[240,'B']].forEach(([x,lbl])=>{
+          const c=document.createElementNS(ns,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',50); c.setAttribute('r',6); c.setAttribute('fill','#0096c7'); svg.appendChild(c);
+          const t=document.createElementNS(ns,'text');
+          Object.entries({x,y:34,fill:'#bae6fd','font-size':13,'font-weight':700,'text-anchor':'middle','font-family':'system-ui'}).forEach(([k,v])=>t.setAttribute(k,v));
+          t.textContent=lbl; svg.appendChild(t);
+        });
+      }
+    },
+    {
+      name: 'Semirrecta',
+      hint: 'Tiene un origen fijo y se extiende infinitamente en una sola dirección (flecha en un extremo).',
+      draw(svg) {
+        svg.innerHTML = '';
+        const l=document.createElementNS(ns,'line');
+        Object.entries({x1:40,y1:50,x2:255,y2:50,stroke:'#48cae4','stroke-width':2.5,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));
+        svg.appendChild(l);
+        const c=document.createElementNS(ns,'circle'); c.setAttribute('cx',40); c.setAttribute('cy',50); c.setAttribute('r',6); c.setAttribute('fill','#0096c7'); svg.appendChild(c);
+        const tA=document.createElementNS(ns,'text');
+        Object.entries({x:40,y:34,fill:'#bae6fd','font-size':13,'font-weight':700,'text-anchor':'middle','font-family':'system-ui'}).forEach(([k,v])=>tA.setAttribute(k,v));
+        tA.textContent='A'; svg.appendChild(tA);
+        const arr=document.createElementNS(ns,'text');
+        Object.entries({x:258,y:55,fill:'#48cae4','font-size':16,'font-weight':900,'font-family':'system-ui','text-anchor':'start'}).forEach(([k,v])=>arr.setAttribute(k,v));
+        arr.textContent='→'; svg.appendChild(arr);
+      }
+    },
+    {
+      name: 'Plano',
+      hint: 'Superficie plana de dos dimensiones que se extiende indefinidamente.',
+      draw(svg) {
+        svg.innerHTML = '';
+        const poly=document.createElementNS(ns,'polygon');
+        poly.setAttribute('points','35,82 245,82 272,18 62,18');
+        poly.setAttribute('fill','rgba(0,150,199,.12)'); poly.setAttribute('stroke','#48cae4'); poly.setAttribute('stroke-width','1.8');
+        svg.appendChild(poly);
+        const lbl=document.createElementNS(ns,'text');
+        Object.entries({x:153,y:56,fill:'#bae6fd','font-size':18,'font-weight':700,'text-anchor':'middle','font-family':'system-ui'}).forEach(([k,v])=>lbl.setAttribute(k,v));
+        lbl.textContent='α'; svg.appendChild(lbl);
+      }
+    }
+  ];
+
+  let round = 0, score = 0, misses = 0, answered = false, correctFig;
+  const $ = id => document.getElementById(id);
+
+  function renderRound() {
+    answered = false;
+    const idx = Math.floor(Math.random() * FIGURES.length);
+    correctFig = FIGURES[idx];
+    const others = FIGURES.filter((_, i) => i !== idx).sort(() => Math.random() - .5).slice(0, 3);
+    const opts = [correctFig, ...others].sort(() => Math.random() - .5);
+
+    correctFig.draw(document.getElementById('eGame_svg'));
+    $('eGame_lbl').textContent = `Ronda ${round + 1}/10`;
+    $('eGame_round').textContent = round + 1;
+    $('eGame_fb').textContent = ''; $('eGame_fb').className = 'game-fb';
+    $('eGame_next').style.display = 'none';
+    $('eGame_opts').innerHTML = '';
+
+    opts.forEach(fig => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = fig.name;
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('eGame_opts').querySelectorAll('.game-btn').forEach(b => b.disabled = true);
+        if (fig.name === correctFig.name) {
+          btn.classList.add('correct'); score++;
+          $('eGame_score').textContent = score;
+          $('eGame_fb').textContent = `✓ ¡Correcto! Es un ${correctFig.name}. ${correctFig.hint}`;
+          $('eGame_fb').className = 'game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('eGame_miss').textContent = misses;
+          $('eGame_opts').querySelectorAll('.game-btn').forEach(b => { if (b.textContent === correctFig.name) b.classList.add('correct'); });
+          $('eGame_fb').textContent = `✗ Era ${correctFig.name}. ${correctFig.hint}`;
+          $('eGame_fb').className = 'game-fb err';
+        }
+        round++;
+        if (round >= TOTAL) setTimeout(showResult, 1100);
+        else $('eGame_next').style.display = 'inline-block';
+      });
+      $('eGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    $('eGame_body').style.display = 'none'; $('eGame_result').classList.add('show');
+    $('eGame_resScore').textContent = score + '/10';
+    const p = score / TOTAL;
+    $('eGame_resMsg').textContent = p === 1 ? '🏆 ¡Perfecto! Reconoces todos los elementos.' :
+      p >= .7 ? '👍 ¡Muy bien! Estudia la diferencia entre semirrecta y recta.' :
+      p >= .5 ? '📖 Buen inicio. Repasa las características de cada figura.' :
+      '💪 Lee la teoría de nuevo y vuelve a intentarlo.';
+  }
+
+  window.eGameRestart = () => {
+    round = 0; score = 0; misses = 0;
+    $('eGame_score').textContent = 0; $('eGame_miss').textContent = 0;
+    $('eGame_result').classList.remove('show'); $('eGame_body').style.display = '';
+    renderRound();
+  };
+  $('eGame_next').addEventListener('click', () => { $('eGame_next').style.display = 'none'; renderRound(); });
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   JUEGO 2: POSICIÓN DE LAS RECTAS
+══════════════════════════════════════ */
+(function () {
+  const ns = 'http://www.w3.org/2000/svg';
+  const TOTAL = 10;
+
+  function drawParalelas(svg) {
+    svg.innerHTML = '';
+    function l(x1,y1,x2,y2,c){const el=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:c,'stroke-width':2.5,'stroke-linecap':'round'}).forEach(([k,v])=>el.setAttribute(k,v));svg.appendChild(el);}
+    l(15,40,265,40,'#0096c7'); l(15,80,265,80,'#48cae4');
+    [['←',18,44,'start'],['→',262,44,'end'],['←',18,84,'start'],['→',262,84,'end']].forEach(([txt,x,y,a])=>{
+      const t=document.createElementNS(ns,'text');Object.entries({x,y,fill:y<60?'#0096c7':'#48cae4','font-size':14,'font-weight':900,'font-family':'system-ui','text-anchor':a}).forEach(([k,v])=>t.setAttribute(k,v));t.textContent=txt;svg.appendChild(t);
+    });
+  }
+
+  function drawPerpendiculares(svg) {
+    svg.innerHTML = '';
+    function l(x1,y1,x2,y2,c){const el=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:c,'stroke-width':2.5,'stroke-linecap':'round'}).forEach(([k,v])=>el.setAttribute(k,v));svg.appendChild(el);}
+    l(15,60,265,60,'#0096c7'); l(140,8,140,112,'#48cae4');
+    const poly=document.createElementNS(ns,'polyline');poly.setAttribute('points','140,60 156,60 156,44');poly.setAttribute('stroke','rgba(6,214,160,.85)');poly.setAttribute('stroke-width',2);poly.setAttribute('fill','none');svg.appendChild(poly);
+    const pt=document.createElementNS(ns,'circle');pt.setAttribute('cx',140);pt.setAttribute('cy',60);pt.setAttribute('r',4.5);pt.setAttribute('fill','#fff');pt.setAttribute('opacity',0.9);svg.appendChild(pt);
+  }
+
+  function drawSecantes(svg, angle) {
+    svg.innerHTML = '';
+    const cx=140,cy=60,len=120;
+    const rad=angle*Math.PI/180;
+    function l(x1,y1,x2,y2,c){const el=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:c,'stroke-width':2.5,'stroke-linecap':'round'}).forEach(([k,v])=>el.setAttribute(k,v));svg.appendChild(el);}
+    l(cx-len,cy,cx+len,cy,'#0096c7');
+    l(cx-Math.cos(rad)*len,cy+Math.sin(rad)*len,cx+Math.cos(rad)*len,cy-Math.sin(rad)*len,'#48cae4');
+    const arcR=28;
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',`M ${cx+arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${cx+Math.cos(-rad)*arcR} ${cy+Math.sin(-rad)*arcR}`);
+    path.setAttribute('stroke','rgba(252,191,73,.75)');path.setAttribute('stroke-width',1.8);path.setAttribute('fill','none');
+    svg.appendChild(path);
+    const pt=document.createElementNS(ns,'circle');pt.setAttribute('cx',cx);pt.setAttribute('cy',cy);pt.setAttribute('r',4.5);pt.setAttribute('fill','#fcbf49');pt.setAttribute('opacity',0.9);svg.appendChild(pt);
+  }
+
+  const SCENARIOS = [
+    { label:'Paralelas',       hint:'Mismo ángulo, misma dirección, nunca se cortan.', draw:(s)=>drawParalelas(s) },
+    { label:'Perpendiculares', hint:'Se cortan en ángulo recto (90°). El cuadradito indica el ángulo recto.', draw:(s)=>drawPerpendiculares(s) },
+    { label:'Secantes',        hint:'Se cortan en un punto formando ángulos que no son de 90°.', draw:(s,a)=>drawSecantes(s,a) }
+  ];
+
+  const OPTS = ['Paralelas','Perpendiculares','Secantes'];
+  let round = 0, score = 0, misses = 0, answered = false;
+  let seq = [];
+
+  function buildSeq() {
+    seq = [];
+    for (let i = 0; i < TOTAL; i++) seq.push(SCENARIOS[i % SCENARIOS.length]);
+    seq = seq.sort(() => Math.random() - .5);
+  }
+
+  const $ = id => document.getElementById(id);
+
+  function renderRound() {
+    answered = false;
+    if (seq.length === 0) buildSeq();
+    const sc = seq.pop();
+    const angle = sc.label === 'Secantes' ? 20 + Math.floor(Math.random() * 55) : 0;
+    sc.draw(document.getElementById('pGame_svg'), angle);
+
+    $('pGame_lbl').textContent = `Ronda ${round + 1}/10`;
+    $('pGame_round').textContent = round + 1;
+    $('pGame_fb').textContent = ''; $('pGame_fb').className = 'game-fb';
+    $('pGame_next').style.display = 'none';
+    $('pGame_opts').innerHTML = '';
+
+    OPTS.forEach(name => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn'; btn.textContent = name;
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('pGame_opts').querySelectorAll('.game-btn').forEach(b => b.disabled = true);
+        if (name === sc.label) {
+          btn.classList.add('correct'); score++;
+          $('pGame_score').textContent = score;
+          $('pGame_fb').textContent = `✓ ¡Correcto! Son rectas ${sc.label.toLowerCase()}. ${sc.hint}`;
+          $('pGame_fb').className = 'game-fb ok';
+        } else {
+          btn.classList.add('wrong'); misses++;
+          $('pGame_miss').textContent = misses;
+          $('pGame_opts').querySelectorAll('.game-btn').forEach(b => { if (b.textContent === sc.label) b.classList.add('correct'); });
+          $('pGame_fb').textContent = `✗ Son ${sc.label.toLowerCase()}. ${sc.hint}`;
+          $('pGame_fb').className = 'game-fb err';
+        }
+        round++;
+        if (round >= TOTAL) setTimeout(showResult, 1100);
+        else $('pGame_next').style.display = 'inline-block';
+      });
+      $('pGame_opts').appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    $('pGame_body').style.display = 'none'; $('pGame_result').classList.add('show');
+    $('pGame_resScore').textContent = score + '/10';
+    const p = score / TOTAL;
+    $('pGame_resMsg').textContent = p === 1 ? '🏆 ¡Perfecto! Clasificas rectas como un geómetra.' :
+      p >= .7 ? '👍 ¡Muy bien! Recuerda: perpendicular = exactamente 90°.' :
+      p >= .5 ? '📖 Buen inicio. Usa el simulador de rectas para practicar.' :
+      '💪 Observa si las rectas se tocan y el ángulo que forman. ¡Inténtalo de nuevo!';
+  }
+
+  window.pGameRestart = () => {
+    round = 0; score = 0; misses = 0; buildSeq();
+    $('pGame_score').textContent = 0; $('pGame_miss').textContent = 0;
+    $('pGame_result').classList.remove('show'); $('pGame_body').style.display = '';
+    renderRound();
+  };
+  $('pGame_next').addEventListener('click', () => { $('pGame_next').style.display = 'none'; renderRound(); });
+  buildSeq();
+  renderRound();
+})();
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+(function () {
+  const preguntas = [
+    {
+      q: '¿Cuál de estos enunciados describe correctamente una RECTA?',
+      opts: ['A) Tiene dos extremos y longitud finita','B) Tiene un extremo y se extiende en una dirección','C) No tiene extremos y se extiende infinitamente en ambos sentidos','D) Es una superficie plana sin grosor'],
+      ans: 2,
+      fb: '✓ Correcto. La recta no tiene extremos y se extiende infinitamente en ambas direcciones. El segmento tiene dos extremos (A), la semirrecta tiene un extremo (B), y el plano es la superficie (D).'
+    },
+    {
+      q: 'Dos rectas son PERPENDICULARES cuando:',
+      opts: ['A) Nunca se cortan y tienen la misma dirección','B) Se cortan formando un ángulo de 90°','C) Se cortan en cualquier ángulo distinto de 90°','D) Son la misma recta'],
+      ans: 1,
+      fb: '✓ Correcto. Las rectas perpendiculares se intersectan formando exactamente cuatro ángulos rectos de 90°. La notación es r ⊥ s y se dibuja el cuadradito □ en el punto de cruce.'
+    },
+    {
+      q: 'Si M es el punto medio del segmento AB, ¿cuál es la relación correcta?',
+      opts: ['A) AM = AB','B) AM + MB = 2·AB','C) AM = MB = AB ÷ 2','D) AM es siempre mayor que MB'],
+      ans: 2,
+      fb: '✓ Correcto. El punto medio M divide el segmento en dos partes iguales: AM = MB = AB/2. La ecuación de aditividad es AM + MB = AB (no el doble).'
+    },
+    {
+      q: '¿Qué elemento geométrico tiene INICIO pero no tiene FIN?',
+      opts: ['A) Punto','B) Segmento','C) Recta','D) Semirrecta'],
+      ans: 3,
+      fb: '✓ Correcto. La semirrecta tiene un punto de origen fijo y se extiende infinitamente en una sola dirección. La recta no tiene ni inicio ni fin; el segmento tiene ambos definidos.'
+    },
+    {
+      q: '¿Cuál es la notación correcta para indicar que la recta r es PARALELA a la recta s?',
+      opts: ['A) r ⊥ s','B) r ≅ s','C) r ∥ s','D) r × s'],
+      ans: 2,
+      fb: '✓ Correcto. El símbolo ∥ indica paralelismo: r ∥ s significa que r y s son paralelas. El símbolo ⊥ indica perpendicularidad. El símbolo ≅ indica congruencia.'
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+  const $ = id => document.getElementById(id);
+  const letters = ['A','B','C','D'];
+
+  function render() {
+    answered = false;
+    const p = preguntas[current];
+    $('qText').textContent = p.q;
+    $('quizCnt').textContent = `Pregunta ${current + 1} de ${preguntas.length}`;
+    $('quizFill').style.width = (current / preguntas.length * 100) + '%';
+    $('qFb').className = 'quiz-fb'; $('qFb').textContent = '';
+    $('qNext').style.display = 'none';
+    $('qOpts').innerHTML = '';
+    p.opts.forEach((opt, i) => {
+      const btn = document.createElement('button'); btn.className = 'quiz-opt';
+      btn.style.cssText = 'display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;color:#fff;text-align:left;min-height:54px;transition:all .2s;';
+      const ltr = document.createElement('span'); ltr.className = 'opt-ltr'; ltr.textContent = letters[i];
+      ltr.style.cssText = 'display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#0096c7,#0077b6);color:#fff;font-weight:900;font-size:.9rem;box-shadow:0 0 12px rgba(0,150,199,.5);';
+      btn.appendChild(ltr); btn.appendChild(document.createTextNode(opt.replace(/^[ABCD]\) /, '')));
+      btn.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        $('qOpts').querySelectorAll('.quiz-opt').forEach(b => b.classList.add('answered'));
+        if (i === p.ans) {
+          btn.classList.add('correct'); btn.style.background = 'rgba(6,214,160,.18)'; btn.style.borderColor = '#06d6a0'; ltr.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          score++; $('qFb').textContent = p.fb; $('qFb').className = 'quiz-fb ok-fb show';
+        } else {
+          btn.classList.add('wrong'); btn.style.background = 'rgba(230,57,70,.18)'; btn.style.borderColor = '#e63946'; ltr.style.background = 'linear-gradient(135deg,#e63946,#9b2226)';
+          const cb = $('qOpts').querySelectorAll('.quiz-opt')[p.ans];
+          cb.classList.add('correct'); cb.style.background = 'rgba(6,214,160,.18)'; cb.style.borderColor = '#06d6a0';
+          const cl = cb.querySelector('.opt-ltr'); if (cl) cl.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          $('qFb').textContent = '✗ Incorrecto. ' + p.fb; $('qFb').className = 'quiz-fb err-fb show';
+        }
+        $('qNext').style.display = 'inline-flex';
+      });
+      $('qOpts').appendChild(btn);
+    });
+  }
+
+  $('qNext').addEventListener('click', () => { current++; if (current >= preguntas.length) showResult(); else render(); });
+
+  function showResult() {
+    $('quizFill').style.width = '100%'; $('quizBody').style.display = 'none';
+    document.querySelector('.quiz-foot').style.display = 'none'; $('quizResult').classList.add('show');
+    $('scoreBig').textContent = score + '/' + preguntas.length;
+    const p = score / preguntas.length;
+    if (p === 1) { $('scoreMsg').textContent = '🏆 ¡Perfecto! Dominaste los conceptos básicos.'; $('scoreHint').textContent = 'Estás listo para el siguiente tema: Construcción de rectas.'; }
+    else if (p >= .6) { $('scoreMsg').textContent = '👍 ¡Bien! Vas por buen camino.'; $('scoreHint').textContent = 'Repasa la diferencia entre recta, semirrecta y segmento.'; }
+    else { $('scoreMsg').textContent = '📖 Necesitas repasar más.'; $('scoreHint').textContent = 'Lee la teoría de cada tab y usa los simuladores antes del quiz. ¡Tú puedes!'; }
+  }
+
+  $('qRestart').addEventListener('click', () => { current = 0; score = 0; $('quizBody').style.display = ''; document.querySelector('.quiz-foot').style.display = ''; $('quizResult').classList.remove('show'); render(); });
+  render();
+})();
+</script>
+
+</body>
+</html>

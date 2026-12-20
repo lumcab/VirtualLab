@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Ecuaciones y funciones cuadráticas · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <script defer src="../js/rutas.js"></script>
+  </head>
+  <body class="vl-page matematicas">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-lesson">
+        <a class="vl-back" href="index.html">← Ruta de Matemáticas</a>
+        <p class="vl-eyebrow">Funciones y modelos / GUÍA INICIAL</p>
+        <h1>Ecuaciones y funciones cuadráticas</h1>
+        <p class="vl-intro">Relacionar una parábola con sus raíces y su vértice.</p>
+        <p class="vl-prerequisite">Antes de empezar, repasa <a href="funcion-lineal-y-pendiente.html">Función lineal y pendiente</a>.</p>
+
+        <!-- Explicación principal -->
+        <section>
+          <h2>La idea principal</h2>
+          <p>Una función cuadrática tiene forma ax² + bx + c, con a distinto de cero. Su gráfica es una parábola. Resolver ax² + bx + c = 0 encuentra sus cortes con el eje horizontal, si existen. El eje de simetría es x = −b/(2a). Las raíces reales se calculan con x = (−b ± √(b² − 4ac))/(2a) si el discriminante es no negativo.</p>
+        </section>
+
+        <!-- Ejemplo resuelto -->
+        <section class="vl-example">
+          <p class="vl-eyebrow">PASO A PASO</p>
+          <h2>Un ejemplo para entenderlo</h2>
+          <p>x² − 5x + 6 = (x − 2)(x − 3). Sus raíces son 2 y 3.</p>
+        </section>
+
+        <!-- Práctica con comprobación -->
+        <section class="vl-practice">
+          <h2>Ahora prueba tú</h2>
+          <form data-answer="5" data-explanation="x² = 25 implica x = 5 o x = −5. La positiva es 5.">
+            <label for="respuesta">¿Cuál es la raíz positiva de x² − 25 = 0?</label>
+            <div class="vl-answer">
+              <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+              <button class="vl-button" type="submit">Comprobar</button>
+            </div>
+            <p class="vl-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>x² = 25 implica x = 5 o x = −5. La positiva es 5.</p>
+          </details>
+        </section>
+        <aside class="vl-help">Esta guía es una primera aproximación al tema. Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.</aside>
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="funcion-lineal-y-pendiente.html"><small>← Tema anterior</small>Función lineal y pendiente</a>
+          <a href="funciones-exponenciales-y-logaritmos.html"><small>Siguiente tema →</small>Funciones exponenciales y logaritmos</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="matematicas6">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadística y Aleatoriedad | Estadística · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    :root {
+      --accent-a: #f77f00;
+      --accent-b: #d62828;
+      --accent-c: #fcbf49;
+      --accent-grad: linear-gradient(135deg, #f77f00 0%, #fcbf49 100%);
+      --hero-c1: #fcbf49;
+      --hero-c2: #f77f00;
+    }
+    .v2-badge      { background:rgba(247,127,0,.12); border-color:rgba(247,127,0,.35); color:#fcbf49; }
+    .badge-dot     { background:#fcbf49; }
+    .o-core        { background:var(--accent-grad); box-shadow:0 0 40px rgba(247,127,0,.6); }
+    .o-ring-1      { width:110px;height:110px;border-color:rgba(247,127,0,.45);animation-duration:4s; }
+    .o-ring-1::after { background:#f77f00;box-shadow:0 0 14px #f77f00; }
+    .o-ring-2      { width:190px;height:190px;border-color:rgba(252,191,73,.35);animation-duration:7s;animation-direction:reverse; }
+    .o-ring-2::after { background:#fcbf49;box-shadow:0 0 14px #fcbf49; }
+    .o-ring-3      { width:290px;height:290px;border-color:rgba(214,40,40,.3);animation-duration:13s; }
+    .o-ring-3::after { background:#d62828;box-shadow:0 0 14px #d62828;width:8px;height:8px;top:-4px;left:calc(50% - 4px); }
+    .v2-tab.active { background:var(--accent-a); }
+    .quiz-prog-fill { background:var(--accent-grad); }
+    .score-ring    { background:var(--accent-grad); }
+
+    /* ── QUIZ ── */
+    .quiz-opt { color:#fff !important; font-size:1rem; min-height:54px; background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+    .quiz-opt:hover:not(.answered) { background:rgba(247,127,0,.18) !important; border-color:#f77f00 !important; }
+    .opt-ltr { background:linear-gradient(135deg,#f77f00,#d62828) !important; border:none !important; color:#fff !important; font-weight:900 !important; width:36px !important; height:36px !important; font-size:.88rem !important; box-shadow:0 0 10px rgba(247,127,0,.4); }
+    .quiz-opt.correct           { background:rgba(6,214,160,.15) !important; border-color:#06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background:linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong             { background:rgba(230,57,70,.15) !important; border-color:#e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background:linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO ── */
+    .yt-player-wrap { border-radius:var(--r-md); overflow:hidden; }
+    .yt-thumb-card { position:relative;aspect-ratio:16/9;cursor:pointer;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-thumb-img { width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease;filter:brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform:scale(1.04);filter:brightness(.6); }
+    .yt-thumb-overlay { position:absolute;inset:0;display:flex;align-items:center;justify-content:center; }
+    .yt-big-play { width:72px;height:72px;border-radius:50%;background:rgba(255,0,0,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);transition:transform .25s,background .25s; }
+    .yt-thumb-card:hover .yt-big-play { transform:scale(1.12);background:#ff0000; }
+    .yt-info-bar { position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem; }
+    .yt-title-bar { font-size:.88rem;font-weight:700;color:#fff;line-height:1.3; }
+    .yt-ext-btn { background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px);transition:background .2s; }
+    .yt-ext-btn:hover { background:rgba(255,255,255,.3); }
+    .yt-embed-frame { display:none;position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:none; }
+    .yt-embed-frame.visible { display:block; }
+
+    /* ── SIMULADORES ── */
+    .sim-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .sim-tb { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+    .sim-tag { display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--text-muted); }
+    .sim-dot { width:8px;height:8px;border-radius:50%;background:#f77f00;box-shadow:0 0 8px #f77f00;animation:pulse-glow 1.5s ease infinite; }
+    .sim-body { padding:22px 20px;display:flex;flex-direction:column;gap:18px; }
+    .bar-chart { display:flex; align-items:flex-end; justify-content:space-around; gap:10px; height:220px; border-bottom:2px solid var(--border); padding-bottom:10px; margin-top:20px; }
+    .bar-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:8px; position:relative; }
+    .bar-fill { width:100%; max-width:60px; background:var(--accent-grad); border-radius:6px 6px 0 0; transition:height 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display:flex; align-items:flex-start; justify-content:center; box-shadow:0 0 15px rgba(247,127,0,.3); }
+    .bar-val { font-size:0.85rem; font-weight:bold; color:#fff; padding-top:6px; text-shadow:0 1px 3px rgba(0,0,0,0.5); }
+    .bar-lbl { font-size:2rem; line-height:1; }
+    .bar-name { font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:bold; }
+    .sim-controls { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+    .v2-select { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.2); color:var(--text); padding:10px 18px; border-radius:50px; outline:none; font-family:inherit; font-weight:bold; cursor:pointer; }
+    .v2-select option { background:#222; color:#fff; }
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:15px; text-align:center; }
+    .stat-box { background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); }
+    .stat-n { font-size:1.8rem; font-weight:900; color:#fcbf49; font-family:'Consolas',monospace; }
+    .stat-l { font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+    
+    /* ── MINI-JUEGOS ── */
+    .game-card { background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden; }
+    .game-tb   { background:rgba(247,127,0,.07);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+    .game-body { padding:24px 20px;display:flex;flex-direction:column;gap:18px;align-items:center; }
+    .game-stats { display:flex;gap:28px; }
+    .g-stat-val { font-size:1.9rem;font-weight:900;color:#fcbf49;font-family:'Consolas',monospace;text-align:center; }
+    .g-stat-lbl { font-size:.66rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;text-align:center; }
+    .game-q-lbl { font-size:.95rem;font-weight:bold;color:var(--text);text-align:center;margin-bottom:4px; }
+    .game-number { font-size:1.8rem;font-weight:900;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;text-align:center; }
+    .game-base-lbl { font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:3px; }
+    .game-opts { display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px; }
+    .game-btn { padding:14px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--text);transition:all .18s;text-align:center; }
+    .game-btn:hover:not(:disabled) { background:rgba(247,127,0,.15);border-color:rgba(247,127,0,.4);color:#fcbf49;transform:translateY(-2px); }
+    .game-btn.correct { background:rgba(6,214,160,.18) !important;border-color:#06d6a0 !important;color:#06d6a0 !important; }
+    .game-btn.wrong   { background:rgba(230,57,70,.18)  !important;border-color:#e63946 !important;color:#e63946 !important; }
+    .game-btn:disabled { cursor:default;transform:none !important; }
+    .game-fb { font-size:.87rem;color:var(--text-muted);text-align:center;min-height:22px; }
+    .game-fb.ok  { color:#06d6a0;font-weight:700; }
+    .game-fb.err { color:#e63946;font-weight:700; }
+    .game-next-btn { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s,box-shadow .2s; }
+    .game-next-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,127,0,.48); }
+    .game-result { display:none;flex-direction:column;align-items:center;gap:16px;padding:28px 20px;text-align:center; }
+    .game-result.show { display:flex; }
+    .game-result-ring { width:115px;height:115px;border-radius:50%;background:var(--accent-grad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(247,127,0,.45); }
+    .game-result-score { font-size:1.9rem;font-weight:900;color:#fff; }
+    .game-result-sub   { font-size:.64rem;color:rgba(255,255,255,.8); }
+    .game-result-msg   { font-size:1.05rem;font-weight:700;color:var(--text);max-width:300px; }
+    .game-restart-btn  { padding:10px 32px;border-radius:50px;border:none;cursor:pointer;background:var(--accent-grad);color:#fff;font-size:.9rem;font-weight:800;font-family:inherit;box-shadow:0 4px 18px rgba(247,127,0,.35);transition:transform .2s; }
+    .game-restart-btn:hover { transform:translateY(-2px); }
+    .dual-game-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:860px) { .dual-game-grid { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ── */
+    .v2-footer { background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:1.8rem 0 2.2rem;margin-top:2rem; }
+    .footer-inner { max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-brand { display:flex;align-items:center;gap:.9rem; }
+    .footer-avatar { width:44px;height:44px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(247,127,0,.5);flex-shrink:0; }
+    .footer-name  { font-weight:800;font-size:.96rem;color:var(--text); }
+    .footer-role  { font-size:.75rem;color:var(--text-muted);margin-top:.1rem; }
+    .footer-right { display:flex;align-items:center;gap:.8rem;flex-wrap:wrap; }
+    .footer-badge { display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:100px;background:rgba(247,127,0,.12);border:1px solid rgba(247,127,0,.28);font-size:.73rem;font-weight:700;color:#fcbf49; }
+    .footer-tag   { font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim); }
+
+    @media(max-width:600px) {
+      .game-number { font-size:1.5rem; }
+      .yt-big-play { width:60px;height:60px;font-size:1.3rem; }
+      .footer-role { display:none; }
+      .bar-chart { height: 150px; }
+      .bar-lbl { font-size:1.2rem; }
+    }
+    @media(max-width:380px) { .game-opts { grid-template-columns:1fr; } }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+</head>
+<body class="vl-migrated">
+
+<div id="page-progress"></div>
+
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-3">Ver ruta de Estadística · Probabilidad</a>
+
+<!-- HERO -->
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Estadística</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-3" style="color:inherit;text-decoration:none;">Probabilidad</a>
+        &nbsp;·&nbsp; Tema 2
+      </div>
+      <h1>Estadística y Aleatoriedad</h1>
+      <p class="hero-sub">
+        Descubre el mundo del azar. Aprende qué es un experimento aleatorio, define el espacio muestral y calcula la frecuencia y la probabilidad de que ocurran los eventos.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">🎲 Probabilidad</span>
+        <span class="h-tag">📊 Estadística</span>
+        <span class="h-tag">🎯 Eventos</span>
+        <span class="h-tag">📈 Frecuencia</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-mouse"></div>
+        <span>Desliza para explorar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- TEORÍA -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Selecciona cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-azar">🎲 Azar y Experimentos</button>
+    <button class="v2-tab"        data-tab="t-espacio">🌌 Espacio Muestral y Eventos</button>
+    <button class="v2-tab"        data-tab="t-frec">📊 Frecuencia Relativa</button>
+    <button class="v2-tab"        data-tab="t-prob">🎯 Probabilidad</button>
+  </div>
+
+  <div class="v2-card">
+    <!-- Azar y Experimentos -->
+    <div id="t-azar" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-azar">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-azar">
+        <h3>¿Qué es el azar?</h3>
+        <p>El azar interviene en situaciones en las que <strong>no podemos predecir el resultado con certeza</strong>, sin importar cuántas veces lo intentemos. Está presente en los juegos de mesa, loterías, o incluso al sacar una balota de una bolsa a ciegas.</p>
+        
+        <h3>Tipos de Experimentos</h3>
+        <ul>
+          <li><strong>Experimento Determinista:</strong> Es aquel en el que <em>sí</em> sabemos exactamente lo que va a ocurrir antes de hacerlo. <br><em>Ejemplo: Soltar una piedra desde un balcón. Sabemos con seguridad que caerá hacia abajo.</em></li>
+          <li><strong>Experimento Aleatorio:</strong> Es aquel cuyo resultado depende del azar y <em>no se puede predecir</em> con certeza, aunque lo repitamos en las mismas condiciones. <br><em>Ejemplo: Lanzar una moneda (puede caer cara o sello) o lanzar un dado.</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Espacio Muestral -->
+    <div id="t-espacio" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-espacio">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-espacio">
+        <h3>Espacio Muestral (E o S)</h3>
+        <p>Es el <strong>conjunto de todos los resultados posibles</strong> de un experimento aleatorio. Se suele escribir entre llaves { }.</p>
+        <ul>
+          <li>Lanzar una moneda: E = {Cara, Sello}</li>
+          <li>Lanzar un dado normal: E = {1, 2, 3, 4, 5, 6}</li>
+        </ul>
+        
+        <h3>¿Qué es un Evento o Suceso?</h3>
+        <p>Un evento es un resultado o conjunto de resultados particulares que nos interesan dentro del espacio muestral.</p>
+        <div class="key-box">💡 <strong>Clasificación de Eventos:</strong>
+        <br>• <strong>Evento Seguro:</strong> Ocurrirá con un 100% de certeza. (Ej: <em>Lanzar un dado y sacar un número del 1 al 6</em>).
+        <br>• <strong>Evento Imposible:</strong> Nunca ocurrirá. (Ej: <em>Lanzar un dado normal y sacar un 8</em>).
+        <br>• <strong>Evento Probable / Posible:</strong> Puede o no puede ocurrir. (Ej: <em>Lanzar un dado y sacar número par</em>).</div>
+      </div>
+    </div>
+
+    <!-- Frecuencia Relativa -->
+    <div id="t-frec" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-frec">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-frec">
+        <h3>Estadística: Llevando cuentas</h3>
+        <p>Si repetimos un experimento aleatorio varias veces (por ejemplo, lanzamos un dado 50 veces), podemos registrar los resultados.</p>
+        
+        <ul>
+          <li><strong>Frecuencia Absoluta (f):</strong> Es simplemente la cantidad de veces que ocurrió un resultado específico. <em>Ej: El número 3 salió 8 veces. (f = 8)</em>.</li>
+          <li><strong>Frecuencia Relativa (fr):</strong> Es la fracción entre la frecuencia absoluta y el total de intentos. Nos da una idea de "qué proporción" de las veces ocurrió.</li>
+        </ul>
+        
+        <div class="key-box">🔑 <strong>Fórmula:</strong> Frecuencia Relativa = (Frecuencia Absoluta) / (Total de veces que se hizo el experimento)</div>
+        <p>Si la frecuencia relativa se multiplica por 100, obtenemos el porcentaje (%).</p>
+      </div>
+    </div>
+
+    <!-- Probabilidad -->
+    <div id="t-prob" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-prob">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-prob">
+        <h3>Probabilidad Teórica vs Experimental</h3>
+        <p>La <strong>probabilidad teórica</strong> es lo que "debería" pasar matemáticamente. La <strong>probabilidad experimental</strong> es lo que realmente pasa al hacer el experimento (Frecuencia Relativa).</p>
+        
+        <h3>Regla de Laplace (Para calcular probabilidad teórica)</h3>
+        <p>Si todos los resultados de un experimento tienen la misma oportunidad de salir (equiprobables), la probabilidad (P) de un evento se calcula así:</p>
+        <div class="key-box">🎯 <strong>P(Evento) = (Casos a Favor) / (Casos Posibles Totales)</strong></div>
+        
+        <ul>
+          <li><strong>Ejemplo 1:</strong> ¿Probabilidad de sacar "Cara" en una moneda? <br>Casos a favor = 1 (Cara). Casos posibles = 2 (Cara, Sello). P = 1/2 = 0.5 = 50%.</li>
+          <li><strong>Ejemplo 2:</strong> ¿Probabilidad de sacar un número mayor que 4 en un dado? <br>Casos a favor = 2 (el 5 y el 6). Casos posibles = 6. P = 2/6 = 1/3 ≈ 33.3%.</li>
+        </ul>
+        <p><em>Nota: La probabilidad siempre es un valor entre 0 (Imposible) y 1 (Seguro).</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- SIMULADORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simulador interactivo</div>
+    <h2 class="v2-sec-title">Probabilidad Experimental vs Teórica</h2>
+    <p class="v2-sec-desc">Lanza una moneda o un dado muchas veces rápidamente. Observa cómo la frecuencia relativa (las barras) se acerca a la probabilidad teórica a medida que aumentas el número de intentos.</p>
+  </div>
+
+  <div class="sim-card">
+    <div class="sim-tb">
+      <div class="sim-tag"><div class="sim-dot"></div>Laboratorio de Experimentos Aleatorios</div>
+    </div>
+    <div class="sim-body">
+      
+      <div class="sim-controls">
+        <select id="simType" class="v2-btn v2-select">
+          <option value="coin">Lanzar Moneda</option>
+          <option value="dice">Lanzar Dado (6 caras)</option>
+        </select>
+        <button class="v2-btn v2-btn-primary" onclick="runSim(1)">Lanzar 1 vez</button>
+        <button class="v2-btn v2-btn-primary" onclick="runSim(10)">Lanzar 10 veces</button>
+        <button class="v2-btn v2-btn-primary" onclick="runSim(100)">Lanzar 100 veces</button>
+        <button class="v2-btn v2-btn-ghost" onclick="resetSim()" style="border:1px solid rgba(255,255,255,0.2);">↻ Reiniciar</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-n" id="statTotal">0</div>
+          <div class="stat-l">Lanzamientos Totales</div>
+        </div>
+      </div>
+
+      <div class="bar-chart" id="simChart">
+        <!-- Bars generated by JS -->
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="v2-hr">
+
+<!-- VIDEO -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-video">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
+    <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
+    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+  </div>
+  <div class="yt-player-wrap" id="ytPlayerWrap">
+    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('FK_ICFA8uSs')">
+      <img class="yt-thumb-img"
+           src="https://img.youtube.com/vi/FK_ICFA8uSs/hqdefault.jpg"
+           onerror="this.src='../assets/icons/favicon.ico'; this.style.filter='brightness(0.5)';"
+           alt="Estadística y Aleatoriedad">
+      <div class="yt-thumb-overlay">
+        <div class="yt-big-play">&#9654;</div>
+      </div>
+      <div class="yt-info-bar">
+        <div class="yt-title-bar">
+          Estadística, Probabilidad y Experimentos Aleatorios — Docente Luis Miguel Cabrera<br>
+          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Probabilidad de Laplace y Frecuencia Relativa</span>
+        </div>
+        <a class="yt-ext-btn"
+           href="https://youtu.be/FK_ICFA8uSs"
+           target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
+      </div>
+    </div>
+    <div class="yt-embed-frame" id="ytEmbedFrame">
+      <iframe id="ytIframe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MINIJUEGOS -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-juegos">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎮 Práctica interactiva</div>
+    <h2 class="v2-sec-title">¡Pon a prueba lo que aprendiste!</h2>
+    <p class="v2-sec-desc">Adivina el tipo de evento y calcula la probabilidad matemática.</p>
+  </div>
+
+  <div class="dual-game-grid">
+    <!-- Juego 1: Tipo de Evento -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 1 — Clasifica el Evento</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g1_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g1_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g1_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g1_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g1_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">Si lanzas un dado estándar de 6 caras, ¿el evento descrito es: Seguro, Posible o Imposible?</div>
+          <div class="game-number" id="g1_n" style="font-size:1.3rem;">"Sacar un número menor a 7"</div>
+        </div>
+        <div class="game-opts" id="g1_opts" style="grid-template-columns:1fr; max-width:300px;"></div>
+        <div class="game-fb" id="g1_fb"></div>
+        <button class="game-next-btn" id="g1_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g1_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g1_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g1_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame1()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <!-- Juego 2: Calculadora de Probabilidad -->
+    <div class="game-card">
+      <div class="game-tb">
+        <div class="sim-tag"><div class="sim-dot"></div>Juego 2 — Calcula la Probabilidad (P)</div>
+        <div style="font-size:.72rem;color:var(--text-dim);" id="g2_lbl">Ronda 1/10</div>
+      </div>
+      <div class="game-body" id="g2_body">
+        <div class="game-stats">
+          <div><div class="g-stat-val" id="g2_score">0</div><div class="g-stat-lbl">Aciertos</div></div>
+          <div><div class="g-stat-val" id="g2_round">1</div><div class="g-stat-lbl">Ronda</div></div>
+          <div><div class="g-stat-val" id="g2_miss">0</div><div class="g-stat-lbl">Errores</div></div>
+        </div>
+        <div>
+          <div class="game-q-lbl">Calcula la probabilidad P (Casos a favor / Casos posibles):</div>
+          <div class="game-number" id="g2_n" style="font-size:1.15rem; margin:10px 0;">"Sacar un múltiplo de 3 al lanzar un dado"</div>
+        </div>
+        <div class="game-opts" id="g2_opts"></div>
+        <div class="game-fb" id="g2_fb"></div>
+        <button class="game-next-btn" id="g2_next" style="display:none">Siguiente →</button>
+      </div>
+      <div class="game-result" id="g2_result">
+        <div class="game-result-ring">
+          <div class="game-result-score" id="g2_resScore">0/10</div>
+          <div class="game-result-sub">aciertos</div>
+        </div>
+        <div class="game-result-msg" id="g2_resMsg"></div>
+        <button class="game-restart-btn" onclick="initGame2()">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS Y ERRORES -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">🎲</div>
+      <h4>Identifica bien los casos posibles</h4>
+      <p>El error más grande al calcular probabilidades es no contar bien el espacio muestral total. Antes de pensar en tus "casos a favor", asegúrate de saber exactamente cuántas cosas en total pueden pasar.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">➗</div>
+      <h4>Probabilidad = Fracción</h4>
+      <p>Recuerda que la probabilidad teórica siempre se expresa como una fracción (o decimal o porcentaje). Nunca puede darte un resultado mayor a 1. Si tu cálculo te da P = 2 (¡o cualquier número mayor a 1!), algo hiciste mal.</p>
+    </div>
+  </div>
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Decir que un evento es Imposible porque "es muy difícil que pase".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Imposible significa que la probabilidad es estrictamente <strong>CERO</strong>. Si hay aunque sea 1 caso a favor en millones, el evento sigue siendo Posible (poco probable, pero posible).</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir probabilidad con frecuencia absoluta.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Si tiras la moneda 10 veces y sacas 7 caras, tu frecuencia es 7. Pero la probabilidad matemática de sacar cara en un nuevo tiro sigue siendo 1/2. ¡El azar no tiene memoria!</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas de evaluación. Sin límite de tiempo. Al final verás tu puntaje.</p>
+  </div>
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q"    id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb"   id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring"><div class="score-big" id="scoreBig">0/5</div><div class="score-sub">respuestas correctas</div></div>
+      <div class="score-msg"  id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="cuartiles-y-datos-agrupados.html"><small>← Tema anterior</small>Cuartiles y datos agrupados</a><a href="probabilidad-y-conjuntos.html"><small>Siguiente tema →</small>Probabilidad y Conjuntos</a></nav>
+<footer class="v2-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-avatar">LC</div>
+      <div>
+        <div class="footer-name">Docente Luis Miguel Cabrera</div>
+        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge">🔢 VirtualLab 2026</span>
+      <span class="footer-tag">lumcab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── UI BÁSICA ── */
+function ytLoadEmbed(id) {
+  document.getElementById('ytThumbCard').style.display = 'none';
+  document.getElementById('ytEmbedFrame').classList.add('visible');
+  document.getElementById('ytIframe').src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&color=white';
+}
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const dH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dH > 0 ? window.scrollY / dH * 100 : 0) + '%';
+  }, { passive: true });
+})();
+(function () {
+  const layer = document.getElementById('heroParticles');
+  const cols = ['#f77f00','#fcbf49','#d62828','rgba(252,191,73,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div'); d.className = 'p-dot';
+    const s = Math.random() * 5 + 2;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${cols[i%cols.length]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.3+Math.random()*.5};position:absolute;border-radius:50%;`;
+    layer.appendChild(d);
+  }
+})();
+(function () {
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+(function () {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      sec.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      sec.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = sec.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.textContent = '✅ ¡Copiado!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = '📋 Copiar para mis apuntes'; btn.classList.remove('done'); }, 2500);
+    }).catch(() => { btn.textContent = '⚠️ Copia manualmente'; });
+  });
+});
+
+/* ── SIMULADOR ESTADISTICA ── */
+let simState = { total:0, counts:[] };
+const simOpts = {
+  coin: { name: "Moneda", options: ["Cara", "Sello"], theo: [0.5, 0.5] },
+  dice: { name: "Dado", options: ["1", "2", "3", "4", "5", "6"], theo: [1/6, 1/6, 1/6, 1/6, 1/6, 1/6] }
+};
+
+function renderChart() {
+  const type = document.getElementById('simType').value;
+  const cfg = simOpts[type];
+  const chart = document.getElementById('simChart');
+  chart.innerHTML = '';
+  
+  if(simState.counts.length !== cfg.options.length) {
+    simState.counts = new Array(cfg.options.length).fill(0);
+  }
+  
+  document.getElementById('statTotal').textContent = simState.total;
+
+  cfg.options.forEach((opt, idx) => {
+    const count = simState.counts[idx];
+    const fr = simState.total === 0 ? 0 : count / simState.total;
+    const hPct = Math.max(5, fr * 200); // Scale up to 200% for visual
+
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    
+    // Theo line indicator (opcional, visual)
+    const theoLine = document.createElement('div');
+    theoLine.style.position = 'absolute';
+    theoLine.style.width = '100%';
+    theoLine.style.height = '2px';
+    theoLine.style.backgroundColor = 'rgba(255,255,255,0.4)';
+    theoLine.style.borderTop = '1px dashed #fff';
+    theoLine.style.bottom = `${cfg.theo[idx] * 200}%`;
+    theoLine.style.zIndex = '0';
+    
+    col.innerHTML = `
+      <div class="bar-val">${(fr*100).toFixed(1)}%<br><span style="font-size:0.6rem;opacity:0.8;">(${count})</span></div>
+      <div class="bar-fill" style="height:${hPct}%;"></div>
+      <div class="bar-lbl">${opt}</div>
+    `;
+    col.appendChild(theoLine);
+    chart.appendChild(col);
+  });
+}
+
+function runSim(times) {
+  const type = document.getElementById('simType').value;
+  const cfg = simOpts[type];
+  
+  if(simState.counts.length !== cfg.options.length) {
+    simState.counts = new Array(cfg.options.length).fill(0);
+    simState.total = 0;
+  }
+  
+  for(let i=0; i<times; i++) {
+    const res = Math.floor(Math.random() * cfg.options.length);
+    simState.counts[res]++;
+    simState.total++;
+  }
+  renderChart();
+}
+
+function resetSim() {
+  simState.total = 0;
+  simState.counts = [];
+  renderChart();
+}
+
+document.getElementById('simType').addEventListener('change', resetSim);
+resetSim(); // init
+
+
+/* ── JUEGOS BÁSICOS ── */
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+// Juego 1: Clasificar Evento
+const g1_questions = [
+  { q: "Sacar un número menor a 7 (Dado normal)", a: "Seguro" },
+  { q: "Sacar un 8 (Dado normal)", a: "Imposible" },
+  { q: "Sacar Cara (Moneda)", a: "Posible" },
+  { q: "Sacar un número par (Dado normal)", a: "Posible" },
+  { q: "Lanzar un dado y que caiga en algún número del 1 al 6", a: "Seguro" },
+  { q: "Sacar dos caras lanzando una sola moneda", a: "Imposible" },
+  { q: "Sacar un 5 (Dado normal)", a: "Posible" },
+  { q: "Sacar Cara o Sello (Moneda)", a: "Seguro" }
+];
+
+let g1 = { r:1, s:0, m:0 };
+function initGame1() {
+  g1 = { r:1, s:0, m:0 };
+  document.getElementById('g1_result').classList.remove('show');
+  document.getElementById('g1_body').style.display = 'flex';
+  nextG1();
+}
+function nextG1() {
+  if(g1.r > 10) { showRes1(); return; }
+  document.getElementById('g1_round').textContent = g1.r;
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_lbl').textContent = `Ronda ${g1.r}/10`;
+  document.getElementById('g1_next').style.display = 'none';
+  document.getElementById('g1_fb').innerHTML = '';
+
+  const qObj = g1_questions[rnd(0, g1_questions.length-1)];
+  document.getElementById('g1_n').textContent = `"${qObj.q}"`;
+  
+  const opts = ["Seguro", "Posible", "Imposible"];
+  const c = document.getElementById('g1_opts');
+  c.innerHTML = '';
+  opts.forEach(opt => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    btn.textContent = opt;
+    btn.onclick = () => checkG1(btn, opt === qObj.a, opts.indexOf(qObj.a));
+    c.appendChild(btn);
+  });
+}
+function checkG1(btn, isOk, correctIdx) {
+  let c = document.getElementById('g1_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g1.s++;
+    document.getElementById('g1_fb').className = 'game-fb ok';
+    document.getElementById('g1_fb').textContent = '¡Correcto!';
+  } else {
+    btn.classList.add('wrong');
+    g1.m++;
+    document.getElementById('g1_fb').className = 'game-fb err';
+    document.getElementById('g1_fb').textContent = 'Incorrecto.';
+    Array.from(c.children)[correctIdx].classList.add('correct');
+  }
+  document.getElementById('g1_score').textContent = g1.s;
+  document.getElementById('g1_miss').textContent = g1.m;
+  document.getElementById('g1_next').style.display = 'block';
+  document.getElementById('g1_next').onclick = () => { g1.r++; nextG1(); };
+}
+function showRes1() {
+  document.getElementById('g1_body').style.display = 'none';
+  let p = document.getElementById('g1_result');
+  p.classList.add('show');
+  document.getElementById('g1_resScore').textContent = `${g1.s}/10`;
+  document.getElementById('g1_resMsg').textContent = g1.s >= 8 ? '¡Excelente lógica de eventos!' : 'Repasa las definiciones de eventos.';
+}
+
+// Juego 2: Probabilidad
+function simplify(n, d) {
+  let gcd = function(a, b) { return b ? gcd(b, a % b) : a; };
+  let divisor = gcd(n, d);
+  return {n: n/divisor, d: d/divisor};
+}
+function htmlFrac(n,d) { return `<div style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1;"><span style="border-bottom:2px solid currentColor; padding:0 4px;">${n}</span><span style="padding:0 4px;">${d}</span></div>`; }
+
+const g2_questions = [
+  { q: "Sacar Cara en 1 moneda", n:1, d:2 },
+  { q: "Sacar un 3 en un dado", n:1, d:6 },
+  { q: "Sacar un número par en un dado (2, 4, 6)", n:3, d:6 },
+  { q: "Sacar un número menor que 3 en un dado (1, 2)", n:2, d:6 },
+  { q: "Sacar un múltiplo de 3 en un dado (3, 6)", n:2, d:6 },
+  { q: "Sacar una vocal al elegir una letra al azar de la palabra 'HOLA'", n:2, d:4 },
+  { q: "Sacar Sello en 1 moneda", n:1, d:2 }
+];
+
+let g2 = { r:1, s:0, m:0 };
+function initGame2() {
+  g2 = { r:1, s:0, m:0 };
+  document.getElementById('g2_result').classList.remove('show');
+  document.getElementById('g2_body').style.display = 'flex';
+  nextG2();
+}
+function nextG2() {
+  if(g2.r > 10) { showRes2(); return; }
+  document.getElementById('g2_round').textContent = g2.r;
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_lbl').textContent = `Ronda ${g2.r}/10`;
+  document.getElementById('g2_next').style.display = 'none';
+  document.getElementById('g2_fb').innerHTML = '';
+
+  const qObj = g2_questions[rnd(0, g2_questions.length-1)];
+  document.getElementById('g2_n').textContent = `"${qObj.q}"`;
+  
+  let fRes = simplify(qObj.n, qObj.d);
+  let opts = [ {n: fRes.n, d: fRes.d, ok: true} ];
+  while(opts.length < 4) {
+    let rn = rnd(1, 5);
+    let rd = rnd(2, 6);
+    if(rn >= rd) continue; // solo prob válidas
+    let fRop = simplify(rn, rd);
+    let dup = opts.find(o => o.n===fRop.n && o.d===fRop.d);
+    if(!dup) opts.push({n: fRop.n, d: fRop.d, ok: false});
+  }
+  opts.sort(() => Math.random() - 0.5);
+
+  let c = document.getElementById('g2_opts');
+  c.innerHTML = '';
+  opts.forEach(o => {
+    let btn = document.createElement('button');
+    btn.className = 'game-btn';
+    btn.innerHTML = htmlFrac(o.n, o.d);
+    btn.onclick = () => checkG2(btn, o.ok, opts);
+    c.appendChild(btn);
+  });
+}
+function checkG2(btn, isOk, opts) {
+  let c = document.getElementById('g2_opts');
+  Array.from(c.children).forEach(b => b.disabled = true);
+  if(isOk) {
+    btn.classList.add('correct');
+    g2.s++;
+    document.getElementById('g2_fb').className = 'game-fb ok';
+    document.getElementById('g2_fb').textContent = '¡Correcto!';
+  } else {
+    btn.classList.add('wrong');
+    g2.m++;
+    document.getElementById('g2_fb').className = 'game-fb err';
+    document.getElementById('g2_fb').textContent = 'Incorrecto.';
+    Array.from(c.children).forEach(b => {
+      let idx = Array.from(c.children).indexOf(b);
+      if(opts[idx].ok) b.classList.add('correct');
+    });
+  }
+  document.getElementById('g2_score').textContent = g2.s;
+  document.getElementById('g2_miss').textContent = g2.m;
+  document.getElementById('g2_next').style.display = 'block';
+  document.getElementById('g2_next').onclick = () => { g2.r++; nextG2(); };
+}
+function showRes2() {
+  document.getElementById('g2_body').style.display = 'none';
+  let p = document.getElementById('g2_result');
+  p.classList.add('show');
+  document.getElementById('g2_resScore').textContent = `${g2.s}/10`;
+  document.getElementById('g2_resMsg').textContent = g2.s >= 8 ? '¡Excelente cálculo de probabilidades!' : 'Repasa la Regla de Laplace.';
+}
+
+initGame1();
+initGame2();
+
+/* ── QUIZ BÁSICO ── */
+const qData = [
+  {
+    q: "Al lanzar una moneda al aire, el resultado obtenido es un ejemplo de:",
+    opts: ["Experimento determinista", "Experimento aleatorio", "Evento imposible", "Frecuencia absoluta"],
+    ans: 1, fbOk: "¡Correcto! No se puede predecir el resultado con certeza.", fbErr: "Incorrecto. Se llama experimento aleatorio."
+  },
+  {
+    q: "El 'Espacio Muestral' de un experimento aleatorio se define como:",
+    opts: ["La cantidad de veces que se repite", "El evento más probable", "El conjunto de TODOS los resultados posibles", "El resultado que nunca ocurre"],
+    ans: 2, fbOk: "¡Exacto! Son todos los posibles resultados.", fbErr: "Incorrecto. Es el conjunto de todos los resultados posibles."
+  },
+  {
+    q: "Si en 10 tiros al aro anotas 4 veces, la frecuencia relativa de encestar es:",
+    opts: ["10", "4", "4/10", "14"],
+    ans: 2, fbOk: "¡Muy bien! Casos (4) dividido en Total (10).", fbErr: "Recuerda: Frecuencia Relativa = Frec. Absoluta / Total."
+  },
+  {
+    q: "¿Cuál de estos eventos es IMPOSIBLE?",
+    opts: ["Sacar un 5 en un dado", "Sacar Cara en una moneda", "Sacar un 8 en un dado normal de 6 caras", "Que llueva mañana"],
+    ans: 2, fbOk: "Correcto. El dado solo tiene números del 1 al 6.", fbErr: "Un evento imposible es aquel que NO puede ocurrir nunca bajo esas condiciones."
+  },
+  {
+    q: "Según la Regla de Laplace, ¿cuál es la probabilidad de sacar un número PAR en un dado?",
+    opts: ["1/6", "3/6 (o 1/2)", "2/6", "4/6"],
+    ans: 1, fbOk: "¡Así es! Hay 3 casos a favor (2, 4, 6) de 6 posibles.", fbErr: "Calcula: ¿Cuántos pares hay? (2, 4, 6). Son 3 de 6."
+  }
+];
+
+let qI=0, qS=0;
+function loadQ() {
+  document.getElementById('quizFill').style.width = ((qI/qData.length)*100)+'%';
+  document.getElementById('quizCnt').textContent = `Pregunta ${qI+1} de ${qData.length}`;
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('qFb').innerHTML = '';
+  document.getElementById('qFb').className = 'quiz-fb';
+  
+  const q = qData[qI];
+  document.getElementById('qText').textContent = q.q;
+  
+  const c = document.getElementById('qOpts');
+  c.innerHTML = '';
+  const ltrs = ['A','B','C','D'];
+  q.opts.forEach((op, i) => {
+    const b = document.createElement('button');
+    b.className = 'v2-btn quiz-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span><span style="flex:1;text-align:left;">${op}</span>`;
+    b.onclick = () => checkQ(b, i===q.ans);
+    c.appendChild(b);
+  });
+}
+function checkQ(btn, isOk) {
+  const c = document.getElementById('qOpts');
+  Array.from(c.children).forEach(b => { b.disabled=true; b.classList.add('answered'); });
+  const q = qData[qI];
+  if(isOk) {
+    btn.classList.add('correct'); qS++;
+    document.getElementById('qFb').textContent = q.fbOk;
+    document.getElementById('qFb').classList.add('ok');
+  } else {
+    btn.classList.add('wrong');
+    Array.from(c.children)[q.ans].classList.add('correct');
+    document.getElementById('qFb').textContent = q.fbErr;
+    document.getElementById('qFb').classList.add('err');
+  }
+  document.getElementById('qNext').style.display = 'inline-flex';
+}
+document.getElementById('qNext').onclick = () => {
+  qI++;
+  if(qI < qData.length) loadQ();
+  else showQRes();
+};
+function showQRes() {
+  document.getElementById('quizFill').style.width = '100%';
+  document.getElementById('quizTop').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'none';
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'flex';
+  document.getElementById('scoreBig').textContent = `${qS}/${qData.length}`;
+  let m, h;
+  if(qS===5){ m='¡Excelente!'; h='Dominas completamente el tema.'; }
+  else if(qS>=3){ m='¡Buen trabajo!'; h='Has comprendido la mayor parte del tema.'; }
+  else { m='Sigue practicando'; h='Te recomendamos repasar la teoría.'; }
+  document.getElementById('scoreMsg').textContent = m;
+  document.getElementById('scoreHint').textContent = h;
+}
+document.getElementById('qRestart').onclick = () => {
+  qI=0; qS=0;
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizTop').style.display = 'flex';
+  document.getElementById('quizBody').style.display = 'block';
+  loadQ();
+};
+setTimeout(() => { if(document.getElementById('qOpts')) loadQ(); }, 100);
+document.getElementById('quizBox').querySelector('.quiz-top').id = 'quizTop';
+
+</script>
+</body>
+</html>

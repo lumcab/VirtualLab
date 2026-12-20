@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="fisica10">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magnitudes, Unidades y Vectores | Física · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    /* ── Colores de materia: Física ── */
+    :root {
+      --accent-a: #4361ee;
+      --accent-b: #3a0ca3;
+      --accent-c: #4cc9f0;
+      --accent-grad: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+      --hero-c1: #4cc9f0;
+      --hero-c2: #4361ee;
+    }
+    .v2-badge      { background: rgba(67,97,238,.12); border-color: rgba(67,97,238,.35); color: #4cc9f0; }
+    .badge-dot     { background: #4cc9f0; }
+    .o-core        { background: var(--accent-grad); box-shadow: 0 0 40px rgba(67,97,238,.6); }
+    .o-ring-1      { width: 110px; height: 110px; border-color: rgba(67,97,238,.45); animation-duration: 4s; }
+    .o-ring-1::after { background: #4361ee; box-shadow: 0 0 14px #4361ee; }
+    .o-ring-2      { width: 190px; height: 190px; border-color: rgba(76,201,240,.35); animation-duration: 7s; animation-direction: reverse; }
+    .o-ring-2::after { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; }
+    .o-ring-3      { width: 290px; height: 290px; border-color: rgba(58,12,163,.3); animation-duration: 13s; }
+    .o-ring-3::after { background: #3a0ca3; box-shadow: 0 0 14px #3a0ca3; width: 8px; height: 8px; top:-4px; left: calc(50% - 4px); }
+    .v2-tab.active { background: var(--accent-a); }
+    .f-eq          { color: #4cc9f0; }
+    .f-sym         { color: #ffd166; }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring    { background: var(--accent-grad); }
+
+    /* ── Canvas vectores ── */
+    #vecCanvas { border-radius: 10px; background: rgba(0,0,0,.4); display: block; }
+
+    /* ── Botones del simulador: texto, no íconos ── */
+    .v2-sim .sim-ctrl-row .s-btn {
+      width: auto; height: auto; min-height: 34px;
+      padding: .35rem .85rem; font-size: .82rem; white-space: nowrap;
+    }
+
+    /* ── QUIZ ── */
+    .quiz-opt {
+      color: #ffffff !important;
+      font-size: 1rem;
+      min-height: 54px;
+      background: rgba(255,255,255,.05) !important;
+      border-color: rgba(255,255,255,.12) !important;
+    }
+    .quiz-opt:hover:not(.answered) {
+      background: rgba(67,97,238,.18) !important;
+      border-color: #4361ee !important;
+    }
+    .opt-ltr {
+      background: linear-gradient(135deg,#4361ee,#3a0ca3) !important;
+      border: none !important;
+      color: #fff !important;
+      font-weight: 900 !important;
+      width: 36px !important; height: 36px !important;
+      font-size: .88rem !important;
+      box-shadow: 0 0 10px rgba(67,97,238,.4);
+    }
+    .quiz-opt.correct            { background: rgba(6,214,160,.15) !important; border-color: #06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background: linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong              { background: rgba(230,57,70,.15) !important; border-color: #e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background: linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── VIDEO thumbnail ── */
+    .yt-player-wrap { border-radius: var(--r-md); overflow: hidden; }
+    .yt-thumb-card {
+      position: relative; aspect-ratio: 16/9; cursor: pointer;
+      background: #000; border-radius: var(--r-md); overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .yt-thumb-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .4s ease, filter .4s ease;
+      filter: brightness(.75);
+    }
+    .yt-thumb-card:hover .yt-thumb-img { transform: scale(1.04); filter: brightness(.6); }
+    .yt-thumb-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem;
+    }
+    .yt-big-play {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(255,0,0,.9); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #fff;
+      box-shadow: 0 4px 30px rgba(0,0,0,.5);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .yt-thumb-card:hover .yt-big-play { transform: scale(1.12); background: #ff0000; }
+    .yt-info-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.85), transparent);
+      padding: 1.5rem 1rem .8rem;
+      display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    }
+    .yt-title-bar { font-size: .88rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-ext-btn {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; padding: .35rem .8rem; border-radius: 6px;
+      font-size: .75rem; font-weight: 600; text-decoration: none;
+      white-space: nowrap; flex-shrink: 0; backdrop-filter: blur(6px);
+      transition: background .2s;
+    }
+    .yt-ext-btn:hover { background: rgba(255,255,255,.3); }
+    .yt-embed-frame {
+      display: none; position: relative; aspect-ratio: 16/9;
+      border-radius: var(--r-md); overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .yt-embed-frame iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+    }
+    .yt-embed-frame.visible { display: block; }
+
+    /* ── PhET ── */
+    .phet-wrap {
+      position: relative; width: 100%; padding-bottom: 62%;
+      border-radius: var(--r-md); overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow-md);
+    }
+    .phet-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .phet-mobile-note {
+      display: none;
+      background: rgba(255,209,102,.08); border: 1px solid rgba(255,209,102,.25);
+      border-radius: var(--r-sm); padding: .7rem 1rem; margin-top: .8rem;
+      font-size: .82rem; color: #ffd166;
+    }
+
+    /* ── Pie de página ── */
+    .v2-footer {
+      background: rgba(0,0,0,.4);
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 0 2.2rem; margin-top: 2rem;
+    }
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { display: flex; align-items: center; gap: .9rem; }
+    .footer-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent-grad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; font-weight: 900; color: #fff;
+      box-shadow: 0 0 18px rgba(67,97,238,.5); flex-shrink: 0;
+    }
+    .footer-name  { font-weight: 800; font-size: .96rem; color: var(--text); }
+    .footer-role  { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .footer-right { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .footer-badge {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .28rem .75rem; border-radius: 100px;
+      background: rgba(67,97,238,.12); border: 1px solid rgba(67,97,238,.28);
+      font-size: .73rem; font-weight: 700; color: #4cc9f0;
+    }
+    .footer-tag {
+      font-size: .73rem; font-weight: 800; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--text-dim);
+    }
+
+    /* ── Live values del simulador ── */
+    .vec-live-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: .6rem; margin-bottom: 1rem;
+    }
+    .vec-live-box {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px; padding: .6rem .8rem; text-align: center;
+    }
+    .vec-live-lbl { font-size: .72rem; color: var(--text-muted); margin-bottom: .2rem; }
+    .vec-live-val { font-size: 1rem; font-weight: 800; }
+
+    /* ── Mobile ── */
+    @media(max-width:600px) {
+      .phet-mobile-note { display: block; }
+      .phet-wrap { padding-bottom: 80%; }
+      .yt-big-play { width: 60px; height: 60px; font-size: 1.3rem; }
+      .yt-title-bar { font-size: .8rem; }
+      .footer-role { display: none; }
+    }
+
+    /* ── Tabs móvil: grid 2 columnas ── */
+    @media (max-width: 640px) {
+      .v2-tabs {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        flex-wrap: unset !important;
+        overflow-x: unset !important;
+        gap: .4rem !important;
+      }
+      .v2-tab {
+        white-space: normal !important;
+        text-align: center !important;
+        font-size: .74rem !important;
+        padding: .55rem .3rem !important;
+        line-height: 1.3 !important;
+      }
+    }
+
+    /* ── Simulador: apila vertical en móvil ── */
+    @media (max-width: 640px) {
+      .sim-layout { flex-direction: column !important; }
+      .sim-sidebar {
+        width: 100% !important; max-width: 100% !important; min-width: unset !important;
+        border-right: none !important; border-bottom: 1px solid rgba(255,255,255,.08);
+        padding-bottom: 1rem !important;
+      }
+      .sim-sidebar .s-range { width: 100% !important; }
+      /* Topbar: etiqueta arriba, controles abajo */
+      .sim-topbar { flex-direction: column !important; align-items: stretch !important; gap: .5rem !important; }
+      /* Botones en cuadrícula 2×2 + fila completa para Reiniciar */
+      .sim-ctrl-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: .4rem !important;
+      }
+      /* Quita los div-envoltorio intermedios del flujo del grid */
+      .sim-ctrl-row > div { display: contents !important; }
+      /* Reiniciar ocupa todo el ancho */
+      #btnReset2 { grid-column: 1 / -1 !important; }
+      /* Botones llenan su celda */
+      .v2-sim .s-btn { width: 100% !important; text-align: center !important; white-space: nowrap !important; }
+      /* Live grid: 2 columnas */
+      #liveGrid, .vec-live-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      /* Canvas más bajo en móvil */
+      #vecCanvas { height: 210px !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+<link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
+<script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/fisica-practica.js"></script></head>
+<body class="vl-migrated ph-legacy">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+
+<!-- Barra de progreso de lectura -->
+<div id="page-progress" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<header class="vl-header">
+  <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+  <nav aria-label="Áreas de aprendizaje">
+    <a href="../areas/matematicas/index.html">Matemáticas</a>
+    <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+  </nav>
+</header>
+<a class="vl-route-return" href="index.html#etapa-1">← Física · Observar y medir</a>
+
+<!-- ═══════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<main id="contenido">
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+
+  <div class="hero-particles-layer" id="heroParticles"></div>
+
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit; text-decoration:none;">Física</a> &nbsp;·&nbsp; <a href="index.html#etapa-1" style="color:inherit; text-decoration:none;">Observar y medir</a> &nbsp;·&nbsp; Tema 2
+      </div>
+      <h1>Magnitudes, Unidades y Vectores</h1>
+      <p class="hero-sub">
+        Aprende a medir el mundo físico: qué son las magnitudes, cómo usamos el Sistema Internacional y cómo los vectores describen cantidades con dirección y sentido.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">📏 Magnitudes escalares</span>
+        <span class="h-tag">➡️ Magnitudes vectoriales</span>
+        <span class="h-tag">🌐 Sistema Internacional</span>
+        <span class="h-tag">📐 Suma de vectores</span>
+        <span class="h-tag">🧮 Componentes</span>
+      </div>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+    </div>
+  </div>
+
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+<!-- PHYSICS-COVER --><div class="ph-hero-visual" data-ph-family="vectores"><svg class="ph-cover-svg" viewBox="0 0 480 360" role="img" aria-label="Plano cartesiano con un vector F, su ángulo y sus componentes Fx y Fy" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="478" height="358" rx="22" fill="#0b1526"/><line x1="40" y1="16" x2="40" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="120" y1="16" x2="120" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="160" y1="16" x2="160" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="200" y1="16" x2="200" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="240" y1="16" x2="240" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="280" y1="16" x2="280" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="320" y1="16" x2="320" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="400" y1="16" x2="400" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="440" y1="16" x2="440" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="40" x2="464" y2="40" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="80" x2="464" y2="80" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="120" x2="464" y2="120" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="160" x2="464" y2="160" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="200" x2="464" y2="200" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="240" x2="464" y2="240" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="280" x2="464" y2="280" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="320" x2="464" y2="320" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><rect x="1" y="1" width="478" height="358" rx="22" fill="none" stroke="#9ec8ff" stroke-opacity=".28" stroke-width="1.5"/><line x1="60" y1="54" x2="60" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="98" y1="54" x2="98" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="136" y1="54" x2="136" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="174" y1="54" x2="174" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="212" y1="54" x2="212" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="250" y1="54" x2="250" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="288" y1="54" x2="288" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="326" y1="54" x2="326" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="364" y1="54" x2="364" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="402" y1="54" x2="402" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="440" y1="54" x2="440" y2="312" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="54" x2="452" y2="54" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="92" x2="452" y2="92" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="130" x2="452" y2="130" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="168" x2="452" y2="168" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="206" x2="452" y2="206" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="244" x2="452" y2="244" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="282" x2="452" y2="282" stroke="#79c8ff" stroke-opacity=".08"/><line x1="60" y1="320" x2="452" y2="320" stroke="#79c8ff" stroke-opacity=".08"/><line x1="108.0" y1="292.0" x2="437.5" y2="292.0" stroke="#9fb8d4" stroke-width="2" stroke-linecap="round"/><polygon points="446.0,292.0 437.5,296.2 437.5,287.8" fill="#9fb8d4"/><line x1="108.0" y1="292.0" x2="108.0" y2="64.5" stroke="#9fb8d4" stroke-width="2" stroke-linecap="round"/><polygon points="108.0,56.0 112.2,64.5 103.8,64.5" fill="#9fb8d4"/><text x="450" y="296" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#9fb8d4" text-anchor="end" letter-spacing="0">x</text><text x="102" y="62" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#9fb8d4" text-anchor="end" letter-spacing="0">y</text><line x1="108" y1="104" x2="344" y2="104" stroke="#7de8c2" stroke-width="2.5" stroke-dasharray="7 6"/><line x1="344" y1="292" x2="344" y2="104" stroke="#79c8ff" stroke-width="2.5" stroke-dasharray="7 6"/><line x1="108.0" y1="292.0" x2="334.0" y2="111.9" stroke="#ff9f7a" stroke-width="5" stroke-linecap="round"/><polygon points="344.0,104.0 338.0,116.9 330.1,107.0" fill="#ff9f7a"/><path d="M152 292 A44 44 0 0 0 143 267" fill="none" stroke="#ffd166" stroke-width="3"/><text x="160" y="274" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#ffd166" text-anchor="middle" letter-spacing="0">θ</text><text x="224" y="232" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#ff9f7a" text-anchor="middle" letter-spacing="0">F</text><text x="226.0" y="320" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#7de8c2" text-anchor="middle" letter-spacing="0">Fx = F·cos θ</text><text x="94" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#79c8ff" text-anchor="middle" letter-spacing="0">Fy</text><text x="108" y="318" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#9fb8d4" text-anchor="middle" letter-spacing="0">O</text><text x="444" y="328" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="end" letter-spacing="0">componentes rectangulares</text></svg></div><!-- /PHYSICS-COVER -->
+</section>
+
+<hr class="v2-hr">
+
+<!-- ═══════════════════════════════════
+     TEORÍA
+══════════════════════════════════════ -->
+<!-- PHYSICS-ENTRY -->
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<section class="ph-entry" id="mision">
+  <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
+  <h2>Tu mapa dice «camina 200 metros». ¿Alcanza para llegar?</h2>
+  <p>Diferencia escalares y vectores y combina desplazamientos con dirección.</p>
+  <p><strong>Antes de seguir:</strong> Caminas 3 m al este y 4 m al norte. ¿Tu desplazamiento mide 7 m?</p>
+  <details>
+    <summary>Piensa tu respuesta y abre la explicación</summary>
+    <p>No. La distancia recorrida es 7 m; el desplazamiento es la diagonal: √(3² + 4²) = 5 m, con dirección hacia el noreste.</p>
+  </details>
+  <p class="ph-go">Tu misión: Compara en el simulador vectores paralelos, opuestos y perpendiculares.</p>
+</section>
+<!-- /PHYSICS-ENTRY -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Conceptos esenciales</h2>
+    <p class="v2-sec-desc">Haz clic en cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-escalares">📏 Magnitudes</button>
+    <button class="v2-tab" data-tab="t-si">🌐 Sistema SI</button>
+    <button class="v2-tab" data-tab="t-ingles">🇺🇸 Sist. Inglés</button>
+    <button class="v2-tab" data-tab="t-vectores">➡️ Vectores</button>
+    <button class="v2-tab" data-tab="t-comp">🧮 Componentes</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- Panel Magnitudes -->
+    <div id="t-escalares" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-escalares">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-escalares">
+        <h3>¿Qué es una magnitud física?</h3>
+        <p>Una <strong>magnitud física</strong> es toda propiedad de la naturaleza que puede medirse y expresarse con un número y una unidad. Por ejemplo: la masa de un libro, la temperatura del ambiente o la velocidad de un vehículo.</p>
+
+        <h3>Magnitudes escalares</h3>
+        <p>Son aquellas que quedan completamente definidas con un <strong>número (valor) y su unidad</strong>. No necesitan dirección.</p>
+        <ul>
+          <li><strong>Masa:</strong> "El maíz pesa 50 kg." — solo importa el valor.</li>
+          <li><strong>Temperatura:</strong> "Hoy hace 28 °C en Neiva."</li>
+          <li><strong>Tiempo, volumen, energía, presión…</strong></li>
+        </ul>
+        <div class="key-box">💡 Truco: Si con solo decir el número y la unidad la información es completa, es una magnitud escalar.</div>
+
+        <h3>Magnitudes vectoriales</h3>
+        <p>Son aquellas que necesitan <strong>valor, unidad, dirección y sentido</strong> para quedar bien definidas.</p>
+        <ul>
+          <li><strong>Velocidad:</strong> "El bus va a 80 km/h hacia Pitalito." — necesitas saber hacia dónde.</li>
+          <li><strong>Fuerza:</strong> "Empujé la silla con 20 N hacia arriba."</li>
+          <li><strong>Desplazamiento, aceleración, campo eléctrico…</strong></li>
+        </ul>
+        <div class="key-box">💡 Ejemplo colombiano: Viajar 200 km es una distancia (escalar). Viajar 200 km hacia el sur desde Bogotá es un desplazamiento (vectorial) — sin la dirección no sabes dónde terminas.</div>
+      </div>
+    </div>
+
+    <!-- Panel Sistema Inglés -->
+    <div id="t-ingles" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-ingles">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-ingles">
+        <h3>El Sistema Inglés de Unidades (Imperial)</h3>
+        <p>El Sistema Inglés —también llamado <strong>imperial o anglosajón</strong>— es el sistema de medición tradicional de Estados Unidos y algunos países. Aunque Colombia usa el SI oficialmente, en ingeniería, aviación y comercio internacional es frecuente encontrar unidades inglesas.</p>
+
+        <h3>Magnitudes fundamentales en el Sistema Inglés</h3>
+        <ul>
+          <li><strong>Longitud:</strong> pie (ft), pulgada (in), yarda (yd), milla (mi)</li>
+          <li><strong>Masa:</strong> slug, libra-masa (lbm), onza (oz)</li>
+          <li><strong>Fuerza:</strong> libra-fuerza (lbf o lb)</li>
+          <li><strong>Tiempo:</strong> segundo (s) — igual que en el SI</li>
+          <li><strong>Temperatura:</strong> grado Fahrenheit (°F)</li>
+          <li><strong>Presión:</strong> libra por pulgada cuadrada (psi)</li>
+        </ul>
+        <div class="key-box">💡 El <strong>slug</strong> es la unidad de masa del sistema inglés: 1 slug = 14.59 kg. Se define como la masa que acelera 1 ft/s² al aplicarle 1 lbf. La libra-fuerza (lb) es el peso de 1 libra-masa bajo gravedad estándar.</div>
+
+        <h3>Conversiones clave SI ↔ Sistema Inglés</h3>
+        <ul>
+          <li><strong>Longitud:</strong> 1 ft = 0.3048 m &nbsp;·&nbsp; 1 in = 2.54 cm &nbsp;·&nbsp; 1 mi = 1.609 km &nbsp;·&nbsp; 1 m ≈ 3.281 ft</li>
+          <li><strong>Masa:</strong> 1 lbm = 0.4536 kg &nbsp;·&nbsp; 1 kg ≈ 2.205 lbm</li>
+          <li><strong>Fuerza:</strong> 1 lbf = 4.448 N &nbsp;·&nbsp; 1 N ≈ 0.2248 lbf</li>
+          <li><strong>Temperatura:</strong> °C = (°F − 32) × 5/9 &nbsp;·&nbsp; °F = °C × 9/5 + 32</li>
+          <li><strong>Presión:</strong> 1 psi = 6895 Pa &nbsp;·&nbsp; 1 atm ≈ 14.7 psi</li>
+        </ul>
+
+        <h3>Comparación directa SI vs. Sistema Inglés</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.6rem;">
+            <thead>
+              <tr style="background:rgba(67,97,238,.18);">
+                <th style="padding:.55rem .7rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.1);">Magnitud</th>
+                <th style="padding:.55rem .7rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.1);">Sistema SI</th>
+                <th style="padding:.55rem .7rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.1);">Sistema Inglés</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:.45rem .7rem">Longitud</td><td>metro (m)</td><td>pie (ft)</td></tr>
+              <tr style="background:rgba(255,255,255,.03);"><td style="padding:.45rem .7rem">Masa</td><td>kilogramo (kg)</td><td>slug / libra-masa (lbm)</td></tr>
+              <tr><td style="padding:.45rem .7rem">Fuerza</td><td>newton (N)</td><td>libra-fuerza (lbf)</td></tr>
+              <tr style="background:rgba(255,255,255,.03);"><td style="padding:.45rem .7rem">Tiempo</td><td>segundo (s)</td><td>segundo (s)</td></tr>
+              <tr><td style="padding:.45rem .7rem">Temperatura</td><td>kelvin (K) / °C</td><td>Fahrenheit (°F)</td></tr>
+              <tr style="background:rgba(255,255,255,.03);"><td style="padding:.45rem .7rem">Presión</td><td>pascal (Pa)</td><td>psi (lbf/in²)</td></tr>
+              <tr><td style="padding:.45rem .7rem">Energía</td><td>julio (J)</td><td>BTU / pie·lbf</td></tr>
+              <tr style="background:rgba(255,255,255,.03);"><td style="padding:.45rem .7rem">Potencia</td><td>watt (W)</td><td>caballo de vapor (hp)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key-box" style="margin-top:1rem;">💡 <strong>Para el ICFES:</strong> Las pruebas trabajan en SI, pero los problemas de contexto pueden mencionar millas, pulgadas o pies. Siempre convierte al SI antes de resolver. 1 mi ≈ 1.6 km y 1 in = 2.54 cm son las conversiones más pedidas.</div>
+      </div>
+    </div>
+
+    <!-- Panel Sistema SI -->
+    <div id="t-si" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-si">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-si">
+        <h3>El Sistema Internacional de Unidades (SI)</h3>
+        <p>El SI es el sistema de medición oficial adoptado mundialmente — incluyendo Colombia — para la ciencia y la industria. Garantiza que todos midan y comuniquen los resultados de la misma manera.</p>
+
+        <h3>Las 7 magnitudes fundamentales del SI</h3>
+        <ul>
+          <li><strong>Longitud</strong> → metro (m)</li>
+          <li><strong>Masa</strong> → kilogramo (kg)</li>
+          <li><strong>Tiempo</strong> → segundo (s)</li>
+          <li><strong>Temperatura</strong> → kelvin (K)</li>
+          <li><strong>Corriente eléctrica</strong> → ampere (A)</li>
+          <li><strong>Cantidad de sustancia</strong> → mol (mol)</li>
+          <li><strong>Intensidad luminosa</strong> → candela (cd)</li>
+        </ul>
+        <div class="key-box">💡 Para el ICFES: Las más importantes son longitud (m), masa (kg) y tiempo (s). Todo lo demás se deriva de ellas: velocidad (m/s), fuerza (N = kg·m/s²), energía (J = kg·m²/s²).</div>
+
+        <h3>Prefijos comunes</h3>
+        <ul>
+          <li><strong>kilo (k):</strong> × 1 000 → 1 km = 1 000 m</li>
+          <li><strong>centi (c):</strong> × 0,01 → 1 cm = 0,01 m</li>
+          <li><strong>mili (m):</strong> × 0,001 → 1 mm = 0,001 m</li>
+          <li><strong>mega (M):</strong> × 1 000 000 → 1 MHz = 1 000 000 Hz</li>
+        </ul>
+        <h3>Conversión de unidades — el método de los factores</h3>
+        <p>Multiplica por fracciones iguales a 1 (factor de conversión) hasta llegar a la unidad deseada:</p>
+        <p style="text-align:center;"><strong>72 km/h × (1 000 m / 1 km) × (1 h / 3 600 s) = 20 m/s</strong></p>
+      </div>
+    </div>
+
+    <!-- Panel Vectores -->
+    <div id="t-vectores" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-vectores">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-vectores">
+        <h3>¿Qué es un vector?</h3>
+        <p>Un vector es un segmento de recta con <strong>origen, dirección, sentido y magnitud (módulo)</strong>. Se representa con una flecha: la longitud de la flecha indica cuánto y la punta indica hacia dónde.</p>
+        <div class="key-box">💡 Se escribe con flecha encima: <strong>A⃗</strong>, o en negrita: <strong>A</strong>. Su magnitud (solo el valor) se escribe como |A| o simplemente A.</div>
+
+        <h3>Suma gráfica de vectores — método del triángulo</h3>
+        <ul>
+          <li>Dibuja el vector A⃗.</li>
+          <li>Coloca el origen de B⃗ en la punta de A⃗.</li>
+          <li>El vector resultante R⃗ va desde el origen de A⃗ hasta la punta de B⃗.</li>
+        </ul>
+
+        <h3>Suma gráfica — método del paralelogramo</h3>
+        <ul>
+          <li>Dibuja A⃗ y B⃗ con el mismo punto de origen.</li>
+          <li>Completa el paralelogramo.</li>
+          <li>La diagonal es el vector resultante R⃗.</li>
+        </ul>
+
+        <h3>Ley conmutativa</h3>
+        <p>La suma de vectores es conmutativa: <strong>A⃗ + B⃗ = B⃗ + A⃗</strong>. El orden no cambia el resultado.</p>
+
+        <h3>Ejemplo del contexto colombiano</h3>
+        <p>Un estudiante camina 3 cuadras al norte y luego 4 cuadras al este en Pitalito. Su desplazamiento total no es 7 cuadras — es la diagonal del triángulo: <strong>R = √(3² + 4²) = 5 cuadras</strong>, en dirección noreste.</p>
+      </div>
+    </div>
+
+    <!-- Panel Componentes -->
+    <div id="t-comp" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-comp">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-comp">
+        <h3>Descomposición de un vector en componentes</h3>
+        <p>Cualquier vector en un plano puede descomponerse en dos componentes perpendiculares: una <strong>horizontal (eje X)</strong> y una <strong>vertical (eje Y)</strong>. Es como proyectar la flecha sobre cada eje.</p>
+        <div class="key-box">💡 Si conoces la magnitud |A| y el ángulo θ con el eje X:<br>
+          <strong>Ax = |A| · cos(θ)</strong> &nbsp;&nbsp;·&nbsp;&nbsp; <strong>Ay = |A| · sen(θ)</strong>
+        </div>
+
+        <h3>Reconstruir el vector a partir de sus componentes</h3>
+        <ul>
+          <li><strong>Magnitud:</strong> |A| = √(Ax² + Ay²) &nbsp;(Pitágoras)</li>
+          <li><strong>Ángulo:</strong> θ = atan2(Ay, Ax). La función usa el signo de ambas componentes para encontrar el cuadrante. El vector nulo no tiene dirección.</li>
+        </ul>
+
+        <h3>Suma de vectores por componentes (el método más preciso)</h3>
+        <ol>
+          <li>Descompón cada vector en Ax, Ay; Bx, By.</li>
+          <li>Suma las componentes: <strong>Rx = Ax + Bx</strong> y <strong>Ry = Ay + By</strong>.</li>
+          <li>Calcula la magnitud del resultante: <strong>|R| = √(Rx² + Ry²)</strong>.</li>
+          <li>Calcula su ángulo: <strong>θ = atan2(Ry, Rx)</strong>. Si solo tienes arctangente, revisa el cuadrante con los signos de Rx y Ry. Si Rx = 0, la dirección es vertical, salvo que ambas componentes sean cero.</li>
+        </ol>
+
+        <h3>Ejemplo numérico</h3>
+        <p>Vector A: 5 N a 0° (horizontal). Vector B: 5 N a 90° (vertical).</p>
+        <p>Ax = 5·cos(0°) = 5, Ay = 5·sen(0°) = 0. Bx = 5·cos(90°) = 0, By = 5·sen(90°) = 5.</p>
+        <p>Rx = 5+0 = 5, Ry = 0+5 = 5. |R| = √(25+25) = √50 ≈ <strong>7.07 N a 45°</strong>.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FÓRMULAS
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-formulas">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📐 Fórmulas</div>
+    <h2 class="v2-sec-title">Ecuaciones clave</h2>
+    <p class="v2-sec-desc">Consulta en cada tarjeta el significado de las variables y sus unidades.</p>
+  </div>
+
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <div class="f-name">Magnitud de un vector</div>
+      <div class="f-eq">|A| = √(Ax² + Ay²)</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">|A|</span><span class="f-desc">módulo del vector</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">Ax</span><span class="f-desc">componente horizontal</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">Ay</span><span class="f-desc">componente vertical</span><span class="f-unit">varía</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Componente horizontal</div>
+      <div class="f-eq">Ax = |A| · cos θ</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Ax</span><span class="f-desc">proyección en eje X</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">|A|</span><span class="f-desc">magnitud del vector</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">θ</span><span class="f-desc">ángulo con el eje X</span><span class="f-unit">°</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Componente vertical</div>
+      <div class="f-eq">Ay = |A| · sen θ</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Ay</span><span class="f-desc">proyección en eje Y</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">|A|</span><span class="f-desc">magnitud del vector</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">θ</span><span class="f-desc">ángulo con el eje X</span><span class="f-unit">°</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Ángulo del vector resultante</div>
+      <div class="f-eq">θ = atan2(Ry, Rx)</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">θ</span><span class="f-desc">dirección del resultante</span><span class="f-unit">°</span></div>
+        <div class="f-var"><span class="f-sym">Rx</span><span class="f-desc">componente X del resultante</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">Ry</span><span class="f-desc">componente Y del resultante</span><span class="f-unit">varía</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Suma por componentes</div>
+      <div class="f-eq" style="font-size:1.1rem;">Rx = Ax + Bx<br>Ry = Ay + By</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">Rx, Ry</span><span class="f-desc">componentes del resultante</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">Ax, Ay</span><span class="f-desc">componentes del vector A</span><span class="f-unit">varía</span></div>
+        <div class="f-var"><span class="f-sym">Bx, By</span><span class="f-desc">componentes del vector B</span><span class="f-unit">varía</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Conversión km/h → m/s</div>
+      <div class="f-eq" style="font-size:1.2rem;">v(m/s) = v(km/h) ÷ 3.6</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">÷ 3.6</span><span class="f-desc">factor = 3600 s/h ÷ 1000 m/km</span><span class="f-unit">—</span></div>
+        <div class="f-var"><span class="f-sym">Ej:</span><span class="f-desc">72 km/h ÷ 3.6 = 20 m/s</span><span class="f-unit">m/s</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SIMULADOR INTERACTIVO — VECTORES
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simulador</div>
+    <h2 class="v2-sec-title">Suma vectores en tiempo real</h2>
+    <p class="v2-sec-desc">Ajusta la magnitud y el ángulo de cada vector. Ve cómo se suman gráficamente y en componentes.</p>
+  </div>
+
+  <div class="v2-sim">
+    <div class="sim-topbar" style="flex-wrap:wrap;gap:.5rem;">
+      <div class="sim-tag"><div class="sim-dot"></div> Simulador de vectores 2D</div>
+      <div class="sim-ctrl-row" style="flex-wrap:wrap;gap:.4rem;">
+        <div style="display:flex;gap:.3rem;">
+          <button class="s-btn on" id="btn2Vec">2 Vectores</button>
+          <button class="s-btn" id="btn3Vec">3 Vectores</button>
+        </div>
+        <div style="display:flex;gap:.3rem;">
+          <button class="s-btn on" id="btnMetTri">↔ Cabeza-Cola</button>
+          <button class="s-btn" id="btnMetPar">▱ Paralelogramo</button>
+        </div>
+        <button class="s-btn" id="btnReset2" title="Reiniciar">↺ Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <!-- Panel de controles -->
+      <div class="sim-sidebar">
+
+        <div class="s-label" style="color:#4cc9f0; font-weight:800;">➡️ Vector A (azul)</div>
+        <div class="s-label">Magnitud |A|</div>
+        <input type="range" class="s-range" id="slAmag" aria-label="Magnitud del vector A" min="10" max="100" value="60" step="1">
+        <div class="s-val" id="valAmag">|A| = 60</div>
+
+        <div class="s-label">Ángulo θA (°)</div>
+        <input type="range" class="s-range" id="slAang" aria-label="Ángulo del vector A en grados" min="0" max="360" value="30" step="1">
+        <div class="s-val" id="valAang">θA = 30°</div>
+
+        <div style="height:1rem"></div>
+
+        <div class="s-label" style="color:#ffd166; font-weight:800;">➡️ Vector B (amarillo)</div>
+        <div class="s-label">Magnitud |B|</div>
+        <input type="range" class="s-range" id="slBmag" aria-label="Magnitud del vector B" min="10" max="100" value="50" step="1">
+        <div class="s-val" id="valBmag">|B| = 50</div>
+
+        <div class="s-label">Ángulo θB (°)</div>
+        <input type="range" class="s-range" id="slBang" aria-label="Ángulo del vector B en grados" min="0" max="360" value="120" step="1">
+        <div class="s-val" id="valBang">θB = 120°</div>
+
+        <!-- Vector C — visible solo en modo 3 vectores -->
+        <div id="vecCControls" style="display:none;">
+          <div style="height:1rem"></div>
+          <div class="s-label" style="color:#f72585; font-weight:800;">➡️ Vector C (rosa)</div>
+          <div class="s-label">Magnitud |C|</div>
+          <input type="range" class="s-range" id="slCmag" aria-label="Magnitud del vector C" min="10" max="100" value="40" step="1">
+          <div class="s-val" id="valCmag">|C| = 40</div>
+          <div class="s-label">Ángulo θC (°)</div>
+          <input type="range" class="s-range" id="slCang" aria-label="Ángulo del vector C en grados" min="0" max="360" value="210" step="1">
+          <div class="s-val" id="valCang">θC = 210°</div>
+        </div>
+
+      </div>
+
+      <!-- Área del canvas -->
+      <div class="sim-main">
+        <!-- Valores en vivo -->
+        <div class="vec-live-grid" id="liveGrid">
+          <div class="vec-live-box">
+            <div class="vec-live-lbl">Ax</div>
+            <div class="vec-live-val" id="livAx" style="color:#4cc9f0">—</div>
+          </div>
+          <div class="vec-live-box">
+            <div class="vec-live-lbl">Ay</div>
+            <div class="vec-live-val" id="livAy" style="color:#4cc9f0">—</div>
+          </div>
+          <div class="vec-live-box">
+            <div class="vec-live-lbl">Bx</div>
+            <div class="vec-live-val" id="livBx" style="color:#ffd166">—</div>
+          </div>
+          <div class="vec-live-box">
+            <div class="vec-live-lbl">By</div>
+            <div class="vec-live-val" id="livBy" style="color:#ffd166">—</div>
+          </div>
+          <div class="vec-live-box" id="livCxBox" style="display:none;">
+            <div class="vec-live-lbl">Cx</div>
+            <div class="vec-live-val" id="livCx" style="color:#f72585">—</div>
+          </div>
+          <div class="vec-live-box" id="livCyBox" style="display:none;">
+            <div class="vec-live-lbl">Cy</div>
+            <div class="vec-live-val" id="livCy" style="color:#f72585">—</div>
+          </div>
+          <div class="vec-live-box">
+            <div class="vec-live-lbl">|R|</div>
+            <div class="vec-live-val" id="livRmag" style="color:#06d6a0">—</div>
+          </div>
+          <div class="vec-live-box">
+            <div class="vec-live-lbl">θR</div>
+            <div class="vec-live-val" id="livRang" style="color:#06d6a0">—</div>
+          </div>
+        </div>
+        <canvas id="vecCanvas" height="300" style="width:100%;"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     VIDEO EXPLICATIVO
+══════════════════════════════════════ -->
+<section class="ph-section ph-video-section" id="sec-video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>El Kit del Físico</h2>
+  <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
+  <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
+  <div class="ph-video-wrap" data-video-id="UdY3UitGre4">
+    <button type="button" class="ph-video-card" aria-label="Reproducir: El Kit del Físico" hidden>
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/UdY3UitGre4/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ph-video-overlay">
+        <span class="ph-video-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="ph-video-bar">
+        <strong>El Kit del Físico</strong>
+        <small>Pulsa para reproducir</small>
+      </span>
+    </button>
+    <div class="ph-video-frame" hidden>
+      <iframe title="El Kit del Físico" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=UdY3UitGre4" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+  <div class="ph-video-closing">
+    <p><strong>Después del video:</strong> Suma vectores por componentes y comprueba el cuadrante del resultado.</p>
+  </div></section>
+
+<!-- ═══════════════════════════════════
+     PhET INTEGRADO
+══════════════════════════════════════ -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-phet">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🧪 Laboratorio PhET</div>
+    <h2 class="v2-sec-title">Simulación de Adición de Vectores</h2>
+    <p class="v2-sec-desc">Explora vectores en 2D. Arrastra las flechas y observa cómo se forma el vector resultante.</p>
+  </div>
+  <div class="phet-wrap">
+    <iframe
+      src="https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html"
+      title="Adición de Vectores - PhET"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <p class="text-muted" style="margin-top:.8rem; font-size:.84rem;">
+    💡 <strong>Actividad sugerida:</strong> Crea dos vectores perpendiculares de igual magnitud. ¿Qué ángulo tiene el resultante? ¿Cuánto mide? Usa el Teorema de Pitágoras para verificarlo.
+  </p>
+  <p class="phet-mobile-note">📱 La simulación PhET funciona mejor en computador. En móvil puedes abrir <a href="https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html" target="_blank" rel="noopener" style="color:#ffd166;">este enlace</a> directamente.</p>
+</section>
+
+<!-- ═══════════════════════════════════
+     TIPS Y ERRORES COMUNES
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">📐</div>
+      <h4>Convierte siempre al SI primero</h4>
+      <p>Antes de resolver cualquier problema, convierte todas las magnitudes a metros, kilogramos y segundos. Mezclar km/h con m/s es el error más frecuente en exámenes.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">➡️</div>
+      <h4>No sumes magnitudes de vectores directamente</h4>
+      <p>Si dos fuerzas son 3 N y 4 N, el resultado NO siempre es 7 N. Depende del ángulo entre ellas. Si son perpendiculares, el resultado es 5 N (Pitágoras).</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">📏</div>
+      <h4>Distancia ≠ Desplazamiento</h4>
+      <p>La distancia es el camino total recorrido (escalar). El desplazamiento es la diferencia entre la posición final e inicial (vectorial). Si das una vuelta completa: distancia > 0 pero desplazamiento = 0.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🌐</div>
+      <h4>El ángulo siempre va referido a un eje</h4>
+      <p>Cuando describes un vector, siempre indica respecto a qué eje mides el ángulo. "40° con el eje X" es diferente a "40° con el eje Y". En Colombia solemos usar el norte como referencia en geografía.</p>
+    </div>
+  </div>
+
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes en el ICFES</div>
+  <div class="error-table-card">
+    <div class="err-row">
+      <div class="err-cell err-head err-bad">❌ Error frecuente</div>
+      <div class="err-cell err-head err-good">✅ Lo correcto</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Sumar directamente las magnitudes: "A = 3 N y B = 4 N → R = 7 N".</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La magnitud del resultante depende del ángulo entre los vectores. Si son perpendiculares: |R| = √(3²+4²) = 5 N.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir rapidez (escalar) con velocidad (vectorial).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La rapidez es |v| — solo el valor. La velocidad incluye dirección y sentido. Un carro en una curva puede tener rapidez constante pero velocidad variable.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Usar sen y cos al revés al descomponer vectores.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>El lado <em>adyacente</em> al ángulo usa coseno. El lado <em>opuesto</em> usa seno. Dibuja siempre el triángulo rectángulo del vector para no confundirte.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Olvidar convertir unidades: calcular con 72 km/h en lugar de 20 m/s.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Divide entre 3.6: 72 km/h ÷ 3.6 = 20 m/s. Las fórmulas de física usan el SI, por lo que las unidades deben estar en metros y segundos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     QUIZ ICFES
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas estilo ICFES. Léelas con calma, no hay tiempo límite. Al final verás tu puntaje.</p>
+  </div>
+
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q" id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+    </div>
+
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-big" id="scoreBig">0/5</div>
+        <div class="score-sub">respuestas correctas</div>
+      </div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     NAVEGACIÓN INFERIOR
+══════════════════════════════════════ -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<!-- ═══════════════════════════════════
+     PIE DE PÁGINA — lumcab
+══════════════════════════════════════ -->
+<!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
+  <h2>Una ruta por el patio</h2>
+  <p>Caminas 6 m al este y luego 8 m al norte. ¿Cuál es la magnitud del desplazamiento?</p>
+  <form data-ph-answer="10" data-ph-tolerance="0.001">
+    <label for="ph-respuesta">Tu respuesta en m</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>Dibuja un triángulo rectángulo. Los tramos son los catetos.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>La distancia recorrida es 6 + 8 = 14 m.</li>
+      <li>El desplazamiento conecta inicio y final: √(6² + 8²) = √100.</li>
+      <li>Su magnitud es 10 m. Para describir el vector completo también debes indicar su dirección.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <p class="ph-kicker">PRACTICA A TU RITMO</p>
+  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
+  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q3" data-ph-ejercicio data-tipo="opcion" data-respuesta="0">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">Expresa en notación científica el diámetro de un grano de polen que mide 0,000045 m.</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q3-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">4,5 × 10⁻⁵ m</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q3-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">4,5 × 10⁻⁴ m</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q3-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">45 × 10⁻⁶ m</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q3-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">0,45 × 10⁻⁴ m</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> A) 4,5 × 10⁻⁵ m</p>
+        <p>El primer dígito distinto de cero es 4 y la coma se corre 5 lugares a la derecha: 4,5 × 10⁻⁵ m. La notación científica estándar exige un solo dígito distinto de cero antes de la coma.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q4" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 2</p>
+      <p class="ph-ej-enunciado">Un vector A tiene magnitud 80 N y apunta a 30° sobre el eje horizontal positivo. Su componente rectangular en el eje horizontal (Aₓ) es:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q4-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">40 N</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q4-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">69,28 N</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q4-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">80 N</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C1-Q4-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">120 N</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) 69,28 N</p>
+        <p>Aₓ = A·cos(30°) = 80 × 0,866 ≈ 69,28 N. La componente vertical sería Aᵧ = 80·sen(30°) = 40 N.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q5" data-ph-ejercicio data-tipo="numerica" data-respuesta="30" data-unidad="m/s" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 3</p>
+      <p class="ph-ej-enunciado">Realiza las conversiones al SI: a) una velocidad de 108 km/h a m/s; b) un volumen de 250 cm³ a m³. Escribe solo el resultado de la velocidad en m/s.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P1-C1-Q5-respuesta">Tu respuesta en m/s</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P1-C1-Q5-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P1-C1-Q5-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P1-C1-Q5-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>1 km = 1000 m y 1 h = 3600 s; 1 m³ = 10⁶ cm³.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 30 m/s</p>
+        <p>108 km/h = 30 m/s (3,0 × 10¹ m/s). El volumen equivalente es 250 cm³ = 2,5 × 10⁻⁴ m³.</p>
+        <ol class="ph-ej-pasos">
+          <li>Velocidad: 108 km/h × (1000 m / 1 km) × (1 h / 3600 s) = 30 m/s = 3,0 × 10¹ m/s.</li>
+          <li>Volumen: 250 cm³ × (1 m³ / 10⁶ cm³) = 2,5 × 10⁻⁴ m³.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q6" data-ph-ejercicio data-tipo="numerica" data-respuesta="63.25" data-unidad="m" data-tolerancia="0.05">
+      <p class="ph-ej-num">Ejercicio 4</p>
+      <p class="ph-ej-enunciado">Un excursionista camina dos desplazamientos sucesivos: d₁ = (20î + 30ĵ) m y d₂ = (40î − 10ĵ) m. Calcula la magnitud física del desplazamiento total resultante dR = d₁ + d₂.</p>
+      <figure class="ph-ej-figura"><svg class="ph-figura" viewBox="0 0 720 360" role="img" aria-label="Suma gráfica de d1=(20,30) m y d2=(40,-10) m a escala igual en ambos ejes" xmlns="http://www.w3.org/2000/svg"><rect class="ph-figura-bg" x="0" y="0" width="100%" height="100%" rx="14"/><line x1="120" y1="40" x2="120" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="170" y1="40" x2="170" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="220" y1="40" x2="220" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="270" y1="40" x2="270" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="320" y1="40" x2="320" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="370" y1="40" x2="370" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="420" y1="40" x2="420" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="470" y1="40" x2="470" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="520" y1="40" x2="520" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="570" y1="40" x2="570" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="620" y1="40" x2="620" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="670" y1="40" x2="670" y2="340" stroke="#e4eceb" stroke-width="1"/><line x1="70" y1="290" x2="670" y2="290" stroke="#e4eceb" stroke-width="1"/><line x1="70" y1="240" x2="670" y2="240" stroke="#e4eceb" stroke-width="1"/><line x1="70" y1="190" x2="670" y2="190" stroke="#e4eceb" stroke-width="1"/><line x1="70" y1="140" x2="670" y2="140" stroke="#e4eceb" stroke-width="1"/><line x1="70" y1="90" x2="670" y2="90" stroke="#e4eceb" stroke-width="1"/><line x1="70" y1="40" x2="670" y2="40" stroke="#e4eceb" stroke-width="1"/><line x1="70" y1="-10" x2="670" y2="-10" stroke="#e4eceb" stroke-width="1"/><line x1="120.0" y1="290.0" x2="670.6" y2="290.0" stroke="#36506f" stroke-width="2" stroke-linecap="round"/><polygon points="680.0,290.0 670.6,294.6 670.6,285.4" fill="#36506f"/><line x1="120.0" y1="290.0" x2="120.0" y2="44.4" stroke="#36506f" stroke-width="2" stroke-linecap="round"/><polygon points="120.0,35.0 124.6,44.4 115.4,44.4" fill="#36506f"/><text x="684" y="296" text-anchor="start" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#36506f">x (m)</text><text x="130" y="38" text-anchor="start" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#36506f">y (m)</text><line x1="120" y1="140.0" x2="220.0" y2="140.0" stroke="#146b70" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="220.0" y1="290" x2="220.0" y2="140.0" stroke="#146b70" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="120.0" y1="290.0" x2="214.3" y2="148.5" stroke="#146b70" stroke-width="4" stroke-linecap="round"/><polygon points="220.0,140.0 218.5,151.3 210.1,145.7" fill="#146b70"/><line x1="220.0" y1="140.0" x2="410.1" y2="187.5" stroke="#b0662d" stroke-width="4" stroke-linecap="round"/><polygon points="420.0,190.0 408.9,192.4 411.3,182.6" fill="#b0662d"/><text x="210.0" y="128.0" text-anchor="end" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#146b70">d₁ = (20, 30) m</text><text x="428.0" y="214.0" text-anchor="start" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#b0662d">d₂ = (40, −10) m</text><text x="112" y="312" text-anchor="start" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#36506f">O</text><text x="360" y="345" text-anchor="middle" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#536d74">Cuadrícula: 1 cuadro = 10 m en ambos ejes</text></svg></figure>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P1-C1-Q6-respuesta">Tu respuesta en m</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P1-C1-Q6-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P1-C1-Q6-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P1-C1-Q6-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Suma las componentes correspondientes y luego aplica el teorema de Pitágoras.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 63,25 m</p>
+        <p>El vector resultante es dR = (60î + 20ĵ) m y su magnitud es √(60² + 20²) = √4000 ≈ 63,25 m.</p>
+        <ol class="ph-ej-pasos">
+          <li>Suma por componentes: dR = (20 + 40)î + (30 − 10)ĵ = (60î + 20ĵ) m.</li>
+          <li>Magnitud: |dR| = √(60² + 20²) = √3600 + 400 = √4000 ≈ 63,25 m.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q8" data-ph-ejercicio data-tipo="numerica" data-respuesta="-150" data-unidad="N" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 5</p>
+      <p class="ph-ej-enunciado">La fuerza del viento sobre un colector solar se describe con el vector F de magnitud 300 N a 120° respecto al eje horizontal positivo. Calcula la componente rectangular Fₓ (en N).</p>
+      <figure class="ph-ej-figura"><svg class="ph-figura" viewBox="0 0 720 360" role="img" aria-label="Vector fuerza de 300 N a 120 grados respecto al eje horizontal positivo, con componentes" xmlns="http://www.w3.org/2000/svg"><rect class="ph-figura-bg" x="0" y="0" width="100%" height="100%" rx="14"/><line x1="80" y1="290" x2="670" y2="290" stroke="#9fb8b6" stroke-width="2"/><line x1="360" y1="330" x2="360" y2="45" stroke="#9fb8b6" stroke-width="2"/><line x1="360.0" y1="290.0" x2="640.6" y2="290.0" stroke="#36506f" stroke-width="2" stroke-linecap="round"/><polygon points="650.0,290.0 640.6,294.6 640.6,285.4" fill="#36506f"/><line x1="360.0" y1="290.0" x2="360.0" y2="69.3" stroke="#36506f" stroke-width="2" stroke-linecap="round"/><polygon points="360.0,60.0 364.6,69.3 355.4,69.3" fill="#36506f"/><text x="664" y="296" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#36506f">x</text><text x="370" y="54" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#36506f">y</text><line x1="267.0" y1="128.9" x2="267.0" y2="290" stroke="#69549c" stroke-width="2" stroke-dasharray="6 5"/><line x1="267.0" y1="128.9" x2="360" y2="128.9" stroke="#69549c" stroke-width="2" stroke-dasharray="6 5"/><line x1="360.0" y1="290.0" x2="272.5" y2="138.5" stroke="#b13a48" stroke-width="5" stroke-linecap="round"/><polygon points="267.0,128.9 277.3,135.8 267.8,141.2" fill="#b13a48"/><path d="M412 290 A52 52 0 0 0 334.0 245.0" fill="none" stroke="#b0662d" stroke-width="3"/><text x="422" y="244" text-anchor="start" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#b0662d">120°</text><text x="430" y="314" text-anchor="start" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#536d74">0°</text><text x="259.00000000000006" y="110.91927489609441" text-anchor="end" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#b13a48">F = 300 N</text><text x="267.00000000000006" y="318" text-anchor="middle" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#69549c">Fₓ = −150 N</text><text x="372" y="134.9192748960944" text-anchor="start" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#69549c">F_y = 260 N</text><text x="352" y="316" text-anchor="start" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#36506f">O</text><text x="90" y="42" text-anchor="start" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#536d74">Vector desde el origen: 120° sobre el eje horizontal positivo</text></svg></figure>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1001-P1-C1-Q8-respuesta">Tu respuesta en N</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1001-P1-C1-Q8-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1001-P1-C1-Q8-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1001-P1-C1-Q8-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>cos(120°) es negativo: el vector está en el segundo cuadrante.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> -150 N</p>
+        <p>Fₓ = 300·cos(120°) = −150 N. El signo negativo indica que la componente horizontal apunta hacia la izquierda (oeste). La componente vertical es Fᵧ = 300·sen(120°) ≈ 259,8 N.</p>
+        <ol class="ph-ej-pasos">
+          <li>Fₓ = F·cos θ = 300 N × cos(120°) = 300 × (−0,5) = −150 N.</li>
+          <li>Fᵧ = F·sen θ = 300 N × sen(120°) ≈ 259,8 N.</li>
+          <li>El signo negativo de Fₓ indica sentido hacia el oeste (izquierda) en el sistema cartesiano.</li>
+        </ol>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="introduccion-a-la-fisica.html"><small>← Tema anterior</small>Introducción a la Física</a><a href="describir-el-movimiento.html"><small>Siguiente tema →</small>Describir el movimiento</a></nav>
+</main>
+<footer class="vl-footer">
+  <div>
+    <strong>VirtualLab</strong>
+    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+  </div>
+  <a href="../index.html">Explorar las dos áreas ↑</a>
+</footer>
+
+<!-- ═══════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script>
+/* ==========================================
+   0. VIDEO — CLICK TO PLAY
+========================================== */
+
+/* ==========================================
+   1. BARRA DE PROGRESO DE LECTURA
+========================================== */
+(function() {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (scrollTop / docH * 100) + '%';
+  }, { passive: true });
+})();
+
+/* ==========================================
+   2. PARTÍCULAS DEL HERO
+========================================== */
+(function() {
+  const layer = document.getElementById('heroParticles');
+  const colors = ['#4361ee','#4cc9f0','#3a0ca3','rgba(76,201,240,.5)'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div');
+    d.className = 'p-dot';
+    const size = Math.random() * 5 + 2;
+    d.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      left:${Math.random() * 100}%;
+      bottom:-20px;
+      animation-duration:${7 + Math.random() * 10}s;
+      animation-delay:${Math.random() * 8}s;
+      opacity:${.3 + Math.random() * .5};
+    `;
+    layer.appendChild(d);
+  }
+})();
+
+/* ==========================================
+   3. ANIMACIONES AL HACER SCROLL
+========================================== */
+(function() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+})();
+
+/* ==========================================
+   4. TABS DE TEORÍA
+========================================== */
+(function() {
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('section') || btn.parentElement.parentElement;
+      group.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      group.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = group.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* ==========================================
+   5. COPIAR TEORÍA AL PORTAPAPELES
+========================================== */
+document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.target);
+    if (!target) return;
+    const text = target.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅ ¡Copiado!';
+      btn.classList.add('done');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar para mis apuntes';
+        btn.classList.remove('done');
+      }, 2500);
+    }).catch(() => {
+      btn.textContent = '⚠️ Copia manualmente';
+    });
+  });
+});
+
+/* ==========================================
+   6. SIMULADOR DE VECTORES 2D
+========================================== */
+(function() {
+  const canvas = document.getElementById('vecCanvas');
+  const ctx    = canvas.getContext('2d');
+
+  let numVecs = 2;
+  let method  = 'tri';
+
+  const slAmag = document.getElementById('slAmag'), slAang = document.getElementById('slAang');
+  const slBmag = document.getElementById('slBmag'), slBang = document.getElementById('slBang');
+  const slCmag = document.getElementById('slCmag'), slCang = document.getElementById('slCang');
+  const valAmag = document.getElementById('valAmag'), valAang = document.getElementById('valAang');
+  const valBmag = document.getElementById('valBmag'), valBang = document.getElementById('valBang');
+  const valCmag = document.getElementById('valCmag'), valCang = document.getElementById('valCang');
+
+  const livAx = document.getElementById('livAx'), livAy = document.getElementById('livAy');
+  const livBx = document.getElementById('livBx'), livBy = document.getElementById('livBy');
+  const livCx = document.getElementById('livCx'), livCy = document.getElementById('livCy');
+  const livRmag = document.getElementById('livRmag'), livRang = document.getElementById('livRang');
+  const livCxBox = document.getElementById('livCxBox'), livCyBox = document.getElementById('livCyBox');
+
+  const btn2Vec      = document.getElementById('btn2Vec');
+  const btn3Vec      = document.getElementById('btn3Vec');
+  const btnMetTri    = document.getElementById('btnMetTri');
+  const btnMetPar    = document.getElementById('btnMetPar');
+  const vecCControls = document.getElementById('vecCControls');
+  const liveGrid     = document.getElementById('liveGrid');
+
+  function deg2rad(d) { return d * Math.PI / 180; }
+
+  function drawArrow(ox, oy, vx, vy, color, label) {
+    if (Math.hypot(vx, vy) < 1) return;
+    const angle = Math.atan2(vy, vx);
+    const ex = ox + vx, ey = oy + vy;
+    const hs = 11;
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color;
+    ctx.lineWidth = 2.5; ctx.shadowColor = color; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - hs * Math.cos(angle - 0.38), ey - hs * Math.sin(angle - 0.38));
+    ctx.lineTo(ex - hs * Math.cos(angle + 0.38), ey - hs * Math.sin(angle + 0.38));
+    ctx.closePath(); ctx.fill();
+    if (label) {
+      ctx.font = 'bold 13px Segoe UI';
+      ctx.fillText(label, ex + 8, ey - 4);
+    }
+    ctx.restore();
+  }
+
+  function drawDashed(x1, y1, x2, y2, color) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+    ctx.globalAlpha = 0.42; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function resize() { 
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.offsetWidth * dpr; 
+    canvas.height = 300 * dpr; 
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.scale(dpr, dpr);
+  }
+
+  function draw() {
+    const W = canvas.offsetWidth, H = 300;
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(0,0,0,.4)';
+    ctx.beginPath(); ctx.roundRect(0, 0, W, H, 10); ctx.fill();
+
+    const ox = W / 2, oy = H / 2;
+
+    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.font = '11px Segoe UI';
+    ctx.fillText('x', W - 18, oy - 6); ctx.fillText('y', ox + 6, 16);
+
+    const sc = 1.4;
+    const aMag = +slAmag.value, aAng = +slAang.value;
+    const bMag = +slBmag.value, bAng = +slBang.value;
+    const cMag = numVecs === 3 ? +slCmag.value : 0;
+    const cAng = numVecs === 3 ? +slCang.value : 0;
+
+    const aRad = deg2rad(aAng), bRad = deg2rad(bAng), cRad = deg2rad(cAng);
+    const ax = aMag * Math.cos(aRad), ay = -aMag * Math.sin(aRad);
+    const bx = bMag * Math.cos(bRad), by = -bMag * Math.sin(bRad);
+    const cvx = cMag * Math.cos(cRad), cvy = -cMag * Math.sin(cRad);
+    const rx = ax + bx + cvx, ry = ay + by + cvy;
+
+    valAmag.textContent = `|A| = ${aMag}`; valAang.textContent = `θA = ${aAng}°`;
+    valBmag.textContent = `|B| = ${bMag}`; valBang.textContent = `θB = ${bAng}°`;
+    if (numVecs === 3) { valCmag.textContent = `|C| = ${cMag}`; valCang.textContent = `θC = ${cAng}°`; }
+
+    livAx.textContent = (aMag * Math.cos(aRad)).toFixed(1);
+    livAy.textContent = (aMag * Math.sin(aRad)).toFixed(1);
+    livBx.textContent = (bMag * Math.cos(bRad)).toFixed(1);
+    livBy.textContent = (bMag * Math.sin(bRad)).toFixed(1);
+    if (numVecs === 3) {
+      livCx.textContent = (cMag * Math.cos(cRad)).toFixed(1);
+      livCy.textContent = (cMag * Math.sin(cRad)).toFixed(1);
+    }
+    const rMag = Math.hypot(rx, ry);
+    livRmag.textContent = rMag.toFixed(1);
+    livRang.textContent = Math.hypot(rx, ry) < 1e-8 ? 'Sin dirección' : ((Math.atan2(-ry, rx) * 180 / Math.PI + 360) % 360).toFixed(1) + '°';
+
+    if (method === 'tri') {
+      // ── CABEZA-COLA ──
+      drawArrow(ox, oy, ax*sc, ay*sc, '#4cc9f0', 'A');
+      drawArrow(ox+ax*sc, oy+ay*sc, bx*sc, by*sc, '#ffd166', 'B');
+      if (numVecs === 3) {
+        drawArrow(ox+(ax+bx)*sc, oy+(ay+by)*sc, cvx*sc, cvy*sc, '#f72585', 'C');
+      }
+      drawArrow(ox, oy, rx*sc, ry*sc, '#06d6a0', 'R');
+    } else {
+      // ── PARALELOGRAMO ──
+      // Paso 1: paralelogramo de A + B
+      drawArrow(ox, oy, ax*sc, ay*sc, '#4cc9f0', 'A');
+      drawArrow(ox, oy, bx*sc, by*sc, '#ffd166', 'B');
+      const tipAx = ox+ax*sc, tipAy = oy+ay*sc;
+      const tipBx = ox+bx*sc, tipBy = oy+by*sc;
+      const r1x = ax+bx, r1y = ay+by;
+      const tipR1x = ox+r1x*sc, tipR1y = oy+r1y*sc;
+      drawDashed(tipAx, tipAy, tipR1x, tipR1y, '#ffd166');
+      drawDashed(tipBx, tipBy, tipR1x, tipR1y, '#4cc9f0');
+
+      if (numVecs === 2) {
+        drawArrow(ox, oy, rx*sc, ry*sc, '#06d6a0', 'R');
+      } else {
+        // R1 = A+B en semi-transparente
+        drawArrow(ox, oy, r1x*sc, r1y*sc, 'rgba(6,214,160,0.45)', 'R₁');
+        // Paso 2: paralelogramo de R1 + C
+        drawArrow(ox, oy, cvx*sc, cvy*sc, '#f72585', 'C');
+        const tipCx = ox+cvx*sc, tipCy = oy+cvy*sc;
+        const tipFx = ox+(r1x+cvx)*sc, tipFy = oy+(r1y+cvy)*sc;
+        drawDashed(tipR1x, tipR1y, tipFx, tipFy, '#f72585');
+        drawDashed(tipCx,  tipCy,  tipFx, tipFy, 'rgba(6,214,160,0.55)');
+        drawArrow(ox, oy, rx*sc, ry*sc, '#06d6a0', 'R');
+      }
+    }
+
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function setNumVecs(n) {
+    numVecs = n;
+    btn2Vec.classList.toggle('on', n === 2);
+    btn3Vec.classList.toggle('on', n === 3);
+    vecCControls.style.display = n === 3 ? 'block' : 'none';
+    livCxBox.style.display = n === 3 ? '' : 'none';
+    livCyBox.style.display = n === 3 ? '' : 'none';
+    liveGrid.style.gridTemplateColumns = n === 3 ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)';
+    draw();
+  }
+
+  function setMethod(m) {
+    method = m;
+    btnMetTri.classList.toggle('on', m === 'tri');
+    btnMetPar.classList.toggle('on', m === 'par');
+    draw();
+  }
+
+  btn2Vec.addEventListener('click', () => setNumVecs(2));
+  btn3Vec.addEventListener('click', () => setNumVecs(3));
+  btnMetTri.addEventListener('click', () => setMethod('tri'));
+  btnMetPar.addEventListener('click', () => setMethod('par'));
+
+  [slAmag, slAang, slBmag, slBang, slCmag, slCang].forEach(s => {
+    if (s) s.addEventListener('input', draw);
+  });
+
+  document.getElementById('btnReset2').addEventListener('click', () => {
+    slAmag.value = 60; slAang.value = 30;
+    slBmag.value = 50; slBang.value = 120;
+    slCmag.value = 40; slCang.value = 210;
+    setNumVecs(2); setMethod('tri');
+  });
+
+  window.addEventListener('resize', () => { resize(); draw(); });
+  resize(); draw();
+})();
+
+/* ==========================================
+   7. QUIZ ICFES
+========================================== */
+(function() {
+  const preguntas = [
+    {
+      q: '¿Cuál de las siguientes es una magnitud vectorial?',
+      opts: ['A) Temperatura', 'B) Masa', 'C) Fuerza', 'D) Volumen'],
+      ans: 2,
+      fb: '✓ Correcto. La fuerza tiene magnitud, dirección y sentido, por lo que es vectorial. La temperatura, masa y volumen solo tienen valor y unidad: son escalares.'
+    },
+    {
+      q: 'Un estudiante en Neiva convierte 90 km/h a m/s. ¿Cuál es el resultado correcto?',
+      opts: ['A) 9 m/s', 'B) 25 m/s', 'C) 32.4 m/s', 'D) 324 m/s'],
+      ans: 1,
+      fb: '✓ Correcto. 90 km/h ÷ 3.6 = 25 m/s. O también: 90 × (1000/3600) = 90000/3600 = 25 m/s.'
+    },
+    {
+      q: 'Dos vectores perpendiculares tienen magnitudes de 6 N y 8 N. ¿Cuál es la magnitud del vector resultante?',
+      opts: ['A) 14 N', 'B) 2 N', 'C) 10 N', 'D) 100 N'],
+      ans: 2,
+      fb: '✓ Correcto. Como son perpendiculares: |R| = √(6² + 8²) = √(36 + 64) = √100 = 10 N. Se aplica el Teorema de Pitágoras.'
+    },
+    {
+      q: 'Un vector F de 50 N forma un ángulo de 30° con el eje X. ¿Cuál es su componente vertical Fy?',
+      opts: ['A) 43.3 N', 'B) 25 N', 'C) 50 N', 'D) 0 N'],
+      ans: 1,
+      fb: '✓ Correcto. Fy = |F| · sen(30°) = 50 × 0.5 = 25 N. La componente vertical usa el seno del ángulo.'
+    },
+    {
+      q: '¿Qué unidad del SI corresponde a la medición de la fuerza?',
+      opts: ['A) Julio (J)', 'B) Watt (W)', 'C) Newton (N)', 'D) Pascal (Pa)'],
+      ans: 2,
+      fb: '✓ Correcto. El Newton (N) es la unidad SI de la fuerza. 1 N = 1 kg·m/s². El Julio es energía, el Watt es potencia y el Pascal es presión.'
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+  const qText = document.getElementById('qText');
+  const qOpts = document.getElementById('qOpts');
+  const qFb   = document.getElementById('qFb');
+  const qNext = document.getElementById('qNext');
+  const quizFill = document.getElementById('quizFill');
+  const quizCnt  = document.getElementById('quizCnt');
+  const quizBody = document.getElementById('quizBody');
+  const quizResult = document.getElementById('quizResult');
+  const scoreBig = document.getElementById('scoreBig');
+  const scoreMsg = document.getElementById('scoreMsg');
+  const scoreHint = document.getElementById('scoreHint');
+  const qRestart = document.getElementById('qRestart');
+
+  const letters = ['A', 'B', 'C', 'D'];
+
+  function render() {
+    answered = false;
+    const p = preguntas[current];
+    qText.textContent = p.q;
+    quizCnt.textContent = `Pregunta ${current + 1} de ${preguntas.length}`;
+    quizFill.style.width = (current / preguntas.length * 100) + '%';
+    qFb.className = 'quiz-fb';
+    qFb.textContent = '';
+    qNext.style.display = 'none';
+
+    qOpts.innerHTML = '';
+    p.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.style.cssText = `
+        display:flex; align-items:center; gap:.8rem;
+        width:100%; padding:1rem 1.1rem;
+        background:rgba(255,255,255,.06);
+        border:1px solid rgba(255,255,255,.15);
+        border-radius:10px; cursor:pointer;
+        font-size:1rem; font-family:inherit;
+        color:#ffffff; text-align:left;
+        min-height:54px; transition:all .2s;
+      `;
+      const ltr = document.createElement('span');
+      ltr.className = 'opt-ltr';
+      ltr.textContent = letters[i];
+      ltr.style.cssText = `
+        display:flex; align-items:center; justify-content:center;
+        width:36px; height:36px; border-radius:50%; flex-shrink:0;
+        background:linear-gradient(135deg,#4361ee,#3a0ca3);
+        color:#fff; font-weight:900; font-size:.9rem;
+        box-shadow:0 0 12px rgba(67,97,238,.5);
+      `;
+      const txt = document.createTextNode(opt.replace(/^[ABCD]\) /, ''));
+      btn.appendChild(ltr);
+      btn.appendChild(txt);
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        qOpts.querySelectorAll('.quiz-opt').forEach(b => b.classList.add('answered'));
+        if (i === p.ans) {
+          btn.classList.add('correct');
+          btn.style.background = 'rgba(6,214,160,.18)';
+          btn.style.borderColor = '#06d6a0';
+          ltr.style.background  = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          score++;
+          qFb.textContent = p.fb;
+          qFb.className = 'quiz-fb ok-fb show';
+        } else {
+          btn.classList.add('wrong');
+          btn.style.background = 'rgba(230,57,70,.18)';
+          btn.style.borderColor = '#e63946';
+          ltr.style.background  = 'linear-gradient(135deg,#e63946,#9b2226)';
+          const correctBtn = qOpts.querySelectorAll('.quiz-opt')[p.ans];
+          correctBtn.classList.add('correct');
+          correctBtn.style.background   = 'rgba(6,214,160,.18)';
+          correctBtn.style.borderColor  = '#06d6a0';
+          const correctLtr = correctBtn.querySelector('.opt-ltr');
+          if (correctLtr) correctLtr.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+          qFb.textContent = '✗ Incorrecto. ' + p.fb;
+          qFb.className = 'quiz-fb err-fb show';
+        }
+        qNext.style.display = 'inline-flex';
+      });
+      qOpts.appendChild(btn);
+    });
+  }
+
+  qNext.addEventListener('click', () => {
+    current++;
+    if (current >= preguntas.length) showResult();
+    else render();
+  });
+
+  function showResult() {
+    quizFill.style.width = '100%';
+    quizBody.style.display = 'none';
+    document.querySelector('.quiz-foot').style.display = 'none';
+    quizResult.classList.add('show');
+    scoreBig.textContent = score + '/' + preguntas.length;
+
+    const pct = score / preguntas.length;
+    if (pct === 1) {
+      scoreMsg.textContent = '🏆 ¡Perfecto! Dominaste el tema.';
+      scoreHint.textContent = 'Excelente comprensión de magnitudes y vectores. Estás listo para Cinemática.';
+    } else if (pct >= 0.6) {
+      scoreMsg.textContent = '👍 ¡Bien! Vas por buen camino.';
+      scoreHint.textContent = 'Repasa los temas en los que fallaste y vuelve a intentarlo.';
+    } else {
+      scoreMsg.textContent = '📖 Necesitas repasar más.';
+      scoreHint.textContent = 'Vuelve a leer la teoría sobre vectores y unidades. ¡Puedes mejorar!';
+    }
+  }
+
+  qRestart.addEventListener('click', () => {
+    current = 0; score = 0;
+    quizBody.style.display = '';
+    document.querySelector('.quiz-foot').style.display = '';
+    quizResult.classList.remove('show');
+    render();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

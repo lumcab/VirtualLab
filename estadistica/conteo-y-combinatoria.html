@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Conteo y combinatoria · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <script defer src="../js/rutas.js"></script>
+  </head>
+  <body class="vl-page estadistica">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a>
+        <a href="../ciencias/index.html">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-lesson">
+        <a class="vl-back" href="index.html">← Ruta de Estadística</a>
+        <p class="vl-eyebrow">Probabilidad / GUÍA INICIAL</p>
+        <h1>Conteo y combinatoria</h1>
+        <p class="vl-intro">Decidir si importa el orden al contar posibilidades.</p>
+        <p class="vl-prerequisite">Antes de empezar, repasa <a href="probabilidad-y-conjuntos.html">Probabilidad y Conjuntos</a>.</p>
+
+        <!-- Explicación principal -->
+        <section>
+          <h2>La idea principal</h2>
+          <p>Si una elección tiene m opciones y otra tiene n, cada combinación produce m × n posibilidades. Las permutaciones consideran el orden; las combinaciones no. Elegir r elementos de n sin repetición y sin importar el orden se cuenta con n!/(r!(n − r)!).</p>
+        </section>
+
+        <!-- Ejemplo resuelto -->
+        <section class="vl-example">
+          <p class="vl-eyebrow">PASO A PASO</p>
+          <h2>Un ejemplo para entenderlo</h2>
+          <p>Con 3 camisetas y 2 pantalones puedes formar 3 × 2 = 6 conjuntos. Elegir 2 estudiantes de 4 produce 4!/(2!2!) = 6 parejas.</p>
+        </section>
+
+        <!-- Práctica con comprobación -->
+        <section class="vl-practice">
+          <h2>Ahora prueba tú</h2>
+          <form data-answer="12" data-explanation="Por cada bebida existen 3 platos: 4 × 3 = 12.">
+            <label for="respuesta">Hay 4 bebidas y 3 platos. ¿Cuántas combinaciones de una bebida y un plato hay?</label>
+            <div class="vl-answer">
+              <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
+              <button class="vl-button" type="submit">Comprobar</button>
+            </div>
+            <p class="vl-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>Por cada bebida existen 3 platos: 4 × 3 = 12.</p>
+          </details>
+        </section>
+        <aside class="vl-help">Esta guía es una primera aproximación al tema. Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.</aside>
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="probabilidad-y-conjuntos.html"><small>← Tema anterior</small>Probabilidad y Conjuntos</a>
+          <a href="probabilidad-condicional-e-independencia.html"><small>Siguiente tema →</small>Probabilidad condicional e independencia</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div>
+        <strong>VirtualLab</strong>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+      </div>
+      <a href="../index.html">Explorar las dos áreas ↑</a>
+    </footer>
+  </body>
+</html>

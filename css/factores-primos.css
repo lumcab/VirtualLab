@@ -1,0 +1,115 @@
+/* Factores Primos: árbol, criba y escalera en la paleta de Matemáticas. */
+html[data-lesson="factores-primos"] {
+  --accent-a: #6744a6;
+  --accent-b: #503181;
+  --accent-c: #d0baff;
+  --accent-grad: linear-gradient(135deg, #60449c, #7457a9);
+}
+html[data-theme="light"][data-lesson="factores-primos"] { --accent-c: #5636a0; }
+.fp-intro { padding-bottom: 0; }
+.fp-intro .fp-mission {
+  padding: 20px 24px;
+  border: 1px solid var(--nl-line);
+  border-radius: 16px;
+  background: var(--vl-surface, #fff);
+}
+.fp-intro .fp-mission h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.fp-mission p { margin-top: 8px; }
+.fp-video-wrap { padding: 0; }
+.fp-video-wrap .nl-video-copy p { margin-block: .6rem; }
+
+.fp-tree {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 340px);
+  color: #25183a;
+}
+.fp-branches, .fp-leaves {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  width: 100%;
+  padding-top: 24px;
+}
+.fp-branches::before, .fp-leaves::before {
+  position: absolute;
+  top: 11px;
+  left: 25%;
+  right: 25%;
+  height: 14px;
+  border: 2px solid #ddccff;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  content: "";
+}
+.fp-branches::after, .fp-leaves::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 12px;
+  border-left: 2px solid #ddccff;
+  content: "";
+}
+.fp-branch { display: grid; justify-items: center; width: 100%; }
+.fp-node {
+  display: grid;
+  place-items: center;
+  min-width: clamp(32px, 5.2vw, 55px);
+  min-height: clamp(32px, 5vw, 48px);
+  border-radius: 10px;
+  background: #cdbeff;
+  font-size: clamp(1rem, 3vw, 1.55rem);
+  line-height: 1;
+}
+.fp-root { background: #ffd48d; }
+.fp-branch > .fp-node { animation: fp-factor-in .45s ease-out .18s both; }
+.fp-leaves .fp-node { background: #a9edd6; animation: fp-factor-in .55s ease-out .48s both; }
+@keyframes fp-factor-in {
+  from { opacity: .45; transform: translateY(-9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fp-hero-art .nl-equation { font-size: clamp(1.14rem, 3.5vw, 1.95rem); }
+
+.fp-page .v2-wrap { scroll-margin-top: 14px; }
+.fp-page :is(.sim-card, .game-card) { background: var(--surface); border-color: var(--border); }
+.fp-page :is(.sim-tb, .game-tb, .stair-box, .sieve-info) { background: var(--bg2); border-color: var(--border); }
+.fp-page .sim-dot { background: var(--accent-c); box-shadow: none; animation: none; }
+.fp-page .sn-slider { min-height: 44px; accent-color: var(--accent-c); }
+.fp-page :is(.sn-big, .game-number) { color: var(--accent-c); background: none; -webkit-text-fill-color: currentColor; }
+.fp-page :is(.stair-p, .stair-result, .g-stat-val) { color: var(--accent-c); }
+.fp-page .stair-result { background: var(--bg); border-color: var(--border); }
+.fp-page .sieve-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.fp-page .sg-cell { font-variant-numeric: tabular-nums; }
+.fp-page .sg-cell.prime-num { color: var(--green); border-color: var(--green); box-shadow: none; transform: none; }
+.fp-page .sg-cell.composite-num, .fp-page .sg-cell.special-num { color: var(--text-muted); }
+.fp-page .sg-cell.current-prime { color: var(--accent-c); border-color: var(--accent-c); outline: 2px solid var(--accent-c); box-shadow: none; transform: none; }
+.fp-page .sieve-btn { min-height: 44px; }
+.fp-exact {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) auto;
+  justify-content: center;
+  align-items: end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.fp-exact label { display: grid; gap: 4px; font-size: .87rem; font-weight: 700; }
+.fp-exact input {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.fp-exact button { min-height: 44px; }
+@media (max-width: 620px) {
+  .fp-page #sec-teoria .v2-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-page .v2-tab { white-space: normal; text-align: center; }
+  .fp-page .sieve-grid { gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-branch > .fp-node, .fp-leaves .fp-node { animation: none; }
+}

@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="es" data-subject="fisica11">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrostática | Física · VirtualLab</title>
+  <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../css/tema-v2.css">
+  <script src="../js/theme.js"></script>
+  <style>
+    /* ── Colores de materia: Física ── */
+    :root {
+      --accent-a: #7209b7;
+      --accent-b: #560bad;
+      --accent-c: #f72585;
+      --accent-grad: linear-gradient(135deg, #7209b7 0%, #f72585 100%);
+      --hero-c1: #f72585;
+      --hero-c2: #7209b7;
+    }
+    .v2-badge      { background: rgba(114,9,183,.12); border-color: rgba(114,9,183,.35); color: #f72585; }
+    .badge-dot     { background: #f72585; }
+    .o-core        { background: var(--accent-grad); box-shadow: 0 0 40px rgba(247,37,133,.6); }
+    .o-ring-1      { width: 110px; height: 110px; border-color: rgba(114,9,183,.45); animation-duration: 4s; }
+    .o-ring-1::after { background: #7209b7; box-shadow: 0 0 14px #7209b7; }
+    .o-ring-2      { width: 190px; height: 190px; border-color: rgba(247,37,133,.35); animation-duration: 7s; animation-direction: reverse; }
+    .o-ring-2::after { background: #f72585; box-shadow: 0 0 14px #f72585; }
+    .o-ring-3      { width: 290px; height: 290px; border-color: rgba(86,11,173,.3); animation-duration: 13s; }
+    .o-ring-3::after { background: #560bad; box-shadow: 0 0 14px #560bad; width: 8px; height: 8px; top:-4px; left: calc(50% - 4px); }
+    .v2-tab.active { background: var(--accent-a); }
+    .f-eq          { color: #f72585; }
+    .f-sym         { color: #4cc9f0; }
+    .quiz-prog-fill { background: var(--accent-grad); }
+    .score-ring    { background: var(--accent-grad); }
+
+    .hero-bg-glow::before { background: radial-gradient(circle, rgba(247,37,133,.18) 0%, transparent 70%); }
+    .hero-bg-glow::after  { background: radial-gradient(circle, rgba(114,9,183,.12) 0%, transparent 70%); }
+
+    /* ── Canvas Simulator ── */
+    #simCanvas {
+      border-radius: 10px; background: rgba(0,0,0,.5);
+      box-shadow: inset 0 0 20px rgba(0,0,0,.8);
+      cursor: crosshair; display: block;
+    }
+
+    /* ── QUIZ ── */
+    .quiz-opt {
+      color: #ffffff !important; font-size: 1rem; min-height: 54px;
+      background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.12) !important;
+    }
+    .quiz-opt:hover:not(.answered) { background: rgba(114,9,183,.18) !important; border-color: #7209b7 !important; }
+    .opt-ltr {
+      background: linear-gradient(135deg,#7209b7,#560bad) !important;
+      border: none !important; color: #fff !important; font-weight: 900 !important;
+      width: 36px !important; height: 36px !important; font-size: .88rem !important;
+      box-shadow: 0 0 10px rgba(114,9,183,.4);
+    }
+    .quiz-opt.correct            { background: rgba(6,214,160,.15)  !important; border-color: #06d6a0 !important; }
+    .quiz-opt.correct .opt-ltr  { background: linear-gradient(135deg,#06d6a0,#048a68) !important; }
+    .quiz-opt.wrong              { background: rgba(230,57,70,.15)   !important; border-color: #e63946 !important; }
+    .quiz-opt.wrong   .opt-ltr  { background: linear-gradient(135deg,#e63946,#9b2226) !important; }
+
+    /* ── Video thumbnail ── */
+    .yt-player-wrap { border-radius: var(--r-md); overflow: hidden; }
+    .yt-thumb-card {
+      position: relative; aspect-ratio: 16/9; cursor: pointer;
+      background: linear-gradient(135deg, #7209b7 0%, #560bad 50%, #f72585 100%);
+      border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1);
+    }
+    .yt-thumb-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(114,9,183,.45) 0%, rgba(247,37,133,.25) 100%);
+      pointer-events: none;
+    }
+    .yt-thumb-img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s, filter .4s; filter: brightness(.75); }
+    .yt-thumb-card:hover .yt-thumb-img { transform: scale(1.04); filter: brightness(.6); }
+    .yt-thumb-overlay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .yt-big-play {
+      width: 72px; height: 72px; border-radius: 50%; background: rgba(255,0,0,.9);
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #fff; box-shadow: 0 4px 30px rgba(0,0,0,.5); transition: transform .25s, background .25s;
+    }
+    .yt-thumb-card:hover .yt-big-play { transform: scale(1.12); background: #ff0000; }
+    .yt-info-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      background: linear-gradient(to top, rgba(0,0,0,.85), transparent);
+      padding: 1.5rem 1rem .8rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    }
+    .yt-title-bar { font-size: .88rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-ext-btn {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff;
+      padding: .35rem .8rem; border-radius: 6px; font-size: .75rem; font-weight: 600;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0; backdrop-filter: blur(6px); transition: background .2s;
+    }
+    .yt-ext-btn:hover { background: rgba(255,255,255,.3); }
+    .yt-embed-frame { display: none; position: relative; aspect-ratio: 16/9; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .yt-embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .yt-embed-frame.visible { display: block; }
+
+    /* ── PhET ── */
+    .phet-wrap { position: relative; width: 100%; padding-bottom: 62%; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+    .phet-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .phet-mobile-note { display: none; background: rgba(255,209,102,.08); border: 1px solid rgba(255,209,102,.25); border-radius: var(--r-sm); padding: .7rem 1rem; margin-top: .8rem; font-size: .82rem; color: #ffd166; }
+
+    /* ── Footer ── */
+    .v2-footer { background: rgba(0,0,0,.4); border-top: 1px solid var(--border); padding: 1.8rem 0 2.2rem; margin-top: 2rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: .9rem; }
+    .footer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 900; color: #fff; box-shadow: 0 0 18px rgba(114,9,183,.5); flex-shrink: 0; }
+    .footer-name  { font-weight: 800; font-size: .96rem; color: var(--text); }
+    .footer-role  { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .footer-right { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .footer-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border-radius: 100px; background: rgba(114,9,183,.12); border: 1px solid rgba(114,9,183,.28); font-size: .73rem; font-weight: 700; color: #f72585; }
+    .footer-tag { font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+
+    /* ── Controles del simulador ── */
+    .sim-controls-row { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1rem; }
+    .s-ctrl-group { display: flex; flex-direction: column; gap: .3rem; flex: 1; min-width: 140px; }
+    .s-ctrl-label { font-size: .75rem; color: var(--text-muted); font-weight: 600; }
+    .s-ctrl-range { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); outline: none; }
+    .s-ctrl-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-grad); cursor: pointer; box-shadow: 0 0 8px rgba(247,37,133,.5); }
+    .s-ctrl-select {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: .45rem .8rem; border-radius: var(--r-sm); font-size: .84rem; cursor: pointer;
+    }
+    .live-data-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .6rem; margin-top: .8rem;
+    }
+    .live-data-item {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--r-sm); padding: .6rem .8rem; text-align: center;
+    }
+    .ldi-label { font-size: .65rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .ldi-val { font-size: 1.3rem; font-weight: 900; margin-top: .2rem; }
+
+    @media(max-width:600px) {
+      .phet-mobile-note { display: block; }
+      .phet-wrap { padding-bottom: 80%; }
+      .yt-big-play { width: 60px; height: 60px; font-size: 1.3rem; }
+      .footer-role { display: none; }
+      .sim-controls-row { flex-direction: column; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/visual-refresh.css">
+<link rel="stylesheet" href="../css/rutas.css">
+<link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
+<script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/fisica-practica.js"></script></head>
+<body class="vl-migrated ph-legacy">
+<a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+
+<div id="page-progress" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<header class="vl-header">
+  <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+  <nav aria-label="Áreas de aprendizaje">
+    <a href="../areas/matematicas/index.html">Matemáticas</a>
+    <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+  </nav>
+</header>
+<a class="vl-route-return" href="index.html#etapa-4">← Física · Ondas, campos y materia</a>
+
+<!-- ═══════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<main id="contenido">
+<section class="v2-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-particles-layer" id="heroParticles"></div>
+
+  <div class="v2-wrap">
+    <div class="hero-content-wrap">
+      <div class="v2-badge">
+        <span class="badge-dot"></span>
+        <a href="index.html" style="color:inherit;text-decoration:none;">Física</a>
+        &nbsp;·&nbsp;
+        <a href="index.html#etapa-4" style="color:inherit;text-decoration:none;">Ondas, campos y materia</a>
+        &nbsp;·&nbsp; Tema 1
+      </div>
+      <h1>Electrostática</h1>
+      <p class="hero-sub">
+        Descubre el mundo de las cargas eléctricas en reposo. Aprende cómo se atraen y repelen, cómo
+        crear campos eléctricos y por qué la ley de Coulomb rige cada interacción eléctrica de la naturaleza.
+      </p>
+      <div class="hero-tags">
+        <span class="h-tag">⚡ Cargas eléctricas</span>
+        <span class="h-tag">📐 Ley de Coulomb</span>
+        <span class="h-tag">🧲 Campo eléctrico</span>
+        <span class="h-tag">🔋 Potencial eléctrico</span>
+      </div>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+    </div>
+  </div>
+
+  <div class="hero-visual-wrap">
+    <div class="orbital">
+      <div class="o-core"></div>
+      <div class="o-ring o-ring-1"></div>
+      <div class="o-ring o-ring-2"></div>
+      <div class="o-ring o-ring-3"></div>
+    </div>
+  </div>
+<!-- PHYSICS-COVER --><div class="ph-hero-visual" data-ph-family="electricidad"><svg class="ph-cover-svg" viewBox="0 0 480 360" role="img" aria-label="Circuito rectangular con batería, resistencia, bombilla encendida y flechas de corriente" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="478" height="358" rx="22" fill="#0b1526"/><line x1="40" y1="16" x2="40" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="120" y1="16" x2="120" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="160" y1="16" x2="160" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="200" y1="16" x2="200" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="240" y1="16" x2="240" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="280" y1="16" x2="280" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="320" y1="16" x2="320" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="400" y1="16" x2="400" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="440" y1="16" x2="440" y2="344" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="40" x2="464" y2="40" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="80" x2="464" y2="80" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="120" x2="464" y2="120" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="160" x2="464" y2="160" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="200" x2="464" y2="200" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="240" x2="464" y2="240" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="280" x2="464" y2="280" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><line x1="16" y1="320" x2="464" y2="320" stroke="#9ec8ff" stroke-opacity=".055" stroke-width="1"/><rect x="1" y="1" width="478" height="358" rx="22" fill="none" stroke="#9ec8ff" stroke-opacity=".28" stroke-width="1.5"/><path d="M74 105 H186 M284 105 H368 V148 M368 196 V255 H250 M150 255 H74 V105" fill="none" stroke="#6ecbff" stroke-width="4" stroke-linejoin="round"/><path d="M186 105 L186 94 L200 116 L214 94 L228 116 L242 94 L256 116 L270 94 L284 105" fill="none" stroke="#ffd166" stroke-width="4" stroke-linejoin="round"/><text x="235" y="80" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800" fill="#ffd166" text-anchor="middle" letter-spacing="0">R</text><circle cx="368" cy="172" r="26" fill="#ffd166" fill-opacity=".18" stroke="#ffd166" stroke-width="3.5"/><path d="M352 172 L364 188 L386 160" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="150" y1="255" x2="150" y2="283" stroke="#6ecbff" stroke-width="3"/><line x1="126" y1="240" x2="174" y2="240" stroke="#ffd166" stroke-width="4"/><line x1="138" y1="268" x2="162" y2="268" stroke="#ffd166" stroke-width="4"/><line x1="150" y1="268" x2="150" y2="255" stroke="#6ecbff" stroke-width="0"/><line x1="150" y1="240" x2="150" y2="268" stroke="#6ecbff" stroke-width="0"/><text x="150" y="310" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800" fill="#ffd166" text-anchor="middle" letter-spacing="0">V</text><text x="176" y="236" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#ffd166" text-anchor="start" letter-spacing="0">+</text><text x="116" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#6ecbff" text-anchor="end" letter-spacing="0">−</text><line x1="74.0" y1="230.0" x2="74.0" y2="159.3" stroke="#7de8c2" stroke-width="3" stroke-linecap="round"/><polygon points="74.0,150.0 78.6,159.3 69.4,159.3" fill="#7de8c2"/><text x="58" y="196" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#7de8c2" text-anchor="end" letter-spacing="0">I</text><line x1="272.0" y1="105.0" x2="320.6" y2="105.0" stroke="#7de8c2" stroke-width="3" stroke-linecap="round"/><polygon points="330.0,105.0 320.6,109.6 320.6,100.4" fill="#7de8c2"/><circle cx="96" cy="176" r="4" fill="#6ecbff" fill-opacity=".8"/><circle cx="106" cy="142" r="4" fill="#6ecbff" fill-opacity=".8"/><circle cx="316" cy="238" r="4" fill="#6ecbff" fill-opacity=".8"/><circle cx="352" cy="238" r="4" fill="#6ecbff" fill-opacity=".8"/><text x="240" y="340" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#9fb8d4" text-anchor="middle" letter-spacing="0">circuito: cargas en movimiento</text></svg></div><!-- /PHYSICS-COVER -->
+</section>
+
+<hr class="v2-hr">
+
+<!-- ═══════════════════════════════════
+     TEORÍA
+══════════════════════════════════════ -->
+<!-- PHYSICS-ENTRY -->
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<section class="ph-entry" id="mision">
+  <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
+  <h2>Un globo frotado atrae papelitos. ¿Los papelitos tenían que estar cargados?</h2>
+  <p>Distingue carga, fuerza eléctrica y polarización.</p>
+  <p><strong>Antes de seguir:</strong> ¿Un objeto cargado puede atraer uno neutro?</p>
+  <details>
+    <summary>Piensa tu respuesta y abre la explicación</summary>
+    <p>Sí. Puede redistribuir las cargas del objeto neutro, produciendo polarización. Neutro significa carga neta cero, no ausencia de cargas.</p>
+  </details>
+  <p class="ph-go">Tu misión: Compara atracción y repulsión y observa cómo cambia la fuerza con la distancia.</p>
+</section>
+<!-- /PHYSICS-ENTRY -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-teoria">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📖 Teoría</div>
+    <h2 class="v2-sec-title">Fundamentos de la Electrostática</h2>
+    <p class="v2-sec-desc">Explora las pestañas para comprender las cargas, la fuerza de Coulomb y el campo eléctrico.</p>
+  </div>
+
+  <div class="v2-tabs">
+    <button class="v2-tab active" data-tab="t-cargas">Cargas eléctricas</button>
+    <button class="v2-tab" data-tab="t-coulomb">Ley de Coulomb</button>
+    <button class="v2-tab" data-tab="t-campo">Campo eléctrico</button>
+    <button class="v2-tab" data-tab="t-potencial">Potencial y capacitores</button>
+  </div>
+
+  <div class="v2-card">
+
+    <!-- TAB 1: Cargas eléctricas -->
+    <div id="t-cargas" class="v2-tab-panel active">
+      <button class="copy-teoria-btn" data-target="copy-cargas">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-cargas">
+        <h3>¿Qué es la carga eléctrica?</h3>
+        <p>La <strong>carga eléctrica</strong> es una propiedad fundamental de la materia que determina las interacciones electromagnéticas. Existen dos tipos: <strong>positiva (+)</strong> y <strong>negativa (−)</strong>. La unidad SI de la carga es el <strong>Coulomb (C)</strong>.</p>
+
+        <div class="key-box">⚡ Regla fundamental: <strong>Cargas del mismo signo se repelen; cargas de signo opuesto se atraen.</strong> Esta interacción es lo que mantiene unidas las moléculas y permite el funcionamiento de todos los circuitos eléctricos.</div>
+
+        <h3>El átomo y la carga</h3>
+        <p>A nivel atómico, la carga eléctrica reside en partículas subatómicas:</p>
+        <ul>
+          <li><strong>Protón (+):</strong> carga de +1.6 × 10⁻¹⁹ C. Está en el núcleo del átomo.</li>
+          <li><strong>Electrón (−):</strong> carga de −1.6 × 10⁻¹⁹ C. Orbita el núcleo.</li>
+          <li><strong>Neutrón:</strong> sin carga eléctrica. También está en el núcleo.</li>
+        </ul>
+        <p>Un átomo neutro tiene el mismo número de protones y electrones. Cuando pierde o gana electrones se convierte en un <strong>ion</strong> con carga neta.</p>
+
+        <h3>Conservación y cuantización de la carga</h3>
+        <ul>
+          <li><strong>Conservación:</strong> La carga total de un sistema aislado no cambia. La carga no se crea ni se destruye, solo se transfiere.</li>
+          <li><strong>Cuantización:</strong> La carga existe en múltiplos discretos de la carga elemental e = 1.6 × 10⁻¹⁹ C. No existe media carga de electrón.</li>
+        </ul>
+
+        <h3>Conductores, aislantes y semiconductores</h3>
+        <ul>
+          <li><strong>Conductores:</strong> Los electrones se mueven libremente (cobre, aluminio, plata).</li>
+          <li><strong>Aislantes:</strong> Los electrones no pueden moverse libremente (madera, plástico, goma).</li>
+          <li><strong>Semiconductores:</strong> Conductividad intermedia, controlable (silicio, germanio) — base de la electrónica moderna.</li>
+        </ul>
+
+        <h3>Formas de cargar un cuerpo</h3>
+        <ul>
+          <li><strong>Fricción:</strong> Al frotar dos materiales, uno cede electrones al otro (ej: globo frotado con lana).</li>
+          <li><strong>Contacto:</strong> Un cuerpo cargado transfiere carga al tocar un conductor neutro.</li>
+          <li><strong>Inducción:</strong> Un cuerpo cargado acerca a un conductor sin tocarlo y redistribuye la carga en él.</li>
+        </ul>
+        <div class="key-box">📌 Para el ICFES: La <strong>inducción</strong> no transfiere carga; solo la redistribuye. Al retirar el objeto cargado, el conductor vuelve a ser neutro (a menos que se haya conectado a tierra durante el proceso).</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Ley de Coulomb -->
+    <div id="t-coulomb" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-coulomb">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-coulomb">
+        <h3>La Ley de Coulomb</h3>
+        <p>En 1785, Charles-Augustin de Coulomb enunció la ley que describe la fuerza entre dos cargas puntuales en reposo. La <strong>fuerza de Coulomb</strong> es:</p>
+        <ul>
+          <li><strong>Directamente proporcional</strong> al producto de las magnitudes de las cargas.</li>
+          <li><strong>Inversamente proporcional</strong> al cuadrado de la distancia que las separa.</li>
+          <li><strong>Actuando a lo largo</strong> de la línea que une las dos cargas.</li>
+        </ul>
+
+        <div class="key-box">📐 Fórmula de Coulomb: <strong>F = k · |q₁ · q₂| / r²</strong><br>donde k = 9 × 10⁹ N·m²/C² (constante de Coulomb), q₁ y q₂ son las cargas en Coulombs, y r es la distancia en metros.</div>
+
+        <h3>Analogía con la Ley de Gravitación Universal</h3>
+        <p>La ley de Coulomb es matemáticamente análoga a la ley de Newton de la gravitación universal (F = G·m₁·m₂/r²), con una diferencia clave: la gravedad es siempre <strong>atractiva</strong>, mientras que la fuerza eléctrica puede ser <strong>atractiva o repulsiva</strong> según el signo de las cargas.</p>
+
+        <h3>El principio de superposición</h3>
+        <p>Cuando una carga está sometida a las fuerzas de varias cargas simultáneamente, la fuerza resultante es la <strong>suma vectorial</strong> de cada fuerza individual. Este es el principio de superposición y es fundamental para analizar sistemas con múltiples cargas.</p>
+
+        <div class="key-box">⚡ Dato numérico: La fuerza de Coulomb entre dos electrones separados 1 nm es ≈ 2.3 × 10⁻¹⁰ N. Parece pequeña, pero es enorme comparada con la fuerza gravitacional entre los mismos electrones: ≈ 5.5 × 10⁻⁵¹ N. ¡La fuerza eléctrica es 10⁴¹ veces más intensa que la gravedad a esa escala!</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Campo eléctrico -->
+    <div id="t-campo" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-campo">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-campo">
+        <h3>¿Qué es el campo eléctrico?</h3>
+        <p>El <strong>campo eléctrico</strong> es una perturbación del espacio creada por una carga eléctrica (o distribución de cargas) que ejerce una fuerza sobre cualquier otra carga de prueba colocada en él. Es una magnitud <strong>vectorial</strong>: tiene módulo, dirección y sentido.</p>
+
+        <div class="key-box">🧲 Definición: El campo eléctrico en un punto es la fuerza por unidad de carga positiva en ese punto: <strong>E = F / q</strong>. Su unidad es N/C o equivalentemente V/m.</div>
+
+        <h3>Líneas de campo eléctrico</h3>
+        <p>Las líneas de campo son representaciones visuales del campo eléctrico. Sus reglas son:</p>
+        <ul>
+          <li>Parten de cargas <strong>positivas</strong> y llegan a cargas <strong>negativas</strong>.</li>
+          <li>Son más densas donde el campo es más <strong>intenso</strong>.</li>
+          <li>Nunca se cruzan entre sí.</li>
+          <li>Son perpendiculares a la superficie de conductores en equilibrio.</li>
+        </ul>
+
+        <h3>Campo de una carga puntual</h3>
+        <p>El campo eléctrico creado por una carga puntual Q a una distancia r es:</p>
+        <ul>
+          <li><strong>E = k · |Q| / r²</strong> (en N/C)</li>
+          <li>El sentido es <strong>hacia afuera</strong> si Q es positiva, y <strong>hacia adentro</strong> si Q es negativa.</li>
+        </ul>
+
+        <h3>Campo eléctrico uniforme</h3>
+        <p>Entre dos placas paralelas con cargas opuestas se genera un campo eléctrico <strong>uniforme</strong> (misma magnitud y dirección en todos los puntos). Este es el principio que utilizan los <strong>condensadores</strong>. En un campo uniforme: <strong>E = V / d</strong>, donde V es el voltaje entre las placas y d es la separación.</p>
+
+        <div class="key-box">🔬 Aplicación: Los rayos de TV de tubos de rayos catódicos usaban campos eléctricos uniformes para deflectar el haz de electrones. También los aceleradores de partículas usan campos eléctricos para acelerar protones y electrones.</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Potencial eléctrico y capacitores -->
+    <div id="t-potencial" class="v2-tab-panel">
+      <button class="copy-teoria-btn" data-target="copy-potencial">📋 Copiar apuntes</button>
+      <div class="teoria-body" id="copy-potencial">
+        <h3>Potencial eléctrico</h3>
+        <p>El <strong>potencial eléctrico</strong> (V) en un punto es la energía potencial por unidad de carga positiva en ese punto. Es una magnitud <strong>escalar</strong> (no vectorial), lo que facilita su cálculo. Su unidad es el <strong>Voltio (V = J/C)</strong>.</p>
+
+        <div class="key-box">🔋 Fórmula: Para una carga puntual Q: <strong>V = k · Q / r</strong>. Para cargas positivas V &gt; 0 y decrece con la distancia; para cargas negativas V &lt; 0 y aumenta (se hace menos negativo) con la distancia.</div>
+
+        <h3>Diferencia de potencial (Voltaje)</h3>
+        <p>La <strong>diferencia de potencial</strong> entre dos puntos A y B (ΔV = V_A − V_B) indica cuánta energía por unidad de carga se necesita para mover una carga positiva de B a A. Cuando decimos que una batería tiene 9 V, nos referimos a esta diferencia entre sus terminales.</p>
+
+        <h3>Superficies equipotenciales</h3>
+        <p>Son superficies donde el potencial eléctrico es <strong>constante</strong>. Las líneas de campo eléctrico son siempre <strong>perpendiculares</strong> a las superficies equipotenciales. Mover una carga sobre una superficie equipotencial no requiere trabajo.</p>
+
+        <h3>Capacitores (condensadores)</h3>
+        <p>Un <strong>capacitor</strong> es un dispositivo que almacena energía eléctrica en forma de campo eléctrico. Consiste en dos conductores separados por un aislante (dieléctrico). Su capacidad para almacenar carga es la <strong>capacitancia C</strong>:</p>
+        <ul>
+          <li><strong>C = Q / V</strong> (C en Faradios, F)</li>
+          <li>Energía almacenada: <strong>U = ½ · C · V²</strong></li>
+        </ul>
+        <p>Los capacitores se usan en fuentes de poder, memorias flash, desfibriladores cardíacos y sistemas de ignición de motores.</p>
+
+        <div class="key-box">⚡ Diferencia clave: Una <strong>batería</strong> convierte energía química en eléctrica lentamente. Un <strong>capacitor</strong> libera su energía casi instantáneamente. Por eso los desfibriladores usan capacitores: necesitan descargar energía en milisegundos.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FÓRMULAS
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-formulas">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📐 Fórmulas</div>
+    <h2 class="v2-sec-title">Ecuaciones de la Electrostática</h2>
+    <p class="v2-sec-desc">Las ecuaciones fundamentales que rigen las cargas en reposo.</p>
+  </div>
+
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <div class="f-name">Ley de Coulomb</div>
+      <div class="f-eq" style="font-size:1.3rem;">F = k · |q₁ · q₂| / r²</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">F</span><span class="f-desc">Fuerza eléctrica</span><span class="f-unit">Newtons (N)</span></div>
+        <div class="f-var"><span class="f-sym">k</span><span class="f-desc">Constante de Coulomb</span><span class="f-unit">9×10⁹ N·m²/C²</span></div>
+        <div class="f-var"><span class="f-sym">q₁, q₂</span><span class="f-desc">Magnitud de las cargas</span><span class="f-unit">Coulombs (C)</span></div>
+        <div class="f-var"><span class="f-sym">r</span><span class="f-desc">Distancia entre cargas</span><span class="f-unit">metros (m)</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Campo eléctrico</div>
+      <div class="f-eq" style="font-size:1.5rem;">E = F / q = k·|Q| / r²</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">E</span><span class="f-desc">Magnitud del campo eléctrico</span><span class="f-unit">N/C o V/m</span></div>
+        <div class="f-var"><span class="f-sym">F</span><span class="f-desc">Fuerza sobre la carga de prueba</span><span class="f-unit">N</span></div>
+        <div class="f-var"><span class="f-sym">q</span><span class="f-desc">Carga de prueba (positiva)</span><span class="f-unit">C</span></div>
+        <div class="f-var"><span class="f-sym">Q</span><span class="f-desc">Carga fuente</span><span class="f-unit">C</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Potencial eléctrico</div>
+      <div class="f-eq" style="font-size:1.5rem;">V = k · Q / r</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">V</span><span class="f-desc">Potencial eléctrico</span><span class="f-unit">Voltios (V)</span></div>
+        <div class="f-var"><span class="f-sym">k</span><span class="f-desc">Constante de Coulomb</span><span class="f-unit">9×10⁹ N·m²/C²</span></div>
+        <div class="f-var"><span class="f-sym">Q</span><span class="f-desc">Carga fuente</span><span class="f-unit">C</span></div>
+        <div class="f-var"><span class="f-sym">r</span><span class="f-desc">Distancia a la carga</span><span class="f-unit">m</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Energía potencial eléctrica</div>
+      <div class="f-eq" style="font-size:1.3rem;">U = k · q₁ · q₂ / r</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">U</span><span class="f-desc">Energía potencial</span><span class="f-unit">Joules (J)</span></div>
+        <div class="f-var"><span class="f-sym">q₁, q₂</span><span class="f-desc">Cargas con signo</span><span class="f-unit">C</span></div>
+        <div class="f-var"><span class="f-sym">r</span><span class="f-desc">Distancia entre cargas</span><span class="f-unit">m</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Capacitancia</div>
+      <div class="f-eq" style="font-size:1.6rem;">C = Q / V</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">C</span><span class="f-desc">Capacitancia</span><span class="f-unit">Faradios (F)</span></div>
+        <div class="f-var"><span class="f-sym">Q</span><span class="f-desc">Carga almacenada</span><span class="f-unit">C</span></div>
+        <div class="f-var"><span class="f-sym">V</span><span class="f-desc">Diferencia de potencial</span><span class="f-unit">V</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Energía del capacitor</div>
+      <div class="f-eq" style="font-size:1.4rem;">U = ½ · C · V²</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">U</span><span class="f-desc">Energía almacenada</span><span class="f-unit">Joules (J)</span></div>
+        <div class="f-var"><span class="f-sym">C</span><span class="f-desc">Capacitancia</span><span class="f-unit">F</span></div>
+        <div class="f-var"><span class="f-sym">V</span><span class="f-desc">Voltaje aplicado</span><span class="f-unit">V</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SIMULADOR: LEY DE COULOMB
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-sim">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">⚡ Simulador Interactivo</div>
+    <h2 class="v2-sec-title">Ley de Coulomb en Acción</h2>
+    <p class="v2-sec-desc">
+      Arrastra las cargas para cambiar la distancia y observa cómo varía la fuerza eléctrica.
+      Ajusta la magnitud de cada carga con los controles y analiza las líneas de campo.
+    </p>
+  </div>
+
+  <div class="v2-sim">
+    <div class="sim-topbar">
+      <div class="sim-tag"><div class="sim-dot"></div> Laboratorio: Fuerza de Coulomb</div>
+    </div>
+
+    <div style="padding: 1rem 1.2rem;">
+      <div class="sim-controls-row">
+        <div class="s-ctrl-group">
+          <label class="s-ctrl-label" for="sliderQ1">Carga Q₁: <span id="labelQ1">+2 μC</span></label>
+          <input type="range" class="s-ctrl-range" id="sliderQ1" min="-5" max="5" step="0.5" value="2">
+        </div>
+        <div class="s-ctrl-group">
+          <label class="s-ctrl-label" for="sliderQ2">Carga Q₂: <span id="labelQ2">−2 μC</span></label>
+          <input type="range" class="s-ctrl-range" id="sliderQ2" min="-5" max="5" step="0.5" value="-2">
+        </div>
+      </div>
+      <canvas id="simCanvas" style="width:100%; height:360px;"></canvas>
+      <div class="live-data-grid">
+        <div class="live-data-item">
+          <div class="ldi-label">Carga Q₁</div>
+          <div class="ldi-val" id="valQ1" style="color:#4cc9f0;">+2 μC</div>
+        </div>
+        <div class="live-data-item">
+          <div class="ldi-label">Carga Q₂</div>
+          <div class="ldi-val" id="valQ2" style="color:#f72585;">−2 μC</div>
+        </div>
+        <div class="live-data-item">
+          <div class="ldi-label">Distancia</div>
+          <div class="ldi-val" id="valDist" style="color:#ffd166;">0.40 m</div>
+        </div>
+        <div class="live-data-item">
+          <div class="ldi-label">Fuerza F</div>
+          <div class="ldi-val" id="valForce" style="color:#06d6a0;">0.22 N</div>
+        </div>
+        <div class="live-data-item">
+          <div class="ldi-label">Tipo</div>
+          <div class="ldi-val" id="valTipo" style="color:#f72585; font-size:.9rem;">Atractiva</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     VIDEO EXPLICATIVO
+══════════════════════════════════════ -->
+<section class="ph-section ph-video-section" id="sec-video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>La Electrostática</h2>
+  <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
+  <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
+  <div class="ph-video-wrap" data-video-id="n2gdvTEU0Jk">
+    <button type="button" class="ph-video-card" aria-label="Reproducir: La Electrostática" hidden>
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/n2gdvTEU0Jk/hqdefault.jpg" alt="" loading="lazy">
+      <span class="ph-video-overlay">
+        <span class="ph-video-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="ph-video-bar">
+        <strong>La Electrostática</strong>
+        <small>Pulsa para reproducir</small>
+      </span>
+    </button>
+    <div class="ph-video-frame" hidden>
+      <iframe title="La Electrostática" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=n2gdvTEU0Jk" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+  <div class="ph-video-closing">
+    <p><strong>Después del video:</strong> Predice la fuerza entre dos cargas y el sentido del campo eléctrico.</p>
+  </div></section>
+
+<!-- ═══════════════════════════════════
+     PhET INTEGRADO
+══════════════════════════════════════ -->
+<section class="v2-section-sm v2-wrap anim-scroll" id="sec-phet">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🧪 Laboratorio PhET</div>
+    <h2 class="v2-sec-title">Cargas y Campos</h2>
+    <p class="v2-sec-desc">
+      Coloca cargas positivas y negativas en el plano y observa cómo se forma el campo eléctrico.
+      Activa las líneas de campo y las superficies equipotenciales para visualizar la teoría.
+    </p>
+  </div>
+  <div class="phet-wrap" style="padding-bottom: 70%;">
+    <iframe
+      src="https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_es.html"
+      title="Cargas y Campos - PhET"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <p class="phet-mobile-note">📱 El simulador está optimizado para escritorio. En móviles es posible que la interacción sea limitada.</p>
+  <p class="text-muted" style="margin-top:.8rem; font-size:.84rem;">
+    💡 <strong>Actividad sugerida:</strong> Coloca una carga positiva (+1 nC) y activa "Mostrar números". Arrastra un sensor de campo para medir E a diferentes distancias y verifica que E se reduce como 1/r². Luego añade una carga negativa igual y observa las líneas de campo del dipolo eléctrico.
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════
+     TIPS Y ERRORES COMUNES
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-tips">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
+    <h2 class="v2-sec-title">Claves para el ICFES</h2>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="tip-card">
+      <div class="t-icon">📐</div>
+      <h4>La fuerza depende de r²</h4>
+      <p>Si la distancia entre dos cargas se <strong>duplica</strong>, la fuerza se reduce a <strong>¼</strong> (no a la mitad). Si se triplica, la fuerza queda en <strong>1/9</strong>. Este comportamiento de "cuadrado inverso" es idéntico al de la gravedad y es frecuente en el ICFES.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🔢</div>
+      <h4>Coulomb es escalar, fuerza es vectorial</h4>
+      <p>La fórmula F = k|q₁q₂|/r² da la <strong>magnitud</strong> de la fuerza. La <strong>dirección</strong> la determina el signo de las cargas: mismos signos → repulsión; signos opuestos → atracción. En problemas con varias cargas hay que sumar vectorialmente.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">🧲</div>
+      <h4>E y V son diferentes</h4>
+      <p>El campo eléctrico <strong>E</strong> es vectorial (tiene dirección) y se expresa en N/C. El potencial <strong>V</strong> es escalar (solo valor numérico) y se expresa en Voltios. En una esfera conductora cargada, E = 0 en el interior pero V ≠ 0.</p>
+    </div>
+    <div class="tip-card">
+      <div class="t-icon">⚡</div>
+      <h4>Carga en conductores: la superficie</h4>
+      <p>En un conductor en equilibrio electrostático, la carga libre se distribuye solo en la <strong>superficie exterior</strong>, el campo eléctrico interno es cero y la superficie es equipotencial. Esto explica la "jaula de Faraday": el interior de una caja metálica está protegido del campo exterior.</p>
+    </div>
+  </div>
+
+  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+  <div class="error-table-card">
+    <div class="err-row">
+      <div class="err-cell err-head err-bad">❌ Error frecuente</div>
+      <div class="err-cell err-head err-good">✅ Lo correcto</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Pensar que si la distancia se duplica, la fuerza también se duplica.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La fuerza es inversamente proporcional al <strong>cuadrado</strong> de la distancia. Si r → 2r, entonces F → F/4.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Confundir potencial eléctrico V con energía potencial U.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>V = k·Q/r es el potencial (energía por unidad de carga). U = q·V = k·q₁·q₂/r es la energía potencial del sistema de dos cargas.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Creer que el campo eléctrico dentro de un conductor cargado es diferente de cero.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>En equilibrio electrostático, el campo dentro de cualquier conductor es <strong>exactamente cero</strong>. Las cargas se redistribuyen en la superficie para cancelarlo.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Usar la fórmula de Coulomb con distancia en centímetros.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>La constante k = 9×10⁹ N·m²/C² requiere que la distancia esté en <strong>metros</strong> y la carga en <strong>Coulombs</strong>. Convierte siempre las unidades antes de aplicar la fórmula.</div>
+    </div>
+    <div class="err-row">
+      <div class="err-cell err-bad"><span class="mark">✗</span>Afirmar que solo existe repulsión entre cargas iguales.</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Dos cargas negativas también se repelen. La repulsión ocurre entre <strong>cargas del mismo signo</strong> (+/+ o −/−); la atracción entre signos opuestos (+/−).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     QUIZ ICFES
+══════════════════════════════════════ -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
+    <h2 class="v2-sec-title">Ponte a prueba</h2>
+  </div>
+
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q" id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-big" id="scoreBig">0/5</div>
+        <div class="score-sub">respuestas correctas</div>
+      </div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     NAVEGACIÓN INFERIOR
+══════════════════════════════════════ -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<!-- ═══════════════════════════════════
+     PIE DE PÁGINA
+══════════════════════════════════════ -->
+<!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
+  <h2>Dos cargas pequeñas</h2>
+  <p>Dos cargas puntuales de +2 μC y +3 μC están separadas 3 m en el vacío. ¿Cuál es la magnitud de su fuerza eléctrica? Usa k = 9 × 10⁹ N·m²/C².</p>
+  <form data-ph-answer="0.006" data-ph-tolerance="1e-06">
+    <label for="ph-respuesta">Tu respuesta en N</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>Convierte microcoulombs a coulombs: 1 μC = 10⁻⁶ C.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>F = k|q₁q₂|/r².</li>
+      <li>F = (9 × 10⁹)(2 × 10⁻⁶)(3 × 10⁻⁶)/3².</li>
+      <li>F = 0,006 N. La interacción es repulsiva porque las dos cargas tienen el mismo signo.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <p class="ph-kicker">PRACTICA A TU RITMO</p>
+  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
+  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q1" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">Si la distancia entre dos cargas eléctricas puntuales en reposo se reduce a la mitad (r′ = r/2), manteniendo las magnitudes de las cargas constantes, la fuerza electrostática resultante entre ellas:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q1-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Se reduce a la mitad de la fuerza original.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q1-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Se duplica con respecto a la fuerza original.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q1-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Se cuadruplica con respecto a la fuerza original.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q1-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Se reduce a la cuarta parte de la fuerza original.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) Se cuadruplica con respecto a la fuerza original.</p>
+        <p>Ley de Coulomb: F = k·|q₁q₂|/r². Si r se reduce a la mitad, r² se reduce a la cuarta parte y la fuerza se multiplica por 4.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q2" data-ph-ejercicio data-tipo="opcion" data-respuesta="0">
+      <p class="ph-ej-num">Ejercicio 2</p>
+      <p class="ph-ej-enunciado">Dos esferas metálicas idénticas poseen cargas iniciales q₁ = 8 μC y q₂ = −2 μC. Si se ponen en contacto físico y luego se separan, la carga final en cada esfera será de:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q2-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">3 μC</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q2-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">5 μC</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q2-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">6 μC</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q2-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">10 μC</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> A) 3 μC</p>
+        <p>Al contacto, la carga neta se reparte por igual entre esferas idénticas: q = (q₁ + q₂)/2 = (8 − 2)/2 = 3 μC en cada una.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q3" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 3</p>
+      <p class="ph-ej-enunciado">Identifica la afirmación correcta con respecto a las líneas de campo eléctrico generadas por cargas puntuales en el espacio:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q3-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Las líneas de campo se cruzan en puntos de alta intensidad de fuerza.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q3-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Las líneas de campo salen de las cargas negativas y entran a las cargas positivas.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q3-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Las líneas de campo van dirigidas en sentido radial hacia afuera de una carga puntual positiva.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q3-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">La separación entre líneas es menor en las regiones donde el campo es débil.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) Las líneas de campo van dirigidas en sentido radial hacia afuera de una carga puntual positiva.</p>
+        <p>Las líneas de campo salen radialmente de las cargas positivas y entran a las negativas; no se cruzan y están más juntas donde el campo es más intenso.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q4" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
+      <p class="ph-ej-num">Ejercicio 4</p>
+      <p class="ph-ej-enunciado">Un condensador plano posee placas paralelas de área fija separadas una distancia d. Si disminuimos la distancia a la mitad (d′ = d/2) sin alterar dimensiones ni dieléctrico, la capacitancia:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q4-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Se reduce a la cuarta parte de su valor.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q4-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Disminuye a la mitad de su valor.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q4-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Se duplica con respecto a su valor inicial.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P3-C1-Q4-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Permanece idéntica ya que el voltaje no cambia.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> C) Se duplica con respecto a su valor inicial.</p>
+        <p>Para el condensador plano C = ε·A/d: la capacitancia es inversamente proporcional a d. Al reducir d a la mitad, C se duplica.</p>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q5" data-ph-ejercicio data-tipo="numerica" data-respuesta="1.8" data-unidad="N" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 5</p>
+      <p class="ph-ej-enunciado">Dos pequeñas esferas cargadas con q₁ = 3 μC y q₂ = −6 μC están a una distancia de 30 cm en el aire. Calcula la magnitud de la fuerza eléctrica entre ellas. (k = 9×10⁹ N·m²/C²)</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P3-C1-Q5-respuesta">Tu respuesta en N</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P3-C1-Q5-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P3-C1-Q5-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P3-C1-Q5-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Convierte los microcoulombs a coulombs y los centímetros a metros.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 1,8 N</p>
+        <p>F = k·|q₁q₂|/r² = (9×10⁹)(3×10⁻⁶ × 6×10⁻⁶)/(0,30)² = (9×10⁹)(1,8×10⁻¹¹)/0,09 = 1,8 N. Signos opuestos → interacción atractiva.</p>
+        <ol class="ph-ej-pasos">
+          <li>Convierte: q₁ = 3×10⁻⁶ C; |q₂| = 6×10⁻⁶ C; r = 0,30 m.</li>
+          <li>Producto |q₁q₂| = 18×10⁻¹² = 1,8×10⁻¹¹ C²; r² = 0,09 m².</li>
+          <li>F = (9×10⁹)(1,8×10⁻¹¹)/0,09 = 0,162/0,09 = 1,8 N.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q6" data-ph-ejercicio data-tipo="numerica" data-respuesta="18" data-unidad="N/C" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 6</p>
+      <p class="ph-ej-enunciado">Una carga puntual q = 8 nC genera un campo eléctrico en el aire. Calcula la magnitud de la intensidad del campo eléctrico a una distancia de 2 m de la carga. (k = 9×10⁹ N·m²/C²)</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P3-C1-Q6-respuesta">Tu respuesta en N/C</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P3-C1-Q6-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P3-C1-Q6-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P3-C1-Q6-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Convierte los nanocoulombs a coulombs y eleva r al cuadrado.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 18 N/C</p>
+        <p>E = k·|q|/r² = (9×10⁹)(8×10⁻⁹)/2² = 72/4 = 18 N/C, dirigido radialmente hacia afuera por ser carga positiva.</p>
+        <ol class="ph-ej-pasos">
+          <li>Convierte: q = 8 nC = 8×10⁻⁹ C; r = 2 m.</li>
+          <li>E = k·|q|/r² = (9×10⁹)(8×10⁻⁹)/(2)².</li>
+          <li>E = 72/4 = 18 N/C.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q7" data-ph-ejercicio data-tipo="numerica" data-respuesta="20000" data-unidad="N/C" data-tolerancia="1">
+      <p class="ph-ej-num">Ejercicio 7</p>
+      <p class="ph-ej-enunciado">Una pequeña esfera de corcho cargada positivamente con q = 2 μC y masa m = 0,004 kg flota estacionaria en equilibrio en un campo eléctrico uniforme vertical hacia arriba. Determina la magnitud del campo eléctrico. (g = 10 m/s²)</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P3-C1-Q7-respuesta">Tu respuesta en N/C</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P3-C1-Q7-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P3-C1-Q7-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P3-C1-Q7-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Iguala la fuerza eléctrica qE con el peso mg.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 20000 N/C</p>
+        <p>En equilibrio, la fuerza eléctrica hacia arriba iguala al peso: qE = mg → E = mg/q = (0,004 × 10)/(2×10⁻⁶) = 0,04/2×10⁻⁶ = 20000 N/C.</p>
+        <ol class="ph-ej-pasos">
+          <li>Peso: P = m·g = 0,004 kg × 10 m/s² = 0,04 N.</li>
+          <li>Equilibrio: F_eléctrica = q·E = P.</li>
+          <li>E = P/q = 0,04 N/(2×10⁻⁶ C) = 20000 N/C.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q8a" data-ph-ejercicio data-tipo="numerica" data-respuesta="9" data-unidad="mC" data-tolerancia="0.05">
+      <p class="ph-ej-num">Ejercicio 8</p>
+      <p class="ph-ej-enunciado">Un energizador carga un capacitor de 15 μF hasta una diferencia de potencial de 600 V. Calcula la cantidad de carga eléctrica acumulada en el capacitor en miliculombios (mC).</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P3-C1-Q8a-respuesta">Tu respuesta en mC</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P3-C1-Q8a-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P3-C1-Q8a-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P3-C1-Q8a-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Multiplica capacitancia por voltaje y expresa el resultado en miliculombios.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 9 mC</p>
+        <p>Q = C·V = (15×10⁻⁶ F)(600 V) = 9×10⁻³ C = 9 mC. La energía almacenada es U = ½CV² = 2,7 J.</p>
+        <ol class="ph-ej-pasos">
+          <li>Q = C·V.</li>
+          <li>Q = 15×10⁻⁶ F × 600 V = 9×10⁻³ C.</li>
+          <li>9×10⁻³ C = 9 mC.</li>
+          <li>Energía: U = ½·C·V² = ½(15×10⁻⁶)(600)² = 2,7 J.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q8b" data-ph-ejercicio data-tipo="numerica" data-respuesta="2.7" data-unidad="J" data-tolerancia="0.01">
+      <p class="ph-ej-num">Ejercicio 9</p>
+      <p class="ph-ej-enunciado">Para el mismo capacitor de 15 μF cargado a 600 V, calcula la energía potencial eléctrica almacenada en julios.</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P3-C1-Q8b-respuesta">Tu respuesta en J</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P3-C1-Q8b-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P3-C1-Q8b-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P3-C1-Q8b-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Eleva el voltaje al cuadrado y multiplica por la mitad de la capacitancia.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 2,7 J</p>
+        <p>U = ½·C·V² = ½ × 15×10⁻⁶ F × (600 V)² = ½ × 15×10⁻⁶ × 360000 = 2,7 J.</p>
+        <ol class="ph-ej-pasos">
+          <li>U = ½·C·V².</li>
+          <li>U = 0,5 × 15×10⁻⁶ F × (600 V)².</li>
+          <li>U = 0,5 × 15×10⁻⁶ × 360000 = 2,7 J.</li>
+        </ol>
+      </details>
+    </article>
+
+    <article class="ph-ejercicio" id="ph-ej-1101-P3-C1-Q8c" data-ph-ejercicio data-tipo="numerica" data-respuesta="45" data-unidad="μF" data-tolerancia="0.1">
+      <p class="ph-ej-num">Ejercicio 10</p>
+      <p class="ph-ej-enunciado">Si al capacitor de 15 μF se le introduce entre las placas un material dieléctrico de constante K = 3, ¿cuál será su nueva capacitancia en microfaradios?</p>
+      <form class="ph-ej-form" novalidate>
+        <label class="ph-ej-label" for="ph-ej-1101-P3-C1-Q8c-respuesta">Tu respuesta en μF</label>
+        <div class="ph-number-field">
+          <input id="ph-ej-1101-P3-C1-Q8c-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-ej-1101-P3-C1-Q8c-ayuda">
+          <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+        </div>
+        <p id="ph-ej-1101-P3-C1-Q8c-ayuda" class="ph-input-help">Escribe solo el número, sin unidad ni separadores de miles. Usa coma o punto decimal; también puedes emplear notación científica (por ejemplo, 3,5e-4).</p>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Multiplica la capacitancia inicial por la constante dieléctrica.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Respuesta:</strong> 45 μF</p>
+        <p>Con dieléctrico: C′ = K·C = 3 × 15 μF = 45 μF.</p>
+        <ol class="ph-ej-pasos">
+          <li>C′ = K·C.</li>
+          <li>C′ = 3 × 15 μF = 45 μF.</li>
+        </ol>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="refraccion-e-instrumentos-opticos.html"><small>← Tema anterior</small>Refracción e Instrumentos Ópticos</a><a href="electrodinamica.html"><small>Siguiente tema →</small>Electrodinámica</a></nav>
+</main>
+<footer class="vl-footer">
+  <div>
+    <strong>VirtualLab</strong>
+    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+  </div>
+  <a href="../index.html">Explorar las dos áreas ↑</a>
+</footer>
+
+<!-- ═══════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script>
+/* ── Interacciones básicas ── */
+(function () {
+  const bar = document.getElementById('page-progress');
+  window.addEventListener('scroll', () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / docH * 100) + '%';
+  }, { passive: true });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.anim-scroll').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('.v2-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('section') || btn.parentElement.parentElement;
+      group.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+      group.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = group.querySelector('#' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const content = document.getElementById(btn.getAttribute('data-target'));
+      if (!content) return;
+      const text = content.innerText.replace(/📋 Copiar apuntes/g, '').trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✅ ¡Copiado!'; btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = orig; btn.classList.remove('copied'); }, 2500);
+      }).catch(() => { btn.innerText = '❌ Error al copiar'; });
+    });
+  });
+
+  const layer = document.getElementById('heroParticles');
+  const colors = ['#7209b7', '#f72585', '#4cc9f0', 'rgba(247,37,133,.5)'];
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('div');
+    d.className = 'p-dot';
+    const size = Math.random() * 5 + 2;
+    d.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random() * colors.length)]};left:${Math.random() * 100}%;bottom:-20px;animation-duration:${7 + Math.random() * 10}s;animation-delay:${Math.random() * 8}s;opacity:${.3 + Math.random() * .5};`;
+    layer.appendChild(d);
+  }
+})();
+
+
+/* ── SIMULADOR: Ley de Coulomb ── */
+(function () {
+  const canvas = document.getElementById('simCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const K = 9e9;
+  let W, H;
+  let q1 = 2e-6, q2 = -2e-6;
+
+  /* Posición de las cargas en px (se recalculan al resize) */
+  let pos1 = { x: 0, y: 0 };
+  let pos2 = { x: 0, y: 0 };
+  let dragging = null;
+
+  function resize() {
+    W = canvas.width  = canvas.parentElement.offsetWidth;
+    H = canvas.height = 360;
+    pos1 = { x: W * 0.3, y: H * 0.5 };
+    pos2 = { x: W * 0.7, y: H * 0.5 };
+    draw();
+  }
+  window.addEventListener('resize', resize);
+
+  const sliderQ1 = document.getElementById('sliderQ1');
+  const sliderQ2 = document.getElementById('sliderQ2');
+  const labelQ1  = document.getElementById('labelQ1');
+  const labelQ2  = document.getElementById('labelQ2');
+
+  function fmtQ(v) { return (v >= 0 ? '+' : '') + v.toFixed(1) + ' μC'; }
+
+  sliderQ1.addEventListener('input', () => {
+    q1 = parseFloat(sliderQ1.value) * 1e-6;
+    labelQ1.textContent = fmtQ(parseFloat(sliderQ1.value));
+    draw();
+  });
+  sliderQ2.addEventListener('input', () => {
+    q2 = parseFloat(sliderQ2.value) * 1e-6;
+    labelQ2.textContent = fmtQ(parseFloat(sliderQ2.value));
+    draw();
+  });
+
+  function pxToMeters(px) { return px / W * 2; }
+
+  function getPointer(e) {
+    const rect = canvas.getBoundingClientRect();
+    const sx = canvas.width / rect.width;
+    const sy = canvas.height / rect.height;
+    if (e.touches) {
+      return { x: (e.touches[0].clientX - rect.left) * sx, y: (e.touches[0].clientY - rect.top) * sy };
+    }
+    return { x: (e.clientX - rect.left) * sx, y: (e.clientY - rect.top) * sy };
+  }
+
+  function hitCharge(pt, pos) {
+    const dx = pt.x - pos.x, dy = pt.y - pos.y;
+    return Math.hypot(dx, dy) < 22;
+  }
+
+  canvas.addEventListener('mousedown', e => {
+    const p = getPointer(e);
+    if (hitCharge(p, pos1)) dragging = 'q1';
+    else if (hitCharge(p, pos2)) dragging = 'q2';
+  });
+  canvas.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const p = getPointer(e);
+    if (dragging === 'q1') pos1 = { x: Math.max(20, Math.min(W - 20, p.x)), y: Math.max(20, Math.min(H - 20, p.y)) };
+    if (dragging === 'q2') pos2 = { x: Math.max(20, Math.min(W - 20, p.x)), y: Math.max(20, Math.min(H - 20, p.y)) };
+    draw();
+  });
+  canvas.addEventListener('mouseup',   () => { dragging = null; });
+  canvas.addEventListener('mouseleave',() => { dragging = null; });
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); const p = getPointer(e); if (hitCharge(p, pos1)) dragging = 'q1'; else if (hitCharge(p, pos2)) dragging = 'q2'; }, { passive: false });
+  canvas.addEventListener('touchmove',  e => { e.preventDefault(); if (!dragging) return; const p = getPointer(e); if (dragging === 'q1') pos1 = { x: Math.max(20, Math.min(W-20, p.x)), y: Math.max(20, Math.min(H-20, p.y)) }; if (dragging === 'q2') pos2 = { x: Math.max(20, Math.min(W-20, p.x)), y: Math.max(20, Math.min(H-20, p.y)) }; draw(); }, { passive: false });
+  canvas.addEventListener('touchend',   () => { dragging = null; });
+
+  function drawArrow(x1, y1, x2, y2, color) {
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 13;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+    ctx.shadowColor = color; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(angle - 0.42), y2 - hl * Math.sin(angle - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(angle + 0.42), y2 - hl * Math.sin(angle + 0.42));
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  function drawCharge(pos, charge, label) {
+    const color  = charge >= 0 ? '#4cc9f0' : '#f72585';
+    const glow   = charge >= 0 ? 'rgba(76,201,240,.4)' : 'rgba(247,37,133,.4)';
+    const symbol = charge >= 0 ? '+' : '−';
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, 18, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.shadowColor = glow; ctx.shadowBlur = 22;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 16px Segoe UI, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(symbol, pos.x, pos.y);
+    ctx.font = '11px Segoe UI, sans-serif';
+    ctx.fillStyle = color;
+    ctx.fillText(label, pos.x, pos.y - 28);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    /* Fondo sutil */
+    ctx.fillStyle = 'rgba(255,255,255,.015)';
+    ctx.fillRect(0, 0, W, H);
+
+    /* Distancia y fuerza */
+    const dxPx   = pos2.x - pos1.x;
+    const dyPx   = pos2.y - pos1.y;
+    const distPx = Math.max(1, Math.hypot(dxPx, dyPx));
+    const distM  = pxToMeters(distPx);
+    const F_mag  = K * Math.abs(q1) * Math.abs(q2) / (distM * distM);
+    const sameSign = (q1 * q2) > 0;
+    const attract  = !sameSign && q1 !== 0 && q2 !== 0;
+
+    /* Línea de distancia */
+    ctx.strokeStyle = 'rgba(255,255,255,.18)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.moveTo(pos1.x, pos1.y); ctx.lineTo(pos2.x, pos2.y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* Etiqueta distancia */
+    const mx = (pos1.x + pos2.x) / 2;
+    const my = (pos1.y + pos2.y) / 2 - 14;
+    ctx.fillStyle = 'rgba(255,209,102,.9)';
+    ctx.font = 'bold 12px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('r = ' + distM.toFixed(2) + ' m', mx, my);
+    ctx.textAlign = 'left';
+
+    /* Flechas de fuerza */
+    if (q1 !== 0 && q2 !== 0) {
+      const ux = dxPx / distPx;
+      const uy = dyPx / distPx;
+      const arrowLen = Math.min(70, 20 + F_mag * 8);
+
+      /* Fuerza sobre q1 */
+      const dir1 = attract ? 1 : -1;
+      drawArrow(pos1.x, pos1.y,
+                pos1.x + ux * arrowLen * dir1,
+                pos1.y + uy * arrowLen * dir1,
+                '#4cc9f0');
+
+      /* Fuerza sobre q2 */
+      const dir2 = attract ? -1 : 1;
+      drawArrow(pos2.x, pos2.y,
+                pos2.x + ux * arrowLen * dir2,
+                pos2.y + uy * arrowLen * dir2,
+                '#f72585');
+    }
+
+    /* Cargas */
+    drawCharge(pos1, q1, 'Q₁ = ' + fmtQ(q1 / 1e-6));
+    drawCharge(pos2, q2, 'Q₂ = ' + fmtQ(q2 / 1e-6));
+
+    /* Leyenda */
+    ctx.font = '11px Segoe UI, sans-serif';
+    ctx.fillStyle = '#4cc9f0'; ctx.fillText('→ Fuerza sobre Q₁', W - 160, 18);
+    ctx.fillStyle = '#f72585'; ctx.fillText('→ Fuerza sobre Q₂', W - 160, 34);
+
+    /* Actualizar displays */
+    document.getElementById('valQ1').textContent   = fmtQ(q1 / 1e-6);
+    document.getElementById('valQ2').textContent   = fmtQ(q2 / 1e-6);
+    document.getElementById('valDist').textContent = distM.toFixed(2) + ' m';
+    document.getElementById('valForce').textContent = F_mag < 0.01
+      ? (F_mag * 1000).toFixed(2) + ' mN'
+      : F_mag.toFixed(3) + ' N';
+    const tipoEl = document.getElementById('valTipo');
+    if (q1 === 0 || q2 === 0) {
+      tipoEl.textContent = 'F = 0';
+      tipoEl.style.color = '#888';
+    } else if (attract) {
+      tipoEl.textContent = 'Atractiva';
+      tipoEl.style.color = '#06d6a0';
+    } else {
+      tipoEl.textContent = 'Repulsiva';
+      tipoEl.style.color = '#f72585';
+    }
+  }
+
+  resize();
+})();
+
+/* ── QUIZ ICFES ── */
+(function () {
+  const qData = [
+    {
+      q: "Dos cargas de +3 μC y −3 μC se separan 0.3 m en el vacío. La fuerza de atracción entre ellas es aproximadamente:",
+      opts: [
+        { text: "0,9 N",    isCorrect: true  },
+        { text: "3,0 N",    isCorrect: false },
+        { text: "0.3 N",    isCorrect: false },
+        { text: "27 N",     isCorrect: false }
+      ],
+      fbGood: "¡Correcto! La ley de Coulomb da F = (9×10⁹)·(3×10⁻⁶)²/(0,30)² = 0,081/0,09 = 0,90 N. La fuerza es atractiva porque las cargas tienen signos contrarios.",
+      fbBad:  "Aplica F = k|q₁q₂|/r²: F = (9×10⁹)×(3×10⁻⁶)²/(0.3)² = 9×10⁹ × 9×10⁻¹² / 0.09 = 81×10⁻³/0.09 = 0.9 N. Verifica que las unidades estén en SI."
+    },
+    {
+      q: "Si la distancia entre dos cargas se triplica (r → 3r) manteniendo las cargas constantes, la fuerza eléctrica entre ellas:",
+      opts: [
+        { text: "Disminuye a la tercera parte (F/3).",  isCorrect: false },
+        { text: "Disminuye a la novena parte (F/9).",   isCorrect: true  },
+        { text: "No cambia.",                           isCorrect: false },
+        { text: "Aumenta al triple (3F).",              isCorrect: false }
+      ],
+      fbGood: "¡Correcto! La ley de Coulomb tiene r² en el denominador. Si r → 3r, entonces r² → 9r², y la fuerza queda F/9. Este es el comportamiento de 'cuadrado inverso' que comparte con la gravedad.",
+      fbBad:  "Recuerda: F = k·q₁·q₂/r². Si r → 3r: F_nueva = k·q₁·q₂/(3r)² = k·q₁·q₂/(9r²) = F_original/9. La fuerza disminuye 9 veces, no 3."
+    },
+    {
+      q: "Una carga de prueba positiva q está en un punto donde el campo eléctrico apunta hacia el norte. ¿En qué dirección se mueve la carga si se suelta?",
+      opts: [
+        { text: "Hacia el sur, opuesto al campo.",         isCorrect: false },
+        { text: "Hacia el norte, en dirección del campo.", isCorrect: true  },
+        { text: "Permanece en reposo.",                    isCorrect: false },
+        { text: "En dirección perpendicular al campo.",    isCorrect: false }
+      ],
+      fbGood: "¡Exacto! Por definición, el campo eléctrico E indica la dirección de la fuerza sobre una carga positiva: F = q·E. Si E apunta norte y q > 0, la fuerza es hacia el norte y la carga se acelera en esa dirección.",
+      fbBad:  "Recuerda: E = F/q, por lo que F = q·E. Para una carga positiva (q > 0), la fuerza tiene la misma dirección que el campo eléctrico. Si E apunta norte, la carga positiva se mueve hacia el norte."
+    },
+    {
+      q: "Un capacitor de 100 μF se carga a 12 V. ¿Cuánta energía almacena?",
+      opts: [
+        { text: "1 200 μJ",  isCorrect: false },
+        { text: "7 200 μJ",  isCorrect: true  },
+        { text: "600 μJ",    isCorrect: false },
+        { text: "14 400 μJ", isCorrect: false }
+      ],
+      fbGood: "¡Correcto! U = ½·C·V² = ½ × (100×10⁻⁶) × (12)² = ½ × 100×10⁻⁶ × 144 = 7 200×10⁻⁶ J = 7 200 μJ = 7.2 mJ.",
+      fbBad:  "Usa U = ½·C·V² = ½ × (100×10⁻⁶ F) × (12 V)² = 0.5 × 0.0001 × 144 = 0.0072 J = 7 200 μJ. No olvides el factor ½."
+    },
+    {
+      q: "¿Cuál de las siguientes afirmaciones sobre conductores en equilibrio electrostático es correcta?",
+      opts: [
+        { text: "El campo eléctrico en el interior es máximo en el centro.", isCorrect: false },
+        { text: "La carga se distribuye uniformemente en todo el volumen.",  isCorrect: false },
+        { text: "El campo eléctrico en el interior es cero.",                isCorrect: true  },
+        { text: "El potencial varía de la superficie al interior.",          isCorrect: false }
+      ],
+      fbGood: "¡Perfecto! En equilibrio electrostático: 1) E = 0 dentro del conductor; 2) las cargas libres se ubican solo en la superficie; 3) todo el conductor (interior y superficie) está al mismo potencial (es equipotencial); 4) E en la superficie es perpendicular a ella.",
+      fbBad:  "En equilibrio electrostático, las cargas libres se han redistribuido hasta que la fuerza neta sobre cada una es cero, lo que implica E = 0 en el interior. También, toda la superficie y el interior están al mismo potencial eléctrico."
+    }
+  ];
+
+  let qIndex = 0, correctCount = 0, answered = false;
+  const quizFill  = document.getElementById('quizFill');
+  const quizCnt   = document.getElementById('quizCnt');
+  const qText     = document.getElementById('qText');
+  const qOpts     = document.getElementById('qOpts');
+  const qFb       = document.getElementById('qFb');
+  const qNext     = document.getElementById('qNext');
+  const resultScr = document.getElementById('quizResult');
+
+  function initQuiz() {
+    qIndex = 0; correctCount = 0;
+    resultScr.style.display = 'none';
+    document.getElementById('quizBody').style.display = 'block';
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    answered = false; qNext.style.display = 'none';
+    qFb.innerHTML = ''; qFb.className = 'quiz-fb';
+    const d = qData[qIndex];
+    quizFill.style.width = (qIndex / qData.length * 100) + '%';
+    quizCnt.textContent  = `Pregunta ${qIndex + 1} de ${qData.length}`;
+    qText.textContent    = d.q;
+    qOpts.innerHTML      = '';
+    const ltrs = ['A', 'B', 'C', 'D'];
+    d.opts.forEach((o, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.innerHTML = `<div class="opt-ltr">${ltrs[i]}</div><div class="opt-txt">${o.text}</div>`;
+      btn.onclick = () => selectOption(btn, o.isCorrect, d);
+      qOpts.appendChild(btn);
+    });
+  }
+
+  function selectOption(btn, isCorrect, d) {
+    if (answered) return;
+    answered = true;
+    Array.from(qOpts.children).forEach(b => { b.classList.add('answered'); b.style.opacity = '.6'; });
+    btn.style.opacity = '1';
+    if (isCorrect) {
+      correctCount++; btn.classList.add('correct');
+      qFb.className = 'quiz-fb correct visible';
+      qFb.innerHTML = `<div style="font-weight:800;margin-bottom:.4rem;color:#06d6a0;">✅ ¡Correcto!</div>${d.fbGood}`;
+    } else {
+      btn.classList.add('wrong');
+      qFb.className = 'quiz-fb wrong visible';
+      qFb.innerHTML = `<div style="font-weight:800;margin-bottom:.4rem;color:#e63946;">❌ Incorrecto</div>${d.fbBad}`;
+      Array.from(qOpts.children).forEach((b, i) => {
+        if (d.opts[i].isCorrect) { b.classList.add('correct'); b.style.opacity = '1'; }
+      });
+    }
+    qNext.style.display = 'inline-flex';
+    quizFill.style.width = ((qIndex + 1) / qData.length * 100) + '%';
+  }
+
+  qNext.addEventListener('click', () => {
+    qIndex++;
+    if (qIndex < qData.length) loadQuestion(); else showResult();
+  });
+
+  function showResult() {
+    document.getElementById('quizBody').style.display = 'none';
+    qNext.style.display = 'none'; resultScr.style.display = 'flex';
+    document.getElementById('scoreBig').textContent = `${correctCount}/${qData.length}`;
+    const pct   = correctCount / qData.length;
+    const sRing = document.getElementById('scoreRing');
+    const sMsg  = document.getElementById('scoreMsg');
+    const sHint = document.getElementById('scoreHint');
+    if (pct === 1) {
+      sRing.style.background = 'linear-gradient(135deg,#06d6a0,#048a68)';
+      sMsg.textContent  = '¡Magnífico!';
+      sHint.textContent = 'Dominas la electrostática. ¡Listo para el ICFES!';
+    } else if (pct >= 0.6) {
+      sRing.style.background = 'linear-gradient(135deg,#f72585,#7209b7)';
+      sMsg.textContent  = '¡Buen esfuerzo!';
+      sHint.textContent = 'Buen avance; repasa la ley de Coulomb y el campo en conductores.';
+    } else {
+      sRing.style.background = 'linear-gradient(135deg,#e63946,#9b2226)';
+      sMsg.textContent  = 'Necesitas repasar';
+      sHint.textContent = 'Vuelve a la teoría: cargas, Coulomb y campo eléctrico son la base.';
+    }
+  }
+
+  document.getElementById('qRestart').addEventListener('click', initQuiz);
+  initQuiz();
+})();
+</script>
+</body>
+</html>
