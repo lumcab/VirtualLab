@@ -2,7 +2,7 @@
 
 VirtualLab es un sitio educativo de sexto a undécimo con lecciones, simuladores y proyectos para clase. La versión 4.0 organiza el contenido por áreas y combina rutas por grado con actividades que se pueden abrir directamente en el navegador.
 
-[Abrir VirtualLab 4.0 en GitHub Pages](https://lumcab.github.io/VirtualLab/)
+[Abrir VirtualLab en su servidor oficial](https://virtuallab.lumcab.workers.dev/)
 
 ## Estado
 
@@ -30,7 +30,7 @@ La portada organiza dos áreas. [Matemáticas](areas/matematicas/index.html) re�
 - **HTML, CSS y JavaScript** para las páginas, el diseño adaptable, la navegación y los controles interactivos.
 - **SVG y Canvas 2D** para ilustraciones, gráficas y animaciones. El osciloscopio usa **Web Audio API** para generar tonos.
 - **JSON y Python 3** para organizar los contenidos y regenerar las páginas a partir de los datos y las plantillas. **Node.js** se usa en las pruebas y en la comprobación de JavaScript.
-- **GitHub Pages** publica el sitio estático. YouTube y PhET aportan recursos externos que requieren conexión.
+- **GitHub** aloja el código fuente y **Cloudflare Workers** es el servidor oficial del sitio. YouTube y PhET aportan recursos externos que requieren conexión.
 
 ## Abrir y editar
 
