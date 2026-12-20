@@ -1,75 +1,177 @@
+<div align="center">
+
 # VirtualLab 4.0
 
-VirtualLab es un sitio educativo de sexto a undécimo con lecciones, simuladores y proyectos para clase. La versión 4.0 organiza el contenido por áreas y combina rutas por grado con actividades que se pueden abrir directamente en el navegador.
+**Laboratorio Virtual de Ciencias y Matemáticas**
 
-[Abrir VirtualLab en su servidor oficial](https://virtuallab.lumcab.workers.dev/)
+![Estado](https://img.shields.io/badge/Estado-Activo-22c55e?style=for-the-badge) ![Arquitectura](https://img.shields.io/badge/Arquitectura-HTML%20%2B%20CSS%20%2B%20JS-7c3aed?style=for-the-badge) ![Licencia](https://img.shields.io/badge/Licencia-MIT-f59e0b?style=for-the-badge) ![Año](https://img.shields.io/badge/A%C3%B1o-2026-0ea5e9?style=for-the-badge)
 
-## Estado
+Recursos interactivos para apoyar el aprendizaje de **Matemáticas**, **Geometría**, **Estadística**, **Física**, **Biología** y **Química** de sexto a undécimo.
 
-La portada organiza dos áreas. [Matemáticas](areas/matematicas/index.html) reúne Matemáticas, Geometría y Estadística. [Ciencias Naturales y Educación Ambiental](ciencias/index.html) reúne [Biología](biologia/index.html), [Química](quimica/index.html) y [Física](fisica/index.html). Los índices de Biología y Química reúnen las unidades documentadas de sexto a once. [Aplicaciones](ciencias/aplicaciones/index.html) reúne 35 guías entre aplicaciones escolares de sexto a noveno y proyectos de Física, Biología y Química. Incluye cómo aplicar el método científico y presentar el informe. Consulta [Tareas por desarrollar](Tareas%20por%20desarrollar.md) para ver qué recursos están disponibles y qué páginas faltan.
+[**Abrir VirtualLab 4.0**](https://virtuallab.lumcab.workers.dev/) · [Explorar las materias](#materias-disponibles) · [Ver la arquitectura](#estructura-del-proyecto)
 
-- 82 temas en el catálogo, repartidos entre 24 de Matemáticas, 11 de Estadística, 17 de Geometría y 30 de Física. El sitio incluye 135 páginas verificadas.
-- 44 recursos incorporados de VirtualLab 3.0 con actividades, videos y simuladores.
-- 29 guías iniciales con objetivo, explicación, ejemplo, ejercicio con comprobación y solución razonada. «Contar, comparar y operar», «Enteros y recta numérica» y «Potencias, raíces y números reales» tienen laboratorios interactivos, práctica con pistas y videos de apoyo.
-- Las 30 páginas de Física tienen portadas ilustradas, navegación por secciones y acceso a un video. Hay 139 ejercicios propuestos en las lecciones de décimo y once. [Ondas y Sonido](fisica/ondas-y-sonido.html#osciloscopio) incluye un generador de tono con osciloscopio, y [Movimiento Armónico Simple](fisica/movimiento-armonico-simple.html#pendulo) incluye un péndulo con gráfica sincronizada. Ambos simuladores funcionan al abrir la página localmente.
-- Portada, búsqueda global y por área, secuencia anterior/siguiente y diseño adaptable a celulares.
+</div>
 
-## Arquitectura
+---
 
-| Ubicación | Función |
-| --- | --- |
-| `index.html`, `areas/` y `ciencias/` | Portada, navegación principal y catálogo de aplicaciones. |
-| `matematicas/`, `estadistica/`, `geometria/`, `fisica/`, `biologia/` y `quimica/` | Índices y lecciones de cada materia. |
-| `datos/` | Catálogo, rutas por grado, ejercicios propuestos y datos de laboratorios y proyectos en JSON. |
-| `css/`, `js/` y `assets/` | Estilos, búsqueda, navegación, simuladores, ilustraciones y otros recursos visuales. |
-| `scripts/` y `scripts/plantillas/` | Generación y mantenimiento de las páginas estáticas con Python. |
-| `tests/` y `scripts/verificar.py` | Pruebas de Física y verificación de páginas, enlaces locales, datos y JavaScript. |
+## Descripción
+
+**VirtualLab** es un sitio educativo estático creado por **Luis Miguel Cabrera** para organizar contenidos por área, materia, grado y tema, con una experiencia visual moderna y ligera. La versión 4.0 incluye **135 páginas verificadas**, **82 temas en el catálogo** y **35 guías de aplicaciones**.
+
+El proyecto está pensado para:
+
+- presentar teoría de forma clara
+- incluir simuladores y herramientas visuales
+- acompañar los temas con ejercicios, cuestionarios o proyectos
+- funcionar bien en computadores y celulares
+- poder editarse fácilmente archivo por archivo
+
+---
+
+## Materias Disponibles
+
+### Matemáticas
+
+- [Matemáticas](matematicas/index.html) · Sistemas de numeración, números y operaciones, proporcionalidad y álgebra.
+- [Geometría](geometria/index.html) · Construcciones, ángulos, polígonos y transformaciones.
+- [Estadística](estadistica/index.html) · Lectura de datos, tablas, gráficos y probabilidad.
+
+### Ciencias Naturales y Educación Ambiental
+
+- [Física](fisica/index.html) · De observar y medir a estudiar el movimiento, la energía, las ondas y los campos. Las lecciones de décimo y undécimo reúnen **139 ejercicios propuestos** con pistas y soluciones.
+- [Biología](biologia/index.html) · Rutas por grado con lecciones y laboratorios interactivos.
+- [Química](quimica/index.html) · Rutas por grado con lecciones y laboratorios sobre la materia y sus cambios.
+- [Aplicaciones de las ciencias](ciencias/aplicaciones/index.html) · Experimentos, proyectos escolares y orientación para el informe.
+
+---
+
+## Qué Incluye Cada Tema
+
+Según la lección, encontrarás:
+
+- cabecera y contexto del tema
+- teoría esencial y ejemplos resueltos
+- interacción, simulador o video de apoyo
+- aplicación pedagógica o lectura guiada
+- cuestionario corto o ejercicios propuestos
+- navegación entre temas
+
+---
+
+## Interacciones Destacadas
+
+- [Generador de tono y osciloscopio](fisica/ondas-y-sonido.html#osciloscopio) · Ajusta la frecuencia y la amplitud, compara tonos graves y agudos y pasa al simulador Doppler.
+- [Péndulo simple](fisica/movimiento-armonico-simple.html#pendulo) · Cambia la longitud y observa el período en una gráfica de posición sincronizada con el movimiento.
+- [Comparador de movimiento](fisica/cinematica.html#sec-sim) · Explora MRU, MRUV y caída libre.
+- [Suma gráfica de vectores](fisica/magnitudes-unidades-y-vectores.html) · Compara el dibujo con el cálculo por componentes.
+- [Ondas sísmicas](fisica/sismica-y-ondas-sismicas.html#sec-sim) · Compara la llegada de las ondas P y S.
+- [Sistemas de numeración](matematicas/sistemas-de-numeracion.html) · Convierte entre los sistemas decimal, romano y binario.
+
+El osciloscopio y el péndulo funcionan también al abrir las lecciones localmente.
+
+---
 
 ## Tecnologías
 
-- **HTML, CSS y JavaScript** para las páginas, el diseño adaptable, la navegación y los controles interactivos.
-- **SVG y Canvas 2D** para ilustraciones, gráficas y animaciones. El osciloscopio usa **Web Audio API** para generar tonos.
-- **JSON y Python 3** para organizar los contenidos y regenerar las páginas a partir de los datos y las plantillas. **Node.js** se usa en las pruebas y en la comprobación de JavaScript.
-- **GitHub** aloja el código fuente y **Cloudflare Workers** es el servidor oficial del sitio. YouTube y PhET aportan recursos externos que requieren conexión.
+El proyecto usa una base simple y fácil de mantener:
 
-## Abrir y editar
+- **HTML5 y CSS3** para la estructura, los estilos, los temas y el diseño adaptable.
+- **JavaScript vanilla** para la búsqueda, la navegación, los cuestionarios y los simuladores.
+- **SVG y Canvas 2D** para ilustraciones, gráficas y animaciones.
+- **Web Audio API** para generar los tonos del osciloscopio.
+- **JSON y Python 3** para organizar los datos y generar páginas estáticas.
+- **Node.js** para ejecutar las pruebas y comprobar la sintaxis de JavaScript.
 
-La portada es `index.html`. Se puede abrir directamente; para previsualización mediante HTTP, desde esta carpeta:
+Para usar el sitio basta con un navegador. YouTube y PhET requieren conexión.
+
+---
+
+## Estructura del Proyecto
+
+```text
+VirtualLab/
+├── index.html                 Portada principal
+├── areas/matematicas/         Entrada al área de Matemáticas
+├── ciencias/                  Entrada y proyectos del área de Ciencias
+├── matematicas/               Lecciones de Matemáticas
+├── geometria/                 Lecciones de Geometría
+├── estadistica/               Lecciones de Estadística
+├── fisica/                    Lecciones de Física
+├── biologia/                  Lecciones de Biología
+├── quimica/                   Lecciones de Química
+├── assets/                    Ilustraciones, iconos y recursos visuales
+├── css/                       Estilos, temas y componentes
+├── js/                        Navegación y simuladores
+├── datos/                     Catálogo, rutas y actividades en JSON
+├── scripts/
+│   ├── plantillas/            Plantillas HTML
+│   ├── construir.py          Generador de páginas
+│   └── verificar.py          Verificador de enlaces, datos y JavaScript
+└── tests/                     Pruebas de Física
+```
+
+El código fuente se mantiene en [GitHub](https://github.com/lumcab/VirtualLab). El sitio se sirve desde [Cloudflare Workers](https://virtuallab.lumcab.workers.dev/).
+
+---
+
+## Navegación y Configuración
+
+- [Catálogo de temas](datos/catalogo.json) · Áreas, contenidos y rutas de las lecciones.
+- [Rutas por grado](datos/rutas-por-grado.json) · Orden de las lecciones para cada nivel.
+- [Ejercicios propuestos de Física](datos/fisica-practica.json) · Enunciados, pistas, soluciones y procedencia.
+- [Generador de páginas](scripts/construir.py) · Portada, índices y lecciones que se reconstruyen desde los datos y las plantillas.
+
+---
+
+## Diseño Actual
+
+El sitio conserva una identidad visual por materia y una navegación común. Cuenta con:
+
+- modo claro y oscuro
+- tarjetas y portadas con paletas por tema
+- ilustraciones científicas y diagramas con ejes, escalas y unidades
+- controles que se pueden usar en computador o celular
+
+---
+
+## Uso Local
+
+Abre `index.html` en el navegador o sirve la carpeta con Python:
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abre [la vista local](http://127.0.0.1:8765). Para usar el sitio basta con un navegador.
+Luego abre [http://127.0.0.1:8765](http://127.0.0.1:8765).
 
-- `datos/fisica-lecciones.json`: explicaciones, ejemplos, experimentos y cuestionarios de las seis lecciones de entrada de Física.
-- `scripts/fisica.py`: renderiza esas lecciones y añade acompañamiento a las lecciones conservadas, de forma idempotente.
-- `css/fisica-lab.css`, `js/fisica-modelos.js` y `js/fisica-lab.js`: presentación, modelos y controles de los laboratorios.
-- `js/osciloscopio.js` y `js/pendulo.js`: controles del generador de tonos y de la gráfica de posición del péndulo.
-- `VIDEOS.md`: temas y demostraciones propuestos para los videos del docente.
-- `datos/catalogo.json`: orden de temas, etapas y contenido de las guías.
-- `scripts/construir.py`: genera portada, índices de áreas y guías. Ejecutarlo tras editar el catálogo.
-- `scripts/migrar_recursos.py`: importación inicial desde la carpeta hermana VirtualLab-3.0. **No ejecutarlo para cambios rutinarios**, porque reemplaza las lecciones interactivas importadas y perdería cambios posteriores realizados en esas copias.
-- `matematicas/`, `estadistica/`, `geometria/`, `fisica/`: páginas por tema.
-- `css/rutas.css` y `js/rutas.js`: interfaz nueva, búsqueda y prácticas.
-- `css/tema-v2.css`, `css/visual-refresh.css`, `css/periodo4.css`, `js/theme.js` y `js/periodo4.js`: recursos compartidos conservados para las lecciones existentes. Los nombres históricos de estos archivos no son categorías de navegación.
+Para regenerar las páginas y ejecutar las comprobaciones:
 
 ```bash
-python3 scripts/construir.py
-python3 scripts/verificar.py
+python3 -B scripts/construir.py
+python3 -B scripts/verificar.py
 node tests/fisica.cjs
 ```
 
-El verificador requiere Python 3 y Node.js. Comprueba destinos y anclas locales, sintaxis JavaScript y coherencia del catálogo. La regeneración de guías no modifica las lecciones interactivas existentes.
+---
 
-## Alcance pedagógico y siguientes ampliaciones
+## Convenciones del Proyecto
 
-La estructura es una propuesta docente progresiva. Se consultaron los [Estándares Básicos de Competencias del MEN](https://www.mineducacion.gov.co/1621/article-116042.html) y los [estándares de Matemáticas](https://www.mineducacion.gov.co/1780/articles-116042_archivo_pdf2.pdf) como referencia de organización. Esto no constituye una validación completa de alineación con DBA o con la malla institucional.
+- Cuidar la jerarquía visual y el orden de las páginas y los documentos existentes al actualizarlos.
+- Mantener las rutas del catálogo y verificar los enlaces después de editar.
+- Reutilizar los estilos, controles y simuladores compartidos.
+- Para trabajar sobre las lecciones existentes, usar los generadores habituales. Reservar `scripts/migrar_recursos.py` para importaciones desde VirtualLab 3.0.
 
-La Física de sexto a once sigue la indicación del docente. La secuencia comienza con observación, medición y materia, incorpora movimiento y fuerzas básicos, y enlaza con la física previamente desarrollada.
+Consulta el [mapa temático](ESTRUCTURA.md), la [guía de continuidad](CONTINUIDAD.md) y el [registro de verificación](VERIFICACION.md).
 
-La [verificación por tema de Física](VERIFICACION.md#revisión-de-las-30-páginas-de-física-del-19-de-diciembre-de-2026) registra el contenido, los cuestionarios y las actividades comprobadas. Los temas de Biología, Química y Aplicaciones pendientes de desarrollar están en [Tareas por desarrollar](Tareas%20por%20desarrollar.md).
+---
 
-Consulta [el mapa temático](ESTRUCTURA.md), [la verificación](VERIFICACION.md) y [la guía de continuidad](CONTINUIDAD.md).
+## Autor
 
-Para regenerar las lecciones de Física y actualizar las páginas compartidas, ejecuta `python3 scripts/construir.py --area fisica`. El osciloscopio y el péndulo están en el HTML de sus respectivas lecciones.
+**Luis Miguel Cabrera**  
+Proyecto educativo 2026
+
+---
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia [MIT](LICENSE.txt).
