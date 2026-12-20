@@ -1,16 +1,36 @@
-# VirtualLab
+# VirtualLab 4.0
 
-Nueva organización temática para el recorrido de sexto a once, preparada en esta carpeta el 15 de octubre de 2026. Las rutas de Matemáticas, Estadística, Geometría y Física se organizan por etapas. Biología y Química siguen la secuencia por grado de Paulo VI.
+VirtualLab es un sitio educativo de sexto a undécimo con lecciones, simuladores y proyectos para clase. La versión 4.0 organiza el contenido por áreas y combina rutas por grado con actividades que se pueden abrir directamente en el navegador.
+
+[Abrir VirtualLab 4.0 en GitHub Pages](https://lumcab.github.io/VirtualLab/)
 
 ## Estado
 
 La portada organiza dos áreas. [Matemáticas](areas/matematicas/index.html) reúne Matemáticas, Geometría y Estadística. [Ciencias Naturales y Educación Ambiental](ciencias/index.html) reúne [Biología](biologia/index.html), [Química](quimica/index.html) y [Física](fisica/index.html). Los índices de Biología y Química reúnen las unidades documentadas de sexto a once. [Aplicaciones](ciencias/aplicaciones/index.html) reúne 35 guías entre aplicaciones escolares de sexto a noveno y proyectos de Física, Biología y Química. Incluye cómo aplicar el método científico y presentar el informe. Consulta [Tareas por desarrollar](Tareas%20por%20desarrollar.md) para ver qué recursos están disponibles y qué páginas faltan.
 
-- 82 temas: 24 de Matemáticas, 11 de Estadística, 17 de Geometría y 30 de Física.
-- 44 recursos importados de VirtualLab-3.0, con sus actividades, videos y simuladores existentes; incluye dos páginas de proyectos.
+- 82 temas en el catálogo, repartidos entre 24 de Matemáticas, 11 de Estadística, 17 de Geometría y 30 de Física. El sitio incluye 135 páginas verificadas.
+- 44 recursos incorporados de VirtualLab 3.0 con actividades, videos y simuladores.
 - 29 guías iniciales con objetivo, explicación, ejemplo, ejercicio con comprobación y solución razonada. «Contar, comparar y operar», «Enteros y recta numérica» y «Potencias, raíces y números reales» tienen laboratorios interactivos, práctica con pistas y videos de apoyo.
 - Las 30 páginas de Física tienen portadas ilustradas, navegación por secciones y acceso a un video. Hay 139 ejercicios propuestos en las lecciones de décimo y once. [Ondas y Sonido](fisica/ondas-y-sonido.html#osciloscopio) incluye un generador de tono con osciloscopio, y [Movimiento Armónico Simple](fisica/movimiento-armonico-simple.html#pendulo) incluye un péndulo con gráfica sincronizada. Ambos simuladores funcionan al abrir la página localmente.
 - Portada, búsqueda global y por área, secuencia anterior/siguiente y diseño adaptable a celulares.
+
+## Arquitectura
+
+| Ubicación | Función |
+| --- | --- |
+| `index.html`, `areas/` y `ciencias/` | Portada, navegación principal y catálogo de aplicaciones. |
+| `matematicas/`, `estadistica/`, `geometria/`, `fisica/`, `biologia/` y `quimica/` | Índices y lecciones de cada materia. |
+| `datos/` | Catálogo, rutas por grado, ejercicios propuestos y datos de laboratorios y proyectos en JSON. |
+| `css/`, `js/` y `assets/` | Estilos, búsqueda, navegación, simuladores, ilustraciones y otros recursos visuales. |
+| `scripts/` y `scripts/plantillas/` | Generación y mantenimiento de las páginas estáticas con Python. |
+| `tests/` y `scripts/verificar.py` | Pruebas de Física y verificación de páginas, enlaces locales, datos y JavaScript. |
+
+## Tecnologías
+
+- **HTML, CSS y JavaScript** para las páginas, el diseño adaptable, la navegación y los controles interactivos.
+- **SVG y Canvas 2D** para ilustraciones, gráficas y animaciones. El osciloscopio usa **Web Audio API** para generar tonos.
+- **JSON y Python 3** para organizar los contenidos y regenerar las páginas a partir de los datos y las plantillas. **Node.js** se usa en las pruebas y en la comprobación de JavaScript.
+- **GitHub Pages** publica el sitio estático. YouTube y PhET aportan recursos externos que requieren conexión.
 
 ## Abrir y editar
 
@@ -20,11 +40,12 @@ La portada es `index.html`. Se puede abrir directamente; para previsualización 
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Visitar http://127.0.0.1:8765. Es una web estática, sin instalación de dependencias ni proceso de empaquetado. Videos y recursos externos requieren conexión.
+Abre [la vista local](http://127.0.0.1:8765). Para usar el sitio basta con un navegador.
 
 - `datos/fisica-lecciones.json`: explicaciones, ejemplos, experimentos y cuestionarios de las seis lecciones de entrada de Física.
 - `scripts/fisica.py`: renderiza esas lecciones y añade acompañamiento a las lecciones conservadas, de forma idempotente.
 - `css/fisica-lab.css`, `js/fisica-modelos.js` y `js/fisica-lab.js`: presentación, modelos y controles de los laboratorios.
+- `js/osciloscopio.js` y `js/pendulo.js`: controles del generador de tonos y de la gráfica de posición del péndulo.
 - `VIDEOS.md`: temas y demostraciones propuestos para los videos del docente.
 - `datos/catalogo.json`: orden de temas, etapas y contenido de las guías.
 - `scripts/construir.py`: genera portada, índices de áreas y guías. Ejecutarlo tras editar el catálogo.
@@ -51,4 +72,4 @@ La [verificación por tema de Física](VERIFICACION.md#revisión-de-las-30-pági
 
 Consulta [el mapa temático](ESTRUCTURA.md), [la verificación](VERIFICACION.md) y [la guía de continuidad](CONTINUIDAD.md).
 
-Para generar únicamente Física y reflejar sus etiquetas en la portada: `python3 scripts/construir.py --area fisica`. Los títulos y nombres de las páginas se mantienen. Los laboratorios se inician por acción del estudiante, tienen pausa y reinicio, y muestran el resultado sin animación cuando se prefiere movimiento reducido.
+Para regenerar las lecciones de Física y actualizar las páginas compartidas, ejecuta `python3 scripts/construir.py --area fisica`. El osciloscopio y el péndulo están en el HTML de sus respectivas lecciones.
