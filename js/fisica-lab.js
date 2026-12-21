@@ -20,7 +20,11 @@
     fuerzas:{title:'El carrito de los dos equipos',intro:'Combina dos fuerzas opuestas. Puedes comenzar desde el reposo o con una velocidad inicial.',controls:[['derecha','Fuerza a la derecha','N',0,20,1,12],['izquierda','Fuerza a la izquierda','N',0,20,1,4],['masa','Masa del carrito','kg',1,10,1,2],['inicial','Velocidad inicial','m/s',-4,4,1,0]],model:'Carrito sin rozamiento en una pista horizontal. Fuerzas constantes durante 2 s; el peso y la fuerza normal se equilibran. El dibujo adapta la escala de posición, así que compara los valores numéricos entre pruebas.',metrics:['Fuerza neta','Aceleración','Velocidad a los 2 s','Posición a los 2 s'],button:'Observar 2 segundos'},
     onda:{title:'Una señal que vibra',intro:'Compara la frecuencia y la amplitud por separado. No se reproduce audio.',controls:[['frecuencia','Frecuencia ilustrada','Hz',1,5,1,2],['amplitud','Amplitud relativa','',1,4,1,2]],model:'Gráfica de una señal periódica frente al tiempo: el eje horizontal abarca 1 s. La animación desplaza esa ventana durante 1 s del modelo, mostrado en 6 s de pantalla. Las frecuencias de 1–5 Hz se usan para contar oscilaciones, no como tonos audibles. El sonido en el aire es longitudinal: esta curva no es la trayectoria de las partículas.',metrics:['Frecuencia','Amplitud relativa'],button:'Animar la señal'},
     luz:{title:'El espejo de los ángulos',intro:'Inclina el rayo que llega al espejo. Los ángulos se miden desde la normal, la línea perpendicular al espejo.',controls:[['angulo','Ángulo de incidencia','°',10,70,5,30]],model:'Reflexión especular en un espejo plano. El punto luminoso ilustra el camino; no representa la rapidez real de la luz.',metrics:['Ángulo de incidencia','Ángulo de reflexión'],button:'Seguir el rayo'},
-    circuito:{title:'Cierra el camino',intro:'Combina una pila ideal con un resistor. El interruptor decide si hay una trayectoria cerrada.',controls:[['voltaje','Voltaje','V',1,12,1,6],['resistencia','Resistencia','Ω',1,12,1,3]],model:'Pila ideal y resistor óhmico; cables sin resistencia. No incluye calentamiento ni límites de los componentes. Los puntos indican corriente convencional y no la velocidad real de electrones. Usa solo este laboratorio virtual para estos valores.',metrics:['Corriente','Potencia en el resistor'],button:'Mostrar corriente'}
+    circuito:{title:'Cierra el camino',intro:'Combina una pila ideal con un resistor. El interruptor decide si hay una trayectoria cerrada.',controls:[['voltaje','Voltaje','V',1,12,1,6],['resistencia','Resistencia','Ω',1,12,1,3]],model:'Pila ideal y resistor óhmico; cables sin resistencia. No incluye calentamiento ni límites de los componentes. Los puntos indican corriente convencional y no la velocidad real de electrones. Usa solo este laboratorio virtual para estos valores.',metrics:['Corriente','Potencia en el resistor'],button:'Mostrar corriente'},
+    observar:{title:'La rampa de las preguntas',intro:'Cambia la inclinación y observa cómo se mueve el bloque. No hay fórmulas: describe lo que ves y compara.',controls:[['angulo','Inclinación','°',5,45,1,20]],model:'Modelo cualitativo para observar. No se calculan aceleración ni tiempo; el dibujo exagera el movimiento para que puedas comparar.',metrics:['Inclinación','Observación'],button:'Soltar bloque'},
+    globos:{title:'Un globo que atrae papelitos',intro:'Frota el globo y acércalo despacio a los papelitos. Predice antes de probar.',controls:[['frotar','Frotar el globo','',0,5,1,0],['acercar','Acercar a los papelitos','',0,5,1,0]],model:'Experiencia cualitativa de electricidad estática. No se calcula carga ni fuerza; solo se representa atracción de papelitos ligeros.',metrics:['Globo','¿Qué ocurre?'],button:'Probar'},
+    empujes:{title:'El carrito de los dos equipos',intro:'Cambia la fuerza de cada equipo y observa si el carrito se mueve o se queda quieto.',controls:[['izquierda','Equipo izquierdo','',0,10,1,6],['derecha','Equipo derecho','',0,10,1,0]],model:'Comparación cualitativa de fuerzas opuestas. No se calcula aceleración ni velocidad; solo se representa el equilibrio o el sentido del movimiento.',metrics:['Fuerzas','Movimiento'],button:'Observar'},
+    calor:{title:'Calor y cambios de estado',intro:'Aumenta el calor de la fuente y observa cómo cambia el agua. Sin fórmulas: describe lo que ves.',controls:[['calor','Calor de la fuente','',0,5,1,0]],model:'Experiencia cualitativa de transferencia de calor. No se calcula calor específico ni calor latente; la calorimetría se estudia en 10.º.',metrics:['Estado','Temperatura'],button:'Aplicar calor'}
   };
   // ── Construye un laboratorio dentro de su contenedor [data-lab] ──
   function makeLab(host){
@@ -95,6 +99,33 @@
         shape=`<path d="M120 110V55H480V210H120V133" fill="none" stroke="#477c77" stroke-width="5"/>`+line(98,110,142,110,'#75569c',5)+line(105,133,135,133,'#75569c',5)+text(30,125,`${s.voltaje} V`)+`<rect x="447" y="100" width="66" height="65" rx="10" fill="${s.cerrado?'#f3cf84':'#dce5e0'}" stroke="#a78040" stroke-width="2"/>`+text(480,140,'R','text-anchor="middle"')+text(480,190,`${s.resistencia} Ω`,'text-anchor="middle"')+`<rect x="252" y="44" width="96" height="25" fill="#f1f7f6"/>`+ball(260,55,5,'#477c77')+ball(340,55,5,'#477c77')+line(260,55,340,s.cerrado?55:25,'#477c77',4)+text(240,242,s.cerrado?'Circuito cerrado':'Circuito abierto');
         if(s.cerrado&&p>0){const perimeter=1030;for(let k=0;k<8;k++){let d=(k*perimeter/8+p*perimeter*2)%perimeter,x,y;if(d<360){x=120+d;y=55;}else if(d<515){x=480;y=55+d-360;}else if(d<875){x=480-(d-515);y=210;}else{x=120;y=210-(d-875);}shape+=ball(x,y,4,'#6e5197');}}
         setMetrics(`${fmt(r.corriente)} A`,`${fmt(r.potencia)} W`);
+      }else if(type==='observar'){
+        const rad=s.angulo*Math.PI/180,dx=300*Math.cos(rad),dy=300*Math.sin(rad)*0.55,x=70,y=220-Math.min(100,dy),cx=x+dx*p,cy=y+dy*p;
+        shape=`<path d="M${x} ${y}L${x+dx} 220H${x}Z" fill="#d8e7df"/>`+line(x,y,x+dx,220,'#306c68',4)+`<rect x="${cx-14}" y="${cy-28}" width="28" height="28" rx="5" fill="#8b6ab3" transform="rotate(${s.angulo} ${cx} ${cy})"/>`+text(55,35,`Inclinación: ${s.angulo}°`)+text(55,60,s.angulo<20?'Baja despacio':s.angulo<35?'Baja más rápido':'Baja muy rápido');
+        setMetrics(`${s.angulo}°`,s.angulo<20?'Baja despacio':s.angulo<35?'Baja más rápido':'Baja muy rápido');
+      }else if(type==='globos'){
+        const hay=s.frotar>=2,acerca=s.acercar>=2,by=hay?95+ (5-s.acercar)*12:95,bx=acerca?250-s.acercar*12:170;
+        shape=`<rect x="70" y="205" width="450" height="8" rx="4" fill="#b7cfc8"/>`+`<circle cx="${bx}" cy="${by}" r="45" fill="#c8a3e6" stroke="#7d5a9a" stroke-width="3"/>`+`<path d="M${bx} ${by+45}l-8 25" stroke="#7d5a9a" stroke-width="3"/>`;
+        for(let i=0;i<7;i++){const px=400+i*18,py=198-(hay&&acerca?10*Math.sin((i+1)*1.5):0);shape+=`<rect x="${px}" y="${py}" width="10" height="6" rx="2" fill="#f3d08a"/>`;}
+        if(hay&&acerca)shape+=text(340,178,'Los papelitos se acercan →');
+        shape+=text(60,32,hay?'Globo frotado: con carga':'Globo sin frotar: sin carga');
+        setMetrics(hay?'Con carga':'Sin carga',hay&&acerca?'Atrae papelitos':'No pasa nada');
+      }else if(type==='empujes'){
+        const neta=s.derecha-s.izquierda,dir=neta>0?1:neta<0?-1:0,cx=300+dir*70*p;
+        shape=line(45,210,555,210,'#8fb1a5',3)+`<rect x="${cx-35}" y="155" width="70" height="45" rx="8" fill="#8a6ab0"/>`+ball(cx-20,206,10,'#294c53')+ball(cx+20,206,10,'#294c53');
+        if(s.derecha)shape+=line(cx+40,145,cx+40+s.derecha*4,145,'#176f74',4)+`<path d="M${cx+40+s.derecha*4} 145l-8 -5v10Z" fill="#176f74"/>`;
+        if(s.izquierda)shape+=line(cx-40,145,cx-40-s.izquierda*4,145,'#b37732',4)+`<path d="M${cx-40-s.izquierda*4} 145l8 -5v10Z" fill="#b37732"/>`;
+        shape+=text(55,35,`← ${s.izquierda}`)+text(545,35,`${s.derecha} →`,'text-anchor="end"');
+        setMetrics(neta===0?'Se equilibran':neta>0?'Gana la derecha':'Gana la izquierda',neta===0?'Se queda quieto':neta>0?'Se mueve a la derecha':'Se mueve a la izquierda');
+      }else if(type==='calor'){
+        const c=s.calor,estado=c<=0?'Sólido':c===1?'Sólido':c===2?'Sólido y líquido':c===3?'Líquido':c===4?'Líquido y gas':'Gas';
+        const temp=c<=1?'Fría':c<=3?'Tibia':'Caliente',nivel=c/5;
+        shape=`<rect x="180" y="70" width="180" height="150" rx="12" fill="#e6f6f8" stroke="#639f9c" stroke-width="4"/>`;
+        if(c<=2){for(let i=0;i<5;i++)shape+=`<rect x="${200+i*28}" y="${120+ (i%2)*12}" width="24" height="24" rx="4" fill="#c9ecff" stroke="#6bb7d6"/>`;}
+        if(c>=2&&c<=4)shape+=`<rect x="184" y="145" width="172" height="72" rx="8" fill="#8dd2ef" fill-opacity=".75"/>`;
+        if(c>=4){for(let i=0;i<5;i++)shape+=`<path d="M${210+i*28} 100 q8 -18 0 -34" fill="none" stroke="#b8d8e6" stroke-width="4" opacity=".8"/>`;}
+        shape+=`<rect x="220" y="220" width="100" height="12" rx="6" fill="${c>0?'#e58b4a':'#a9b5b0'}"/>`+text(245,250,'Fuente de calor')+text(385,98,`Temperatura: ${temp}`);
+        setMetrics(estado,temp);
       }
       svg.innerHTML=shape;
     }

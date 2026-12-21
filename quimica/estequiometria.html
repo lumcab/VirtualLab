@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprende matemáticas, estadística, geometría y física por temas, desde los fundamentos hasta la profundización.">
+    <title>Estequiometría · VirtualLab</title>
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/portada.css">
+    <link rel="stylesheet" href="../css/indices.css">
+    <link rel="stylesheet" href="../css/fisica-lab.css">
+    <link rel="stylesheet" href="../css/lecciones-ciencias.css">
+    <script defer src="../js/rutas.js"></script>
+    <script defer src="../js/fisica-video.js"></script>
+    <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
+  </head>
+  <body id="arriba" class="vl-page quimica">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="vl-header">
+      <a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a>
+      <nav aria-label="Áreas de aprendizaje">
+        <a href="../areas/matematicas/index.html">Matemáticas</a>
+        <a href="../ciencias/index.html" aria-current="page">Ciencias</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <article class="vl-start science-lesson science-study-route quimica">
+        <a class="index-back" href="index.html#estequiometria">← Química · Décimo</a>
+        <header class="science-hero">
+          <div class="science-hero-copy">
+            <p class="science-course">Química · Décimo · Período 3</p>
+            <h1>Estequiometría</h1>
+            <p>Usa moles, masas y ecuaciones balanceadas para predecir cuánto reacciona y cuánto se produce en una reacción química.</p>
+            <ul class="vl-topic-points"><li>El mol y la masa molar</li><li>Ecuaciones y proporciones</li><li>Cálculos masa-masa</li></ul>
+            <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+              <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+              <a href="#laboratorio">Experimentar <span aria-hidden="true">↓</span></a>
+            </nav>
+          </div>
+          <figure><img src="../assets/ciencias/laboratorio-quimica.webp" alt="Probeta y vaso de precipitados en una mesa de laboratorio, junto a cubos de hielo." fetchpriority="high"></figure>
+        </header>
+        <nav class="science-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira la clase</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo en práctica</a></nav>
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2 id="pregunta-titulo">¿Cómo calcular la cantidad de producto que se obtiene a partir de cierta masa de reactivo?</h2>
+          <p>Si tienes una receta para 4 porciones y quieres hacer 8, duplicas los ingredientes. ¿Qué necesitarías saber para hacer un cálculo semejante con una reacción química?</p>
+          <details><summary>Comprueba tu primera explicación</summary><p>Primero se escribe y balancea la ecuación. Después se convierte la masa conocida a moles, se aplica la relación de coeficientes y se convierte el resultado a moles o gramos. Si un reactivo se agota antes, es el limitante.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Realizar cálculos estequiométricos con moles y masas e interpretar reactivo limitante y rendimiento.</p></aside>
+      </section>
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <p class="study-label">📖 Teoría</p>
+        <h2 id="conceptos-titulo">Medir la materia en moles</h2>
+        <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales"><button type="button" class="v2-tab active" data-tab="concepto-1">💡 El mol y la masa molar</button>
+      <button type="button" class="v2-tab" data-tab="concepto-2">🔍 Ecuaciones y proporciones</button>
+      <button type="button" class="v2-tab" data-tab="concepto-3">📌 Cálculos masa-masa</button>
+      <button type="button" class="v2-tab" data-tab="concepto-4">🧩 Reactivo limitante y exceso</button>
+      <button type="button" class="v2-tab" data-tab="concepto-5">💡 Rendimiento y pureza</button>
+      <button type="button" class="v2-tab" data-tab="concepto-6">🔍 Molaridad en disoluciones</button></div>
+        <div class="science-theory-panels"><section class="science-theory-card" id="concepto-1"><h3>💡 El mol y la masa molar</h3><p>Un mol contiene 6,022 × 10²³ entidades elementales. La masa molar es la masa de un mol de una sustancia y se expresa en g/mol. Para convertir masa en moles se usa n = m/M; para pasar de moles a masa, m = n × M.</p></section>
+      <section class="science-theory-card" id="concepto-2"><h3>🔍 Ecuaciones y proporciones</h3><p>Una ecuación balanceada indica proporciones de moles, no de masas directamente. En 2H₂ + O₂ → 2H₂O, 2 mol de H₂ reaccionan con 1 mol de O₂ para formar 2 mol de H₂O. Los coeficientes permiten construir factores de conversión entre sustancias.</p></section>
+      <section class="science-theory-card" id="concepto-3"><h3>📌 Cálculos masa-masa</h3><p>Para calcular la masa de producto: convierte la masa de reactivo a moles, usa la razón molar de la ecuación y convierte los moles de producto a gramos con su masa molar. Comprueba que las unidades se cancelen y que el resultado tenga sentido.</p></section>
+      <section class="science-theory-card" id="concepto-4"><h3>🧩 Reactivo limitante y exceso</h3><p>Cuando las cantidades iniciales no están en la proporción estequiométrica, un reactivo se agota primero y limita la producción; el otro queda en exceso. Para identificarlo se calcula cuánto producto se formaría a partir de cada reactivo y se toma el menor.</p></section>
+      <section class="science-theory-card" id="concepto-5"><h3>💡 Rendimiento y pureza</h3><p>El rendimiento teórico es la cantidad máxima esperada si todo el reactivo limitante se convierte. El rendimiento real suele ser menor por pérdidas, reacciones secundarias o impurezas. El rendimiento porcentual se calcula como (rendimiento real / rendimiento teórico) × 100. La pureza indica qué fracción de una muestra es la sustancia que reacciona.</p></section>
+      <section class="science-theory-card" id="concepto-6"><h3>🔍 Molaridad en disoluciones</h3><p>La molaridad (M) indica moles de soluto por litro de disolución: M = n de soluto / volumen de disolución en litros. Sirve para preparar disoluciones y para calcular cuánto soluto hay en un volumen conocido. Es un cálculo propio de 10.º; en 9.º se trabajan porcentajes y g/L.</p></section></div>
+      </section>
+      <section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+        <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">Cuánta agua se forma con hidrógeno y oxígeno</h2><p>Si reaccionan 4 mol de H₂ con 1 mol de O₂ según 2H₂ + O₂ → 2H₂O, se necesitan 2 mol de O₂ para consumir todo el H₂; como solo hay 1 mol de O₂, el oxígeno es limitante. Se producen 2 mol de H₂O y quedan 2 mol de H₂ sin reaccionar. Es un ejemplo hipotético para practicar proporciones.</p></div>
+        <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>La estequiometría relaciona moles, masa y volumen. En disoluciones, la molaridad permite pasar de volumen a moles de soluto y continuar el cálculo.</p></aside>
+      </section>
+
+      <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">n = m / M · m = n × M · c = n / V</p><p>Para convertir entre masa y cantidad de sustancia, usa m en gramos, M para la masa molar en g/mol y n en mol. Para hallar la concentración molar c en mol/L, divide los moles de soluto n entre el volumen final V de la disolución en litros.</p></section>
+<section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+        <p class="study-label">🧪 Experimenta</p>
+        <h2 id="lab-unidad-titulo">Resuelve tres situaciones estequiométricas</h2>
+        <p>Elige un caso, identifica los datos, convierte a moles y decide qué relación molar usar.</p>
+        <div class="science-explorer" data-science-explorer>
+          <div class="science-explorer-tabs" role="group" aria-label="Casos para explorar" hidden><button type="button" aria-pressed="false" aria-controls="caso-0" data-science-case="0">H₂ y O₂ para formar agua</button>
+      <button type="button" aria-pressed="false" aria-controls="caso-1" data-science-case="1">Síntesis de amoníaco</button>
+      <button type="button" aria-pressed="false" aria-controls="caso-2" data-science-case="2">Rendimiento de una reacción</button></div>
+          <div class="science-explorer-visual"><section class="science-case" id="caso-0" aria-labelledby="caso-0-titulo"><h3 id="caso-0-titulo">H₂ y O₂ para formar agua</h3><ol class="science-diagram"><li><strong>Ecuación</strong><span>2H₂ + O₂ → 2H₂O.</span></li>
+      <li><strong>Proporción</strong><span>2 mol H₂ por 1 mol O₂.</span></li>
+      <li><strong>Limitante</strong><span>Con 4 mol H₂ y 1 mol O₂, O₂ se agota primero y se forman 2 mol H₂O.</span></li></ol><p>El reactivo que se agota primero limita la cantidad de producto.</p></section>
+      <section class="science-case" id="caso-1" aria-labelledby="caso-1-titulo"><h3 id="caso-1-titulo">Síntesis de amoníaco</h3><ol class="science-diagram"><li><strong>Ecuación</strong><span>N₂ + 3H₂ → 2NH₃.</span></li>
+      <li><strong>Proporción</strong><span>1 mol N₂ reacciona con 3 mol H₂.</span></li>
+      <li><strong>Cálculo</strong><span>Con 1 mol N₂ y 2 mol H₂, H₂ es limitante; se forman 4/3 mol NH₃ como máximo.</span></li></ol><p>Cuando el reactivo limitante no tiene coeficiente 1, la proporción fraccionaria es válida.</p></section>
+      <section class="science-case" id="caso-2" aria-labelledby="caso-2-titulo"><h3 id="caso-2-titulo">Rendimiento de una reacción</h3><ol class="science-diagram"><li><strong>Teórico</strong><span>La ecuación predice 10 g de producto.</span></li>
+      <li><strong>Real</strong><span>En el laboratorio se obtienen 8 g.</span></li>
+      <li><strong>Porcentaje</strong><span>(8/10) × 100 = 80 % de rendimiento.</span></li></ol><p>El rendimiento porcentual compara lo obtenido con lo máximo esperado.</p></section></div>
+        </div>
+        <p class="science-lab-transfer">Resuelve un problema masa-masa con una ecuación sencilla y escribe las unidades en cada paso.</p>
+      </section>
+      <section class="ph-section ph-video-section" id="video">
+        <p class="ph-kicker">CLASE EN VIDEO</p>
+        <h2>Estequiometría desde cero: mol, masa molar y reactivo limitante</h2>
+        <p class="ph-lead">Sigue el procedimiento para convertir masas y moles y resolver cálculos estequiométricos.</p>
+        <p class="ph-video-credit"><strong>La Profe Joha</strong></p>
+        <div class="ph-video-wrap" data-video-id="zbnuVA6krYM" data-video-preview>
+          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=zbnuVA6krYM" aria-label="Ver el video: Estequiometría desde cero: mol, masa molar y reactivo limitante" target="_blank" rel="noopener">
+            <img class="ph-video-thumb" src="https://i.ytimg.com/vi/zbnuVA6krYM/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="ph-video-overlay" aria-hidden="true"><span class="ph-video-play">▶</span></span>
+            <span class="ph-video-bar"><strong>Estequiometría desde cero: mol, masa molar y reactivo limitante</strong></span>
+          </a>
+          <div class="ph-video-frame" hidden>
+            <iframe title="Estequiometría desde cero: mol, masa molar y reactivo limitante" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="ph-video-access">
+          <a class="ph-btn" href="https://www.youtube.com/watch?v=zbnuVA6krYM" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+        </div>
+        <div class="ph-video-closing">
+          <p><strong>Después del video:</strong> ¿Por qué primero se debe balancear la ecuación antes de usar proporciones en moles?</p>
+        </div></section>
+      <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Cambia las cantidades iniciales de reactivos y observa cuál se agota, cuánto producto se forma y cuánto queda en exceso.</p><iframe class="vl-simulation-frame" title="Reactivos, productos y sobrantes · PhET" src="https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/reactants-products-and-leftovers" target="_blank" rel="noopener">Abrir Reactivos, productos y sobrantes · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado">
+        <h2>Proyectos e investigación</h2>
+        <h3>¿Qué proporción deja sobrantes?</h3><p><strong>Materiales.</strong> Fichas de dos colores y una tabla de registro.</p><ol><li>Modela una reacción balanceada sencilla con fichas, una por partícula de cada reactivo.</li><li>Arma dos mezclas iniciales distintas y cuenta cuánto producto y cuánto sobrante obtienes en cada caso.</li><li>Explica la proporción de la ecuación y comprueba tu predicción con el recuento.</li></ol><p><strong>Entrega.</strong> Ecuación, dibujos de las dos mezclas y tabla de productos y sobrantes.</p><p><a href="../ciencias/aplicaciones/index.html?materia=quimica#temas">Ver el catálogo de proyectos del área →</a></p>
+      </section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Escribe siempre la ecuación balanceada y convierte a moles antes de aplicar la proporción. En disoluciones, pasa de volumen a moles usando la molaridad.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Los coeficientes de una ecuación indican moles, no gramos; para pasar de moles a gramos usa la masa molar. En disoluciones, la concentración molar c se calcula dividiendo los moles de soluto entre los litros de disolución.</p></section>
+
+      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <p class="study-label">🧠 Comprueba lo aprendido</p>
+        <h2 id="practica-titulo">Ponlo en práctica</h2>
+        <div><form class="science-quiz" data-science-quiz><fieldset data-answer="0"><legend>1. ¿Qué cantidad de sustancia contiene 1 mol?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="El mol es la unidad del SI para cantidad de sustancia y agrupa el número de Avogadro."><span>6,022 × 10²³ entidades elementales.</span></label>
+      <label><input type="radio" name="pregunta-1" value="1" required data-explanation="La masa de 1 mol depende de la masa molar de la sustancia."><span>Siempre 1 gramo de cualquier sustancia.</span></label>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="12 g corresponde a 1 mol de carbono-12, no a cualquier sustancia."><span>12 gramos de cualquier elemento.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Un mol cuenta partículas, igual que una docena cuenta objetos, pero en una escala mucho mayor.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: El mol es la unidad del SI para cantidad de sustancia y agrupa el número de Avogadro.</li><li>Elige 6,022 × 10²³ entidades elementales.</li><li>Compara las demás opciones:<ul><li><strong>Siempre 1 gramo de cualquier sustancia.</strong> La masa de 1 mol depende de la masa molar de la sustancia.</li><li><strong>12 gramos de cualquier elemento.</strong> 12 g corresponde a 1 mol de carbono-12, no a cualquier sustancia.</li></ul></li></ol></details></fieldset>
+      <fieldset data-answer="1"><legend>2. La masa molar del agua H₂O es aproximadamente 18 g/mol. ¿Cuántos moles hay en 36 g de agua?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="36 g ÷ 18 g/mol = 2 mol; 0,5 mol serían 9 g."><span>0,5 mol.</span></label>
+      <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Divide 36 g entre 18 g/mol: se obtienen 2 mol."><span>2 mol.</span></label>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Confundiste gramos con masa molar; hay que dividir."><span>18 mol.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Divide la masa disponible entre la masa de un mol de agua.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Divide 36 g entre 18 g/mol: se obtienen 2 mol.</li><li>Elige 2 mol.</li><li>Compara las demás opciones:<ul><li><strong>0,5 mol.</strong> 36 g ÷ 18 g/mol = 2 mol; 0,5 mol serían 9 g.</li><li><strong>18 mol.</strong> Confundiste gramos con masa molar; hay que dividir.</li></ul></li></ol></details></fieldset>
+      <fieldset data-answer="1"><legend>3. En la ecuación N₂ + 3H₂ → 2NH₃, la relación molar entre H₂ y NH₃ es…</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="Esa es la relación entre N₂ y NH₃."><span>1:2.</span></label>
+      <label><input type="radio" name="pregunta-3" value="1" required data-explanation="Por cada 3 mol de H₂ se producen 2 mol de NH₃."><span>3:2.</span></label>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="La relación se lee con los coeficientes de H₂ y NH₃: 3:2."><span>2:3.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Lee primero el coeficiente del hidrógeno y después el del amoníaco.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Por cada 3 mol de H₂ se producen 2 mol de NH₃.</li><li>Elige 3:2.</li><li>Compara las demás opciones:<ul><li><strong>1:2.</strong> Esa es la relación entre N₂ y NH₃.</li><li><strong>2:3.</strong> La relación se lee con los coeficientes de H₂ y NH₃: 3:2.</li></ul></li></ol></details></fieldset>
+      <fieldset data-answer="2"><legend>4. El reactivo limitante es…</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="El reactivo en exceso es el que no se consume por completo."><span>el que sobra al final de la reacción.</span></label>
+      <label><input type="radio" name="pregunta-4" value="1" required data-explanation="La masa molar no decide por sí sola qué reactivo limita."><span>siempre el que tiene mayor masa molar.</span></label>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Cuando se agota, la reacción se detiene y limita el rendimiento teórico."><span>el que se consume primero y determina la cantidad máxima de producto.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Piensa cuál reactivo se agota primero y hasta dónde deja avanzar la reacción.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Cuando se agota, la reacción se detiene y limita el rendimiento teórico.</li><li>Elige el que se consume primero y determina la cantidad máxima de producto.</li><li>Compara las demás opciones:<ul><li><strong>el que sobra al final de la reacción.</strong> El reactivo en exceso es el que no se consume por completo.</li><li><strong>siempre el que tiene mayor masa molar.</strong> La masa molar no decide por sí sola qué reactivo limita.</li></ul></li></ol></details></fieldset>
+      <fieldset data-answer="0"><legend>5. Si una reacción tiene rendimiento del 80 % y el rendimiento teórico es 10 g, la masa obtenida es…</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="80 % de 10 g = 0,80 × 10 g = 8 g."><span>8 g.</span></label>
+      <label><input type="radio" name="pregunta-5" value="1" required data-explanation="Sería el rendimiento teórico si la reacción fuera completa."><span>10 g.</span></label>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="No se suma el porcentaje a la masa teórica; se multiplica."><span>18 g.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Expresa el porcentaje como fracción del resultado máximo y multiplícalo por la masa teórica.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: 80 % de 10 g = 0,80 × 10 g = 8 g.</li><li>Elige 8 g.</li><li>Compara las demás opciones:<ul><li><strong>10 g.</strong> Sería el rendimiento teórico si la reacción fuera completa.</li><li><strong>18 g.</strong> No se suma el porcentaje a la masa teórica; se multiplica.</li></ul></li></ol></details></fieldset>
+      <fieldset data-answer="1"><legend>6. Una disolución tiene 2 mol de soluto en 4 L de disolución. ¿Cuál es su molaridad?</legend><label><input type="radio" name="pregunta-6" value="0" required data-explanation="La molaridad es moles de soluto por litro de disolución; 2/4 = 0,5 M."><span>0,5 M</span></label>
+      <label><input type="radio" name="pregunta-6" value="1" required data-explanation="Ese sería el número de moles, no la concentración por litro."><span>2 M</span></label>
+      <label><input type="radio" name="pregunta-6" value="2" required data-explanation="Se multiplicó en lugar de dividir; la operación correcta es 2 ÷ 4."><span>8 M</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Divide la cantidad de soluto en moles entre el volumen total de la disolución en litros.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Ese sería el número de moles, no la concentración por litro.</li><li>Elige 2 M</li><li>Compara las demás opciones:<ul><li><strong>0,5 M</strong> La molaridad es moles de soluto por litro de disolución; 2/4 = 0,5 M.</li><li><strong>8 M</strong> Se multiplicó en lugar de dividir; la operación correcta es 2 ÷ 4.</li></ul></li></ol></details></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form></div>
+        <div class="science-entry-case science-transfer">
+          <div><h3>Diseña un cálculo con datos escolares</h3><p>Inventa un problema estequiométrico con una reacción sencilla y datos realistas de laboratorio. Incluye solución paso a paso y una fuente de error posible.</p><details><summary>Qué debe mostrar tu respuesta</summary><p>El problema debe tener ecuación balanceada, datos con unidades, desarrollo coherente y una explicación de por qué el rendimiento real podría ser menor que el teórico.</p></details></div>
+        </div>
+        <p class="science-references">Para ampliar: <a href="https://openstax.org/details/books/chemistry-2e">Química 2e · OpenStax</a> · <a href="https://es.khanacademy.org/science/chemistry">Química · Khan Academy en Español</a> · <a href="https://es.khanacademy.org/science/chemistry/chemical-reactions-stoichiometry">Estequiometría · Khan Academy en Español</a>.</p>
+      </section>
+
+        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="reacciones-ecuaciones.html"><small>← Tema anterior</small>Reacciones y ecuaciones químicas</a>
+          <a href="index.html#estequiometria">← Índice de Química</a>
+          <a href="cinetica.html"><small>Siguiente tema →</small>Cinética química</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

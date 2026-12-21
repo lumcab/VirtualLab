@@ -1202,6 +1202,7 @@ body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl
 .vl-noveno-project li + li, .vl-noveno-exercise li + li { margin-top: 6px; }
 .vl-noveno-route { flex-wrap: wrap; }
 .vl-noveno-route a { min-width: min(100%, 140px); }
+.vl-noveno-exercise[id] { scroll-margin-top: 5rem; }
 .vl-noveno-exercise h3 { margin-top: 0; }
 .vl-sexto-route { flex-wrap: wrap; }
 .vl-sexto-route a { min-width: min(100%, 132px); }

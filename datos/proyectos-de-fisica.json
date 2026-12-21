@@ -3,91 +3,176 @@
     "titulo": "¿Coinciden las medidas del equipo?",
     "pregunta": "¿Qué medición se repite mejor al usar el mismo procedimiento?",
     "montaje": "Una regla, un cronómetro, un borrador y una balanza escolar si está disponible.",
-    "pasos": ["Acuerden los extremos de un objeto y midan su longitud por turnos, con unidades. Si tienen balanza, midan también la masa del borrador.", "Cronometren tres veces un recorrido a pie entre dos marcas. Comparen el mayor y el menor valor dentro de cada magnitud.", "Repitan con un acuerdo para el inicio y el final. Describan si se redujo la variación de los tiempos."],
+    "pasos": [
+      "Acuerden los extremos de un objeto y midan su longitud por turnos, con unidades. Si tienen balanza, midan también la masa del borrador.",
+      "Cronometren tres veces un recorrido a pie entre dos marcas. Comparen el mayor y el menor valor dentro de cada magnitud.",
+      "Repitan con un acuerdo para el inicio y el final. Describan si se redujo la variación de los tiempos."
+    ],
     "entrega": "Una tabla con repeticiones, unidad e instrumento, y dos propuestas para mejorar la medición."
   },
   "materia-volumen-y-densidad": {
     "titulo": "Una flota de plastilina",
     "pregunta": "¿Cómo cambia la flotación si damos otra forma a la misma masa de plastilina?",
     "montaje": "Dos porciones iguales de plastilina, un recipiente con agua, tapa o bandeja para recoger derrames y fichas para la carga.",
-    "pasos": ["Haz una esfera con una porción y una barca hueca con la otra. Predice qué sucederá al colocarlas en el agua.", "Compara los resultados y añade fichas a la barca una por una. Repite con una barca más ancha hecha con la misma masa de plastilina.", "Distingue la densidad del material del efecto de la forma y del volumen de agua que desplaza la barca."],
+    "pasos": [
+      "Haz una esfera con una porción y una barca hueca con la otra. Predice qué sucederá al colocarlas en el agua.",
+      "Compara los resultados y añade fichas a la barca una por una. Repite con una barca más ancha hecha con la misma masa de plastilina.",
+      "Distingue la densidad del material del efecto de la forma y del volumen de agua que desplaza la barca."
+    ],
     "entrega": "Un boceto de cada forma, una tabla de cargas y una explicación de la diferencia que observaron."
   },
   "introduccion-a-la-fisica": {
     "titulo": "Una afirmación a prueba",
     "pregunta": "¿Un avión de papel vuela más lejos al cambiar solo el tamaño de sus alas?",
     "montaje": "Hojas del mismo tipo, cinta métrica y una línea de lanzamiento en un espacio despejado.",
-    "pasos": ["Construyan dos aviones iguales salvo por el ancho de las alas. Escriban qué esperan observar y por qué.", "Láncenlos por turnos desde la misma línea, con la misma persona y a una altura similar. Hagan al menos tres intentos por diseño.", "Comparen las distancias medidas y expliquen qué aspecto del lanzamiento real es difícil mantener constante."],
+    "pasos": [
+      "Construyan dos aviones iguales salvo por el ancho de las alas. Escriban qué esperan observar y por qué.",
+      "Láncenlos por turnos desde la misma línea, con la misma persona y a una altura similar. Hagan al menos tres intentos por diseño.",
+      "Comparen las distancias medidas y expliquen qué aspecto del lanzamiento real es difícil mantener constante."
+    ],
     "entrega": "Hipótesis, tabla de distancias, conclusión y una limitación del procedimiento."
   },
   "magnitudes-unidades-y-vectores": {
     "titulo": "Dos rutas, un mismo destino",
     "pregunta": "¿Se puede recorrer distinta distancia y llegar con el mismo desplazamiento?",
     "montaje": "Papel cuadriculado y regla o cinta métrica para levantar un mapa sencillo.",
-    "pasos": ["Marquen un origen, una meta, el norte y una escala. Dibujen dos recorridos diferentes por las líneas de la cuadrícula.", "Midan los tramos y sumen los vectores con dirección. Comparen la distancia recorrida con el desplazamiento resultante.", "Comprueben que las unidades sean compatibles y prueben un tercer recorrido que vuelva al origen."],
+    "pasos": [
+      "Marquen un origen, una meta, el norte y una escala. Dibujen dos recorridos diferentes por las líneas de la cuadrícula.",
+      "Midan los tramos y sumen los vectores con dirección. Comparen la distancia recorrida con el desplazamiento resultante.",
+      "Comprueben que las unidades sean compatibles y prueben un tercer recorrido que vuelva al origen."
+    ],
     "entrega": "Mapa a escala, vectores de cada ruta y una comparación numérica de distancia y desplazamiento."
   },
   "fuerzas-y-energia-primeros-pasos": {
     "titulo": "El carrito cargado",
     "pregunta": "¿Cómo cambia la aceleración si la fuerza neta se mantiene y aumenta la masa?",
     "montaje": "Simulador del carrito de esta lección y una hoja de registro.",
-    "pasos": ["Configuren las mismas fuerzas hacia ambos sentidos de la pista en todas las pruebas y conserven la misma velocidad inicial.", "Comparen tres valores de masa. Registren la fuerza neta, la aceleración y la velocidad al final del mismo intervalo.", "Repitan con fuerzas equilibradas y una velocidad inicial distinta de cero. Expliquen el movimiento observando la fuerza neta."],
+    "pasos": [
+      "Configuren las mismas fuerzas hacia ambos sentidos de la pista en todas las pruebas y conserven la misma velocidad inicial.",
+      "Comparen tres valores de masa. Registren la fuerza neta, la aceleración y la velocidad al final del mismo intervalo.",
+      "Repitan con fuerzas equilibradas y una velocidad inicial distinta de cero. Expliquen el movimiento observando la fuerza neta."
+    ],
     "entrega": "Tabla de pruebas, gráfica de aceleración contra masa y una explicación del caso con fuerzas equilibradas."
   },
   "cinematica": {
     "titulo": "¿Qué cuenta un video sobre el movimiento?",
     "pregunta": "¿Cómo se distingue un carrito casi uniforme de uno que acelera usando una gráfica?",
     "montaje": "Carrito de juguete, rampa baja, marcas cada 10 cm y un teléfono fijo para grabar la pista.",
-    "pasos": ["Filmen el carrito en una pista horizontal y al bajar la rampa. Dejen visibles las marcas y usen la misma escala en ambos videos.", "Registren la posición en intervalos iguales de tiempo usando los fotogramas. Repitan cada recorrido.", "Hagan dos gráficas de posición contra tiempo y comparen sus pendientes por intervalos."],
+    "pasos": [
+      "Filmen el carrito en una pista horizontal y al bajar la rampa. Dejen visibles las marcas y usen la misma escala en ambos videos.",
+      "Registren la posición en intervalos iguales de tiempo usando los fotogramas. Repitan cada recorrido.",
+      "Hagan dos gráficas de posición contra tiempo y comparen sus pendientes por intervalos."
+    ],
     "entrega": "Tablas con unidades, dos gráficas y una explicación apoyada en el cambio de la pendiente."
   },
   "dinamica-y-equilibrio": {
     "titulo": "Dos equipos y una resultante",
     "pregunta": "¿Qué combinaciones de fuerza conservan el equilibrio en el simulador?",
     "montaje": "Simulador de fuerzas de la lección y papel para dibujar flechas.",
-    "pasos": ["Elijan un eje y asignen signo a cada sentido. Prueben dos fuerzas iguales y opuestas.", "Mantengan la masa y prueben dos combinaciones desequilibradas, una hacia cada lado. Dibujen los diagramas y comparen la resultante con la aceleración.", "Construyan un caso con resultante cero y velocidad inicial distinta de cero. Expliquen qué se conserva."],
+    "pasos": [
+      "Elijan un eje y asignen signo a cada sentido. Prueben dos fuerzas iguales y opuestas.",
+      "Mantengan la masa y prueben dos combinaciones desequilibradas, una hacia cada lado. Dibujen los diagramas y comparen la resultante con la aceleración.",
+      "Construyan un caso con resultante cero y velocidad inicial distinta de cero. Expliquen qué se conserva."
+    ],
     "entrega": "Tres diagramas de fuerzas, tabla de fuerza neta y aceleración, y una explicación del equilibrio dinámico."
   },
   "trabajo-y-energia": {
     "titulo": "Una rampa que conserve energía",
     "pregunta": "¿Con qué altura inicial se alcanza un punto marcado en una pista?",
     "montaje": "Simulación de conservación de energía o parque de patinaje enlazado en la lección.",
-    "pasos": ["Elijan una pista, apaguen el rozamiento si el simulador lo permite y marquen un punto objetivo. Predigan desde qué altura debe partir el objeto.", "Prueben tres alturas con la misma masa. Observen energía potencial, cinética y total en la salida y en el punto objetivo.", "Repitan una prueba con rozamiento y comparen la energía mecánica con el aumento de energía térmica."],
+    "pasos": [
+      "Elijan una pista, apaguen el rozamiento si el simulador lo permite y marquen un punto objetivo. Predigan desde qué altura debe partir el objeto.",
+      "Prueben tres alturas con la misma masa. Observen energía potencial, cinética y total en la salida y en el punto objetivo.",
+      "Repitan una prueba con rozamiento y comparen la energía mecánica con el aumento de energía térmica."
+    ],
     "entrega": "Tres registros del modelo y una explicación de por qué cambia la altura alcanzada con rozamiento."
   },
   "impulso-y-gravitacion": {
     "titulo": "Un choque para comparar",
     "pregunta": "¿Cómo se reparte el momento entre dos carritos al cambiar la masa de uno?",
     "montaje": "Simulador de choques de la lección y una tabla de registro.",
-    "pasos": ["Fijen un sentido positivo y elijan un tipo de choque. Dejen un carrito en reposo y lancen el otro siempre con la misma velocidad.", "Varíen la masa del carrito inicialmente quieto en tres pruebas. Registren masas y velocidades antes y después.", "Calculen el momento total antes y después de cada choque. Comparen también qué cambió en el movimiento de cada carrito."],
+    "pasos": [
+      "Fijen un sentido positivo y elijan un tipo de choque. Dejen un carrito en reposo y lancen el otro siempre con la misma velocidad.",
+      "Varíen la masa del carrito inicialmente quieto en tres pruebas. Registren masas y velocidades antes y después.",
+      "Calculen el momento total antes y después de cada choque. Comparen también qué cambió en el movimiento de cada carrito."
+    ],
     "entrega": "Una tabla con momentos con signo, unidades y una conclusión sobre el sistema simulado."
   },
   "movimiento-armonico-simple": {
     "titulo": "El reloj de un péndulo",
     "pregunta": "¿Cómo cambia el período si solo cambia la longitud del péndulo?",
     "montaje": "Hilo, una arandela liviana, soporte firme, regla y cronómetro. Mantengan libre el espacio de oscilación.",
-    "pasos": ["Midan la longitud desde el punto de suspensión hasta el centro de la arandela. Usen tres longitudes y el mismo ángulo pequeño de salida.", "Cronometren diez oscilaciones completas por prueba y dividan el tiempo por diez. Repitan y promedien para cada longitud.", "Grafiquen el período frente a la longitud y expliquen qué tendencia apoyan sus datos."],
+    "pasos": [
+      "Midan la longitud desde el punto de suspensión hasta el centro de la arandela. Usen tres longitudes y el mismo ángulo pequeño de salida.",
+      "Cronometren diez oscilaciones completas por prueba y dividan el tiempo por diez. Repitan y promedien para cada longitud.",
+      "Grafiquen el período frente a la longitud y expliquen qué tendencia apoyan sus datos."
+    ],
     "entrega": "Un esquema, tabla de períodos medidos y una gráfica con un comentario sobre la incertidumbre."
   },
   "sismica-y-ondas-sismicas": {
     "titulo": "Localiza un epicentro simulado",
     "pregunta": "¿Qué información aporta la diferencia de llegada entre ondas P y S?",
     "montaje": "Simulación de propagación de la lección, papel cuadriculado, regla y compás.",
-    "pasos": ["Usen las velocidades del modelo. Para tres estaciones simuladas, registren la diferencia de llegada entre las ondas P y S.", "Estimen la distancia a cada estación con el procedimiento de la lección. Marquen las estaciones en un plano y tracen un círculo por estación usando la misma escala.", "Señalen la región común o expliquen por qué los círculos no coinciden exactamente. Discutan la suposición de velocidades constantes."],
+    "pasos": [
+      "Usen las velocidades del modelo. Para tres estaciones simuladas, registren la diferencia de llegada entre las ondas P y S.",
+      "Estimen la distancia a cada estación con el procedimiento de la lección. Marquen las estaciones en un plano y tracen un círculo por estación usando la misma escala.",
+      "Señalen la región común o expliquen por qué los círculos no coinciden exactamente. Discutan la suposición de velocidades constantes."
+    ],
     "entrega": "Mapa con escala, cálculos en unidades coherentes y una interpretación de la zona probable."
   },
   "refraccion-e-instrumentos-opticos": {
     "titulo": "Una lupa que forma imágenes",
     "pregunta": "¿Cómo cambia la imagen al colocar el objeto a distintas distancias de una lente?",
     "montaje": "Simulador de óptica geométrica enlazado en la lección y una hoja de registro.",
-    "pasos": ["Fijen la lente convergente y localicen su foco. Predigan la orientación y el tamaño de la imagen para tres posiciones del objeto.", "Prueben un objeto a menos de f, entre f y 2f, y a más de 2f. Registren los rayos, la orientación y si la imagen es real o virtual.", "Comparen con diagramas propios y señalen qué posición usarían para representar una lupa."],
+    "pasos": [
+      "Fijen la lente convergente y localicen su foco. Predigan la orientación y el tamaño de la imagen para tres posiciones del objeto.",
+      "Prueben un objeto a menos de f, entre f y 2f, y a más de 2f. Registren los rayos, la orientación y si la imagen es real o virtual.",
+      "Comparen con diagramas propios y señalen qué posición usarían para representar una lupa."
+    ],
     "entrega": "Tres diagramas de rayos, una tabla y una explicación de la posición que produce una imagen ampliada y virtual."
   },
   "electrostatica": {
     "titulo": "Un mapa de fuerzas eléctricas",
     "pregunta": "¿Qué pasa con la magnitud de la fuerza al duplicar la distancia o cambiar el signo de una carga?",
     "montaje": "Simulador de la ley de Coulomb de la lección y una hoja para organizar las pruebas.",
-    "pasos": ["Mantengan fijas las magnitudes de dos cargas y midan la fuerza a tres separaciones. Incluyan una distancia que sea el doble de otra.", "Comparen la fuerza simulada con la predicción de la ley de Coulomb. Cambien después solo el signo de una carga.", "Dibujen flechas para mostrar cómo cambia el sentido sin modificar la magnitud en esa última comparación."],
+    "pasos": [
+      "Mantengan fijas las magnitudes de dos cargas y midan la fuerza a tres separaciones. Incluyan una distancia que sea el doble de otra.",
+      "Comparen la fuerza simulada con la predicción de la ley de Coulomb. Cambien después solo el signo de una carga.",
+      "Dibujen flechas para mostrar cómo cambia el sentido sin modificar la magnitud en esa última comparación."
+    ],
     "entrega": "Tabla con unidades, comparación al duplicar la distancia y dos diagramas de atracción y repulsión."
+  },
+  "fluidos-en-la-vida-diaria": {
+    "titulo": "Una botella que riega a distintas alturas",
+    "pregunta": "¿Cómo cambia la fuerza con que sale el agua según la profundidad del agujero?",
+    "montaje": "Una botella plástica, agua, cinta adhesiva, un punzón que use el docente y una bandeja.",
+    "pasos": [
+      "Haz tres agujeros a distintas alturas en un lado de la botella y tápalos con cinta.",
+      "Llena la botella de agua y destápala sobre una bandeja.",
+      "Observa por cuál agujero sale el agua con más fuerza y anota tu explicación."
+    ],
+    "entrega": "Dibujo de la botella, tabla de observaciones y explicación de la relación entre profundidad y presión."
+  },
+  "calor-y-cambios-de-estado": {
+    "titulo": "¿Qué material conserva mejor el frío?",
+    "pregunta": "¿Cómo influye el material que envuelve un cubo de hielo en el tiempo que tarda en derretirse?",
+    "montaje": "Tres cubos de hielo iguales, tres platos, papel de aluminio, una toalla pequeña y un trozo de tela.",
+    "pasos": [
+      "Envuelve cada cubo con un material distinto y deja uno descubierto como comparación.",
+      "Colócalos en lugares equivalentes y observa cada cinco minutos.",
+      "Anota el tiempo aproximado de derretimiento y explica qué material aisló mejor."
+    ],
+    "entrega": "Tabla de observaciones, comparación de los materiales y explicación de la transferencia de calor."
+  },
+  "laboratorio-de-movimiento-y-fuerzas": {
+    "titulo": "Fuerzas que cambian el movimiento",
+    "pregunta": "¿Cómo influye la superficie en la distancia que recorre un carrito después de un empujón?",
+    "montaje": "Un carrito o caja liviana, una cinta métrica, una superficie lisa y una rugosa (cartón y tela).",
+    "pasos": [
+      "Da un empujón suave y parecido al carrito sobre la superficie lisa y mide la distancia hasta que se detiene.",
+      "Repite sobre la superficie rugosa con el mismo empujón inicial.",
+      "Compara los resultados y explica el papel de la fricción sin usar fórmulas."
+    ],
+    "entrega": "Tabla de distancias, dibujo de las fuerzas y explicación de por qué cambió el movimiento."
   }
 }

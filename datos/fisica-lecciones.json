@@ -1,128 +1,127 @@
 {
   "la-fisica-en-la-vida-cotidiana": {
-    "hook": "¿Por qué una pelota llega más rápido por unas rampas que por otras?",
-    "mission": "Investiga una pregunta, compara pruebas y construye una explicación con evidencias.",
+    "hook": "¿Por qué una pelota rueda más rápido por una rampa inclinada que por una casi plana?",
+    "mission": "Observa, pregunta y haz una prueba sencilla cambiando una sola cosa a la vez. Todavía no necesitas fórmulas: necesitas buenos ojos y datos claros.",
     "concepts": [
       [
-        "La física está a tu alrededor",
-        "Cuando una bicicleta frena, una sombra cambia o una cuerda vibra, hay fenómenos que puedes observar. La física estudia la materia, la energía y sus interacciones. No comienza con una fórmula: comienza con una buena pregunta y la curiosidad por entender cómo funciona el entorno."
+        "La física está en lo que haces",
+        "Cuando una pelota rueda, una puerta gira, una cuerda vibra o un globo atrae papelitos, estás frente a fenómenos físicos. La física empieza con una pregunta sobre lo que observas, no con una fórmula."
       ],
       [
         "Observar no es adivinar",
-        "«La pelota tardó 2 segundos en bajar la rampa» describe una medida verificable (un dato). «Llegó antes porque la rampa está más inclinada» propone una hipótesis (una posible explicación). Una hipótesis debe poder contrastarse con pruebas reales y puede corregirse si los datos no la apoyan."
+        "«La pelota tardó más por la rampa plana» es una observación que se puede comprobar. «La rampa es mágica» es una opinión que no se puede probar. Registrar lo que ves y lo que mides ayuda a distinguirlas."
       ],
       [
-        "Una prueba justa y el control de variables",
-        "Para que una prueba sea justa debes cambiar una sola cosa a la vez. La variable independiente es la que modificas a propósito (la inclinación de la rampa). La variable dependiente es la que mides en respuesta (el tiempo de recorrido). Las variables controladas son las que mantienes exactamente iguales: el mismo objeto, la misma longitud de pista y la misma superficie. Si cambias todo a la vez, no sabrás qué causó la diferencia."
+        "Una prueba justa cambia una sola cosa",
+        "Si quieres saber si la inclinación cambia la velocidad, cambia solo la inclinación. Deja igual la pelota, la rampa, la superficie y la forma de soltarla. Así sabrás a qué se debe la diferencia."
       ],
       [
-        "Los datos cuentan una historia",
-        "Repite las mediciones y anota sus unidades. El promedio ayuda a reducir el efecto de variaciones aleatorias, como diferencias entre intentos al usar el cronómetro. No elimina un error sistemático, como una regla mal calibrada o iniciar siempre tarde la medición. Compara también cuánto varían los resultados y revisa el procedimiento."
+        "Los datos se escriben con unidad",
+        "Anota siempre qué mediste y con qué unidad: «tiempo: 4 segundos», «distancia: 2 metros». Repite la medición varias veces y compara los resultados antes de concluir."
       ]
     ],
     "examples": [
       [
-        "Una pregunta que sí se puede investigar",
+        "Una pregunta que se puede investigar",
         [
-          "Pregunta de indagación: ¿Cómo influye la inclinación de una rampa en el tiempo que tarda un móvil en bajarla?",
-          "Identificación de variables: variable independiente = inclinación; variable dependiente = tiempo de descenso; variables controladas = objeto, longitud de la rampa y punto de partida.",
-          "Hipótesis: Con mayor inclinación, la fuerza neta en la dirección del plano es mayor y el tiempo de descenso será menor.",
-          "Plan y recolección: usar la misma rampa de 1,5 m y soltar el móvil sin impulsarlo al menos tres veces en cada inclinación. Registrar los tiempos, su promedio y sus diferencias."
+          "Pregunta: ¿Cómo cambia el tiempo que tarda una pelota en bajar una rampa cuando cambia la inclinación?",
+          "Lo que cambio a propósito: la inclinación de la rampa.",
+          "Lo que mido: el tiempo que tarda la pelota en llegar al final.",
+          "Lo que mantengo igual: la misma pelota, la misma longitud de rampa y la misma superficie."
         ]
       ],
       [
-        "Cómo calcular el promedio de medidas repetidas",
+        "Dos observaciones, dos conclusiones",
         [
-          "Ejemplo de datos para practicar el promedio (no son resultados del simulador): 1,8 s, 2,0 s y 2,2 s.",
-          "Suma de tiempos: 1,8 + 2,0 + 2,2 = 6,0 s.",
-          "Cálculo del promedio: 6,0 s dividido entre 3 intentos = 2,0 s.",
-          "Conclusión: el promedio es 2,0 s y las medidas van de 1,8 a 2,2 s. Promediar reduce el efecto de variaciones aleatorias; no corrige automáticamente un instrumento o procedimiento defectuoso."
+          "Con la rampa casi plana la pelota tarda más en llegar.",
+          "Con la rampa más inclinada la pelota llega antes.",
+          "Si repetimos varias veces y el resultado se mantiene, podemos proponer una explicación: la inclinación influye en el tiempo de descenso."
         ]
       ]
     ],
     "misconception": [
-      "Una hipótesis que no se cumple es un error o un fracaso.",
-      "En ciencia, descartar una explicación es un aprendizaje valioso. Si los datos contradicen la hipótesis, revisamos el procedimiento, corregimos la explicación y comprendemos mejor el fenómeno."
+      "Si un experimento no confirma mi idea, entonces hice algo mal.",
+      "Un resultado distinto también es información. Revisa si mediste con cuidado y si cambiaste una sola variable; luego corrige tu explicación con lo que observaste."
     ],
     "experiment": [
-      "Tu minilaboratorio de pruebas justas en casa",
-      "Usa una tabla o cartón rígido (aprox. 60 cm) apoyado sobre libros para formar una rampa, un móvil pequeño o canica y el cronómetro de tu celular. Trabaja sobre una mesa despejada.",
+      "La rampa de cartón",
+      "Necesitas un libro o una caja, un trozo de cartón o una tabla lisa, una pelota pequeña y un cronómetro o el contador de tiempo de un celular.",
       [
-        "Elige tu variable independiente: prueba primero con 2 libros de altura y luego con 4 libros.",
-        "Conserva las variables controladas: usa siempre el mismo móvil, marca la misma línea de salida y suéltalo sin empujarlo.",
-        "Mide tres veces el tiempo para cada inclinación, regístralo con su unidad (segundos) y calcula el promedio de cada altura."
+        "Apoya un extremo de la rampa sobre el libro para formar una inclinación suave.",
+        "Suelta la pelota desde el mismo punto, sin empujarla, y mide el tiempo hasta que llegue al final. Repite tres veces.",
+        "Cambia solo la altura del libro para inclinar más la rampa y repite las tres mediciones.",
+        "Compara los tiempos y escribe qué cambió y qué quedó igual."
       ],
-      "No busques números «perfectos»: lo esencial es explicar qué condiciones mantuviste iguales, cómo registraste los tiempos y qué fuentes de incertidumbre identificaste."
+      "Lo importante es explicar cómo hiciste una prueba justa y qué observaste. No necesitas calcular aceleración ni usar fórmulas."
     ],
     "challenge": [
-      "Antes de mover el control, predice: si aumentas la inclinación de 10° a 30° conservando la longitud de la rampa, ¿el tiempo de llegada será mayor o menor?",
-      "En el laboratorio virtual, compara 10° y 30° con una longitud fija de 2 m. Registra la aceleración y el tiempo en cada caso. Explica por qué este modelo ideal simplifica factores como la resistencia del aire y la fricción."
+      "Antes de probar, predice: si inclinas más la rampa y conservas la misma pelota y la misma longitud, ¿la pelota tardará más o menos en bajar?",
+      "En el laboratorio virtual, cambia la inclinación y compara la animación. Explica con tus palabras qué cambió y por qué tu prueba sería justa."
     ],
     "questions": [
       {
-        "q": "¿Cuál es una observación objetiva?",
+        "q": "¿Cuál de estas frases es una observación que se puede comprobar?",
         "options": [
-          "La pelota tardó 2 s en bajar",
-          "La pelota tenía prisa por llegar",
-          "La rampa es mágica"
+          "La pelota tardó 4 segundos en bajar.",
+          "La pelota tenía muchas ganas de llegar.",
+          "La rampa es la mejor del mundo."
         ],
         "answer": 0,
-        "why": "La primera opción comunica un dato medible que cualquier persona puede comprobar de forma independiente."
+        "why": "La primera frase describe algo que otra persona podría medir o verificar."
       },
       {
-        "q": "En el experimento de la rampa, la variable independiente es…",
+        "q": "Para comparar dos inclinaciones de la rampa, lo más justo es…",
         "options": [
-          "La inclinación de la rampa (lo que cambias a propósito)",
-          "El tiempo que tarda en bajar (lo que mides)",
-          "El color de la mesa donde trabajas"
+          "Cambiar la pelota y la inclinación al mismo tiempo.",
+          "Cambiar solo la inclinación y dejar lo demás igual.",
+          "Cambiar el tiempo que anotas."
+        ],
+        "answer": 1,
+        "why": "Si cambias varias cosas a la vez, no sabrás cuál produjo la diferencia."
+      },
+      {
+        "q": "¿Qué debemos anotar junto a una medida de tiempo?",
+        "options": [
+          "Solo el número.",
+          "El número y la unidad, por ejemplo 4 s.",
+          "El color de la rampa."
+        ],
+        "answer": 1,
+        "why": "Una medida sin unidad no dice cuánto es en realidad."
+      },
+      {
+        "q": "Si repites una medida y obtienes resultados parecidos, eso…",
+        "options": [
+          "Hace más confiable la observación.",
+          "Demuestra que la hipótesis es mágica.",
+          "Significa que no hace falta anotar nada."
         ],
         "answer": 0,
-        "why": "La variable independiente es el factor que modificas intencionalmente para evaluar su efecto."
+        "why": "Repetir ayuda a reconocer si el resultado es estable o variable."
       },
       {
-        "q": "Para que la prueba sea justa al comparar dos inclinaciones, debes mantener constante…",
+        "q": "Si los datos no coinciden con tu idea inicial, lo mejor es…",
         "options": [
-          "El tiempo medido",
-          "El objeto, la longitud de la rampa y la superficie",
-          "La aceleración del móvil"
+          "Borrar los datos.",
+          "Revisar el procedimiento y explicar lo que realmente observaste.",
+          "Cambiar las respuestas sin medir."
         ],
         "answer": 1,
-        "why": "Las variables controladas deben permanecer iguales para atribuir cualquier cambio de tiempo a la inclinación con mayor confianza."
-      },
-      {
-        "q": "Si tres ensayos marcan 4 s, 5 s y 6 s, el promedio es…",
-        "options": [
-          "15 s",
-          "3 s",
-          "5 s"
-        ],
-        "answer": 2,
-        "why": "Suma las tres medidas (15 s) y divide entre la cantidad de ensayos (3): 15 / 3 = 5 s."
-      },
-      {
-        "q": "Si los datos del experimento contradicen la hipótesis inicial, se debe…",
-        "options": [
-          "Cambiar los datos para que coincidan con lo que pensabas",
-          "Revisar el procedimiento y plantear una nueva hipótesis basada en la evidencia",
-          "Abandonar la física y no volver a medir"
-        ],
-        "answer": 1,
-        "why": "La ciencia avanza contrastando explicaciones con datos reales; una hipótesis descartada guía hacia una mejor comprensión."
+        "why": "La ciencia compara ideas con evidencias y corrige lo que haga falta."
       }
     ],
-    "sim": "rampa",
+    "sim": "observar",
     "video": {
       "id": "wcHoWdWvceY",
-      "url": "https://youtu.be/wcHoWdWvceY",
       "titulo": "La física en la vida cotidiana: Observa, pregunta y haz una prueba justa",
-      "descripcion": "El docente Luis Miguel Cabrera te muestra cómo una pregunta sobre una rampa se convierte en una investigación: distinguir observaciones de hipótesis, medir y comparar tiempos, y realizar una prueba justa cambiando una sola variable.",
+      "descripcion": "El docente Luis Miguel Cabrera muestra cómo una pregunta sencilla se convierte en una investigación: observar, medir y cambiar una sola variable.",
       "pregunta": "¿Qué variables conservaste exactamente iguales durante tus pruebas para que la comparación fuera justa?",
       "credito": "Luis Miguel Cabrera"
     }
   },
   "medir-longitud-masa-y-tiempo": {
     "hook": "¿Puede un mismo lápiz medir 12 y 120 sin que nadie se equivoque?",
-    "mission": "Elige un instrumento, lee su escala y comunica medidas que otras personas puedan entender.",
+    "mission": "Elige un instrumento, lee su escala y comunica medidas con número y unidad. Sin fórmulas: solo observar, comparar y registrar.",
     "concepts": [
       [
         "Número y unidad van juntos",
@@ -145,10 +144,9 @@
       [
         "Un lápiz que no comienza en cero",
         [
-          "El extremo izquierdo está en 2 cm y el derecho, en 14 cm.",
-          "Longitud = lectura final − lectura inicial.",
-          "14 cm − 2 cm = 12 cm.",
-          "Como 1 cm = 10 mm, la misma longitud es 120 mm."
+          "El extremo izquierdo está en la marca de 2 cm y el derecho, en la de 14 cm.",
+          "Cuenta los centímetros que hay entre las dos marcas: de 2 a 14 hay 12 cm.",
+          "La misma longitud se puede escribir como 120 mm porque 1 cm = 10 mm."
         ]
       ],
       [
@@ -176,8 +174,8 @@
       "Si sus lecturas son distintas, revisen la posición de la regla y cómo redondearon. No inventen decimales que no pueden leer."
     ],
     "challenge": [
-      "En el laboratorio, mueve el inicio del lápiz. Predice si cambiará su longitud.",
-      "Deja la longitud en 12 cm y cambia el inicio de 0 a 5 cm. La lectura final cambia, pero la diferencia debe seguir siendo 12 cm."
+      "Antes de mover la regla virtual, predice: si cambias la marca inicial pero mantienes la misma longitud del lápiz, ¿cambiará la longitud medida?",
+      "Mueve la marca inicial y la longitud en el laboratorio. Explica por qué leer dos marcas sirve mejor que mirar solo el borde de la regla."
     ],
     "questions": [
       {
@@ -241,484 +239,846 @@
     }
   },
   "materia-volumen-y-densidad": {
-    "hook": "¿Por qué una piedra pequeña se hunde y un tronco enorme puede flotar?",
-    "mission": "Relaciona masa y volumen para comparar materiales y predecir qué ocurre en el agua.",
+    "hook": "¿Por qué una piedra pequeña se hunde y un tronco grande flota?",
+    "mission": "Compara masa y volumen, y explica por qué algunos objetos flotan o se hunden. Sin fórmulas: observa, compara y registra.",
     "concepts": [
       [
-        "Materia, masa y volumen",
-        "El aire, el agua y una piedra son materia: tienen masa y ocupan espacio. La masa se mide con una balanza. El volumen describe el espacio ocupado y puede expresarse en cm³ o m³. Para líquidos también usamos litros y mililitros."
+        "Todo lo que nos rodea es materia",
+        "La masa indica cuánta materia tiene un objeto y se mide en kilogramos o gramos. El volumen indica cuánto espacio ocupa y se mide en litros, mililitros o centímetros cúbicos. Dos objetos del mismo tamaño pueden tener masas muy distintas."
       ],
       [
-        "Una relación que cambia la comparación",
-        "La densidad es masa dividida entre volumen: ρ = m/V. Dos objetos con igual volumen pueden tener masas distintas. Si comparas piezas del mismo material en las mismas condiciones, al duplicar el volumen también duplicas la masa: la densidad se mantiene."
+        "Más masa en el mismo espacio",
+        "Cuando un objeto tiene mucha masa en poco volumen decimos que es más denso. Un corcho y una piedra del mismo tamaño no pesan lo mismo: la piedra es más densa. No necesitas una fórmula para comparar: mira la masa y el volumen de cada uno."
       ],
       [
-        "Mide un volumen irregular",
-        "Un objeto completamente sumergido desplaza un volumen de agua igual al suyo. Si una probeta pasa de 40 mL a 55 mL, el objeto ocupa 15 mL = 15 cm³. Esto exige que no se disuelva ni absorba agua de manera significativa."
+        "Flotar o hundirse",
+        "Un objeto flota en agua cuando es menos denso que el agua, se hunde cuando es más denso y puede quedarse entre dos aguas cuando tiene una densidad muy parecida. Un barco grande flota porque su forma le hace ocupar mucho volumen con poca masa total."
       ],
       [
-        "Flotar es una comparación",
-        "En este modelo, compara la densidad media del objeto con la del líquido. Si es menor, puede flotar parcialmente sumergido; si es mayor, se hunde. Si son iguales, puede quedar suspendido. En un barco cuenta el volumen completo, incluido el aire dentro del casco, no solo la densidad del metal."
+        "Medir con cuidado",
+        "Para comparar objetos usa la misma balanza y el mismo método para medir el volumen. Si mides líquidos, coloca el recipiente en una superficie plana y lee la marca adecuada. Anota masa y volumen con sus unidades."
       ]
     ],
     "examples": [
       [
-        "El bloque misterioso",
+        "Dos bloques del mismo tamaño",
         [
-          "Masa: 60 g. Volumen: 20 cm³.",
-          "Densidad = 60 / 20 = 3 g/cm³.",
-          "El agua del modelo tiene densidad 1 g/cm³.",
-          "Como 3 > 1, el bloque macizo se hunde."
+          "Un bloque de corcho y otro de metal ocupan el mismo espacio.",
+          "El bloque de metal tiene más masa.",
+          "Por eso el metal es más denso y se hunde en agua, mientras el corcho flota."
         ]
       ],
       [
-        "El doble de material",
+        "Un barco que flota",
         [
-          "Primera pieza: 30 g y 50 cm³ → 0,6 g/cm³.",
-          "Segunda pieza: 60 g y 100 cm³ → 0,6 g/cm³.",
-          "La segunda tiene más masa, pero ambas tienen la misma densidad.",
-          "En agua, ambas pueden flotar: importa la razón masa/volumen."
+          "Un barco es grande y pesado, pero su interior tiene mucho espacio vacío.",
+          "Al ocupar mucho volumen con relativamente poca masa, el conjunto es menos denso que el agua.",
+          "Por eso una parte del barco queda fuera del agua."
         ]
       ]
     ],
     "misconception": [
-      "Todo objeto pesado se hunde.",
-      "La masa por sí sola no decide. Compara la densidad media del objeto con la del líquido. Un objeto grande y poco denso puede flotar."
+      "Los objetos grandes siempre se hunden y los pequeños siempre flotan.",
+      "Lo que importa no es solo el tamaño, sino la masa comparada con el volumen. Un tronco grande puede flotar y una piedra pequeña puede hundirse."
     ],
     "experiment": [
-      "Un volumen que aparece al sumergir",
-      "Con supervisión, usa un recipiente graduado, agua y una piedra pequeña limpia. Evita vidrio frágil y aparatos eléctricos.",
+      "¿Flota o se hunde?",
+      "Necesitas un recipiente con agua, objetos pequeños de distintos materiales (corcho, piedra, moneda, palito, plástico) y una balanza si está disponible. No uses objetos que se disuelvan ni materiales peligrosos.",
       [
-        "Anota el volumen inicial.",
-        "Sumerge completamente la piedra sin salpicar y lee el volumen final.",
-        "Resta ambas lecturas. Si tienes balanza, mide también la masa y calcula la densidad."
+        "Predice antes de echar cada objeto: ¿flotará o se hundirá?",
+        "Colócalo suavemente en el agua y observa.",
+        "Anota en una tabla el objeto, tu predicción y lo que ocurrió.",
+        "Compara los objetos que flotan con los que se hunden y explica qué tienen en común."
       ],
-      "Sin una escala graduada puedes observar desplazamiento, pero no obtener un volumen numérico fiable."
+      "Explica con tus palabras por qué algunos objetos flotan aunque sean grandes y otros se hunden aunque sean pequeños."
     ],
     "challenge": [
-      "Antes de probar: con 100 g y 200 cm³, ¿flotará el bloque?",
-      "Encuentra una combinación que dé exactamente 1 g/cm³ y otra que dé 2 g/cm³. Describe qué mantuviste constante."
+      "Antes de probar, predice: si cambias la masa del bloque pero mantienes el mismo volumen, ¿flotará o se hundirá?",
+      "En el laboratorio virtual, cambia masa y volumen y observa el resultado. Explica qué combinación hace que el bloque flote."
     ],
     "questions": [
       {
-        "q": "ρ = 80 g / 20 cm³ vale…",
+        "q": "¿Qué mide la masa de un objeto?",
         "options": [
-          "4 g/cm³",
-          "60 g/cm³",
-          "0,25 g/cm³"
+          "Cuánta materia tiene el objeto.",
+          "Cuánto espacio ocupa el objeto.",
+          "Su color."
         ],
         "answer": 0,
-        "why": "80 dividido entre 20 es 4; la unidad es masa por volumen."
+        "why": "La masa se relaciona con la cantidad de materia y se mide en gramos o kilogramos."
       },
       {
-        "q": "Al duplicar masa y volumen, la densidad…",
+        "q": "Dos objetos ocupan el mismo volumen. El que tiene más masa es…",
         "options": [
-          "Se duplica",
-          "Se mantiene",
-          "Se divide entre dos"
+          "más denso.",
+          "menos denso.",
+          "siempre más pequeño."
         ],
-        "answer": 1,
-        "why": "El cociente 2m/(2V) equivale a m/V."
+        "answer": 0,
+        "why": "A igual volumen, más masa significa mayor densidad."
       },
       {
-        "q": "Un objeto ocupa de 30 mL a 42 mL en la probeta. Su volumen es…",
+        "q": "Un objeto flota en agua cuando…",
         "options": [
-          "42 cm³",
-          "72 cm³",
-          "12 cm³"
+          "es menos denso que el agua.",
+          "es siempre muy grande.",
+          "tiene mucho color."
         ],
-        "answer": 2,
-        "why": "El aumento es 42 − 30 = 12 mL, equivalente a 12 cm³."
+        "answer": 0,
+        "why": "La flotación depende de comparar la densidad del objeto con la del agua."
       },
       {
-        "q": "En agua de densidad 1 g/cm³, un bloque de 0,6 g/cm³…",
+        "q": "Un barco grande de metal flota porque…",
         "options": [
-          "Siempre se hunde",
-          "Puede flotar parcialmente sumergido",
-          "No tiene masa"
+          "su forma le hace ocupar mucho volumen con poca masa total.",
+          "el metal deja de ser denso.",
+          "el agua se vuelve más pesada."
         ],
-        "answer": 1,
-        "why": "Su densidad media es menor que la del agua."
+        "answer": 0,
+        "why": "La forma del barco aumenta el volumen que ocupa y el conjunto es menos denso que el agua."
       },
       {
-        "q": "Un barco de metal puede flotar porque…",
+        "q": "Para comparar la densidad de dos objetos es importante…",
         "options": [
-          "El metal deja de tener masa",
-          "El agua anula la gravedad",
-          "Su densidad media incluye el espacio con aire"
+          "medir masa y volumen con cuidado y usar las mismas unidades.",
+          "cambiar de balanza en cada medida.",
+          "mirar solo su tamaño."
         ],
-        "answer": 2,
-        "why": "El volumen del casco con aire reduce la densidad media del conjunto."
+        "answer": 0,
+        "why": "La comparación necesita medidas comparables y unidades coherentes."
       }
     ],
     "sim": "densidad",
     "video": {
       "id": "nYdI-jhC9xw",
       "titulo": "La materia y sus propiedades generales",
-      "credito": "La Eduteca",
-      "descripcion": "Distingue la masa y el volumen. Luego usa el laboratorio para relacionarlos con la densidad.",
-      "pregunta": "¿Pueden dos objetos del mismo volumen tener masas diferentes?"
+      "descripcion": "Distingue masa y volumen y observa cómo se relacionan con la densidad.",
+      "pregunta": "¿Pueden dos objetos del mismo volumen tener masas diferentes?",
+      "credito": "La Eduteca"
     }
   },
   "describir-el-movimiento": {
-    "hook": "Si sales de casa y regresas, ¿recorriste cero metros?",
-    "mission": "Describe un recorrido sin confundir la distancia con el desplazamiento.",
+    "hook": "Si sales de casa y regresas al mismo punto, ¿te moviste o no?",
+    "mission": "Describe recorridos y movimientos con palabras, dibujos y medidas sencillas. Sin fórmulas: distingue camino recorrido, cambio de posición y rapidez.",
     "concepts": [
       [
-        "Primero, una referencia",
-        "Para decir dónde está algo necesitas un origen y un sentido positivo. Una posición x = −2 m no indica una distancia negativa: indica que está 2 m al lado negativo del origen. Un objeto puede estar quieto respecto al bus y moverse respecto a la calle."
+        "Un punto de referencia",
+        "Para decir si algo se mueve necesitas un punto de comparación. Un pasajero está quieto respecto al bus, pero se mueve respecto a la calle. Elige siempre un origen y una dirección positiva antes de describir el movimiento."
       ],
       [
-        "Distancia: todo el camino",
-        "La distancia suma la longitud de cada tramo recorrido. Siempre es no negativa. Si caminas 6 m a la derecha y 4 m a la izquierda, recorres 10 m. Cambiar de dirección no borra lo ya recorrido."
+        "Distancia y desplazamiento",
+        "La distancia suma todo el camino recorrido. El desplazamiento solo compara el punto inicial con el punto final e incluye la dirección. Si caminas 6 m a la derecha y regresas 4 m, recorriste 10 m de distancia, pero tu desplazamiento fue de 2 m hacia la derecha."
       ],
       [
-        "Desplazamiento: del inicio al final",
-        "En una recta, Δx = x final − x inicial. Incluye sentido: puede ser positivo, negativo o cero. En el recorrido anterior, al empezar en 0 m y terminar en 2 m, el desplazamiento es +2 m."
+        "¿Quién se mueve más rápido?",
+        "Para comparar la rapidez sin fórmulas, usa la misma distancia y mira quién tarda menos, o usa el mismo tiempo y mira quién recorre más distancia. La rapidez no es lo mismo que la velocidad: la velocidad también indica hacia dónde."
       ],
       [
-        "El tiempo completa la historia",
-        "Rapidez promedio = distancia/tiempo total. Velocidad promedio = desplazamiento/tiempo total. Si regresas al inicio, tu velocidad promedio puede ser cero aunque te hayas movido. Una gráfica posición-tiempo permite reconocer reposo, sentido y pendiente."
+        "Los dibujos y las tablas ayudan",
+        "Una tabla con tiempo y posición, o un dibujo con flechas, permite reconstruir un recorrido. Anota siempre las unidades y compara los tramos antes de concluir."
       ]
     ],
     "examples": [
       [
         "Ida y vuelta a la tienda",
         [
-          "Avanzas 6 m en 3 s y regresas 4 m en 2 s.",
-          "Distancia = 6 + 4 = 10 m. Desplazamiento = 6 − 4 = +2 m.",
-          "Tiempo total = 3 + 2 = 5 s.",
-          "Rapidez promedio = 10/5 = 2 m/s. Velocidad promedio = 2/5 = +0,4 m/s."
+          "Avanzas 6 m hacia la tienda y luego regresas 4 m hacia tu casa.",
+          "Distancia recorrida: 6 m + 4 m = 10 m.",
+          "Desplazamiento: quedaste a 2 m del punto de partida, hacia la tienda.",
+          "Si otra persona hace el mismo recorrido en menos tiempo, se movió más rápido."
         ]
       ],
       [
         "Un viaje que termina donde empezó",
         [
-          "Recorres 20 m y vuelves por el mismo camino en 20 s en total.",
-          "Distancia total: 40 m. Desplazamiento: 0 m.",
-          "Rapidez promedio: 40/20 = 2 m/s. Velocidad promedio: 0/20 = 0 m/s.",
-          "El cero de la velocidad promedio no significa que estuviste quieto todo el tiempo."
+          "Recorres 20 m y vuelves por el mismo camino.",
+          "La distancia total es 40 m.",
+          "El desplazamiento es cero porque el punto final es el mismo del inicio.",
+          "Eso no significa que hayas estado quieto durante todo el tiempo."
         ]
       ]
     ],
     "misconception": [
-      "Rapidez y velocidad siempre significan lo mismo.",
-      "La rapidez usa distancia; la velocidad incluye dirección y usa desplazamiento al calcular el promedio. Pueden tener valores diferentes."
+      "Si vuelvo al punto de partida, entonces no me moví.",
+      "Te moviste: recorriste una distancia. Lo que vale cero es el desplazamiento, porque el punto final coincide con el inicial."
     ],
     "experiment": [
       "Una ruta en el salón",
-      "Usa marcas de papel en un espacio despejado. Camina, no corras.",
+      "Usa marcas de papel en el piso o el patio. Camina, no corras.",
       [
         "Elige una marca como origen y acuerda cuál sentido será positivo.",
-        "Camina tres baldosas hacia un lado y dos de regreso.",
-        "Dibuja el recorrido y señala inicio, final, distancia y desplazamiento."
+        "Camina tres pasos hacia un lado y dos pasos de regreso.",
+        "Dibuja el recorrido con flechas y escribe la distancia total y el desplazamiento.",
+        "Pide a un compañero que repita el recorrido y compare los resultados."
       ],
-      "Si no conoces el tamaño de las baldosas, expresa las cantidades en baldosas, no inventes metros."
+      "Explica con tus palabras por qué la distancia y el desplazamiento pueden tener valores diferentes."
     ],
     "challenge": [
-      "Predice: si la ida y la vuelta tienen igual longitud, ¿cuál será el desplazamiento?",
-      "Prueba ida = 6 m y regreso = 6 m. Luego reduce el regreso a 2 m. Observa el punto final y la gráfica."
+      "Antes de mover los controles, predice: si el recorrido de ida es más largo que el de regreso, ¿el desplazamiento final será hacia la derecha o hacia la izquierda?",
+      "En el laboratorio virtual, prueba dos recorridos y compara la distancia total con el desplazamiento. Después explica qué significa que el desplazamiento sea cero."
     ],
     "questions": [
       {
-        "q": "Caminas 5 m y regresas 5 m. La distancia es…",
+        "q": "¿Qué necesitas para decir que un objeto se mueve?",
         "options": [
-          "0 m",
-          "5 m",
-          "10 m"
-        ],
-        "answer": 2,
-        "why": "La distancia suma los dos tramos: 5 + 5 = 10 m."
-      },
-      {
-        "q": "En ese recorrido, el desplazamiento es…",
-        "options": [
-          "0 m",
-          "10 m",
-          "−10 m"
+          "Un punto de referencia para comparar su posición.",
+          "Solo conocer su color.",
+          "Que el objeto sea muy grande."
         ],
         "answer": 0,
-        "why": "El punto final coincide con el inicial."
+        "why": "El movimiento es relativo: depende del punto que uses como referencia."
       },
       {
-        "q": "Distancia 12 m y tiempo 4 s dan una rapidez promedio de…",
+        "q": "Si caminas 6 m a la derecha y luego 4 m a la izquierda, tu distancia recorrida es…",
         "options": [
-          "48 m/s",
-          "3 m/s",
-          "8 m/s"
-        ],
-        "answer": 1,
-        "why": "Rapidez = 12/4 = 3 m/s."
-      },
-      {
-        "q": "Una posición de −3 m significa…",
-        "options": [
-          "Que recorrió una distancia negativa",
-          "Que está al lado negativo del origen",
-          "Que no se puede medir"
-        ],
-        "answer": 1,
-        "why": "El signo ubica el punto según el sentido de referencia."
-      },
-      {
-        "q": "Si la posición no cambia durante 2 s, la gráfica x-t tiene…",
-        "options": [
-          "Un tramo horizontal",
-          "Una línea vertical",
-          "Pendiente cada vez mayor"
+          "10 m.",
+          "2 m.",
+          "4 m."
         ],
         "answer": 0,
-        "why": "Una posición constante mientras pasa el tiempo forma un tramo horizontal."
+        "why": "La distancia suma todo el camino: 6 m + 4 m = 10 m."
+      },
+      {
+        "q": "En el mismo recorrido anterior, tu desplazamiento es…",
+        "options": [
+          "2 m hacia la derecha.",
+          "10 m hacia la derecha.",
+          "Cero."
+        ],
+        "answer": 0,
+        "why": "El desplazamiento compara el inicio con el final: quedaste 2 m a la derecha."
+      },
+      {
+        "q": "Dos estudiantes recorren la misma distancia. ¿Quién es más rápido?",
+        "options": [
+          "El que llega en menos tiempo.",
+          "El que lleva ropa más llamativa.",
+          "El que camina más despacio."
+        ],
+        "answer": 0,
+        "why": "A igual distancia, menos tiempo indica mayor rapidez."
+      },
+      {
+        "q": "Una persona sale y regresa al mismo punto. ¿Qué magnitud vale cero?",
+        "options": [
+          "El desplazamiento.",
+          "La distancia recorrida.",
+          "El tiempo total."
+        ],
+        "answer": 0,
+        "why": "El desplazamiento es cero porque el punto final coincide con el inicial; la distancia no."
       }
     ],
     "sim": "movimiento",
     "video": {
       "id": "YbA-CpOeot8",
       "titulo": "Distancia y desplazamiento",
-      "credito": "WissenSync",
       "descripcion": "Sigue el recorrido y compara la longitud del camino con el cambio de posición.",
-      "pregunta": "Si una persona regresa al punto de partida, ¿cuál de esas dos magnitudes vale cero?"
+      "pregunta": "Si una persona regresa al punto de partida, ¿cuál de esas dos magnitudes vale cero?",
+      "credito": "WissenSync"
     }
   },
   "fuerzas-y-energia-primeros-pasos": {
-    "hook": "¿Por qué un carrito no acelera igual vacío que lleno?",
-    "mission": "Relaciona fuerzas con cambios de movimiento y sigue las transformaciones de energía.",
+    "hook": "¿Por qué un carrito se mueve cuando dos equipos lo empujan y por qué a veces no se mueve?",
+    "mission": "Reconoce fuerzas, equilibrios y transformaciones de energía con experiencias sencillas. Sin fórmulas: observa, compara y explica.",
     "concepts": [
       [
-        "Las fuerzas son interacciones",
-        "Al empujar, jalar o rozar un cuerpo ejerces fuerzas. También hay fuerzas a distancia, como la gravedad. Una fuerza tiene magnitud, dirección y sentido; se mide en newtons (N). Puede cambiar la velocidad de un cuerpo o deformarlo."
+        "Empujar, jalar y sostener",
+        "Cuando empujas, jalas o sostienes un objeto, actúas con una fuerza. También hay fuerzas a distancia, como la gravedad que atrae los cuerpos hacia la Tierra. Una fuerza puede cambiar el movimiento o deformar un objeto."
       ],
       [
-        "Cuenta todas las fuerzas",
-        "En una recta, suma con signos. Si empujas con 8 N a la derecha y otra fuerza hace 3 N a la izquierda, la fuerza neta es +5 N. Fuerzas equilibradas no cambian la velocidad: un cuerpo puede seguir moviéndose a velocidad constante."
+        "Fuerzas equilibradas y desequilibradas",
+        "Si dos equipos empujan un carrito con la misma fuerza en sentidos opuestos, las fuerzas se equilibran y el carrito no cambia su movimiento. Si un equipo empuja más fuerte, la fuerza resultante queda hacia ese lado y el carrito cambia su movimiento."
       ],
       [
-        "Misma fuerza, diferente masa",
-        "La segunda ley de Newton relaciona fuerza neta, masa y aceleración: F neta = m·a. Para una masa constante, más fuerza neta implica mayor aceleración. Con igual fuerza neta, más masa implica menor aceleración. Aceleración es cambio de velocidad, no velocidad."
+        "La energía se transforma",
+        "Una pelota en lo alto de una rampa tiene energía potencial; al bajar se mueve y gana energía cinética. Al chocar o frenar, parte de esa energía se transforma en sonido, calor o deformación. La energía no desaparece: cambia de forma."
       ],
       [
-        "La energía cambia de forma",
-        "Un libro elevado tiene energía potencial gravitatoria; un objeto en movimiento tiene energía cinética. La fricción transfiere energía mecánica a energía interna de los cuerpos y el entorno. La energía total se conserva al considerar un sistema aislado, aunque no toda quede disponible como energía mecánica."
+        "Máquinas simples que ayudan",
+        "Una palanca, una polea o un plano inclinado son máquinas simples. Nos permiten levantar o mover objetos con menos esfuerzo o en una dirección más cómoda. No crean energía: solo ayudan a distribuirla o transmitirla."
       ]
     ],
     "examples": [
       [
         "Dos equipos y un carrito",
         [
-          "El equipo A ejerce 12 N a la derecha; el B, 4 N a la izquierda.",
-          "Fuerza neta = 12 − 4 = 8 N a la derecha.",
-          "Si la masa es 2 kg: a = 8/2 = 4 m/s².",
-          "En el modelo sin rozamiento, la velocidad aumenta 4 m/s cada segundo mientras actúa esa fuerza."
+          "El equipo A empuja hacia la derecha y el equipo B empuja hacia la izquierda.",
+          "Si ambos empujan con la misma fuerza, el carrito no cambia su movimiento.",
+          "Si el equipo A empuja más fuerte, el carrito se mueve hacia la derecha.",
+          "No hace falta calcular la aceleración: basta identificar hacia dónde queda la fuerza resultante."
         ]
       ],
       [
-        "Una pelota a cierta altura",
+        "Una pelota en una rampa",
         [
-          "Usamos m = 1 kg, h = 2 m y g ≈ 10 m/s² para facilitar el cálculo.",
-          "Energía potencial = mgh = 1 × 10 × 2 = 20 J respecto al suelo.",
-          "Al caer, esa energía se transforma en energía cinética si despreciamos el aire.",
-          "Al impactar, parte se transforma en deformación, sonido y energía interna: no desaparece."
+          "En la parte alta la pelota tiene energía potencial.",
+          "Al bajar, esa energía se transforma en movimiento.",
+          "Al llegar al suelo y frenar, parte se convierte en sonido y calor.",
+          "La energía cambió de forma, pero no desapareció."
         ]
       ]
     ],
     "misconception": [
-      "Si la fuerza neta es cero, el objeto necesariamente está quieto.",
-      "También puede moverse con velocidad constante. La fuerza neta determina el cambio de velocidad, no la existencia de movimiento."
+      "Si un objeto está quieto, entonces no actúa ninguna fuerza sobre él.",
+      "Pueden actuar varias fuerzas que se equilibran. Un libro sobre la mesa tiene su peso hacia abajo y el empuje de la mesa hacia arriba; por eso no cambia su movimiento."
     ],
     "experiment": [
-      "Compara sin competir",
-      "Usa un carrito de juguete y una superficie horizontal despejada. No uses personas como carga.",
+      "Fuerzas que se equilibran",
+      "Necesitas un carrito o caja liviana, dos cuerdas o bandas elásticas, un libro y una superficie lisa.",
       [
-        "Observa cómo responde vacío a un empujón suave.",
-        "Añade una pequeña carga bien sujeta y repite.",
-        "Explica por qué es difícil asegurar que ambos empujones fueron iguales. Usa el simulador para controlar la fuerza con precisión."
+        "Coloca el carrito sobre la superficie y tira suavemente con una sola cuerda. Observa hacia dónde se mueve.",
+        "Ata dos cuerdas al carrito y pide a dos compañeros que tiren en sentidos opuestos con fuerzas parecidas. Observa qué ocurre.",
+        "Ahora haz que uno tire más fuerte y describe el cambio.",
+        "Dibuja las flechas de las fuerzas en cada caso y explica cuándo se equilibran."
       ],
-      "La experiencia sugiere una relación, pero no mide con precisión la aceleración ni controla perfectamente la fuerza."
+      "Explica con tus palabras por qué el carrito se mueve cuando una fuerza resultante lo empuja y por qué no se mueve cuando las fuerzas se equilibran."
     ],
     "challenge": [
-      "Predice qué ocurrirá al duplicar la masa sin cambiar las fuerzas.",
-      "Prueba fuerzas de 12 N y 4 N con masas de 2 kg y 4 kg. Después equilibra las fuerzas y usa una velocidad inicial distinta de cero."
+      "Antes de mover los controles, predice: si los dos equipos empujan con la misma fuerza, ¿el carrito se moverá?",
+      "En el laboratorio virtual, cambia la fuerza de cada equipo y observa hacia dónde se mueve el carrito. Explica qué cambió."
     ],
     "questions": [
       {
-        "q": "8 N a la derecha y 3 N a la izquierda producen…",
+        "q": "¿Cuál de estas acciones aplica una fuerza?",
         "options": [
-          "11 N a la derecha",
-          "5 N a la derecha",
-          "5 N a la izquierda"
-        ],
-        "answer": 1,
-        "why": "Al ser opuestas, se restan y gana el sentido de la fuerza mayor."
-      },
-      {
-        "q": "Fuerza neta 6 N y masa 3 kg dan…",
-        "options": [
-          "2 m/s²",
-          "18 m/s²",
-          "0,5 m/s²"
+          "Empujar una puerta para abrirla.",
+          "Mirar una puerta cerrada.",
+          "Pensar en una puerta."
         ],
         "answer": 0,
-        "why": "a = F/m = 6/3 = 2 m/s²."
+        "why": "Empujar es una interacción que puede cambiar el movimiento o la forma de un objeto."
       },
       {
-        "q": "Al duplicar la masa con igual fuerza neta, la aceleración…",
+        "q": "Si dos equipos empujan un carrito con la misma fuerza en sentidos opuestos, el carrito…",
         "options": [
-          "Se duplica",
-          "No cambia",
-          "Se reduce a la mitad"
-        ],
-        "answer": 2,
-        "why": "La masa está en el denominador de a = F/m."
-      },
-      {
-        "q": "Con fuerza neta cero, un objeto que ya se mueve…",
-        "options": [
-          "Debe frenarse al instante",
-          "Puede seguir a velocidad constante",
-          "Acelera siempre"
-        ],
-        "answer": 1,
-        "why": "Sin fuerza neta, la velocidad no cambia en un sistema de referencia inercial."
-      },
-      {
-        "q": "Al frenar por rozamiento, la energía mecánica…",
-        "options": [
-          "Se transforma en energía interna y otras formas",
-          "Desaparece del universo",
-          "Se convierte toda en masa visible"
+          "no cambia su movimiento porque las fuerzas se equilibran.",
+          "se mueve siempre hacia la derecha.",
+          "se convierte en imán."
         ],
         "answer": 0,
-        "why": "La fricción transfiere energía; hay que incluir los cuerpos y el entorno en el balance."
+        "why": "Fuerzas iguales en sentidos opuestos se equilibran."
+      },
+      {
+        "q": "Cuando una pelota baja por una rampa, su energía potencial se transforma principalmente en…",
+        "options": [
+          "energía de movimiento.",
+          "energía eléctrica.",
+          "ninguna energía."
+        ],
+        "answer": 0,
+        "why": "Al bajar, la energía potencial se convierte en energía cinética o de movimiento."
+      },
+      {
+        "q": "Una máquina simple sirve para…",
+        "options": [
+          "realizar una tarea con menos esfuerzo o de forma más cómoda.",
+          "crear energía de la nada.",
+          "eliminar todas las fuerzas."
+        ],
+        "answer": 0,
+        "why": "Las máquinas simples facilitan el trabajo, pero no crean energía."
+      },
+      {
+        "q": "Un libro está quieto sobre una mesa. ¿Qué ocurre con las fuerzas?",
+        "options": [
+          "El peso y el empuje de la mesa se equilibran.",
+          "No actúa ninguna fuerza sobre el libro.",
+          "Solo actúa el peso y por eso se cae."
+        ],
+        "answer": 0,
+        "why": "Las fuerzas opuestas se equilibran y por eso el libro permanece en reposo."
       }
     ],
-    "sim": "fuerzas",
+    "sim": "empujes",
     "video": {
       "id": "Vr7F1ENbpeM",
       "titulo": "Fuerzas",
-      "credito": "Educatina",
-      "descripcion": "Reconoce qué interacciones pueden cambiar el movimiento. Después compara fuerzas opuestas en el laboratorio.",
-      "pregunta": "¿Qué ocurre con la velocidad si dos fuerzas opuestas se equilibran?"
+      "descripcion": "Reconoce qué interacciones pueden cambiar el movimiento y observa fuerzas opuestas en el laboratorio.",
+      "pregunta": "¿Qué ocurre con el movimiento si dos fuerzas opuestas se equilibran?",
+      "credito": "Educatina"
     }
   },
   "luz-sonido-y-circuitos-primeros-pasos": {
-    "hook": "¿Cómo puede un celular producir luz y sonido usando energía eléctrica?",
-    "mission": "Distingue ondas y circuitos mediante tres exploraciones visuales sencillas.",
+    "hook": "¿Por qué un globo frotado atrae papelitos y por qué se enciende una bombilla al cerrar un circuito?",
+    "mission": "Explora electricidad estática, circuitos sencillos, luz y sonido con experiencias de laboratorio. Sin fórmulas: observa, explica con tus palabras y prueba.",
     "concepts": [
       [
-        "Sonido: una vibración que se propaga",
-        "Una fuente vibra y produce perturbaciones que viajan por un medio, como aire, agua o un sólido. Las partículas del medio oscilan alrededor de su posición: no viajan todas desde la fuente hasta tu oído. Sin medio material, el sonido no se propaga."
+        "Un globo que atrae papelitos",
+        "Al frotar un globo con el cabello, algunos electrones pueden pasar del cabello al globo. Los electrones tienen carga negativa. El globo que los recibe queda cargado negativamente. Un papelito es neutro: tiene tanta carga positiva como negativa. Al acercar el globo, las cargas del papel se acomodan un poco y la parte más cercana es atraída."
       ],
       [
-        "Frecuencia y amplitud no son lo mismo",
-        "La frecuencia indica cuántas oscilaciones ocurren por segundo y se mide en hertz (Hz). En condiciones comparables, mayor frecuencia corresponde a un tono más agudo. Una mayor amplitud se relaciona con mayor intensidad. El volumen percibido también depende de la frecuencia y del oído."
-      ],
-      [
-        "Luz: una onda que no necesita aire",
-        "La luz es una onda electromagnética y puede viajar en el vacío. La luz que se refleja en un objeto puede llegar a nuestros ojos. Un objeto opaco bloquea parte de la luz y forma una sombra; una superficie reflectante cambia su dirección. En reflexión, los ángulos de entrada y salida respecto a la normal son iguales."
+        "Cargas que se atraen o se repelen",
+        "Infla dos globos y frótalos con el mismo paño. Antes de acercarlos, predice si se juntarán o se separarán. Si quedan con cargas del mismo signo, se repelen. Las cargas de signos opuestos se atraen. Describe cómo se mueven los globos al acercarlos."
       ],
       [
         "Un circuito necesita un camino cerrado",
-        "Una pila mantiene una diferencia de potencial, medida en voltios (V). En un circuito cerrado puede circular corriente, medida en amperios (A). Una resistencia limita la corriente. Para un resistor óhmico ideal, I = V/R. Abrir el interruptor interrumpe el camino. La potencia indica energía transferida por segundo: P = V·I y se mide en watts o vatios (W)."
+        "Una pila, cables, un interruptor y una bombilla forman un circuito sencillo. Si el camino está cerrado, circula corriente y la bombilla puede encenderse; si se abre, la corriente se interrumpe. Los cables conducen electricidad; el plástico que los recubre es aislante."
+      ],
+      [
+        "Luz y sonido: experiencias cercanas",
+        "La luz nos deja ver los objetos porque viaja desde una fuente o se refleja en ellos; un objeto opaco forma sombra. El sonido nace cuando algo vibra, como una cuerda o un tambor, y viaja por el aire hasta nuestros oídos."
       ]
     ],
     "examples": [
       [
-        "Contar vibraciones",
+        "El globo y los papelitos",
         [
-          "Una fuente realiza 12 oscilaciones en 3 s.",
-          "Frecuencia = número de oscilaciones/tiempo = 12/3 = 4 Hz.",
-          "No confundas frecuencia con rapidez de propagación.",
-          "La gráfica del laboratorio representa una señal; un sonido en el aire se propaga mediante compresiones y expansiones."
+          "Frota el globo varias veces con un paño de lana.",
+          "Acércalo despacio a los papelitos sin tocarlos.",
+          "Observa que algunos papelitos se levantan y se pegan al globo.",
+          "Explicación: el globo frotado quedó cargado. Al acercarlo, las cargas de los papelitos se acomodan un poco y aparece la atracción."
         ]
       ],
       [
-        "Un circuito ideal",
+        "Encender una bombilla",
         [
-          "La pila entrega 6 V y el resistor tiene 3 Ω.",
-          "Si el interruptor está cerrado: I = 6/3 = 2 A.",
-          "La potencia en el resistor es P = 6 × 2 = 12 W en este modelo ideal.",
-          "Si aumenta la resistencia a 6 Ω: I = 6/6 = 1 A.",
-          "Si se abre el interruptor, la corriente es cero. Este modelo no incluye calentamiento ni límites reales de una pila."
+          "Conecta un cable desde un polo de la pila a la base de la bombilla.",
+          "Conecta el otro polo al otro contacto de la bombilla.",
+          "Cierra el interruptor y observa si la bombilla enciende.",
+          "Si no enciende, revisa que todas las conexiones estén firmes y que el camino esté cerrado."
         ]
       ]
     ],
     "misconception": [
-      "En el espacio vacío se oyen las explosiones como en el cine.",
-      "La luz puede llegar a través del vacío, pero el sonido necesita un medio material. Las películas añaden sonido para contar la escena."
+      "La electricidad solo existe dentro de los cables y las pilas.",
+      "También hay electricidad estática en objetos cotidianos: al frotar un globo, un peine o una camiseta puede aparecer carga eléctrica y producir atracción o pequeñas chispas."
     ],
     "experiment": [
-      "Luz y sonido en casa",
-      "Usa una linterna de pilas y una hoja. Para el sonido basta tu voz a volumen normal.",
+      "Estación de electricidad estática y circuitos",
+      "Necesitas globos, papelitos pequeños, un paño de lana o seda, una pila, una bombilla pequeña con base, cables e interruptor escolar o pinza. No uses tomacorrientes.",
       [
-        "Ilumina la hoja y observa la luz reflejada. Interpón un objeto opaco y encuentra su sombra.",
-        "Produce un tono suave más grave y otro más agudo, sin gritar.",
-        "Explica qué necesita un medio y qué puede viajar en el vacío. Usa únicamente el circuito virtual para variar voltaje y resistencia."
+        "Frota un globo y acércalo a los papelitos. Anota qué observas antes y después de frotarlo.",
+        "Frota dos globos con el mismo paño y acerca uno al otro. Observa si se atraen o se repelen.",
+        "Arma un circuito con pila, cables y bombilla. Prueba con el circuito abierto y cerrado.",
+        "Dibuja cada experiencia y escribe una explicación breve con tus palabras."
       ],
-      "Nunca experimentes con enchufes, láseres, luces dirigidas a los ojos ni sonidos intensos."
+      "Comparte tus dibujos y explica por qué el globo atrae los papelitos y por qué la bombilla solo enciende con el circuito cerrado."
     ],
     "challenge": [
-      "Predice qué cambia si aumentas la frecuencia sin tocar la amplitud.",
-      "En luz, compara los dos ángulos respecto a la normal. En circuitos, duplica la resistencia con el mismo voltaje y compara la corriente."
+      "Antes de probar, predice: si frotas dos globos con el mismo paño y los acercas, ¿se atraerán o se repelerán?",
+      "En el laboratorio virtual, frota el globo y acércalo a los papelitos. Luego prueba dos globos y describe qué ocurre."
     ],
     "questions": [
       {
-        "q": "¿Cuál puede propagarse en el vacío?",
+        "q": "¿Qué ocurre cuando acercas un globo frotado a unos papelitos pequeños?",
         "options": [
-          "El sonido",
-          "La luz",
-          "Una ola de agua"
-        ],
-        "answer": 1,
-        "why": "La luz es electromagnética; el sonido y las olas de agua requieren un medio material."
-      },
-      {
-        "q": "Una frecuencia más alta suele dar un tono…",
-        "options": [
-          "Más agudo",
-          "Siempre más fuerte",
-          "Más grave"
+          "Los papelitos pueden saltar hacia el globo.",
+          "Los papelitos se vuelven de metal.",
+          "El globo se convierte en una pila."
         ],
         "answer": 0,
-        "why": "Frecuencia se relaciona con tono; amplitud, con intensidad en condiciones comparables."
+        "why": "El globo frotado queda cargado y atrae objetos ligeros como los papelitos."
       },
       {
-        "q": "6 V sobre 3 Ω, con interruptor cerrado, producen…",
+        "q": "Dos globos frotados con el mismo paño y acercados uno al otro probablemente…",
         "options": [
-          "18 A",
-          "0,5 A",
-          "2 A"
+          "se repelen.",
+          "se atraen siempre.",
+          "se convierten en imanes."
         ],
-        "answer": 2,
-        "why": "I = V/R = 6/3 = 2 A para el resistor ideal."
+        "answer": 0,
+        "why": "Al quedar con cargas del mismo tipo, los globos se repelen."
       },
       {
-        "q": "Al abrir el interruptor, la corriente…",
+        "q": "¿Qué necesita un circuito sencillo para que la bombilla encienda?",
         "options": [
-          "Se duplica",
-          "Es cero en este circuito",
-          "No cambia"
+          "Un camino cerrado desde un polo de la pila hasta el otro.",
+          "Que el interruptor esté abierto.",
+          "Solo un cable suelto."
         ],
-        "answer": 1,
-        "why": "Se interrumpe la trayectoria conductora."
+        "answer": 0,
+        "why": "La corriente necesita un recorrido completo y cerrado."
       },
       {
-        "q": "Un rayo llega a un espejo a 30° de la normal. Sale a…",
+        "q": "El sonido se produce cuando algo…",
         "options": [
-          "60° de la normal",
-          "90° de la normal",
-          "30° de la normal"
+          "vibra y hace vibrar el medio que lo rodea.",
+          "se queda completamente quieto.",
+          "solo cambia de color."
         ],
-        "answer": 2,
-        "why": "En reflexión especular, el ángulo de reflexión es igual al de incidencia."
+        "answer": 0,
+        "why": "Las vibraciones que viajan por el aire o por otros medios llegan a nuestros oídos como sonido."
+      },
+      {
+        "q": "¿Qué material es mejor aislante para recubrir un cable?",
+        "options": [
+          "El plástico.",
+          "El cobre desnudo.",
+          "El agua con sal."
+        ],
+        "answer": 0,
+        "why": "El plástico no conduce bien la electricidad y ayuda a proteger a quien manipula el cable."
       }
     ],
-    "sim": "ondas",
+    "sim": "globos",
     "video": {
       "id": "eiXSUfmsdxE",
       "titulo": "Un circuito para encender una luz",
-      "credito": "Aprende en Casa · SEP de México",
-      "descripcion": "Busca la demostración de la lámpara y localiza la pila, los conductores, el interruptor y el receptor. Prueba primero con el simulador.",
-      "pregunta": "¿Por qué se apaga la lámpara al abrir el interruptor?"
+      "descripcion": "Busca en el video la pila, los conductores, el interruptor y la bombilla. Después prueba el circuito virtual.",
+      "pregunta": "¿Por qué se apaga la lámpara al abrir el interruptor?",
+      "credito": "Aprende en Casa · SEP de México"
+    }
+  },
+  "fluidos-en-la-vida-diaria": {
+    "hook": "¿Por qué el agua de una manguera sale con más fuerza cuando tapamos parte de la salida?",
+    "mission": "Explora cómo se comportan líquidos y gases en situaciones cotidianas. Sin fórmulas: observa, experimenta y explica.",
+    "concepts": [
+      [
+        "Líquidos y gases son fluidos",
+        "Los fluidos son sustancias que pueden fluir y adaptarse a la forma del recipiente. Los líquidos tienen volumen definido; los gases ocupan todo el espacio disponible. El agua, el aceite y el aire son fluidos."
+      ],
+      [
+        "La presión del agua aumenta con la profundidad",
+        "Cuando te sumerges en una piscina, sientes más presión en los oídos a mayor profundidad. El agua empuja en todas las direcciones y la presión depende de la profundidad y de cuánta agua hay arriba."
+      ],
+      [
+        "Flotar, hundirse y desplazar agua",
+        "Cuando un objeto entra en el agua, empuja agua hacia los lados y el agua empuja el objeto hacia arriba. Si el empuje supera el peso, el objeto flota; si el peso es mayor, se hunde. Por eso un barco grande puede flotar."
+      ],
+      [
+        "Viscosidad y tensión superficial",
+        "La viscosidad es la resistencia de un líquido a fluir: la miel es más viscosa que el agua. La tensión superficial explica por qué una gota de agua forma una pequeña cúpula o por qué un insecto puede caminar sobre el agua."
+      ]
+    ],
+    "examples": [
+      [
+        "Una manguera con el dedo en la salida",
+        [
+          "Si tapas parte de la salida, el agua sale más lejos y con más rapidez.",
+          "El agua pasa de un espacio más ancho a uno más estrecho.",
+          "Para que pase la misma cantidad de agua, debe moverse más rápido por la abertura pequeña.",
+          "Por eso no debes apuntar una manguera a presión hacia personas."
+        ]
+      ],
+      [
+        "Un barco de plastilina",
+        [
+          "Una bola de plastilina se hunde en el agua.",
+          "La misma plastilina moldeada como barco ocupa más volumen y flota.",
+          "Al cambiar la forma, cambió el espacio que ocupa y el agua que desplaza.",
+          "No cambió el material: cambió la forma."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Un objeto grande siempre se hunde porque pesa más.",
+      "Lo que importa es la comparación entre el empuje del agua y el peso. Un barco grande puede flotar si su forma le permite desplazar bastante agua."
+    ],
+    "experiment": [
+      "Laboratorio de fluidos caseros",
+      "Necesitas un recipiente hondo con agua, una botella plástica con pequeños agujeros laterales a distintas alturas, cinta adhesiva, plastilina y una bandeja.",
+      [
+        "Tapa los agujeros de la botella, llena la botella de agua y destápala en el fregadero o bandeja.",
+        "Observa por cuál agujero sale el agua con más fuerza: por el de arriba o por el de abajo.",
+        "Haz una bola con plastilina y colócala en el agua; luego moldéala como barquito y vuelve a probar.",
+        "Dibuja lo que observaste y escribe una explicación breve."
+      ],
+      "Explica por qué el agua sale con más fuerza por el agujero de abajo y por qué la plastilina flota cuando cambia de forma."
+    ],
+    "challenge": [
+      "Antes de probar, predice: si haces un agujero más abajo en la botella, ¿el agua saldrá con más o menos fuerza?",
+      "En el laboratorio virtual, compara objetos que flotan y se hunden. Explica qué propiedad del objeto cambió el resultado."
+    ],
+    "questions": [
+      {
+        "q": "¿Cuál de estos es un fluido?",
+        "options": [
+          "El aire.",
+          "Una piedra.",
+          "Un libro cerrado."
+        ],
+        "answer": 0,
+        "why": "El aire puede fluir y ocupa todo el recipiente; es un gas y, por tanto, un fluido."
+      },
+      {
+        "q": "En una piscina, la presión del agua es mayor…",
+        "options": [
+          "a mayor profundidad.",
+          "en la superficie.",
+          "siempre igual en todos los puntos."
+        ],
+        "answer": 0,
+        "why": "Cuanta más agua hay por encima, mayor es la presión en ese punto."
+      },
+      {
+        "q": "Un objeto flota en agua cuando…",
+        "options": [
+          "el empuje del agua supera su peso.",
+          "su peso es mucho mayor que el empuje.",
+          "no desplaza nada de agua."
+        ],
+        "answer": 0,
+        "why": "Si el empuje hacia arriba es mayor que el peso, el objeto sube y flota."
+      },
+      {
+        "q": "La miel fluye más despacio que el agua porque es…",
+        "options": [
+          "más viscosa.",
+          "menos densa siempre.",
+          "un gas."
+        ],
+        "answer": 0,
+        "why": "La viscosidad mide la resistencia de un líquido a fluir."
+      },
+      {
+        "q": "Una gota de agua mantiene forma redondeada por…",
+        "options": [
+          "la tensión superficial.",
+          "la electricidad estática del vaso.",
+          "la gravedad solamente."
+        ],
+        "answer": 0,
+        "why": "Las fuerzas entre las moléculas de agua en la superficie producen la tensión superficial."
+      }
+    ],
+    "sim": "densidad",
+    "video": {
+      "id": "nYdI-jhC9xw",
+      "titulo": "La materia y sus propiedades generales",
+      "descripcion": "Observa cómo la masa y el volumen ayudan a explicar por qué los objetos flotan o se hunden.",
+      "pregunta": "¿Pueden dos objetos del mismo volumen tener masas diferentes?",
+      "credito": "La Eduteca"
+    }
+  },
+  "calor-y-cambios-de-estado": {
+    "hook": "¿Por qué el metal se siente más frío que la madera si ambos están en el mismo salón?",
+    "mission": "Distingue temperatura y calor, reconoce formas de transferencia y observa cambios de estado. Sin fórmulas ni calorimetría: solo experiencias y explicaciones.",
+    "concepts": [
+      [
+        "Temperatura y calor no son lo mismo",
+        "La temperatura indica qué tan caliente está un objeto y se mide con termómetro. El calor es energía que se transfiere de un cuerpo más caliente a otro más frío. El metal se siente más frío que la madera porque conduce el calor de tu mano más rápido, aunque ambos estén a la misma temperatura."
+      ],
+      [
+        "El calor se transmite de tres formas",
+        "Por conducción, el calor pasa de un objeto a otro que se tocan, como una cuchara dentro de una sopa caliente. Por convección, el aire o el agua caliente suben y el frío baja, como en una habitación con calefacción. Por radiación, el calor llega sin tocar, como el Sol a la Tierra."
+      ],
+      [
+        "Cambios de estado",
+        "Cuando el hielo se derrite pasa de sólido a líquido; cuando el agua hierve pasa de líquido a gas. Durante un cambio de estado la temperatura puede mantenerse mientras el material cambia, aunque sigas aportando calor."
+      ],
+      [
+        "Calor en lo cotidiano y seguridad",
+        "El calor explica por qué se enfría una bebida caliente, por qué usamos aislamiento en termos y por qué el vapor de una olla quema más que el agua caliente. Nunca calientes envases cerrados ni manipules agua hirviendo sin protección."
+      ]
+    ],
+    "examples": [
+      [
+        "La cuchara en la sopa",
+        [
+          "Una cuchara metálica dentro de una sopa caliente se calienta en toda su longitud.",
+          "El calor pasó del líquido caliente a la cuchara por conducción.",
+          "El metal conduce el calor más rápido que el plástico o la madera."
+        ]
+      ],
+      [
+        "Hielo que se derrite",
+        [
+          "Sacas un cubo de hielo del congelador y lo dejas en un plato.",
+          "El hielo recibe calor del ambiente y se derrite.",
+          "El agua líquida queda a una temperatura cercana a la del ambiente.",
+          "El cambio de estado ocurrió porque hubo transferencia de calor."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Si un metal se siente más frío que la madera, es porque tiene menor temperatura.",
+      "Si ambos están en el mismo lugar, suelen estar a la misma temperatura. La sensación depende de qué tan rápido conduce el calor desde tu mano."
+    ],
+    "experiment": [
+      "¿Qué conduce mejor el calor?",
+      "Necesitas tres cucharas (metal, plástico y madera), un vaso con agua tibia, un reloj y un pedazo de mantequilla o papel que cambie con el calor. No uses agua hirviendo.",
+      [
+        "Coloca las tres cucharas dentro del agua tibia al mismo tiempo.",
+        "Después de un minuto, toca con cuidado el extremo que queda fuera del vaso.",
+        "Anota cuál se calentó más y cuál menos.",
+        "Explica por qué algunas cucharas transmiten el calor más rápido."
+      ],
+      "Explica con tus palabras qué significa conducción del calor y por qué el material de la cuchara influye."
+    ],
+    "challenge": [
+      "Antes de probar, predice: si dejas un cubo de hielo en un plato y otro envuelto en una toalla, ¿cuál se derrite primero?",
+      "En el laboratorio virtual, aumenta el calor de la fuente y observa cómo cambia el estado del agua. Explica qué ocurrió."
+    ],
+    "questions": [
+      {
+        "q": "¿Qué mide un termómetro?",
+        "options": [
+          "La temperatura.",
+          "La masa.",
+          "La densidad."
+        ],
+        "answer": 0,
+        "why": "El termómetro indica qué tan caliente está un cuerpo."
+      },
+      {
+        "q": "El calor es…",
+        "options": [
+          "energía que se transfiere de un cuerpo caliente a uno más frío.",
+          "una sustancia que está dentro de los objetos.",
+          "lo mismo que la temperatura."
+        ],
+        "answer": 0,
+        "why": "El calor es transferencia de energía; la temperatura es una medida del estado térmico."
+      },
+      {
+        "q": "Cuando una cuchara metálica se calienta dentro de una sopa, el calor se transmite por…",
+        "options": [
+          "conducción.",
+          "radiación solamente.",
+          "convección dentro del metal."
+        ],
+        "answer": 0,
+        "why": "En los sólidos el calor pasa principalmente por conducción."
+      },
+      {
+        "q": "El hielo que se derrite pasa de…",
+        "options": [
+          "sólido a líquido.",
+          "líquido a gas.",
+          "gas a sólido."
+        ],
+        "answer": 0,
+        "why": "Al derretirse, el hielo cambia de estado sólido a líquido."
+      },
+      {
+        "q": "¿Por qué una toalla puede conservar frío un cubo de hielo?",
+        "options": [
+          "Porque reduce la transferencia de calor del ambiente hacia el hielo.",
+          "Porque produce frío dentro de la toalla.",
+          "Porque aumenta la temperatura del hielo."
+        ],
+        "answer": 0,
+        "why": "La toalla actúa como aislante y reduce cuánto calor llega al hielo."
+      }
+    ],
+    "sim": "calor",
+    "video": {
+      "id": "RDOnnSdB7n8",
+      "titulo": "Temperatura y calor",
+      "descripcion": "Diferencia temperatura y calor y reconoce cómo se transfiere la energía térmica.",
+      "pregunta": "¿Por qué el metal se siente más frío que la madera si están en el mismo salón?"
+    }
+  },
+  "laboratorio-de-movimiento-y-fuerzas": {
+    "hook": "¿Cómo saber si un objeto cambia su movimiento por una fuerza o si sigue igual porque las fuerzas se equilibran?",
+    "mission": "Prepara tu paso a Física de 10.º con observaciones, mediciones y explicaciones cualitativas sobre movimiento, fuerzas y energía. Sin fórmulas.",
+    "concepts": [
+      [
+        "Medir para describir el movimiento",
+        "Para describir un movimiento registra posición y tiempo con unidades. Una tabla o una gráfica sencilla muestra si el objeto avanza rápido, lento o si se detiene. Antes de calcular, aprende a describir lo que ves."
+      ],
+      [
+        "Fuerzas que cambian o conservan el movimiento",
+        "Si las fuerzas sobre un objeto se equilibran, su movimiento no cambia: puede seguir quieto o moverse siempre igual. Si la fuerza resultante no es cero, el movimiento cambia: el objeto acelera, frena o cambia de dirección."
+      ],
+      [
+        "Gravedad, fricción y apoyo",
+        "La gravedad atrae los objetos hacia la Tierra; la fricción se opone al deslizamiento y el apoyo de una superficie empuja hacia arriba. En un plano inclinado, la gravedad tira hacia abajo y la rampa empuja perpendicularmente."
+      ],
+      [
+        "Energía y transformaciones",
+        "Un objeto en movimiento tiene energía cinética; un objeto elevado tiene energía potencial. Al caer, la energía potencial se transforma en cinética; al frenar por fricción, se transforma en calor y sonido. En 10.º aprenderás a medir estos cambios con fórmulas."
+      ]
+    ],
+    "examples": [
+      [
+        "Un carrito sobre una mesa",
+        [
+          "Si nadie lo empuja y la superficie es lisa, el carrito tiende a seguir con el mismo movimiento.",
+          "Si lo empujas suavemente, cambia su movimiento en la dirección del empujón.",
+          "Si lo frenas con la mano, aparece una fuerza opuesta que reduce su movimiento.",
+          "Describe primero qué cambió y después busca la causa."
+        ]
+      ],
+      [
+        "Un objeto que cae",
+        [
+          "Al soltar una pelota desde una altura, su energía potencial disminuye.",
+          "Al mismo tiempo, su energía de movimiento aumenta.",
+          "Al chocar contra el suelo, parte de la energía se convierte en sonido y calor.",
+          "La energía se transformó, no desapareció."
+        ]
+      ]
+    ],
+    "misconception": [
+      "Si un objeto se mueve, siempre debe haber una fuerza empujándolo en ese momento.",
+      "Un objeto puede seguir moviéndose aunque ninguna fuerza neta actúe sobre él; la fricción o el aire son los que suelen frenarlo. En 10.º estudiarás las leyes de Newton con detalle."
+    ],
+    "experiment": [
+      "Laboratorio de movimiento y fuerzas",
+      "Necesitas una pelota pequeña, una canaleta o tabla lisa, un carrito o caja liviana, una cinta métrica, un cronómetro y una superficie plana.",
+      [
+        "Marca una distancia de un metro y mide cuánto tarda el carrito en recorrerla cuando lo empujas suavemente. Repite tres veces.",
+        "Cambia la superficie por una más rugosa y repite. Explica qué cambió.",
+        "Coloca el carrito en una rampa muy suave y observa si baja más rápido al aumentar la inclinación.",
+        "Anota tus observaciones en una tabla y escribe una explicación sin usar fórmulas."
+      ],
+      "Explica qué relación observaste entre la fuerza aplicada, la superficie y el movimiento del carrito. Guarda estas observaciones para tu curso de Física de 10.º."
+    ],
+    "challenge": [
+      "Antes de probar, predice: si empujas el carrito con más fuerza, ¿tardará más o menos en recorrer la misma distancia?",
+      "En el laboratorio virtual, compara diferentes fuerzas y observa el resultado. Explica qué cambió y qué variable mantuviste igual."
+    ],
+    "questions": [
+      {
+        "q": "¿Qué necesitas para describir un movimiento?",
+        "options": [
+          "Un punto de referencia y medidas de posición y tiempo.",
+          "Solo el color del objeto.",
+          "El nombre del objeto."
+        ],
+        "answer": 0,
+        "why": "El movimiento se describe comparando posiciones en el tiempo respecto a una referencia."
+      },
+      {
+        "q": "Si las fuerzas sobre un objeto se equilibran, el objeto…",
+        "options": [
+          "no cambia su movimiento.",
+          "siempre se detiene.",
+          "se mueve cada vez más rápido."
+        ],
+        "answer": 0,
+        "why": "Fuerzas equilibradas no cambian el movimiento."
+      },
+      {
+        "q": "La fricción es una fuerza que…",
+        "options": [
+          "se opone al deslizamiento entre superficies.",
+          "siempre ayuda a mover más rápido.",
+          "solo existe en el agua."
+        ],
+        "answer": 0,
+        "why": "La fricción actúa en sentido contrario al deslizamiento."
+      },
+      {
+        "q": "Cuando una pelota cae, su energía potencial se transforma en…",
+        "options": [
+          "energía de movimiento.",
+          "energía eléctrica únicamente.",
+          "masa."
+        ],
+        "answer": 0,
+        "why": "Al caer, la energía potencial gravitatoria se convierte en cinética."
+      },
+      {
+        "q": "¿Para qué te prepara esta unidad antes de Física de 10.º?",
+        "options": [
+          "Para describir movimiento y fuerzas con observaciones y medidas antes de usar fórmulas.",
+          "Para memorizar fórmulas sin entenderlas.",
+          "Para no volver a medir."
+        ],
+        "answer": 0,
+        "why": "La comprensión de los fenómenos facilita aprender los modelos matemáticos en 10.º."
+      }
+    ],
+    "sim": "empujes",
+    "video": {
+      "id": "Vr7F1ENbpeM",
+      "titulo": "Fuerzas",
+      "descripcion": "Reconoce qué interacciones cambian el movimiento y observa fuerzas opuestas en el laboratorio.",
+      "pregunta": "¿Qué ocurre con el movimiento si dos fuerzas opuestas se equilibran?",
+      "credito": "Educatina"
     }
   }
 }

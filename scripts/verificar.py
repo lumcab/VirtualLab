@@ -19,6 +19,9 @@ class Page(HTMLParser):
         super().__init__()
         self.refs = []
         self.ids = Counter()
+        self.aria_refs = []
+        self.issues = []
+        self.h1_count = 0
         self.scripts = []
         self.script = None
         self.feed(path.read_text(encoding='utf-8'))
@@ -26,6 +29,14 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'h1':
+            self.h1_count += 1
+        if tag == 'img' and 'alt' not in attrs:
+            self.issues.append(f'imagen sin alt en la línea {self.getpos()[0]}')
+        if tag == 'iframe' and not (attrs.get('title') or '').strip():
+            self.issues.append(f'iframe sin título en la línea {self.getpos()[0]}')
+        for attr in ('aria-controls', 'aria-describedby', 'aria-labelledby'):
+            self.aria_refs.extend((attr, ref) for ref in (attrs.get(attr) or '').split())
         if 'id' in attrs:
             self.ids[attrs['id']] += 1
         self.refs.extend(attrs[key] for key in ('href', 'src', 'poster') if attrs.get(key))
@@ -95,6 +106,12 @@ def main():
 
     for path, page in pages.items():
         label = path.relative_to(ROOT)
+        errors.extend(f'{label}: {issue}' for issue in page.issues)
+        if page.h1_count != 1:
+            errors.append(f'{label}: debe tener un único encabezado h1.')
+        for attr, ref in page.aria_refs:
+            if ref not in page.ids:
+                errors.append(f'{label}: {attr} apunta a un id inexistente {ref}.')
         for name, count in page.ids.items():
             if count > 1:
                 errors.append(f'{label}: id duplicado {name}')

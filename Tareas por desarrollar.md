@@ -4,10 +4,10 @@ Inventario de Ciencias de VirtualLab. Las unidades de Biología y Química se ba
 
 | Ruta | Temas en el índice | Páginas o proyectos disponibles | Lecciones o guías pendientes |
 | --- | ---: | ---: | ---: |
-| [Biología](biologia/index.html) | 22 | 8 | 14 |
-| [Química](quimica/index.html) | 24 | 8 | 16 |
+| [Biología](biologia/index.html) | 24 | 24 | 0 |
+| [Química](quimica/index.html) | 24 | 24 | 0 |
 | [Aplicaciones de las ciencias](ciencias/aplicaciones/index.html) | 35 | 35 | 0 |
-| [Física](fisica/index.html) | 30 | 30 | 0 |
+| [Física](fisica/index.html) | 33 | 33 | 0 |
 
 Un laboratorio, una actividad o un apoyo de Física puede estar disponible mientras se prepara la lección o guía propia. Aplicaciones reúne proyectos transversales de sexto a noveno y guías de Física, Biología y Química.
 
@@ -35,17 +35,17 @@ Al incorporar una lección, actualiza el recurso en [datos/ciencias.json](datos/
 
 ### Séptimo
 
-- [ ] [Circulación en los seres vivos](biologia/index.html#circulacion) — Por desarrollar
-- [ ] [Excreción en los seres vivos](biologia/index.html#excrecion) — Por desarrollar
-- [ ] [Locomoción en los seres vivos](biologia/index.html#locomocion) — Por desarrollar
-- [ ] [Ecosistemas](biologia/index.html#ecosistemas) — Por desarrollar
+- [x] [Circulación en los seres vivos](biologia/index.html#circulacion) — Lección disponible · [Abrir la lección](biologia/circulacion.html)
+- [x] [Excreción en los seres vivos](biologia/index.html#excrecion) — Lección disponible · [Abrir la lección](biologia/excrecion.html)
+- [x] [Locomoción en los seres vivos](biologia/index.html#locomocion) — Lección disponible · [Abrir la lección](biologia/locomocion.html)
+- [x] [Ecosistemas](biologia/index.html#ecosistemas) — Lección disponible · [Abrir la lección](biologia/ecosistemas.html)
 
 ### Octavo
 
-La programación consultada registra dos unidades para octavo. La secuencia de los períodos tercero y cuarto está pendiente de confirmar.
-
-- [ ] [Reproducción en los seres vivos](biologia/index.html#reproduccion) — Por desarrollar
-- [ ] [Sistema nervioso](biologia/index.html#sistema-nervioso) — Por desarrollar
+- [x] [Reproducción en los seres vivos](biologia/index.html#reproduccion) — Lección disponible · [Abrir la lección](biologia/reproduccion.html)
+- [x] [Transmisión de la información genética](biologia/index.html#transmision-informacion-genetica) — Lección disponible · [Abrir la lección](biologia/transmision-informacion-genetica.html)
+- [x] [Sistema nervioso](biologia/index.html#sistema-nervioso) — Lección disponible · [Abrir la lección](biologia/sistema-nervioso.html)
+- [x] [Diversidad de los ecosistemas](biologia/index.html#diversidad-ecosistemas) — Lección disponible · [Abrir la lección](biologia/diversidad-ecosistemas.html)
 
 ### Noveno
 
@@ -56,17 +56,17 @@ La programación consultada registra dos unidades para octavo. La secuencia de l
 
 ### Décimo
 
-- [ ] [Funcionamiento celular](biologia/index.html#funcionamiento-celular) — Por desarrollar
-- [ ] [Taxonomía y diversidad](biologia/index.html#taxonomia-diversidad) — Por desarrollar
-- [ ] [Fotosíntesis y ciclos biogeoquímicos](biologia/index.html#fotosintesis-ciclos) — Por desarrollar
-- [ ] [Funciones vitales](biologia/index.html#funciones-vitales) — Por desarrollar
+- [x] [Funcionamiento celular](biologia/index.html#funcionamiento-celular) — Lección disponible · [Abrir la lección](biologia/funcionamiento-celular.html)
+- [x] [Taxonomía y diversidad](biologia/index.html#taxonomia-diversidad) — Lección disponible · [Abrir la lección](biologia/taxonomia-diversidad.html)
+- [x] [Fotosíntesis y ciclos biogeoquímicos](biologia/index.html#fotosintesis-ciclos) — Lección disponible · [Abrir la lección](biologia/fotosintesis-ciclos.html)
+- [x] [Funciones vitales](biologia/index.html#funciones-vitales) — Lección disponible · [Abrir la lección](biologia/funciones-vitales.html)
 
 ### Undécimo
 
-- [ ] [Genética y biotecnología](biologia/index.html#genetica-biotecnologia) — Por desarrollar
-- [ ] [Problemas ambientales y biodiversidad](biologia/index.html#problemas-ambientales) — Por desarrollar
-- [ ] [Selección natural](biologia/index.html#seleccion-natural) — Por desarrollar
-- [ ] [Hábitos saludables](biologia/index.html#habitos-saludables) — Por desarrollar
+- [x] [Genética y biotecnología](biologia/index.html#genetica-biotecnologia) — Lección disponible · [Abrir la lección](biologia/genetica-biotecnologia.html)
+- [x] [Problemas ambientales y biodiversidad](biologia/index.html#problemas-ambientales) — Lección disponible · [Abrir la lección](biologia/problemas-ambientales.html)
+- [x] [Selección natural](biologia/index.html#seleccion-natural) — Lección disponible · [Abrir la lección](biologia/seleccion-natural.html)
+- [x] [Hábitos saludables](biologia/index.html#habitos-saludables) — Lección disponible · [Abrir la lección](biologia/habitos-saludables.html)
 
 ## Química
 
@@ -79,17 +79,17 @@ La programación consultada registra dos unidades para octavo. La secuencia de l
 
 ### Séptimo
 
-- [ ] [Estructura atómica](quimica/index.html#estructura-atomica) — Por desarrollar
-- [ ] [Tabla periódica](quimica/index.html#tabla-periodica) — Por desarrollar
-- [ ] [Leyes periódicas](quimica/index.html#leyes-periodicas) — Por desarrollar
-- [ ] [Configuración electrónica](quimica/index.html#configuracion-electronica) — Por desarrollar
+- [x] [Estructura atómica](quimica/index.html#estructura-atomica) — Lección disponible · [Abrir la lección](quimica/estructura-atomica.html)
+- [x] [Tabla periódica](quimica/index.html#tabla-periodica) — Lección disponible · [Abrir la lección](quimica/tabla-periodica.html)
+- [x] [Leyes periódicas](quimica/index.html#leyes-periodicas) — Lección disponible · [Abrir la lección](quimica/leyes-periodicas.html)
+- [x] [Electrones de valencia y tabla periódica](quimica/index.html#configuracion-electronica) — Lección disponible · [Abrir la lección](quimica/configuracion-electronica.html)
 
 ### Octavo
 
-- [ ] [Enlaces químicos](quimica/index.html#enlaces-quimicos) — Por desarrollar
-- [ ] [Los gases y sus propiedades](quimica/index.html#gases-propiedades) — Por desarrollar
-- [ ] [Leyes de los gases](quimica/index.html#leyes-gases) — Por desarrollar
-- [ ] [Líquidos y sólidos](quimica/index.html#liquidos-solidos) — Por desarrollar
+- [x] [Enlaces químicos](quimica/index.html#enlaces-quimicos) — Lección disponible · [Abrir la lección](quimica/enlaces-quimicos.html)
+- [x] [Los gases y sus propiedades](quimica/index.html#gases-propiedades) — Lección disponible · [Abrir la lección](quimica/gases-propiedades.html)
+- [x] [Los gases y sus cambios](quimica/index.html#leyes-gases) — Lección disponible · [Abrir la lección](quimica/leyes-gases.html)
+- [x] [Líquidos y sólidos](quimica/index.html#liquidos-solidos) — Lección disponible · [Abrir la lección](quimica/liquidos-solidos.html)
 
 ### Noveno
 
@@ -100,17 +100,17 @@ La programación consultada registra dos unidades para octavo. La secuencia de l
 
 ### Décimo
 
-- [ ] [Formulación y nomenclatura inorgánica](quimica/index.html#formulacion-inorganica) — Por desarrollar
-- [ ] [Reacciones y ecuaciones químicas](quimica/index.html#reacciones-ecuaciones) — Por desarrollar
-- [ ] [Estequiometría](quimica/index.html#estequiometria) — Por desarrollar
-- [ ] [Cinética química](quimica/index.html#cinetica) — Por desarrollar
+- [x] [Formulación y nomenclatura inorgánica](quimica/index.html#formulacion-inorganica) — Lección disponible · [Abrir la lección](quimica/formulacion-inorganica.html)
+- [x] [Reacciones y ecuaciones químicas](quimica/index.html#reacciones-ecuaciones) — Lección disponible · [Abrir la lección](quimica/reacciones-ecuaciones.html)
+- [x] [Estequiometría](quimica/index.html#estequiometria) — Lección disponible · [Abrir la lección](quimica/estequiometria.html)
+- [x] [Cinética química](quimica/index.html#cinetica) — Lección disponible · [Abrir la lección](quimica/cinetica.html)
 
 ### Undécimo
 
-- [ ] [Historia de la química orgánica](quimica/index.html#historia-quimica-organica) — Por desarrollar
-- [ ] [Hidrocarburos](quimica/index.html#hidrocarburos) — Por desarrollar
-- [ ] [Funciones orgánicas oxigenadas](quimica/index.html#funciones-oxigenadas) — Por desarrollar
-- [ ] [Bioquímica](quimica/index.html#bioquimica) — Por desarrollar
+- [x] [Historia de la química orgánica](quimica/index.html#historia-quimica-organica) — Lección disponible · [Abrir la lección](quimica/historia-quimica-organica.html)
+- [x] [Hidrocarburos](quimica/index.html#hidrocarburos) — Lección disponible · [Abrir la lección](quimica/hidrocarburos.html)
+- [x] [Funciones orgánicas oxigenadas](quimica/index.html#funciones-oxigenadas) — Lección disponible · [Abrir la lección](quimica/funciones-oxigenadas.html)
+- [x] [Bioquímica](quimica/index.html#bioquimica) — Lección disponible · [Abrir la lección](quimica/bioquimica.html)
 
 ## Aplicaciones de las ciencias
 
@@ -219,6 +219,7 @@ Páginas revisadas y disponibles en el sitio. Consulta [el registro por tema](VE
 
 - [Describir el movimiento](fisica/describir-el-movimiento.html)
 - [Fuerzas y energía: primeros pasos](fisica/fuerzas-y-energia-primeros-pasos.html)
+- [Laboratorio de movimiento y fuerzas](fisica/laboratorio-de-movimiento-y-fuerzas.html)
 - [Cinemática](fisica/cinematica.html)
 - [Dinámica y Equilibrio](fisica/dinamica-y-equilibrio.html)
 - [Trabajo y Energía](fisica/trabajo-y-energia.html)
@@ -226,6 +227,8 @@ Páginas revisadas y disponibles en el sitio. Consulta [el registro por tema](VE
 
 ### Fluidos y calor
 
+- [Fluidos en la vida diaria](fisica/fluidos-en-la-vida-diaria.html)
+- [Calor y cambios de estado](fisica/calor-y-cambios-de-estado.html)
 - [Hidrostática](fisica/hidrostatica.html)
 - [Hidrodinámica](fisica/hidrodinamica.html)
 - [Ecuación de Bernoulli](fisica/ecuacion-de-bernoulli.html)
@@ -236,7 +239,7 @@ Páginas revisadas y disponibles en el sitio. Consulta [el registro por tema](VE
 
 ### Ondas, campos y materia
 
-- [Luz, sonido y circuitos: primeros pasos](fisica/luz-sonido-y-circuitos-primeros-pasos.html)
+- [Electricidad estática, luz y sonido: primeras experiencias](fisica/luz-sonido-y-circuitos-primeros-pasos.html)
 - [Movimiento Armónico Simple](fisica/movimiento-armonico-simple.html)
 - [Ondas y Sonido](fisica/ondas-y-sonido.html)
 - [Sísmica y Ondas Sísmicas](fisica/sismica-y-ondas-sismicas.html)

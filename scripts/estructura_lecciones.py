@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 import re
 
-from fisica import render_video, video_embed, youtube_iframe
+from fisica import render_video, video_embed
 
 ROOT = Path(__file__).resolve().parents[1]
 REFUERZO = json.loads((ROOT / 'datos/refuerzo-temas.json').read_text())
@@ -15,6 +15,7 @@ NOVENO_PROJECTS = json.loads((ROOT / 'datos/proyectos-de-noveno.json').read_text
 NOVENO_ROUTES = json.loads((ROOT / 'datos/noveno.json').read_text())
 SEXTO_PROJECTS = json.loads((ROOT / 'datos/proyectos-de-sexto.json').read_text())
 SUBJECT_ROUTES = json.loads((ROOT / 'datos/rutas-por-grado.json').read_text())
+GRADE_PRACTICE = json.loads((ROOT / 'datos/practica-por-grado.json').read_text())
 SEXTO_SUBJECTS = {slug: subject for subject in ('matematicas', 'geometria', 'estadistica')
                   for slug in SUBJECT_ROUTES[subject]['sexto']}
 LESSON_TITLES = {topic['id']: topic['titulo']
@@ -142,6 +143,134 @@ VIDEO_ID_PATTERNS = (
 )
 
 
+SCIENCE_PROJECTS = {
+    'transmision-de-la-herencia': {
+        'subject': 'biologia',
+        'title': 'Un cuadro de Punnett familiar',
+        'question': '¿Cómo predecir la proporción de rasgos en una descendencia hipotética a partir de los genotipos de dos progenitores?',
+        'materials': 'Fichas de dos colores, papel cuadriculado y marcadores.',
+        'steps': [
+            'Elige un rasgo con dos alelos, por ejemplo A dominante y a recesivo, y representa cada alelo con una ficha.',
+            'Simula los cruces AA × aa, Aa × Aa y Aa × aa. Escribe los gametos y completa el cuadro de Punnett.',
+            'Realiza al menos 50 extracciones al azar para simular descendientes y compara las frecuencias con las proporciones esperadas.',
+        ],
+        'delivery': 'Cuadros de Punnett, tabla de resultados, cálculo de frecuencias y explicación de la variación por azar.',
+    },
+    'origen-y-evolucion-de-la-vida': {
+        'subject': 'biologia',
+        'title': 'Línea de tiempo de las evidencias evolutivas',
+        'question': '¿Qué evidencias apoyan la idea de ancestro común y cómo se relacionan entre sí?',
+        'materials': 'Cartulina, fichas o tarjetas y fuentes escolares confiables.',
+        'steps': [
+            'Investiga tres tipos de evidencia: fósiles, homologías anatómicas y comparación de secuencias de ADN.',
+            'Elabora una línea de tiempo o mapa conceptual que muestre qué aporta cada evidencia y una limitación de cada una.',
+            'Explica con un ejemplo cómo varias evidencias juntas fortalecen una explicación científica.',
+        ],
+        'delivery': 'Línea de tiempo o mapa, tabla de evidencias y limitaciones, y conclusión argumentada con fuentes.',
+    },
+    'taxonomia-y-clasificacion': {
+        'subject': 'biologia',
+        'title': 'Clave taxonómica del patio escolar',
+        'question': '¿Cómo construir una clave sencilla para identificar organismos observados en el colegio?',
+        'materials': 'Libreta, lupa si está disponible, guía de organismos y cinta para marcar.',
+        'steps': [
+            'Observa al menos seis organismos o señales de ellos sin capturarlos ni dañarlos.',
+            'Elige rasgos observables y construye una clave dicotómica de cuatro pasos con preguntas excluyentes.',
+            'Clasifica los organismos con ayuda de fuentes y explica qué dato adicional pedirías para mayor precisión.',
+        ],
+        'delivery': 'Clave dicotómica, fichas de los organismos y explicación de las decisiones de clasificación.',
+    },
+    'distribucion-de-los-seres-vivos': {
+        'subject': 'biologia',
+        'title': 'Mapa de distribución de un organismo local',
+        'question': '¿Qué factores explican que una especie aparezca en unos lugares del municipio y no en otros?',
+        'materials': 'Mapa o croquis del municipio, cuaderno y fuentes locales confiables.',
+        'steps': [
+            'Elige una planta o animal nativo y registra en un mapa los sitios donde has observado indicios de su presencia.',
+            'Relaciona la distribución con agua, temperatura, relieve, suelo y actividades humanas.',
+            'Propón una explicación y una acción de conservación; señala qué datos adicionales necesitarías.',
+        ],
+        'delivery': 'Mapa de registros, tabla de factores ambientales y explicación con límites de la evidencia.',
+    },
+    'soluciones': {
+        'subject': 'quimica',
+        'title': 'Preparar y comparar una solución escolar',
+        'question': '¿Cómo preparar una solución y comprobar que el soluto sigue presente aunque ya no se vea?',
+        'materials': 'Vaso transparente, agua, sal o azúcar, cuchara, balanza o cucharas medidas y etiquetas.',
+        'steps': [
+            'Prepara dos mezclas con la misma cantidad de agua y distinta cantidad de soluto, siguiendo las indicaciones del docente.',
+            'Observa solubilidad, tiempo de disolución y apariencia; explica por qué la mezcla homogénea conserva la masa del soluto.',
+            'Compara una mezcla saturada y otra diluida y propone cómo separar el soluto sin dañar los materiales.',
+        ],
+        'delivery': 'Etiquetas, tabla comparativa de mezclas, explicación de solución saturada y propuesta de separación segura.',
+    },
+    'concentracion-de-soluciones': {
+        'subject': 'quimica',
+        'title': 'Comparar concentraciones en etiquetas cotidianas',
+        'question': '¿Cómo interpretar el porcentaje o la concentración de productos de uso diario?',
+        'materials': 'Etiquetas o envases limpios de productos de aseo o alimentos y calculadora.',
+        'steps': [
+            'Selecciona tres etiquetas que indiquen concentración o porcentaje y anota la unidad exacta.',
+            'Explica qué significa cada expresión y calcula cuánto soluto habría en una cantidad hipotética de solución.',
+            'Compara los productos y escribe una recomendación de uso seguro y responsable.',
+        ],
+        'delivery': 'Tabla de concentraciones, cálculos con unidades y recomendación basada en la etiqueta.',
+    },
+    'acidos-y-bases': {
+        'subject': 'quimica',
+        'title': 'Escala de pH de sustancias cotidianas',
+        'question': '¿Cómo clasificar sustancias de uso cotidiano como ácidas, básicas o neutras a partir de datos de pH?',
+        'materials': 'Papel o tabla de datos de pH de sustancias hipotéticas o de uso seguro en el hogar.',
+        'steps': [
+            'Reúne datos de pH de sustancias comunes como vinagre, agua, bicarbonato y limpiadores, sin mezclarlos.',
+            'Ubica cada valor en una escala de 0 a 14 y clasifica la sustancia como ácida, neutra o básica.',
+            'Explica por qué cambiar una unidad de pH representa un cambio de diez veces en la concentración de iones H⁺.',
+        ],
+        'delivery': 'Escala de pH rotulada, tabla de sustancias, explicación de la escala logarítmica y medidas de seguridad.',
+    },
+    'introduccion-a-la-quimica-inorganica': {
+        'subject': 'quimica',
+        'title': 'Catálogo de compuestos inorgánicos del hogar',
+        'question': '¿Qué funciones inorgánicas aparecen en productos de uso cotidiano y cómo reconocerlas por su fórmula?',
+        'materials': 'Etiquetas de productos, tarjetas y tabla periódica.',
+        'steps': [
+            'Busca en etiquetas al menos cuatro compuestos inorgánicos e anota fórmulas y usos.',
+            'Clasifica cada uno como óxido, hidróxido, ácido o sal y revisa sus cargas o números de oxidación.',
+            'Elabora una ficha de seguridad y uso responsable para cada compuesto elegido.',
+        ],
+        'delivery': 'Catálogo con fórmula, nombre, función inorgánica, uso y precauciones; verificación de cargas.',
+    },
+}
+
+
+def _science_project_block(slug):
+    project = SCIENCE_PROJECTS.get(slug)
+    if not project:
+        return ''
+    steps = ''.join(f'<li>{escape(step)}</li>' for step in project['steps'])
+    subject = project['subject']
+    return (
+        '<section class="vl-topic-support" id="proyecto-relacionado">'
+        '<h2>Proyectos e investigación</h2>'
+        f'<h3>{escape(project["title"])}</h3><p>{escape(project["question"])}</p>'
+        f'<p><strong>Materiales.</strong> {escape(project["materials"])}</p>'
+        f'<ol>{steps}</ol><p><strong>Entrega.</strong> {escape(project["delivery"])}</p>'
+        f'<p><a href="../ciencias/aplicaciones/index.html?materia={subject}#temas">'
+        'Ver el catálogo de proyectos del área →</a></p></section>\n'
+    )
+
+
+def _add_science_project(source, slug):
+    if slug not in SCIENCE_PROJECTS or 'id="proyecto-relacionado"' in source:
+        return source
+    section = Sections(source).spans
+    anchor = next((key for key in ('consejos', 'errores', 'ejercicios-propuestos') if key in section), None)
+    if not anchor:
+        return source
+    start = section[anchor][0]
+    return source[:start] + _science_project_block(slug) + source[start:]
+
+
 def _video_title(fragment, fallback='Video explicativo'):
     """Obtiene un título legible del reproductor anterior sin conservar etiquetas."""
     match = (re.search(r'<iframe\b[^>]*\btitle="([^"]*)"', fragment, re.I | re.S)
@@ -168,15 +297,8 @@ def _find_video_id(fragment, preferred=''):
     return ''
 
 
-def _has_direct_video(fragment):
-    return bool(re.search(
-        r'<iframe\b[^>]*\bsrc="https://www\.youtube(?:-nocookie)?\.com/embed/[A-Za-z0-9_-]{11}',
-        fragment, re.I,
-    ))
-
-
 def _normalize_video_embeds(source):
-    """Sustituye miniaturas dependientes de clic por reproductores integrados."""
+    """Unifica las vistas previas de video sin perder el acceso directo."""
     candidates = []
     for start, end, attrs in Sections(source).div_elements:
         classes = attrs.get('class', '').split()
@@ -195,9 +317,9 @@ def _normalize_video_embeds(source):
     for start, end, attrs in sorted(outermost, reverse=True):
         classes = attrs.get('class', '').split()
         fragment = source[start:end]
+        if 'data-video-preview' in fragment:
+            continue
         if 'ph-video-wrap' in classes:
-            if _has_direct_video(fragment):
-                continue
             video_id = _find_video_id(fragment, attrs.get('data-video-id', ''))
             if not video_id:
                 continue
@@ -221,11 +343,7 @@ def _normalize_video_embeds(source):
             if not video_id:
                 continue
             title = _video_title(fragment)
-            replacement = (
-                f'<div class="nl-player" data-video-id="{video_id}">\n'
-                f'  {youtube_iframe(video_id, title)}\n'
-                '</div>'
-            )
+            replacement = f'<div class="nl-player">{video_embed(video_id, title)}</div>'
         source = source[:start] + replacement + source[end:]
     return source
 
@@ -235,6 +353,12 @@ def _ensure_video_assets(source):
         source = source.replace(
             '</head>',
             '<link rel="stylesheet" href="../css/fisica-lab.css">\n</head>',
+            1,
+        )
+    if 'data-video-preview' in source and '../js/fisica-video.js' not in source:
+        source = source.replace(
+            '</head>',
+            '<script defer src="../js/fisica-video.js"></script>\n</head>',
             1,
         )
     return source
@@ -256,8 +380,10 @@ def _add_refuerzo(source, slug):
     } else ''
     if advanced and not video:
         advanced = ''
-    if advanced and video and 'consejos' in sections and video[1] < sections['consejos'][0]:
-        quiz = min(quiz, sections['consejos'][0])
+    if advanced and video:
+        for anchor in ('proyecto-relacionado', 'consejos'):
+            if anchor in sections and video[1] < sections[anchor][0]:
+                quiz = min(quiz, sections[anchor][0])
     blocks = ''
     if slug in REFUERZO:
         video_id, title, tip, error, *_ = REFUERZO[slug]
@@ -297,6 +423,7 @@ def _add_formulas(source, slug):
     sections = Sections(source).spans
     lab = next((sections[key] for key in (
         'mesa-interactiva', 'laboratorio', 'sec-sim', 'laboratorio-fases', 'modelo-semivida', 'sec-conv',
+        'laboratorio-diseno',
     ) if key in sections), None)
     if not lab:
         return source
@@ -356,10 +483,32 @@ def _order_resources(source):
     video = sections.get('video') or sections.get('sec-video')
     if not video:
         return source
+    activity = sections.get('prueba')
+    if activity and video[1] <= activity[0]:
+        start, end = activity
+        marker = re.search(r'<!-- 4\. Investiga -->\s*$', source[:start])
+        if marker:
+            start = marker.start()
+        source = (source[:video[0]] + source[start:end] + '\n'
+                  + source[video[0]:start] + source[end:])
+        sections = Sections(source).spans
+        video = sections.get('video') or sections['sec-video']
+
     phet = sections.get('sec-phet')
     if phet and phet[1] <= video[0]:
         start, end = phet
-        return source[:start] + source[end:video[1]] + '\n' + source[start:end] + source[video[1]:]
+        source = source[:start] + source[end:video[1]] + '\n' + source[start:end] + source[video[1]:]
+        sections = Sections(source).spans
+
+    project = sections.get('proyecto-relacionado')
+    advice = sections.get('consejos') or sections.get('errores')
+    advanced = sections.get('recurso-avanzado') or sections.get('sec-phet')
+    preceding = advanced or video
+    if project and advice and preceding[1] <= advice[0] < project[0]:
+        start, end = project
+        destination = advice[0]
+        source = (source[:destination] + source[start:end] + '\n'
+                  + source[destination:start] + source[end:])
     return source
 
 
@@ -505,20 +654,36 @@ def _math_project(source, slug, subject):
     return source[:start] + block + source[start:]
 
 
-def _math_exercise(project, *, grade=''):
+def _math_exercise(project, *, grade='', anchor=''):
     if 'ejercicio' not in project:
         return ''
     question, choices, hint, steps = project['ejercicio']
     options = ''.join(f'<li>{escape(choice)}</li>' for choice in choices)
     solution = ''.join(f'<li>{escape(step)}</li>' for step in steps)
-    anchor = ' id="ejercicio-sexto"' if grade else ''
+    ident = f' id="{escape(anchor)}"' if anchor else ''
     return (
-        f'<article class="vl-noveno-exercise"{anchor}>'
+        f'<article class="vl-noveno-exercise"{ident}>'
         f'<h3>Ejercicio con contexto{(" · " + grade if grade else "")}</h3><p>{escape(question)}</p>'
         f'<ol type="A">{options}</ol>'
         f'<details><summary>Ver una pista</summary><p>{escape(hint)}</p></details>'
         f'<details><summary>Ver la solución paso a paso</summary><ol>{solution}</ol></details></article>\n'
     )
+
+
+def _add_grade_practice(source, slug):
+    practice = GRADE_PRACTICE.get(slug)
+    if not practice:
+        return source
+    marker = r'<!-- PRACTICA-POR-GRADO -->.*?<!-- /PRACTICA-POR-GRADO -->\n'
+    source = re.sub(marker, '', source, flags=re.S)
+    location = Sections(source).spans['evaluacion'][1] - len('</section>')
+    grades = {'septimo': 'Séptimo', 'octavo': 'Octavo', 'noveno': 'Noveno', 'undecimo': 'Undécimo'}
+    exercises = ''.join(
+        _math_exercise({'ejercicio': question}, grade=grades[grade], anchor=f'practica-{grade}')
+        for grade, question in practice.items()
+    )
+    return (source[:location] + '<!-- PRACTICA-POR-GRADO -->\n' + exercises
+            + '<!-- /PRACTICA-POR-GRADO -->\n' + source[location:])
 
 
 def _noveno_navigation(source, slug):
@@ -592,7 +757,7 @@ def _sexto_opening_and_rules(source, slug):
 
 
 def _sexto_assessment(source, slug):
-    exercise = _math_exercise(SEXTO_PROJECTS[slug], grade='Sexto')
+    exercise = _math_exercise(SEXTO_PROJECTS[slug], grade='Sexto', anchor='ejercicio-sexto')
     if exercise and 'id="evaluacion"' in source and 'id="ejercicio-sexto"' not in source:
         location = Sections(source).spans['evaluacion'][0]
         heading = source.index('</p>', location) + len('</p>')
@@ -687,6 +852,7 @@ def finish_lesson(source, slug):
     source = _refresh_embedded_resource(source, slug)
     source = _normalize_video_embeds(source)
     source = _ensure_video_assets(source)
+    source = _add_science_project(source, slug)
     source = _add_quiz_help(source)
     if slug in NOVENO_PROJECTS:
         source, subject = _noveno_navigation(source, slug)
@@ -707,7 +873,7 @@ def finish_lesson(source, slug):
         source = _sexto_navigation(source, slug, subject)
         source = _noveno_main(source)
         source = re.sub(r'(<hr class="v2-hr">\n)[ \t]+\n(?=</div>)', r'\1', source)
-    source = _order_map(source)
+    source = _order_map(_add_grade_practice(source, slug))
     sequence = SEQUENCE.search(source)
     if sequence and not re.search(r'href="index.html(?:#[^"]*)?"', sequence[0]):
         end = sequence.end() - len('</nav>')
@@ -715,4 +881,10 @@ def finish_lesson(source, slug):
         source = source[:end] + index_link + source[end:]
     if 'id="arriba"' not in source:
         source = source.replace('<body', '<body id="arriba"', 1)
+    if 'class="vl-skip"' not in source:
+        source = re.sub(
+            r'(<body\b[^>]*>)',
+            r'\1\n    <a class="vl-skip" href="#contenido">Saltar al contenido</a>',
+            source, count=1,
+        )
     return FOOTER.sub(FOOTER_TEXT, source, count=1)

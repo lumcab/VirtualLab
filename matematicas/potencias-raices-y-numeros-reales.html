@@ -12,7 +12,8 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/laboratorios-numeros.js"></script>
     <script defer src="../js/fisica-video.js"></script>
-  </head>
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+</head>
   <body id="arriba" class="vl-page matematicas">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
@@ -41,7 +42,7 @@
           </div>
         </header>
 
-        <nav class="nl-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira el video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Practica</a></nav>
+        <nav class="nl-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira el video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Practica</a></nav>
 
         <section class="vl-topic-support" id="pregunta">
           <p class="study-label">🔎 Pregunta inicial</p>
@@ -128,14 +129,22 @@
           </div>
           <div class="nl-video-art">
             <div class="nl-video-symbols" aria-hidden="true"><span>²</span><span>×</span><span>√</span><span>=</span></div>
-            <div class="nl-player" data-video-id="gPV5VqQ3Ajg">
-  <iframe title="Raíz cuadrada, de Daniel Carreón" src="https://www.youtube-nocookie.com/embed/gPV5VqQ3Ajg?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-</div>
+            <div class="nl-player"><div class="ph-video-wrap" data-video-id="gPV5VqQ3Ajg" data-video-preview>
+  <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=gPV5VqQ3Ajg" aria-label="Ver el video: Raíz cuadrada, de Daniel Carreón" target="_blank" rel="noopener">
+    <img class="ph-video-thumb" src="https://i.ytimg.com/vi/gPV5VqQ3Ajg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+    <span class="ph-video-overlay" aria-hidden="true"><span class="ph-video-play">▶</span></span>
+    <span class="ph-video-bar"><strong>Raíz cuadrada, de Daniel Carreón</strong></span>
+  </a>
+  <div class="ph-video-frame" hidden>
+    <iframe title="Raíz cuadrada, de Daniel Carreón" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+</div></div>
           </div>
         </section>
+      <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye cuadrados de lados 3, 4 y 5. Compara las áreas y reconstruye el lado a partir de cada área.</p><iframe class="vl-simulation-frame" title="Constructor de Áreas · PhET" src="https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/area-builder" target="_blank" rel="noopener">Abrir Constructor de Áreas · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2><h3>Potencias y raíces en una hoja que se dobla</h3><p>¿Cómo crece el número de partes de una hoja al doblarla y cómo recuperar la cantidad de dobleces a partir del resultado?</p><p><strong>Materiales.</strong> Una hoja de papel, tijeras sin punta si se necesita, calculadora y cuaderno.</p><ol><li>Dobla una hoja por la mitad varias veces y anota cuántas partes se forman después de 1, 2, 3, 4 y 5 dobleces.</li><li>Relaciona los resultados con potencias de 2 y determina cuántas partes habría con 8 dobleces sin doblar la hoja tantas veces.</li><li>Invierte la pregunta: si hubiera 128 partes, ¿cuántos dobleces serían necesarios? Explica el cálculo con una raíz o logaritmo.</li></ol><p><strong>Entrega.</strong> Tabla de resultados, expresiones con potencias, cálculo de raíces o logaritmos y explicación del crecimiento exponencial.</p><p><a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></p></section>
 
-        <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye cuadrados de lados 3, 4 y 5. Compara las áreas y reconstruye el lado a partir de cada área.</p><iframe class="vl-simulation-frame" title="Constructor de Áreas · PhET" src="https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/area-builder" target="_blank" rel="noopener">Abrir Constructor de Áreas · PhET en otra pestaña ↗</a></p></section>
-<section class="vl-topic-support" id="consejos">
+        <section class="vl-topic-support" id="consejos">
           <h2>Consejos para recordar</h2>
           <p>El área se expresa en unidades cuadradas. Al recuperar el lado desde el área usa la raíz positiva.</p>
         </section>
@@ -266,7 +275,7 @@
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
           <a href="numeros-imaginarios-y-complejos.html"><small>← Tema anterior</small>Números imaginarios y complejos</a>
           <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>
-          <a href="razones-y-porcentajes.html"><small>Siguiente tema →</small>Razones y Porcentajes</a>
+          <a href="potencias-radicacion-y-logaritmos.html"><small>Siguiente tema →</small>Potencias, raíces y logaritmos</a>
         </nav>
       </article>
 

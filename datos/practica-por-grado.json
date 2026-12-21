@@ -1,0 +1,106 @@
+{
+  "fracciones": {
+    "septimo": [
+      "Quedan 3/4 de litro de jugo. Usas 1/3 de lo que queda y luego agregas 1/8 de litro. ¿Cuánto jugo tienes al final?",
+      [
+        "5/8 L",
+        "3/8 L",
+        "13/24 L"
+      ],
+      "Halla primero un tercio de lo que había, no un tercio de un litro.",
+      [
+        "Se usa (1/3) × (3/4) = 1/4 L.",
+        "Quedan 3/4 − 1/4 = 1/2 L.",
+        "Al agregar 1/8 L, el total es 4/8 + 1/8 = 5/8 L."
+      ]
+    ]
+  },
+  "ecuaciones-e-inecuaciones": {
+    "septimo": [
+      "Una cuenta tenía un saldo de −$8.000. Después de recibir dos pagos iguales queda en $10.000. ¿De cuánto fue cada pago?",
+      [
+        "$9.000",
+        "$1.000",
+        "$18.000"
+      ],
+      "Representa un pago con x y escribe el saldo final como −8.000 + 2x.",
+      [
+        "Plantea −8.000 + 2x = 10.000.",
+        "Suma 8.000 a ambos lados para obtener 2x = 18.000.",
+        "Divide entre dos: cada pago fue de $9.000."
+      ]
+    ],
+    "octavo": [
+      "Dos planes para imprimir cobran A = 1.800 + 200x y B = 3.000 + 100x, con x páginas. ¿Desde qué cantidad A cuesta estrictamente más que B?",
+      [
+        "Desde 13 páginas",
+        "Desde 12 páginas",
+        "Desde 11 páginas"
+      ],
+      "Plantea A > B. Una igualdad de precios todavía no cumple la condición.",
+      [
+        "Escribe 1.800 + 200x > 3.000 + 100x.",
+        "Resta 100x y 1.800: queda 100x > 1.200, de modo que x > 12.",
+        "Como x cuenta páginas enteras, el primer valor posible es 13."
+      ]
+    ],
+    "undecimo": [
+      "Una actividad da 4 puntos por respuesta correcta y quita 1 por cada otra respuesta. Se contestan 20 preguntas. ¿Cuántos aciertos se necesitan como mínimo para alcanzar 50 puntos?",
+      [
+        "14 aciertos",
+        "13 aciertos",
+        "15 aciertos"
+      ],
+      "Si x respuestas son correctas, las restantes son 20 − x.",
+      [
+        "Modela el puntaje con 4x − (20 − x).",
+        "Para alcanzar 50 puntos, resuelve 5x − 20 ≥ 50.",
+        "Obtienes x ≥ 14. Con 14 aciertos el puntaje da 56 − 6 = 50."
+      ]
+    ]
+  },
+  "tablas-y-graficos": {
+    "septimo": [
+      "19 de 25 estudiantes de un grupo y 28 de 40 de otro prefieren el recreo activo. ¿En cuál grupo es mayor la proporción?",
+      [
+        "En el grupo de 25",
+        "En el grupo de 40",
+        "Es igual"
+      ],
+      "Compara cada conteo con el total de su propio grupo.",
+      [
+        "En el primer grupo, 19/25 = 76 %.",
+        "En el segundo grupo, 28/40 = 70 %.",
+        "La proporción es mayor en el primer grupo, aunque su conteo sea menor."
+      ]
+    ],
+    "octavo": [
+      "Un gráfico de barras compara valores de 98 y 102. El eje vertical empieza en 96 y las barras parecen tener una altura triple. ¿Cómo explicarías esa apariencia?",
+      [
+        "El eje cortado exagera la diferencia relativa.",
+        "102 es tres veces 98.",
+        "Los datos son iguales."
+      ],
+      "Compara los datos originales con lo que se ve sobre el 96 del eje.",
+      [
+        "Sobre el 96, las alturas visibles son 2 y 6.",
+        "Los valores reales, 98 y 102, difieren en 4 unidades.",
+        "Una escala que empiece en cero permitiría comparar la magnitud de las barras sin ese efecto."
+      ]
+    ],
+    "noveno": [
+      "En tres cursos observas que los grupos con más horas de repaso obtuvieron mejor promedio. ¿Qué permite concluir esa gráfica por sí sola?",
+      [
+        "Se observa una asociación entre horas y promedio.",
+        "Repasar más causó toda la diferencia.",
+        "Cada estudiante que repasó más obtuvo mejor nota."
+      ],
+      "Distingue lo que muestran los promedios de grupo de lo que podría explicar la diferencia.",
+      [
+        "La gráfica compara grupos y muestra una tendencia entre dos variables.",
+        "No controla otros factores, como el conocimiento previo.",
+        "Puedes describir la asociación sin atribuirle causalidad ni extenderla a cada estudiante."
+      ]
+    ]
+  }
+}

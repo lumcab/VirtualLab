@@ -119,8 +119,10 @@
 <link rel="stylesheet" href="../css/rutas.css">
 <script src="../js/pistas-lecciones.js"></script>
 <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
 </head>
 <body id="arriba" class="vl-migrated">
+    <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
 <div id="page-progress"></div>
 
@@ -356,8 +358,15 @@
     <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
     <p class="v2-sec-desc">Mira el video directamente dentro de esta lección.</p>
   </div>
-  <div class="ph-video-wrap" data-video-id="8xTYw93sHic">
-  <iframe title="Fracciones" src="https://www.youtube-nocookie.com/embed/8xTYw93sHic?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="ph-video-wrap" data-video-id="8xTYw93sHic" data-video-preview>
+  <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=8xTYw93sHic" aria-label="Ver el video: Fracciones" target="_blank" rel="noopener">
+    <img class="ph-video-thumb" src="https://i.ytimg.com/vi/8xTYw93sHic/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+    <span class="ph-video-overlay" aria-hidden="true"><span class="ph-video-play">▶</span></span>
+    <span class="ph-video-bar"><strong>Fracciones</strong></span>
+  </a>
+  <div class="ph-video-frame" hidden>
+    <iframe title="Fracciones" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
 </div>
 <div class="ph-video-access">
   <a class="ph-btn" href="https://www.youtube.com/watch?v=8xTYw93sHic" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
@@ -375,7 +384,7 @@
       <div class="sim-tag"><div class="sim-dot"></div>Laboratorio PhET — Univ. de Colorado</div>
     </div>
     <div class="phet-container">
-      <iframe src="https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_es.html" allowfullscreen></iframe>
+      <iframe title="Fracciones: Introducción · PhET" loading="lazy" src="https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_es.html" allowfullscreen></iframe>
     </div>
   </div>
 </section>
@@ -543,7 +552,10 @@
 </section>
 <!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<!-- PHYSICS-ASSESSMENT-UI --><!-- PRACTICA-POR-GRADO -->
+<article class="vl-noveno-exercise" id="practica-septimo"><h3>Ejercicio con contexto · Séptimo</h3><p>Quedan 3/4 de litro de jugo. Usas 1/3 de lo que queda y luego agregas 1/8 de litro. ¿Cuánto jugo tienes al final?</p><ol type="A"><li>5/8 L</li><li>3/8 L</li><li>13/24 L</li></ol><details><summary>Ver una pista</summary><p>Halla primero un tercio de lo que había, no un tercio de un litro.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Se usa (1/3) × (3/4) = 1/4 L.</li><li>Quedan 3/4 − 1/4 = 1/2 L.</li><li>Al agregar 1/8 L, el total es 4/8 + 1/8 = 5/8 L.</li></ol></details></article>
+<!-- /PRACTICA-POR-GRADO -->
+</section><!-- /PHYSICS-ASSESSMENT-UI -->
 <nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="mcm-y-mcd.html"><small>← Tema anterior</small>MCM y MCD</a><a href="numeros-decimales.html"><small>Siguiente tema →</small>Números Decimales</a><a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
 <nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="ecuaciones-e-inecuaciones.html"><small>← Tema anterior de Sexto</small>Ecuaciones e Inecuaciones</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="numeros-decimales.html"><small>Siguiente tema de Sexto →</small>Números Decimales</a></nav>
 </main>
@@ -811,14 +823,19 @@ function nextG2() {
   document.getElementById('g2_n').innerHTML = `${htmlFrac(n1,d1)} <span>${sign}</span> ${htmlFrac(n2,d2)}`;
 
   let opts = [ {n: fRes.n, d: fRes.d, ok: true} ];
-  while(opts.length < 4) {
+  let guard = 0;
+  while(opts.length < 4 && guard < 60) {
     let rop;
-    if(op===1) rop = {n: n1+n2, d: d1+d2}; // Error tipico
+    if(op===1 && guard === 0) rop = {n: n1+n2, d: d1+d2}; // Error típico una sola vez
     else rop = {n: rnd(1,15), d: rnd(2,15)};
-    
+    guard++;
     let fRop = simplify(rop.n, rop.d);
     let dup = opts.find(o => o.n===fRop.n && o.d===fRop.d);
     if(!dup) opts.push({n: fRop.n, d: fRop.d, ok: false});
+  }
+  for (const fallback of [{n:1,d:2},{n:1,d:3},{n:2,d:3},{n:1,d:4},{n:3,d:4},{n:2,d:5},{n:3,d:5}]) {
+    if(opts.length >= 4) break;
+    if(!opts.find(o => o.n===fallback.n && o.d===fallback.d)) opts.push({...fallback, ok:false});
   }
   opts.sort(() => Math.random() - 0.5);
 

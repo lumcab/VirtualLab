@@ -219,7 +219,7 @@
       "title": "Transmisión de la herencia",
       "path": "biologia/transmision-de-la-herencia.html",
       "code": "B",
-      "goal": "Relaciona genes, alelos y cromosomas. Predice probabilidades en un modelo mendeliano sencillo.",
+      "goal": "Relaciona genes, alelos, cromosomas, ADN y ARN. Explica cómo se expresa la información genética y predice probabilidades mendelianas sencillas.",
       "concepts": [
         [
           "Cromosomas y genes",
@@ -236,6 +236,22 @@
         [
           "Segregación y probabilidad",
           "En el modelo mendeliano, los dos alelos se separan durante la formación de gametos. Cada casilla del cuadro de Punnett muestra una combinación posible bajo sus supuestos."
+        ],
+        [
+          "ADN y ARN: dos moléculas complementarias",
+          "El ADN guarda la información genética en una doble hélice. El ARN copia esa información en una sola cadena. En la replicación, el ADN se copia antes de la división celular; en la transcripción, un gen de ADN sirve de molde para formar ARN mensajero."
+        ],
+        [
+          "De gen a proteína",
+          "El ARNm lleva el mensaje a los ribosomas. Allí, cada grupo de tres bases (codón) indica un aminoácido y se construye una proteína durante la traducción. Las proteínas participan en casi todas las funciones celulares y ayudan a explicar el fenotipo."
+        ],
+        [
+          "Mutaciones y variabilidad",
+          "Una mutación es un cambio en la secuencia del ADN. Puede ocurrir de forma espontánea o por agentes mutágenos. Algunas mutaciones no cambian la proteína, otras la alteran o impiden su funcionamiento; así se genera variabilidad sobre la que actúa la selección natural."
+        ],
+        [
+          "Biotecnología y bioética",
+          "La ingeniería genética permite modificar genes, producir proteínas como la insulina o crear cultivos transgénicos. También plantea preguntas sobre seguridad, ambiente, consentimiento y equidad. La biotecnología no es buena ni mala por sí sola: depende de cómo se use y de quién decida."
         ]
       ],
       "cases": [
@@ -253,6 +269,16 @@
           "Aa × aa",
           "Predice si el fenotipo dominante es posible.",
           "Sí. Los genotipos posibles esperados son Aa y aa, cada uno con probabilidad 1/2."
+        ],
+        [
+          "Cambio en una base del ADN",
+          "Un codón de ADN cambia y el ARN mensajero lleva una base distinta. ¿Siempre cambia la proteína?",
+          "No necesariamente. El código genético tiene cierta redundancia: varios codones pueden indicar el mismo aminoácido. Si cambia el aminoácido, la proteína puede alterarse; si no, puede seguir funcionando igual."
+        ],
+        [
+          "Insulina producida por bacterias",
+          "Se inserta el gen humano de la insulina en una bacteria. ¿Qué necesita la bacteria para producir la proteína?",
+          "Necesita el gen, un vector adecuado y la maquinaria de transcripción y traducción. La bacteria lee el mensaje del gen y fabrica la proteína; después se purifica para usarla en medicina."
         ]
       ],
       "practice": [
@@ -307,20 +333,70 @@
           ],
           "Distingue expectativa de resultado observado.",
           "Una proporción probabilística no impone el resultado de cada grupo pequeño."
+        ],
+        [
+          "¿Qué molécula lleva el mensaje del ADN a los ribosomas?",
+          [
+            "ARN mensajero",
+            "ADN polimerasa",
+            "Colesterol"
+          ],
+          "Busca la molécula que lleva una copia de la información de un gen. Piensa cuál de las opciones es un tipo de ARN.",
+          "El ARN mensajero (ARNm) lleva el mensaje desde el ADN hasta los ribosomas."
+        ],
+        [
+          "¿Cómo se llama el proceso en el que se forma una proteína a partir del ARN mensajero?",
+          [
+            "Traducción",
+            "Replicación",
+            "Fotosíntesis"
+          ],
+          "Ocurre en los ribosomas y usa grupos de tres bases llamados codones.",
+          "La traducción lee los codones del ARNm y une aminoácidos para formar una proteína."
+        ],
+        [
+          "Una mutación que cambia una base del ADN…",
+          [
+            "puede cambiar o no la proteína resultante.",
+            "siempre cambia toda la proteína.",
+            "nunca tiene ningún efecto."
+          ],
+          "El código genético tiene redundancia y no todos los cambios alteran el aminoácido.",
+          "Algunas mutaciones no cambian el aminoácido, otras sí; por eso pueden tener efectos distintos."
+        ],
+        [
+          "¿Cuál es una aplicación de la biotecnología?",
+          [
+            "Producir insulina con bacterias modificadas.",
+            "Cambiar el color del aire con pintura.",
+            "Aumentar la gravedad de un planeta."
+          ],
+          "Piensa en cómo se usa un gen para obtener una proteína útil.",
+          "Insertar el gen de la insulina en bacterias permite producirlas en gran cantidad para tratar la diabetes."
+        ],
+        [
+          "¿Qué pregunta bioética es importante al usar ingeniería genética?",
+          [
+            "¿Quién decide y quién puede resultar afectado?",
+            "¿De qué color es el laboratorio?",
+            "¿Cuántas letras tiene el nombre del gen?"
+          ],
+          "Piensa en consecuencias sociales, ambientales y en el consentimiento.",
+          "La biotecnología plantea decisiones sobre seguridad, ambiente, acceso y consentimiento informado."
         ]
       ],
       "card": [
-        "Un rasgo, dos alelos",
-        "Aa × Aa → AA, Aa, Aa, aa",
-        "Cada descendiente recibe un alelo de cada progenitor en este modelo."
+        "Del gen a la proteína",
+        "ADN → ARN → proteína",
+        "La información pasa del ADN al ARN y luego a las proteínas; los cruces predicen proporciones, no certezas individuales."
       ],
       "opening": [
         "¿Un resultado de 25 % significa que en cada cuatro descendientes uno tendrá el rasgo?",
-        "No es una garantía. Cada evento contribuye a una distribución y los resultados de un grupo pequeño pueden diferir de la proporción esperada."
+        "No es una garantía. Cada descendiente recibe aleatoriamente un alelo de cada progenitor y los resultados de un grupo pequeño pueden variar. Además, el fenotipo puede depender de varios genes y del ambiente."
       ],
       "example": [
-        "Cruza en un caso hipotético Aa y aa",
-        "Los gametos del primer progenitor llevan A o a; los del segundo llevan a. La descendencia esperada es 1/2 Aa y 1/2 aa."
+        "Del gen a la proteína y al fenotipo",
+        "Un gen del ADN se transcribe a ARNm; en el ribosoma se traduce a una proteína. Si una mutación cambia un codón, la proteína puede cambiar y modificar el fenotipo. La probabilidad de heredar un alelo se analiza con el cuadro de Punnett."
       ],
       "lab": "Laboratorio de cruces hipotéticos",
       "interactive": "herencia"
@@ -789,8 +865,12 @@
           "Una expresión de p % m/V corresponde a p gramos de soluto por 100 mL de solución en esta convención. No se interpreta como porcentaje m/m sin conocer la densidad."
         ],
         [
-          "Dilución ideal",
-          "Si no se pierde ni se añade soluto, la cantidad de soluto se conserva. Para la misma unidad de concentración, c₁V₁ = c₂V₂. Al aumentar el volumen final, baja la concentración."
+          "Diluir con agua",
+          "Si agregas agua sin perder soluto, la cantidad de soluto queda igual. Como se reparte en más líquido, la concentración baja. Por ejemplo, con los mismos 10 g, pasar de medio litro a un litro reduce a la mitad los gramos por litro."
+        ],
+        [
+          "Cantidades muy pequeñas",
+          "En informes de agua o de suelos puedes encontrar partes por millón (ppm). Cuando se usa en masa, 1 ppm equivale a 1 mg de una sustancia por cada kg de muestra. Es otra forma de expresar una proporción pequeña."
         ]
       ],
       "cases": [
@@ -850,6 +930,16 @@
           ],
           "El denominador representa el total.",
           "Se suma la masa de soluto y de los demás componentes de la solución."
+        ],
+        [
+          "Dos muestras de suelo tienen 1 ppm y 10 ppm de una misma sustancia, expresadas por masa. ¿Cuál contiene más sustancia por kilogramo?",
+          [
+            "La de 10 ppm.",
+            "La de 1 ppm.",
+            "Las dos contienen lo mismo."
+          ],
+          "Las dos expresiones usan el mismo total: un kilogramo de muestra.",
+          "10 ppm significa 10 mg por kilogramo; 1 ppm significa 1 mg por kilogramo. Así, la segunda concentración es diez veces la primera."
         ]
       ],
       "card": [
@@ -872,7 +962,7 @@
       "title": "Ácidos y bases",
       "path": "quimica/acidos-y-bases.html",
       "code": "L",
-      "goal": "Interpreta la escala de pH, compara muestras hipotéticas y explica el alcance de un indicador.",
+      "goal": "Interpreta la escala de pH, compara muestras hipotéticas y explica el alcance de un indicador, sin cálculos logarítmicos.",
       "concepts": [
         [
           "Ácidos y bases en agua",
@@ -926,10 +1016,14 @@
           "Una solución acuosa neutra tiene pH 7 a unos 25 °C."
         ],
         [
-          "¿Cuántas veces mayor es la actividad de H⁺ en pH 3 que en pH 5?",
-          "100",
-          "Cada unidad cambia por un factor diez.",
-          "La diferencia es 2; 10² = 100."
+          "¿Cuál de dos muestras con pH 3 y pH 6 es más ácida?",
+          [
+            "La de pH 3.",
+            "La de pH 6.",
+            "Son iguales porque ambas son menores que 7."
+          ],
+          "Compara el valor con 7: cuanto menor es el pH, más ácida es la muestra a igual temperatura.",
+          "A 25 °C, pH 3 está más lejos de 7 que pH 6; por eso es más ácida."
         ],
         [
           "¿Qué entrega un indicador con un único intervalo de transición?",
@@ -963,17 +1057,17 @@
         ]
       ],
       "card": [
-        "Una escala logarítmica",
-        "pH 3 → pH 4",
-        "Una unidad de pH implica un factor diez en la actividad de H⁺."
+        "Una escala para comparar",
+        "pH < 7 ácido · pH = 7 neutro · pH > 7 básico",
+        "Cuanto menor es el pH, más ácida es la muestra a igual temperatura."
       ],
       "opening": [
-        "¿De pH 3 a pH 6 la acidez baja a la mitad?",
-        "No. Son tres unidades en una escala logarítmica. La actividad de H⁺ en la de pH 3 es mil veces mayor que en la de pH 6."
+        "¿Una muestra con pH 3 es más ácida que una con pH 6?",
+        "Sí. A igual temperatura, cuanto menor es el pH, más ácida es la disolución. En 9.º comparamos la escala de forma cualitativa; los cálculos con logaritmos se profundizan en 10.º."
       ],
       "example": [
-        "Compara dos muestras con pH 3 y 5",
-        "La muestra de pH 3 es más ácida. Dos unidades representan un factor 10² = 100 en actividad de H⁺."
+        "Compara dos muestras con pH 3 y 6",
+        "La muestra de pH 3 es más ácida que la de pH 6 porque está más lejos de 7 hacia la zona ácida. En 9.º basta interpretar la escala y los indicadores; la fórmula del pH se estudia en 10.º."
       ],
       "lab": "Laboratorio virtual de indicadores",
       "interactive": "ph"
@@ -983,40 +1077,40 @@
       "title": "Introducción a la química inorgánica",
       "path": "quimica/introduccion-a-la-quimica-inorganica.html",
       "code": "Z",
-      "goal": "Reconoce familias comunes a partir de su fórmula y usa cargas para explicar por qué una fórmula iónica es neutra.",
+      "goal": "Reconoce en etiquetas ejemplos de óxidos, hidróxidos, ácidos y sales. Explica con un dibujo cómo las cargas opuestas se compensan en una sal sencilla.",
       "concepts": [
         [
           "Óxidos",
           "Muchos compuestos binarios con oxígeno se clasifican como óxidos. Ejemplos: CO₂ y MgO. Existen excepciones y otras familias con oxígeno, así que conviene mirar toda la fórmula."
         ],
         [
-          "Hidróxidos e hidruros",
-          "El hidróxido de sodio NaOH contiene el grupo OH⁻. Un hidruro es un compuesto binario con hidrógeno; en hidruros metálicos sencillos, como NaH, se describe H⁻."
+          "Hidróxidos",
+          "El grupo OH aparece en los hidróxidos. El hidróxido de magnesio, Mg(OH)₂, figura en algunas etiquetas. Los paréntesis indican que el grupo OH se repite dos veces."
         ],
         [
           "Ácidos y sales",
           "HCl en agua se conoce como ácido clorhídrico. NaCl y CaCO₃ son sales. Una sal iónica combina cationes y aniones en proporciones que compensan sus cargas."
         ],
         [
-          "Nombres y fórmulas",
-          "Para nombrar NaCl, el anión cloruro se indica antes del catión sodio. Si un metal tiene varios estados de oxidación, un número romano puede señalar el usado en el compuesto."
+          "Lee el nombre junto a la fórmula",
+          "Compara la sal de cocina, cloruro de sodio (NaCl), con el bicarbonato de sodio (NaHCO₃). El nombre y los símbolos dan pistas sobre qué contiene el material."
         ]
       ],
       "cases": [
         [
           "MgO",
-          "Magnesio y oxígeno forman un compuesto binario. Predice su familia.",
-          "Óxido de magnesio. Mg²⁺ y O²⁻ se combinan en proporción 1 a 1."
+          "En una etiqueta aparece óxido de magnesio, MgO. ¿Qué símbolo representa al oxígeno?",
+          "O representa al oxígeno. En este ejemplo, el nombre y la fórmula indican que es un óxido."
         ],
         [
-          "NaOH",
-          "Observa el grupo OH en la fórmula. ¿Cómo se clasifica?",
-          "Es hidróxido de sodio. Na⁺ y OH⁻ se compensan 1 a 1."
+          "Mg(OH)₂",
+          "Observa lo que está entre paréntesis. ¿Qué grupo se repite?",
+          "El grupo OH se repite dos veces. Es el hidróxido de magnesio."
         ],
         [
-          "CaCl₂",
-          "Compara el catión Ca²⁺ con el anión Cl⁻. ¿Cuántos aniones hacen falta?",
-          "Dos aniones cloruro por cada catión calcio. Es la sal cloruro de calcio."
+          "NaCl",
+          "Compara las cargas de un ion sodio (Na⁺) y un ion cloruro (Cl⁻). ¿Qué pasa si juntas uno de cada tipo?",
+          "Se compensan: +1 y −1 dan un total de cero. Así puedes representar la proporción de iones en la sal de cocina."
         ]
       ],
       "practice": [
@@ -1031,14 +1125,14 @@
           "MgO es óxido de magnesio."
         ],
         [
-          "¿Qué ion caracteriza a NaOH en este modelo?",
+          "Una etiqueta indica Mg(OH)₂. ¿Qué pista sirve para identificarlo como hidróxido?",
           [
-            "OH⁻",
-            "Cl⁻",
-            "H⁻"
+            "El grupo OH en la fórmula.",
+            "El símbolo del magnesio por sí solo.",
+            "El número 2 por sí solo."
           ],
-          "Ubica el grupo OH.",
-          "Contiene el anión hidróxido."
+          "Observa qué letras aparecen juntas entre los paréntesis.",
+          "El grupo OH es la pista que permite reconocer el hidróxido en este ejemplo."
         ],
         [
           "¿Cuántos aniones Cl⁻ compensan un catión Ca²⁺?",
@@ -1047,14 +1141,14 @@
           "Dos aniones suman −2."
         ],
         [
-          "¿Cuál es la fórmula neutra para Al³⁺ y O²⁻?",
+          "Si dibujas un Na⁺ y un Cl⁻ para la sal de cocina, ¿cómo queda la carga total?",
           [
-            "Al₂O₃",
-            "AlO",
-            "Al₃O₂"
+            "Cero: las dos cargas se compensan.",
+            "+2: se suman dos cargas positivas.",
+            "−2: se suman dos cargas negativas."
           ],
-          "Busca un total de 6 para cada signo.",
-          "Dos Al³⁺ suman +6 y tres O²⁻ suman −6."
+          "Conserva el signo de cada carga al sumarlas.",
+          "El Na⁺ aporta +1 y el Cl⁻ aporta −1. El total es cero."
         ],
         [
           "¿Qué familia representa NaCl?",
@@ -1067,30 +1161,30 @@
           "Na⁺ y Cl⁻ forman la sal cloruro de sodio."
         ],
         [
-          "En el nombre hierro(III), ¿qué indica III?",
+          "Sin abrir el envase, comparas dos etiquetas que dicen dióxido de carbono (CO₂) y cloruro de sodio (NaCl). ¿Cuál es un óxido?",
           [
-            "El estado de oxidación +3 del hierro.",
-            "Tres átomos de hierro en cada fórmula.",
-            "Que el compuesto contiene tres elementos."
+            "El dióxido de carbono.",
+            "El cloruro de sodio.",
+            "Ambos, porque ambos tienen dos elementos."
           ],
-          "Distingue subíndice de número romano.",
-          "En la nomenclatura de Stock, el número indica el estado de oxidación del metal."
+          "Compara los símbolos de las dos fórmulas y busca el del oxígeno.",
+          "CO₂ contiene carbono y oxígeno, y su nombre indica que es un óxido. NaCl es una sal."
         ]
       ],
       "card": [
-        "Compuestos iónicos",
-        "Ca²⁺ + 2 Cl⁻ → CaCl₂",
-        "En el compuesto, las cargas se compensan."
+        "Lee una fórmula conocida",
+        "Na⁺ + Cl⁻ se compensan en NaCl",
+        "La cantidad de iones positivos y negativos puede ser distinta en otras sales."
       ],
       "opening": [
-        "¿Por qué en cloruro de calcio hay dos cloruros y no uno?",
-        "El calcio aporta carga +2 y cada cloruro aporta −1. Dos cargas −1 compensan la carga +2."
+        "En la mesa hay sal de cocina y una etiqueta que dice óxido de magnesio. ¿Qué pistas dan sus nombres y fórmulas?",
+        "El cloruro de sodio (NaCl) es una sal. El óxido de magnesio (MgO) contiene magnesio y oxígeno. Puedes usar el nombre y la fórmula juntos para reconocer la familia."
       ],
       "example": [
-        "Construye la fórmula del óxido de aluminio",
-        "El aluminio puede aportar Al³⁺ y el óxido O²⁻. El menor total común es 6: dos Al³⁺ y tres O²⁻. La fórmula es Al₂O₃."
+        "Un símbolo puede aparecer en distintas familias",
+        "MgO y Mg(OH)₂ tienen magnesio y oxígeno. MgO es un óxido; Mg(OH)₂ contiene el grupo OH y es un hidróxido. Revisa la fórmula completa."
       ],
-      "lab": "Identifica la familia y revisa las cargas"
+      "lab": "Compara lo que dicen tres etiquetas"
     },
     {
       "id": "cuartiles-y-datos-agrupados",

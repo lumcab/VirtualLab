@@ -55,23 +55,24 @@ def art(kind):
     )
 
 
-def youtube_iframe(video_id, title):
-    """Devuelve el reproductor integrado de YouTube para un video válido."""
+def video_embed(video_id, title):
+    """Muestra la miniatura real y deja el enlace directo disponible como alternativa."""
     if not re.fullmatch(r'[A-Za-z0-9_-]{11}', str(video_id)):
         raise ValueError('El video debe indicar un ID de YouTube válido de 11 caracteres.')
+    title = _e(title)
     return (
-        f'<iframe title="{_e(title)}" '
-        f'src="https://www.youtube-nocookie.com/embed/{video_id}?rel=0&amp;playsinline=1" '
-        'loading="lazy" referrerpolicy="strict-origin-when-cross-origin" '
-        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-    )
-
-
-def video_embed(video_id, title):
-    """Incrusta el reproductor de YouTube directamente en la lección."""
-    return (
-        f'<div class="ph-video-wrap" data-video-id="{video_id}">\n'
-        f'  {youtube_iframe(video_id, title)}\n'
+        f'<div class="ph-video-wrap" data-video-id="{video_id}" data-video-preview>\n'
+        f'  <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v={video_id}" '
+        f'aria-label="Ver el video: {title}" target="_blank" rel="noopener">\n'
+        f'    <img class="ph-video-thumb" src="https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" '
+        'alt="" width="480" height="360" loading="lazy">\n'
+        '    <span class="ph-video-overlay" aria-hidden="true"><span class="ph-video-play">▶</span></span>\n'
+        f'    <span class="ph-video-bar"><strong>{title}</strong></span>\n'
+        '  </a>\n'
+        '  <div class="ph-video-frame" hidden>\n'
+        f'    <iframe title="{title}" referrerpolicy="strict-origin-when-cross-origin" '
+        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>\n'
+        '  </div>\n'
         '</div>'
     )
 
@@ -371,23 +372,42 @@ LAB_LABELS = {'onda': 'Una señal que vibra', 'luz': 'El espejo de los ángulos'
               'circuito': 'Cierra el camino'}
 
 EARLY_FORMULAS = {
-    'medir-longitud-masa-y-tiempo': ('L = lectura final − lectura inicial',
-                                    'Usa la misma unidad en ambas lecturas. Por ejemplo, 17 cm − 5 cm = 12 cm.'),
-    'materia-volumen-y-densidad': ('ρ = m/V', 'Si m se mide en gramos y V en cm³, ρ se expresa en g/cm³.'),
-    'describir-el-movimiento': ('Rapidez media = d/Δt · Velocidad media = Δx/Δt',
-                                'Divide la distancia total d o el desplazamiento Δx entre el tiempo. Con metros y segundos el resultado está en m/s.'),
-    'fuerzas-y-energia-primeros-pasos': ('F neta = ma',
-                                        'Una fuerza neta en newtons dividida entre la masa en kilogramos da la aceleración en m/s².'),
-    'luz-sonido-y-circuitos-primeros-pasos': ('I = V/R · θᵢ = θᵣ',
-                                             'En un circuito óhmico cerrado usa voltios, ohmios y amperios. En reflexión mide los dos ángulos desde la normal.'),
+    'la-fisica-en-la-vida-cotidiana': ('Observa → pregunta → prueba justa → registra → explica',
+                                     'Una prueba justa cambia una sola variable y mantiene iguales las demás condiciones. En 6.º no se usan fórmulas: se observa y se registra con unidad.',
+                                     'Criterios del método'),
+    'medir-longitud-masa-y-tiempo': ('Mide, lee la escala y escribe número + unidad',
+                                    'Cuando el objeto no empieza en cero, cuenta la distancia entre la marca inicial y la final. Compara siempre en la misma unidad.',
+                                    'Criterios para medir'),
+    'materia-volumen-y-densidad': ('Compara masa y volumen para explicar si flota o se hunde',
+                                  'A igual volumen, el objeto con más masa es más denso. Un objeto flota si es menos denso que el agua. En 8.º basta comparar y observar; la fórmula se estudia en 10.º.',
+                                  'Criterios para comparar'),
+    'describir-el-movimiento': ('Distancia = todo el camino · Desplazamiento = inicio → final',
+                                'La rapidez se compara usando la misma distancia o el mismo tiempo. En 7.º y 9.º se describe el movimiento con palabras, dibujos y tablas; las ecuaciones llegan en 10.º.',
+                                'Criterios para describir'),
+    'fuerzas-y-energia-primeros-pasos': ('Fuerzas equilibradas → no cambia el movimiento · Fuerzas desequilibradas → cambia',
+                                         'La energía se transforma de una forma a otra: potencial, cinética, sonido o calor. En 7.º las fuerzas se explican con palabras y experiencias; las leyes de Newton se formalizan en 10.º.',
+                                         'Criterios para observar'),
+    'luz-sonido-y-circuitos-primeros-pasos': ('Cargas iguales se repelen · Cargas distintas se atraen · Circuito cerrado → circula corriente',
+                                               'Frota el globo, observa la atracción o repulsión y prueba el circuito abierto y cerrado. Sin fórmulas: la explicación es cualitativa.',
+                                               'Criterios de observación'),
+    'fluidos-en-la-vida-diaria': ('Más profundidad → más presión · Menos denso que el agua → flota',
+                                  'Observa la fuerza del agua por agujeros a distintas alturas y prueba objetos que flotan o se hunden. Las ecuaciones de fluidos se estudian en 10.º.',
+                                  'Criterios para observar fluidos'),
+    'calor-y-cambios-de-estado': ('Calor = energía transferida del cuerpo caliente al frío · Estado cambia al recibir o ceder calor',
+                                  'La temperatura se mide con termómetro; el calor se transmite por conducción, convección o radiación. La calorimetría con fórmulas se estudia en 10.º.',
+                                  'Criterios para observar el calor'),
+    'laboratorio-de-movimiento-y-fuerzas': ('Fuerza resultante cero → movimiento sin cambio · Fuerza resultante distinta de cero → cambio de movimiento',
+                                            'Describe primero lo que observas: posición, tiempo, dirección y cambios. En 10.º aprenderás a calcular velocidad, aceleración y fuerzas con ecuaciones.',
+                                            'Criterios de laboratorio'),
 }
-
 
 def _formula_block(slug):
     if slug not in EARLY_FORMULAS:
         return ''
-    formula, detail = map(_e, EARLY_FORMULAS[slug])
-    return ('<section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2>'
+    values = EARLY_FORMULAS[slug]
+    heading = values[2] if len(values) > 2 else 'Fórmulas del tema'
+    formula, detail = map(_e, values[:2])
+    return (f'<section class="vl-topic-support" id="formulas"><h2>{_e(heading)}</h2>'
             f'<p class="vl-guide-formula">{formula}</p><p>{detail}</p></section>\n')
 
 

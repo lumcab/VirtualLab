@@ -27,14 +27,14 @@ assert.equal(M.circuito(6,6,true).corriente,1);
 assert.deepEqual(M.circuito(6,3,false),{corriente:0,potencia:0});
 const root=path.resolve(__dirname,'..');
 const lessons=JSON.parse(fs.readFileSync(path.join(root,'datos/fisica-lecciones.json'),'utf8'));
-assert.equal(Object.keys(lessons).length,6);
+assert.equal(Object.keys(lessons).length,9);
 for(const [id,l] of Object.entries(lessons)){
  assert.equal(l.questions.length,5);
  for(const q of l.questions){assert.ok(q.answer>=0&&q.answer<q.options.length);assert.ok(q.why.trim());}
  const html=fs.readFileSync(path.join(root,'fisica',`${id}.html`),'utf8');
  assert.ok(html.includes('data-physics-quiz'));assert.ok(html.includes('data-lab='));assert.ok(html.includes('id="prueba"'));
 }
-console.log('Modelos: unidades, extremos, ida/vuelta, equilibrio y circuito abierto correctos. Seis lecciones con 30 preguntas y laboratorios.');
+console.log('Modelos: unidades, extremos, ida/vuelta, equilibrio y circuito abierto correctos. Nueve lecciones con 45 preguntas y laboratorios.');
 
 // Resultados recalculados con las magnitudes y unidades de cada enunciado.
 const challenges=JSON.parse(fs.readFileSync(path.join(root,'datos/fisica-retos.json'),'utf8'));
@@ -68,5 +68,35 @@ for(const protocol of ['http:','https:','file:']){
  vm.runInNewContext(videoScript,{window:{location:{protocol}},document:{querySelectorAll:()=>[wrap]}});
  if(protocol==='file:'){assert.equal(wrap.hidden,true);assert.ok(help.textContent.includes('archivo local'));assert.equal(click,undefined);}
  else {assert.equal(button.hidden,false);click();assert.equal(button.hidden,true);assert.equal(frame.hidden,false);assert.ok(iframe.src.includes('/embed/wcHoWdWvceY?'));assert.equal(iframe.focused,true);}
+}
+for (const protocol of ['https:', 'file:']) {
+ let click;
+ const trigger = {hidden: false, addEventListener: (event, handler) => {click = handler;}};
+ const iframe = {focus() {this.focused = true;}};
+ const frame = {hidden: true, querySelector: () => iframe, classList: {add() {}}};
+ const help = {};
+ const wrap = {
+  dataset: {videoId: 'wcHoWdWvceY', videoPreview: ''},
+  parentElement: {querySelector: () => help},
+  querySelector: selector => selector === 'a.ph-video-preview' ? trigger : frame
+ };
+ vm.runInNewContext(videoScript, {window: {location: {protocol}}, document: {querySelectorAll: () => [wrap]}});
+ if (protocol === 'file:') {
+  assert.equal(click, undefined);
+  assert.equal(trigger.hidden, false);
+  assert.ok(help.textContent.includes('archivo local'));
+ } else {
+  let prevented = false;
+  const event = {preventDefault: () => {prevented = true;}};
+  click({...event, ctrlKey: true});
+  assert.equal(prevented, false);
+  assert.equal(iframe.src, undefined);
+  click(event);
+  assert.equal(prevented, true);
+  assert.ok(iframe.src.includes('/embed/wcHoWdWvceY?'));
+  assert.equal(trigger.hidden, true);
+  assert.equal(frame.hidden, false);
+  assert.equal(iframe.focused, true);
+ }
 }
 console.log('22 retos recalculados; video por HTTP/HTTPS y alternativa para archivo local correctos.');

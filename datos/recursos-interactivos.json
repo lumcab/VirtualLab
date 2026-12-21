@@ -282,16 +282,16 @@
     "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html"
   ],
   "distribucion-de-los-seres-vivos": [
-    "BiomeViewer · HHMI BioInteractive",
-    "https://www.biointeractive.org/classroom-resources/biomeviewer",
-    "Compara dos lugares con temperaturas similares y precipitaciones distintas. Describe qué información del mapa apoya tu comparación.",
-    "https://media.hhmi.org/biointeractive/biomeviewer_web/index.html"
+    "Efecto invernadero · PhET",
+    "https://phet.colorado.edu/es/simulations/greenhouse-effect",
+    "Cambia las condiciones del ambiente y observa el efecto sobre la temperatura. Relaciona factores climáticos y ambientales con la distribución de los seres vivos.",
+    "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html"
   ],
   "taxonomia-y-clasificacion": [
-    "Lizard Evolution Virtual Lab · HHMI BioInteractive",
-    "https://www.biointeractive.org/classroom-resources/lizard-evolution-virtual-lab",
-    "Compara rasgos de lagartos de distintos hábitats. Observa cuándo una semejanza visible necesita otras evidencias para interpretar el parentesco.",
-    "https://media.hhmi.org/biointeractive/vlabs/lizard2/"
+    "Selección natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Cambia las condiciones del ambiente y observa cómo cambia una población con variación heredable. Relaciona los rasgos observables con la necesidad de usar varias evidencias para clasificar y comparar organismos.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
   ],
   "transmision-de-la-herencia": [
     "Selección Natural · PhET",
@@ -322,5 +322,299 @@
     "https://phet.colorado.edu/es/simulations/wave-on-a-string",
     "Repite dos pruebas con la misma frecuencia y amplitud inicial. Cambia el amortiguamiento y compara la amplitud en una posición fija. Usa esa comparación para planear cómo registrarías la atenuación en tu proyecto.",
     "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_es.html"
+  ],
+  "funcionamiento-celular": [
+    "Transporte por membrana · PhET",
+    "https://phet.colorado.edu/es/simulations/membrane-transport",
+    "Abre el simulador y compara un transporte pasivo con uno activo. Cambia la concentración y observa qué ocurre con las partículas.",
+    "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_es.html"
+  ],
+  "taxonomia-diversidad": [
+    "Selección natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Cambia las condiciones del ambiente y observa cómo cambia una población con variación heredable. Relaciona los rasgos observables con la necesidad de usar varias evidencias para clasificar y comparar organismos.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
+  ],
+  "fotosintesis-ciclos": [
+    "Efecto invernadero · PhET",
+    "https://phet.colorado.edu/es/simulations/greenhouse-effect",
+    "Cambia la concentración de gases de efecto invernadero o la nubosidad y compara cómo cambia la temperatura. Relaciónalo con el ciclo del carbono.",
+    "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html"
+  ],
+  "funciones-vitales": [
+    "Neurona · PhET",
+    "https://phet.colorado.edu/es/simulations/neuron",
+    "Estimula la neurona y observa cómo se genera y transmite la señal. Relaciona el estímulo con la respuesta nerviosa.",
+    "https://phet.colorado.edu/sims/html/neuron/latest/neuron_es.html"
+  ],
+  "genetica-biotecnologia": [
+    "Expresión génica esencial · PhET",
+    "https://phet.colorado.edu/es/simulations/gene-expression-essentials",
+    "Observa cómo se transcribe un gen y cómo se traduce en una proteína. Cambia la secuencia de control y explica el efecto.",
+    "https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_es.html"
+  ],
+  "problemas-ambientales": [
+    "Efecto invernadero · PhET",
+    "https://phet.colorado.edu/es/simulations/greenhouse-effect",
+    "Ajusta la concentración de gases y observa el cambio de temperatura. Relaciona el modelo con causas y acciones de mitigación.",
+    "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html"
+  ],
+  "seleccion-natural": [
+    "Selección natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Cambia el ambiente y observa cómo cambia la población con el paso de las generaciones. Identifica qué variante es favorecida.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
+  ],
+  "formulacion-inorganica": [
+    "Construir una molécula · PhET",
+    "https://phet.colorado.edu/es/simulations/build-a-molecule",
+    "Construye moléculas sencillas con distintos átomos y compara la fórmula con la cantidad de átomos que añadiste.",
+    "https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html"
+  ],
+  "reacciones-ecuaciones": [
+    "Balanceo de ecuaciones químicas · PhET",
+    "https://phet.colorado.edu/es/simulations/balancing-chemical-equations",
+    "Ajusta los coeficientes del simulador hasta igualar átomos en ambos lados y comprueba la ecuación con la herramienta.",
+    "https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_es.html"
+  ],
+  "estequiometria": [
+    "Reactivos, productos y sobrantes · PhET",
+    "https://phet.colorado.edu/es/simulations/reactants-products-and-leftovers",
+    "Cambia las cantidades iniciales de reactivos y observa cuál se agota, cuánto producto se forma y cuánto queda en exceso.",
+    "https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_es.html"
+  ],
+  "cinetica": [
+    "Velocidades de reacción · PhET",
+    "https://phet.colorado.edu/es/simulations/reactions-and-rates",
+    "Explora cómo cambian la temperatura y la concentración en el modelo de colisiones. Observa la formación de producto y la energía de activación.",
+    "https://phet.colorado.edu/sims/cheerpj/reactions-and-rates/latest/reactions-and-rates.html?simulation=reactions-and-rates&locale=es"
+  ],
+  "historia-quimica-organica": [
+    "Forma de moléculas · PhET",
+    "https://phet.colorado.edu/es/simulations/molecule-shapes",
+    "Construye moléculas con carbono y otros átomos, gira el modelo y observa cómo cambia la geometría según los enlaces.",
+    "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html"
+  ],
+  "hidrocarburos": [
+    "Construir una molécula · PhET",
+    "https://phet.colorado.edu/es/simulations/build-a-molecule",
+    "Construye metano, eteno y etino. Compara cuántos hidrógenos puede unir cada carbono según el tipo de enlace.",
+    "https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html"
+  ],
+  "funciones-oxigenadas": [
+    "Forma de moléculas · PhET",
+    "https://phet.colorado.edu/es/simulations/molecule-shapes",
+    "Construye moléculas con oxígeno y carbono, observa su geometría y compara la distribución de enlaces alrededor del grupo funcional.",
+    "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html"
+  ],
+  "bioquimica": [
+    "Construir una molécula · PhET",
+    "https://phet.colorado.edu/es/simulations/build-a-molecule",
+    "Construye moléculas sencillas con carbono, hidrógeno, oxígeno y nitrógeno. Observa cómo se combinan las unidades que forman las biomoléculas.",
+    "https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html"
+  ],
+  "los-seres-vivos-estan-formados-por-celulas": [
+    "Transporte por membrana · PhET",
+    "https://phet.colorado.edu/es/simulations/membrane-transport",
+    "Observa cómo atraviesan las sustancias una membrana y relaciona el intercambio con una función básica de toda célula.",
+    "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_es.html"
+  ],
+  "caracteristicas-seres-vivos": [
+    "Transporte por membrana · PhET",
+    "https://phet.colorado.edu/es/simulations/membrane-transport",
+    "Cambia las condiciones del medio y observa cómo intercambia materia una célula. Relaciónalo con la necesidad de mantener condiciones internas estables.",
+    "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_es.html"
+  ],
+  "clasificacion-seres-vivos": [
+    "Selección natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Cambia las condiciones del ambiente y observa cómo cambia una población con variación heredable. Relaciona los rasgos observables con la necesidad de usar varias evidencias para clasificar y comparar organismos.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
+  ],
+  "nutricion": [
+    "Transporte por membrana · PhET",
+    "https://phet.colorado.edu/es/simulations/membrane-transport",
+    "Observa el paso de sustancias a través de la membrana y explica cómo llegan los nutrientes al interior de las células después de la digestión.",
+    "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_es.html"
+  ],
+  "la-quimica-como-ciencia": [
+    "Construir una molécula · PhET",
+    "https://phet.colorado.edu/es/simulations/build-a-molecule",
+    "Construye moléculas con distintos átomos y compara su composición antes y después de combinar sustancias.",
+    "https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html"
+  ],
+  "clasificacion-materia": [
+    "Concentración · PhET",
+    "https://phet.colorado.edu/es/simulations/concentration",
+    "Agrega soluto y agua y observa por qué una mezcla homogénea se ve uniforme aunque contenga dos componentes. Cambia las cantidades y explica qué permanece.",
+    "https://phet.colorado.edu/sims/html/concentration/latest/concentration_es.html"
+  ],
+  "la-fisica-en-la-vida-cotidiana": [
+    "Fuerzas y movimiento: básico · PhET",
+    "https://phet.colorado.edu/es/simulations/forces-and-motion-basics",
+    "Cambia una sola variable, como la fuerza aplicada o la masa, y observa el efecto. Explica por qué las demás condiciones deben mantenerse iguales.",
+    "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html"
+  ],
+  "luz-sonido-y-circuitos-primeros-pasos": [
+    "Ondas: Intro · PhET",
+    "https://phet.colorado.edu/es/simulations/waves-intro",
+    "Compara una onda de agua, una de sonido y una de luz. Cambia frecuencia y amplitud y describe qué permanece y qué cambia.",
+    "https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_es.html"
+  ],
+  "circulacion": [
+    "Transporte por membrana · PhET",
+    "https://phet.colorado.edu/es/simulations/membrane-transport",
+    "Observa cómo atraviesan las sustancias una membrana y relaciona ese intercambio con el paso de gases y nutrientes entre capilares y tejidos.",
+    "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_es.html"
+  ],
+  "excrecion": [
+    "Transporte por membrana · PhET",
+    "https://phet.colorado.edu/es/simulations/membrane-transport",
+    "Observa cómo una membrana permite el paso selectivo de sustancias. Relaciónalo con la filtración y la reabsorción en la nefrona.",
+    "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_es.html"
+  ],
+  "locomocion": [
+    "Juego de equilibrio · PhET",
+    "https://phet.colorado.edu/es/simulations/balancing-act",
+    "Coloca objetos a distintas distancias del punto de apoyo y observa cómo cambia el equilibrio. Relaciónalo con las palancas del cuerpo.",
+    "https://phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_es.html"
+  ],
+  "ecosistemas": [
+    "Efecto invernadero · PhET",
+    "https://phet.colorado.edu/es/simulations/greenhouse-effect",
+    "Cambia la concentración de gases de efecto invernadero y observa la temperatura. Relaciona el modelo con el ciclo del carbono y el cuidado de los ecosistemas.",
+    "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html"
+  ],
+  "estructura-atomica": [
+    "Construir un átomo · PhET",
+    "https://phet.colorado.edu/es/simulations/build-an-atom",
+    "Agrega protones, neutrones y electrones. Observa cómo cambian el elemento, la masa y la carga; compara un átomo neutro con un ion y un isótopo.",
+    "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_es.html"
+  ],
+  "tabla-periodica": [
+    "Tabla periódica interactiva · Ptable",
+    "https://ptable.com/?lang=es",
+    "Busca tres elementos y localiza su grupo, periodo y categoría. Cambia la vista para comparar propiedades periódicas.",
+    "https://ptable.com/?lang=es"
+  ],
+  "leyes-periodicas": [
+    "Tabla periódica interactiva · Ptable",
+    "https://ptable.com/?lang=es",
+    "Elige dos elementos de un mismo grupo y dos de un mismo periodo. Compara su posición y predicta cómo cambian el radio y la electronegatividad.",
+    "https://ptable.com/?lang=es"
+  ],
+  "configuracion-electronica": [
+    "Tabla periódica · Ptable",
+    "https://ptable.com/?lang=es",
+    "Selecciona tres elementos del mismo grupo y compara su posición y sus propiedades. Explica qué tienen en común usando los electrones de valencia.",
+    "https://ptable.com/?lang=es"
+  ],
+  "describir-el-movimiento": [
+    "Adición de vectores · PhET",
+    "https://phet.colorado.edu/es/simulations/vector-addition",
+    "Suma dos desplazamientos y compara la longitud del vector resultante con la distancia recorrida. Cambia direcciones y observa cuándo el desplazamiento es menor que la suma de distancias.",
+    "https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html"
+  ],
+  "reproduccion": [
+    "Selección natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Cambia el ambiente y observa cómo cambia una población con variación heredable. Relaciona la variabilidad de la reproducción sexual con la capacidad de responder ante cambios.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
+  ],
+  "transmision-informacion-genetica": [
+    "Expresión génica esencial · PhET",
+    "https://phet.colorado.edu/es/simulations/gene-expression-essentials",
+    "Observa cómo un gen se transcribe y se traduce en una proteína. Relaciona el genotipo con la molécula que contribuye al fenotipo.",
+    "https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_es.html"
+  ],
+  "sistema-nervioso": [
+    "Neurona · PhET",
+    "https://phet.colorado.edu/es/simulations/neuron",
+    "Estimula la neurona con distintas intensidades y observa cómo se genera y transmite el impulso nervioso.",
+    "https://phet.colorado.edu/sims/html/neuron/latest/neuron_es.html"
+  ],
+  "diversidad-ecosistemas": [
+    "Selección natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Cambia las condiciones del ambiente y observa cómo cambia una población con variación heredable. Relaciona adaptación, selección y dinámica de poblaciones.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
+  ],
+  "enlaces-quimicos": [
+    "Forma de moléculas · PhET",
+    "https://phet.colorado.edu/es/simulations/molecule-shapes",
+    "Añade uno y luego dos enlaces alrededor del átomo central. Dibuja lo que ves y explica qué representa cada línea entre los átomos.",
+    "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html"
+  ],
+  "gases-propiedades": [
+    "Propiedades de los gases · PhET",
+    "https://phet.colorado.edu/es/simulations/gas-properties",
+    "Calienta o enfría el recipiente, cambia el número de partículas y observa cómo varían la presión y el volumen. Relaciona los choques con las variables macroscópicas.",
+    "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_es.html"
+  ],
+  "leyes-gases": [
+    "Propiedades de los gases · PhET",
+    "https://phet.colorado.edu/es/simulations/gas-properties",
+    "Cambia la temperatura y observa cómo responden el volumen y la presión. Describe con tus palabras qué relación observas y qué ocurre con las partículas; no necesitas calcular fórmulas.",
+    "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_es.html"
+  ],
+  "liquidos-solidos": [
+    "Estados de la materia · PhET",
+    "https://phet.colorado.edu/es/simulations/states-of-matter",
+    "Elige sólido y líquido para la misma sustancia. Predice en cuál las partículas podrán cambiar de lugar con más facilidad. Observa el movimiento y explica si tu predicción se cumplió.",
+    "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_es.html"
+  ],
+  "habitos-saludables": [
+    "Energía en la pista de patinaje: Intro · PhET",
+    "https://phet.colorado.edu/es/simulations/energy-skate-park-basics",
+    "Ajusta masa, altura y fricción y observa cómo cambia el movimiento. Relaciona la energía disponible con la actividad física, la alimentación y el descanso.",
+    "https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_es.html"
+  ],
+  "potencias-radicacion-y-logaritmos": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Representa y = 2^x. Busca el valor de x cuando y = 8 y compáralo con log₂ 8.",
+    "geogebra:graphing"
+  ],
+  "fracciones-algebraicas": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica y = (x² − 9)/(x − 3) y observa el hueco en x = 3. Compara con y = x + 3.",
+    "geogebra:graphing"
+  ],
+  "logica-y-conjuntos": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Representa en la recta numérica los intervalos x > 2 y x ≤ 5. Escribe su intersección y explica qué significa.",
+    "geogebra:graphing"
+  ],
+  "coordenadas-polares-y-esfericas": [
+    "GeoGebra",
+    "https://www.geogebra.org/3d?lang=es",
+    "Dibuja un punto en el espacio y cambia entre coordenadas cartesianas y esféricas. Compara cómo cambian las tres coordenadas al mover el punto.",
+    "geogebra:3d"
+  ],
+  "fluidos-en-la-vida-diaria": [
+    "Flotación y densidad · PhET",
+    "https://phet.colorado.edu/es/simulations/density",
+    "Cambia la masa y el volumen de un objeto y observa si flota o se hunde. Explica qué relación hay entre esas dos propiedades y el resultado.",
+    "https://phet.colorado.edu/sims/html/density/latest/density_es.html"
+  ],
+  "calor-y-cambios-de-estado": [
+    "Formas y cambios de energía · PhET",
+    "https://phet.colorado.edu/es/simulations/energy-forms-and-changes",
+    "Calienta o enfría un material y observa cómo cambia su temperatura y su estado. Describe qué ocurre con la energía y con las partículas.",
+    "https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_es.html"
+  ],
+  "laboratorio-de-movimiento-y-fuerzas": [
+    "Fuerzas y movimiento: básico · PhET",
+    "https://phet.colorado.edu/es/simulations/forces-and-motion-basics",
+    "Empuja el carrito con distintas fuerzas y observa si cambia su movimiento. Luego iguala las fuerzas opuestas y explica qué ocurre.",
+    "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html"
+  ],
+  "potencias-y-raices-de-racionales": [
+    "Calculadora gráfica · GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Predice primero cuál es mayor: (1/2)² o (3/4)². Teclea cada potencia con paréntesis, compara los resultados y explica la diferencia con el dibujo de las baldosas.",
+    "geogebra:graphing"
   ]
 }

@@ -176,34 +176,50 @@
     "A7IbfT-1EDE",
     "Distribución de los seres vivos",
     "Compara humedad, temperatura, recursos y barreras antes de explicar una diferencia entre lugares.",
-    "No observar una especie en un muestreo puede deberse al horario, al esfuerzo de búsqueda o a una detección difícil."
+    "No observar una especie en un muestreo puede deberse al horario, al esfuerzo de búsqueda o a una detección difícil.",
+    [
+      "Distribución = factores ambientales + historia evolutiva + capacidad de dispersión",
+      "Clima, suelo, agua, competencia y barreras geográficas explican por qué las especies ocupan ciertos territorios."
+    ]
   ],
   "origen-y-evolucion-de-la-vida": [
     "8c-jV439nnQ",
     "El origen de la vida y el código genético",
     "Distingue qué evidencia se refiere al origen de la vida y cuál muestra cambios en poblaciones a lo largo del tiempo.",
-    "Obtener moléculas orgánicas en un experimento muestra que pueden formarse en ciertas condiciones. Eso no equivale a haber producido un organismo."
+    "Obtener moléculas orgánicas en un experimento muestra que pueden formarse en ciertas condiciones. Eso no equivale a haber producido un organismo.",
+    [
+      "Variación heredable + selección natural + tiempo geológico → cambio evolutivo",
+      "Las evidencias (fósiles, homologías, biogeografía, ADN) se integran para explicar ancestro común y diversidad."
+    ]
   ],
   "taxonomia-y-clasificacion": [
     "4McSw_mUW9g",
     "Clasificación de los seres vivos y taxonomía",
     "Clasifica con rasgos observables y compara varias características.",
-    "Una apariencia parecida puede resultar de adaptaciones similares. Para inferir parentesco, compara otras evidencias."
+    "Una apariencia parecida puede resultar de adaptaciones similares. Para inferir parentesco, compara otras evidencias.",
+    [
+      "Taxonomía: dominio, reino, filo, clase, orden, familia, género y especie",
+      "Usa rasgos observables y evidencia molecular; la semejanza externa puede deberse a convergencia evolutiva."
+    ]
   ],
   "transmision-de-la-herencia": [
     "2osH33Ballk",
     "Leyes de Mendel",
     "Separa los alelos de cada progenitor y combina una posibilidad de cada uno.",
-    "Un rasgo dominante puede ser poco común. Dominancia describe cómo se manifiestan los alelos de un gen en un caso concreto."
+    "Un rasgo dominante puede ser poco común. Dominancia describe cómo se manifiestan los alelos de un gen en un caso concreto.",
+    [
+      "Genotipo (alelos) + ambiente → fenotipo · Cuadro de Punnett: herramienta para predecir proporciones",
+      "Cada progenitor aporta un alelo por gameto; los cruces predicen probabilidades para muchos descendientes, no certezas por individuo."
+    ]
   ],
   "acidos-y-bases": [
     "RjhQ2qr-mCo",
-    "Ácidos y bases: explicación y ejemplos",
-    "Interpreta el pH en la escala y considera las condiciones de la muestra.",
-    "Un cambio de una unidad de pH representa un factor de diez en la actividad de los iones hidrógeno.",
+    "Ácidos y bases: escala de pH e indicadores",
+    "Compara el pH con 7 a la temperatura indicada y usa el color del indicador solo como estimación.",
+    "En 9.º se trabaja la escala de pH de forma cualitativa. La fórmula pH = -log[H⁺] y los cálculos de pH-pOH se profundizan en 10.º.",
     [
-      "pH = −log₁₀(a de H⁺)",
-      "La actividad de los iones hidrógeno es adimensional. En soluciones diluidas se puede aproximar a partir de su concentración relativa al estado estándar."
+      "Criterios para interpretar la escala de pH",
+      "A unos 25 °C, pH menor que 7 es ácido, pH igual a 7 es neutro y pH mayor que 7 es básico. Un indicador da una estimación por intervalos de color; no identifica por sí solo la sustancia."
     ]
   ],
   "concentracion-de-soluciones": [
@@ -219,44 +235,73 @@
   "introduccion-a-la-quimica-inorganica": [
     "6S4-8qtKDDA",
     "Familias de compuestos inorgánicos",
-    "Usa la composición y las cargas para revisar que la fórmula sea coherente.",
-    "Reconocer oxígeno en una fórmula no basta para clasificarla. Revisa también los otros elementos o grupos presentes."
+    "Usa juntos el nombre y la fórmula. Ante una etiqueta nueva, busca un ejemplo de la misma familia en la lección.",
+    "Reconocer oxígeno en una fórmula no basta para clasificarla. Revisa también los otros elementos o grupos presentes.",
+    [
+      "Lee la fórmula completa. Por ejemplo, MgO es un óxido y Mg(OH)₂ es un hidróxido.",
+      "En una sal sencilla, representa los iones con fichas de signos opuestos y comprueba que sus cargas se compensan.",
+      "Criterios para reconocer compuestos"
+    ]
   ],
   "soluciones": [
     "Rhbs8z6sd-A",
     "Introducción a las soluciones químicas",
     "Identifica soluto, solvente y qué cantidad total estás comparando.",
-    "Disolver una sustancia cambia su distribución en la mezcla. La sustancia sigue presente y conserva su aporte a la masa total."
+    "Disolver una sustancia cambia su distribución en la mezcla. La sustancia sigue presente y conserva su aporte a la masa total.",
+    [
+      "Solución = soluto + solvente · Concentración relaciona cantidad de soluto con cantidad de solución",
+      "Disolver no elimina la sustancia; la masa total se conserva y la mezcla puede ser homogénea."
+    ]
   ],
   "los-seres-vivos-estan-formados-por-celulas": [
     "",
     "",
     "Identifica varias estructuras visibles y considera qué muestra observaste.",
-    "Las células vegetales tienen membrana plasmática además de pared celular. Encontrar una pared no descarta la membrana."
+    "Las células vegetales tienen membrana plasmática además de pared celular. Encontrar una pared no descarta la membrana.",
+    [
+      "Aumento total = aumento del ocular × aumento del objetivo",
+      "El aumento multiplica las veces que se ve la muestra; no confundas aumento con resolución."
+    ]
   ],
   "caracteristicas-seres-vivos": [
     "",
     "",
     "Busca evidencia de varios procesos, como intercambio de materia, respuesta al entorno y crecimiento.",
-    "Un objeto que se mueve no tiene por eso las características de un ser vivo. El movimiento es una observación que debe interpretarse junto con otras evidencias."
+    "Un objeto que se mueve no tiene por eso las características de un ser vivo. El movimiento es una observación que debe interpretarse junto con otras evidencias.",
+    [
+      "Ser vivo: organización celular, metabolismo, respuesta, crecimiento, reproducción y adaptación",
+      "Estas características se comprueban con varias evidencias; una sola observación aislada puede ser insuficiente."
+    ]
   ],
   "clasificacion-seres-vivos": [
     "",
     "",
     "Aplica un criterio claro en cada paso y registra qué rasgo justifica la decisión.",
-    "Clasificar por hábitat puede reunir organismos lejanos entre sí. Para una clasificación biológica, considera rasgos y relaciones de parentesco."
+    "Clasificar por hábitat puede reunir organismos lejanos entre sí. Para una clasificación biológica, considera rasgos y relaciones de parentesco.",
+    [
+      "Categorías: dominio → reino → filo/división → clase → orden → familia → género → especie",
+      "Usa rasgos observables y evidencia de parentesco; una clave dicotómica ayuda a decidir paso a paso."
+    ]
   ],
   "nutricion": [
     "",
     "",
     "Sigue el recorrido de la materia desde su entrada hasta las células.",
-    "La digestión y la absorción son procesos distintos. La primera transforma los alimentos y la segunda permite que las sustancias atraviesen una superficie como la intestinal."
+    "La digestión y la absorción son procesos distintos. La primera transforma los alimentos y la segunda permite que las sustancias atraviesen una superficie como la intestinal.",
+    [
+      "Nutrición = ingestión, digestión, absorción, transporte y uso de nutrientes",
+      "La digestión transforma los alimentos y la absorción los hace pasar a la sangre o a la célula; no son el mismo proceso."
+    ]
   ],
   "la-quimica-como-ciencia": [
     "",
     "",
     "Distingue la observación, la medición y la interpretación antes de defender una conclusión.",
-    "Un cambio visible puede tener varias explicaciones. Usa evidencia adicional para decidir si aparecieron sustancias diferentes."
+    "Un cambio visible puede tener varias explicaciones. Usa evidencia adicional para decidir si aparecieron sustancias diferentes.",
+    [
+      "Observación → pregunta → hipótesis → experimento → conclusión",
+      "Una hipótesis debe ser comprobable; distingue lo que observas de la explicación que propones."
+    ]
   ],
   "propiedades-materia": [
     "",
@@ -272,13 +317,21 @@
     "",
     "",
     "En una gráfica de calentamiento, observa tanto la temperatura como el tramo de cambio de estado.",
-    "El vapor de agua es invisible. La nube blanca que ves sobre una olla suele contener gotitas de agua líquida."
+    "El vapor de agua es invisible. La nube blanca que ves sobre una olla suele contener gotitas de agua líquida.",
+    [
+      "Fusión, evaporación y sublimación cambian de estado sin formar sustancias nuevas",
+      "Durante un cambio de estado puro la temperatura se mantiene mientras coexisten las fases; el vapor de agua es invisible."
+    ]
   ],
   "clasificacion-materia": [
     "",
     "",
     "Identifica primero qué componentes hay y luego elige la propiedad que permite separarlos.",
-    "Una mezcla homogénea puede verse uniforme y aun así contener más de una sustancia."
+    "Una mezcla homogénea puede verse uniforme y aun así contener más de una sustancia.",
+    [
+      "Sustancia pura: composición definida · Mezcla: dos o más componentes que conservan sus propiedades",
+      "Las mezclas homogéneas se ven uniformes; las heterogéneas muestran partes diferenciables o se separan por métodos físicos."
+    ]
   ],
   "introduccion-a-la-fisica": [
     "",
@@ -314,13 +367,21 @@
     "",
     "",
     "Cambia un solo factor y usa el mismo termómetro, volumen y tiempos de medida en cada prueba.",
-    "Si cambias material y volumen a la vez, la diferencia de temperatura no basta para identificar cuál factor influyó."
+    "Si cambias material y volumen a la vez, la diferencia de temperatura no basta para identificar cuál factor influyó.",
+    [
+      "Variable independiente, variable dependiente y condiciones controladas",
+      "Cambia una sola condición por prueba y conserva volumen, temperatura inicial, instrumento y tiempos de medida."
+    ]
   ],
   "proyecto-ondas-y-campos": [
     "",
     "",
     "Define qué vas a medir, dónde lo medirás y qué condiciones mantendrás constantes.",
-    "Cambiar la distancia a la fuente al mismo tiempo que el material dificulta atribuir el cambio observado a uno de esos factores."
+    "Cambiar la distancia a la fuente al mismo tiempo que el material dificulta atribuir el cambio observado a uno de esos factores.",
+    [
+      "Variable que cambia · variable que se mide · condiciones que se conservan",
+      "Al comparar materiales conserva distancia, ajuste de la fuente y tiempo de medición; repite cada prueba."
+    ]
   ],
   "fracciones": [
     "",
@@ -430,6 +491,329 @@
     [
       "Frecuencia relativa = frecuencia de la categoría ÷ total · Porcentaje = frecuencia relativa × 100",
       "La frecuencia absoluta es un conteo. Verifica que los porcentajes sumen aproximadamente 100 % si las categorías cubren todos los datos y no se traslapan."
+    ]
+  ],
+  "funcionamiento-celular": [
+    "yzkohlVwaB8",
+    "Transporte activo y pasivo en la membrana plasmática",
+    "Dibuja la membrana y decide primero si el movimiento va a favor o contra el gradiente.",
+    "La difusión no gasta ATP, pero sí depende de una diferencia de concentración. El transporte activo puede ir contra esa diferencia y por eso requiere energía.",
+    [
+      "Difusión y ósmosis: transporte pasivo · Transporte activo: requiere energía (ATP)",
+      "La membrana regula qué entra y sale; la mitocondria participa en la obtención de ATP y la mitosis permite crecimiento y reparación."
+    ]
+  ],
+  "taxonomia-diversidad": [
+    "IKVXwH0-gTc",
+    "Clasificación de los seres vivos: taxonomía",
+    "Empieza por el tipo de célula y añade un segundo rasgo antes de decidir.",
+    "Parecerse físicamente no garantiza parentesco cercano: dos especies pueden adaptarse de forma semejante en ambientes parecidos.",
+    [
+      "Dominio → reino → filo/división → clase → orden → familia → género → especie",
+      "Clasifica con varios rasgos y evidencia de parentesco; una clave dicotómica usa decisiones sucesivas."
+    ]
+  ],
+  "fotosintesis-ciclos": [
+    "ETle6KejZ0M",
+    "Ciclos biogeoquímicos: explicación fácil y ejemplos",
+    "Distingue siempre entre la materia que circula y la energía que se transforma y se disipa.",
+    "La fotosíntesis no ocurre en la mitocondria: las fases luminosas y la fijación de carbono se realizan en los cloroplastos.",
+    [
+      "6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂",
+      "La ecuación resume la fotosíntesis: el CO₂ y el agua aportan los átomos de la glucosa y se libera oxígeno."
+    ]
+  ],
+  "funciones-vitales": [
+    "t3rMnozvqpA",
+    "Homeostasis: qué es, sistemas que intervienen e importancia",
+    "Cuando analices una respuesta, identifica qué variable se alteró y qué sistema ayuda a corregirla.",
+    "La homeostasis no significa que el organismo permanezca inmóvil: significa que responde para mantener variables dentro de rangos adecuados.",
+    [
+      "Homeostasis = respuestas coordinadas para mantener estables temperatura, agua y glucosa",
+      "El sistema nervioso responde rápido mediante impulsos; el endocrino actúa con hormonas de forma más prolongada."
+    ]
+  ],
+  "genetica-biotecnologia": [
+    "Ktzjjn7KScU",
+    "Genética, cromosomas, ADN y ARN, código genético y mutaciones",
+    "Sigue el flujo de información desde el gen hasta la proteína y desde la célula hasta el organismo.",
+    "Una mutación no siempre cambia el fenotipo: el código genético es redundante y el ambiente también influye en la expresión de los genes.",
+    [
+      "ADN → ARN → proteína",
+      "La transcripción copia la información del ADN en ARN; la traducción convierte la secuencia de codones en una secuencia de aminoácidos."
+    ]
+  ],
+  "problemas-ambientales": [
+    "7ZabN3mHNF4",
+    "Pérdida de biodiversidad: ¿cómo podemos revertirla?",
+    "Distingue causa, consecuencia y acción: no es lo mismo explicar un problema que proponer cómo mitigarlo.",
+    "El cambio climático no se explica por un día caluroso aislado: se refiere a cambios sostenidos en el clima global por alteraciones en la atmósfera y los ciclos de energía.",
+    [
+      "Causa → efecto → respuesta: mitigar reduce causas; adaptarse prepara para los impactos",
+      "Los ecosistemas aportan servicios (agua, polinización, clima); cuidar hábitats y reducir residuos protege esos servicios."
+    ]
+  ],
+  "seleccion-natural": [
+    "24vv1jHj6-w",
+    "La teoría de la evolución de Darwin: la selección natural",
+    "Separa siempre variación, presión selectiva y reproducción diferencial antes de concluir.",
+    "Un individuo no evoluciona durante su vivencia: la evolución ocurre cuando cambian las frecuencias de rasgos heredables en una población.",
+    [
+      "Variación heredable + presión selectiva + reproducción diferencial → cambio en frecuencias",
+      "La selección natural actúa sobre poblaciones a lo largo de generaciones; no es una decisión individual ni produce perfección."
+    ]
+  ],
+  "habitos-saludables": [
+    "YObDqs-RPv0",
+    "Una vida saludable explicada en 12 minutos",
+    "Propón cambios pequeños, realistas y sostenibles en lugar de metas extremas.",
+    "Una imagen corporal saludable no se mide por una sola cifra: el bienestar incluye sueño, energía, vínculos y cuidado del cuerpo.",
+    [
+      "Salud integral = alimentación variada + actividad física + descanso + higiene + bienestar emocional",
+      "Propón cambios pequeños y sostenibles; evita comparar cuerpos o promover dietas restrictivas sin orientación profesional."
+    ]
+  ],
+  "formulacion-inorganica": [
+    "so-FNTd0QY8",
+    "Óxidos, hidróxidos, ácidos y sales: gran resumen",
+    "Clasifica primero por función y después ajusta las cargas para escribir la fórmula.",
+    "El subíndice de una fórmula afecta al elemento o grupo que lo antecede; en Ca(OH)₂ hay dos OH⁻ completos, no dos hidrógenos sueltos.",
+    [
+      "N.º de oxidación: suma de cargas = 0 en un compuesto neutro",
+      "En un ion, la suma de números de oxidación coincide con la carga neta del ion."
+    ]
+  ],
+  "reacciones-ecuaciones": [
+    "wl_HCBxpBs0",
+    "Balanceo de ecuaciones por tanteo",
+    "Cuenta los átomos de cada elemento en una tabla antes y después de ajustar coeficientes.",
+    "Cambiar un subíndice modifica la sustancia; para balancear solo se cambian los coeficientes que van delante de las fórmulas.",
+    [
+      "Masa de reactivos = masa de productos",
+      "En un sistema cerrado, la materia se conserva porque los átomos solo se reorganizan."
+    ]
+  ],
+  "estequiometria": [
+    "zbnuVA6krYM",
+    "Estequiometría desde cero: mol, masa molar y reactivo limitante",
+    "Escribe siempre la ecuación balanceada y convierte a moles antes de aplicar la proporción. En disoluciones, pasa de volumen a moles usando la molaridad.",
+    "Los coeficientes de una ecuación indican moles, no gramos; para pasar de moles a gramos usa la masa molar. En disoluciones, la concentración molar c se calcula dividiendo los moles de soluto entre los litros de disolución.",
+    [
+      "n = m / M · m = n × M · c = n / V",
+      "Para convertir entre masa y cantidad de sustancia, usa m en gramos, M para la masa molar en g/mol y n en mol. Para hallar la concentración molar c en mol/L, divide los moles de soluto n entre el volumen final V de la disolución en litros."
+    ]
+  ],
+  "cinetica": [
+    "iJbVzyKWxPs",
+    "Cinética química: velocidad de reacción",
+    "Relaciona cada factor con una de estas dos ideas: más choques o choques con más energía.",
+    "Un catalizador acelera la reacción, pero no aumenta la cantidad máxima de producto que se puede obtener al final.",
+    [
+      "v = Δ[ ] / Δt",
+      "La velocidad relaciona el cambio de concentración de una especie con el tiempo transcurrido."
+    ]
+  ],
+  "historia-quimica-organica": [
+    "FUjHB7S8L4w",
+    "La química orgánica: ¿qué es, qué estudia y cómo surgió?",
+    "Relaciona cada propiedad con la estructura del carbono: enlaces, cadenas y disposición de los átomos.",
+    "Que una sustancia contenga carbono no la convierte automáticamente en orgánica: el CO₂ y los carbonatos suelen estudiarse como inorgánicos.",
+    [
+      "Carbono tetravalente + catenación → gran variedad de compuestos orgánicos",
+      "El tipo de enlace y la estructura explican propiedades; no todo compuesto con carbono es orgánico (CO₂, carbonatos)."
+    ]
+  ],
+  "hidrocarburos": [
+    "t1Oq9V8RhHU",
+    "Alcanos, alquenos y alquinos: nomenclatura y formulación orgánica",
+    "Cuenta primero los carbonos de la cadena principal y después identifica dobles o triples enlaces.",
+    "Un alcano no tiene enlaces múltiples entre carbonos; si aparece un doble o triple enlace cambia la terminación y se reduce el número de hidrógenos.",
+    [
+      "Alcanos CₙH₂ₙ₊₂ · Alquenos CₙH₂ₙ · Alquinos CₙH₂ₙ₋₂",
+      "Estas fórmulas generales corresponden a hidrocarburos acíclicos con un solo enlace múltiple cuando aplica."
+    ]
+  ],
+  "funciones-oxigenadas": [
+    "i4Z7HFPDV9U",
+    "Nomenclatura orgánica: alcoholes, aldehídos, cetonas, ácidos carboxílicos, ésteres y éteres",
+    "Identifica primero el grupo funcional y después decide la familia y la terminación del nombre.",
+    "Un aldehído tiene el carbonilo en el extremo de la cadena unido a un hidrógeno; una cetona lo tiene unido a dos carbonos.",
+    [
+      "–OH alcohol · –CHO aldehído · –CO– cetona · –COOH ácido · –COO– éster",
+      "El grupo funcional define la familia orgánica y orienta sus propiedades y reacciones principales."
+    ]
+  ],
+  "bioquimica": [
+    "LxpDqhqHGP4",
+    "Biomoléculas: función de carbohidratos, lípidos, proteínas y ácidos nucleicos",
+    "Asocia cada biomolécula con su unidad, una función y un ejemplo cotidiano o celular.",
+    "Las proteínas no son solo alimento: cumplen funciones enzimáticas, de transporte, defensa, movimiento y estructura.",
+    [
+      "Monómeros → polímeros: monosacáridos → carbohidratos; aminoácidos → proteínas; nucleótidos → ácidos nucleicos",
+      "La unión de monómeros forma macromoléculas; los lípidos suelen ser moléculas de reserva o estructurales no poliméricas."
+    ]
+  ],
+  "circulacion": [
+    "t3iBBp3J744",
+    "Respiración, circulación, digestión y excreción en animales",
+    "Distingue transporte (llevar sustancias) de intercambio (paso a través de una superficie) y de respiración celular.",
+    "Respirar no es solo mover aire: la ventilación acerca el aire a los alvéolos, pero la respiración celular ocurre dentro de las células para obtener ATP.",
+    [
+      "Transporte de sustancias: difusión en organismos pequeños · xilema y floema en plantas · sistema circulatorio en animales",
+      "El xilema lleva agua y minerales; el floema transporta savia elaborada. En animales, la sangre transporta gases, nutrientes y desechos."
+    ]
+  ],
+  "excrecion": [
+    "8BAmT5Fkbyw",
+    "El aparato urinario, nefronas, riñón, uréteres y vejiga",
+    "Relaciona cada estructura —riñón, nefrón, uréter, vejiga, uretra— con su función.",
+    "La orina no es simplemente agua con desechos: su volumen y concentración cambian según el agua, las sales y otras sustancias que el cuerpo necesita conservar o eliminar.",
+    [
+      "Excreción = eliminación de desechos metabólicos · Defecación = eliminación de materia no digerida",
+      "La excreción incluye riñones, pulmones, piel e hígado; la defecación pertenece al sistema digestivo."
+    ]
+  ],
+  "locomocion": [
+    "vD02JhfsMQU",
+    "El aparato locomotor explicado: sus partes y funcionamiento",
+    "Asocia cada movimiento con hueso, articulación y músculo antagonista.",
+    "Un músculo solo tira cuando se contrae; no puede empujar. Por eso el cuerpo usa pares de músculos que producen movimientos opuestos.",
+    [
+      "Huesos + articulaciones + músculos = movimiento coordinado",
+      "Los huesos actúan como palancas, las articulaciones como puntos de apoyo y los músculos generan la fuerza al contraerse."
+    ]
+  ],
+  "ecosistemas": [
+    "TXIEq5AJKq4",
+    "Factores bióticos y abióticos: características y ejemplos",
+    "Separa en cada caso los factores vivos, los no vivos y las relaciones que los conectan.",
+    "En una cadena trófica la energía fluye y se disipa, mientras que la materia puede reciclarse mediante descomponedores y ciclos biogeoquímicos.",
+    [
+      "Ecosistema = biocenosis (seres vivos) + biotopo (medio físico)",
+      "Los factores bióticos y abióticos interactúan; un cambio en uno puede afectar a todo el ecosistema."
+    ]
+  ],
+  "estructura-atomica": [
+    "8lX8FjjLKhc",
+    "Modelos atómicos: Dalton, Thomson, Rutherford, Bohr y Chadwick",
+    "Relaciona cada modelo con la evidencia que lo apoyó y con una limitación.",
+    "El modelo planetario de Bohr es una simplificación útil: en el modelo actual los electrones se describen mediante orbitales de probabilidad, no como planetas en órbitas fijas.",
+    [
+      "Z = número de protones · A = protones + neutrones",
+      "En un átomo neutro, electrones = protones; un ion tiene carga por ganancia o pérdida de electrones."
+    ]
+  ],
+  "tabla-periodica": [
+    "qrb0apkL-iE",
+    "Tabla periódica: organización y clasificación de los elementos",
+    "Ubica primero el periodo (número de niveles) y después el grupo (electrones de valencia en los grupos principales).",
+    "La tabla actual se ordena por número atómico creciente, no simplemente por masa atómica; algunos pares se invierten respecto a la masa.",
+    [
+      "Grupo = columna (electrones de valencia en grupos principales) · Periodo = fila (niveles ocupados)",
+      "Los elementos de un mismo grupo tienen propiedades químicas semejantes; los de un mismo periodo las cambian de forma gradual."
+    ]
+  ],
+  "leyes-periodicas": [
+    "YPR7VruMh8s",
+    "Radio atómico, energía de ionización, afinidad electrónica y electronegatividad",
+    "Dibuja una flecha hacia la derecha y otra hacia abajo en la tabla y asígnales el aumento o la disminución de cada propiedad.",
+    "Las tendencias periódicas tienen excepciones y no reemplazan la observación: se explican por niveles de energía, carga nuclear efectiva y configuración electrónica.",
+    [
+      "Radio atómico: ↑ al bajar en un grupo y ↓ al avanzar a la derecha en un periodo",
+      "Electronegatividad y energía de ionización: ↑ hacia la derecha y ↑ hacia arriba en la tabla."
+    ]
+  ],
+  "configuracion-electronica": [
+    "qrb0apkL-iE",
+    "Electrones de valencia y tabla periódica",
+    "Mira el grupo y el periodo del elemento antes de intentar explicar su comportamiento.",
+    "En 7.º basta reconocer los electrones de la última capa y su relación con el grupo; el detalle de la configuración electrónica se estudia en 10.º.",
+    [
+      "Criterios para relacionar electrones de valencia y tabla periódica",
+      "En los grupos principales, el número de grupo se relaciona con los electrones de valencia; el periodo indica las capas ocupadas. La configuración electrónica detallada se estudia en 10.º."
+    ]
+  ],
+  "reproduccion": [
+    "XE4JnfIVOrM",
+    "Reproducción asexual y sexual",
+    "Compara siempre progenitores, mecanismo celular y variabilidad que produce cada forma de reproducción.",
+    "La reproducción sexual no garantiza supervivencia individual: aumenta la variabilidad de la descendencia, lo que puede favorecer la respuesta de la población ante cambios ambientales.",
+    [
+      "Mitosis conserva el número de cromosomas · Meiosis lo reduce a la mitad y forma gametos",
+      "La variabilidad de la reproducción sexual proviene de la meiosis, la combinación de gametos y la fecundación."
+    ]
+  ],
+  "transmision-informacion-genetica": [
+    "x_xjbaibv24",
+    "Herencia mendeliana (leyes de Mendel)",
+    "Escribe siempre los gametos posibles antes de llenar el cuadro de Punnett.",
+    "Un cruce da proporciones esperadas para muchos descendientes; en una familia con pocos hijos las frecuencias observadas pueden alejarse de esos valores por azar.",
+    [
+      "Genotipo: combinación de alelos · Fenotipo: característica observable resultante del genotipo y el ambiente",
+      "En Aa × Aa la proporción genotípica es 1 AA : 2 Aa : 1 aa y la fenotípica es 3 dominante : 1 recesivo."
+    ]
+  ],
+  "sistema-nervioso": [
+    "L9blnjOdf44",
+    "El sistema nervioso explicado fácil",
+    "Ordena siempre el recorrido: receptor → vía sensitiva → integración → vía motora → efector.",
+    "El sistema nervioso y el endocrino no compiten: el primero suele responder rápido y de forma localizada; el segundo actúa más lentamente mediante hormonas y suele tener efectos más duraderos.",
+    [
+      "Neurona = dendritas (reciben) + cuerpo celular + axón (conduce) + terminaciones sinápticas",
+      "Arco reflejo: receptor → neurona sensitiva → centro integrador → neurona motora → músculo o glándula."
+    ]
+  ],
+  "diversidad-ecosistemas": [
+    "J7qK91ByiR8",
+    "Ecología y poblaciones: capacidad de carga y crecimiento",
+    "Relaciona cada cambio con natalidad, mortalidad, inmigración o emigración antes de concluir.",
+    "Una población puede crecer rápido al inicio, pero los recursos limitados impiden un crecimiento exponencial indefinido; la capacidad de carga no es un número fijo para siempre.",
+    [
+      "Densidad = número de individuos / área o volumen",
+      "Crecimiento poblacional = natalidad + inmigración − mortalidad − emigración; los recursos regulan el crecimiento."
+    ]
+  ],
+  "enlaces-quimicos": [
+    "e5gLXzJclVY",
+    "Enlace químico: enlace iónico y covalente y regla del octeto",
+    "Piensa en tres ejemplos: en la sal se atraen iones de cargas opuestas, en el agua se comparten electrones y en el cobre algunos electrones pueden moverse.",
+    "Cuando la sal deja de verse al disolverse, sus iones siguen allí. Ahora pueden moverse por el agua.",
+    [
+      "Observa el material y busca qué partículas podrían moverse.",
+      "Si hay una corriente en el cobre, pueden moverse electrones. En el agua con sal pueden moverse iones. Usa una observación para apoyar tu explicación.",
+      "Criterios para explicar lo observado"
+    ]
+  ],
+  "gases-propiedades": [
+    "UuCyk-uLrCA",
+    "Teoría cinético-molecular de los gases",
+    "Antes de explicar un cambio, identifica si el aire puede escapar y si el recipiente puede cambiar de tamaño.",
+    "El aire sí ocupa espacio. Al comprimirlo en una jeringa tapada, acercas sus partículas sin achicarlas.",
+    [
+      "Compara el antes y el después",
+      "Si el recipiente está cerrado, se conserva la cantidad de gas. Describe qué cambia en la separación entre sus partículas, cómo se mueven y cómo empujan las paredes.",
+      "Criterios de observación"
+    ]
+  ],
+  "leyes-gases": [
+    "SoDg3UDBqYU",
+    "Leyes de los gases: relaciones entre presión, volumen y temperatura",
+    "Observa qué variable cambia y qué permanece igual; descríbelo con palabras antes de calcular.",
+    "En 8.º no se memorizan fórmulas ni se usa la ecuación del gas ideal. Se comparan situaciones cotidianas de forma cualitativa.",
+    [
+      "Criterios para describir los cambios de un gas",
+      "Si se comprime un gas, la presión aumenta; si se calienta a presión constante, tiende a expandirse; si se calienta en un recipiente rígido, la presión aumenta. Las ecuaciones se trabajan en 10.º."
+    ]
+  ],
+  "liquidos-solidos": [
+    "atWJHudlQT4",
+    "Propiedades de los sólidos y líquidos",
+    "Compara en las mismas condiciones. Mira si el material conserva su forma, cuánto tarda en fluir y qué pasa al enfriarlo.",
+    "Un charco se seca aunque el agua esté lejos de hervir. Parte del agua pasa al aire desde la superficie.",
+    [
+      "Compara el movimiento de las partículas.",
+      "En un líquido pueden deslizarse unas junto a otras. En un sólido vibran cerca de sus lugares. Usa esa diferencia para explicar lo que ves al inclinar un vaso con agua y hielo.",
+      "Criterios para explicar lo observado"
     ]
   ]
 }

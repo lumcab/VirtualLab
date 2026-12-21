@@ -99,3 +99,14 @@ OpenCode aportó una revisión independiente de criterios con Muse Ember 1.1 Fre
 - Se probaron los filtros combinados de Física y Mecánica de fluidos, la búsqueda por texto y los estados de Biología y Química. Las seis aplicaciones de sexto a noveno permanecen visibles sin asignación de materia.
 - Se comprobaron los enlaces de ida y vuelta entre las lecciones de Física y el catálogo, la evaluación interactiva y el anexo de evidencias en las 19 fichas.
 - El verificador registró 111 páginas, 82 temas del catálogo y 19 guías aplicadas, con cero errores. Las pruebas de Física y la comprobación de regeneración de las fichas también pasaron.
+
+## Revisión integral del 21 de diciembre de 2026
+
+- El verificador pasó en 190 páginas, 94 temas del catálogo y 35 guías aplicadas. Comprobó enlaces, anclas, sintaxis JavaScript, encabezados principales, nombres de los medios, referencias ARIA y enlaces del directorio de laboratorios.
+- Se comprobó en el HTML de las 142 lecciones la presencia de pregunta inicial, mapa en el orden de lectura, video, recurso avanzado, proyecto y navegación al pie. La salida del generador se comparó en memoria con los archivos generados en el repositorio y no presentó diferencias.
+- Los 201 ejercicios de opción múltiple del generador de Ciencias tienen respuesta marcada y una pista específica. Veintinueve lecciones que enlazaban solo al catálogo ahora cuentan con una propuesta o una guía concreta.
+- Se verificó el enlace de 161 miniaturas al video correspondiente. Las pruebas de Física cubren la apertura del reproductor tras el clic en HTTPS, el enlace alternativo con archivo local, nueve lecciones, 45 preguntas y 22 retos numéricos.
+- En Química de 8.º, Enlaces químicos, Líquidos y sólidos y Los gases y sus propiedades parten de situaciones cotidianas, predicciones y explicaciones. En 9.º se añadió una lectura introductoria de ppm y se simplificó la introducción a compuestos inorgánicos. Ecosistemas de 7.º compara fotosíntesis y respiración y explica el papel de los microorganismos en el ciclo del nitrógeno.
+- Matemáticas de 7.º tiene una lección propia de potencias y raíces de racionales. Fracciones, Ecuaciones y Tablas y gráficos incluyen siete prácticas con accesos por grado desde los índices.
+
+La revisión visual en escritorio y móvil queda pendiente. El navegador integrado bloqueó el acceso a los archivos locales. La comprobación de enlaces externos se limitó a su presencia, al destino configurado y a las pruebas locales del reproductor. La reproducción dentro de la página y la disponibilidad de cada video y simulación requieren una comprobación en navegador.

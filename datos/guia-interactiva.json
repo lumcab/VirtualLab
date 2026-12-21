@@ -29,6 +29,67 @@
       2000,
       6000,
       8000
+    ],
+    "project": {
+      "title": "Planeando una salida con proporciones",
+      "question": "¿Cómo calcular costos y tiempos cuando cambian la cantidad de personas o de equipos?",
+      "materials": "Hoja, calculadora y datos hipotéticos de precios y tiempos.",
+      "steps": [
+        "Elige un precio unitario o una cantidad de trabajo total para una salida escolar.",
+        "Construye una tabla para diferentes cantidades de estudiantes o equipos y clasifica cada relación como directa o inversa.",
+        "Representa la relación con una gráfica y explica qué significa la constante de proporcionalidad."
+      ],
+      "delivery": "Tabla, gráfica, identificación de relaciones directas o inversas y una recomendación justificada."
+    },
+    "extra_practice": [
+      {
+        "question": "Si 3 kg de arroz cuestan $9.000, ¿cuánto cuestan 5 kg al mismo precio unitario?",
+        "options": [
+          "$12.000",
+          "$15.000",
+          "$18.000",
+          "$9.000"
+        ],
+        "answer": "B) $15.000",
+        "hint": "Calcula primero el precio de 1 kg.",
+        "steps": [
+          "El precio por kilogramo es 9.000 ÷ 3 = 3.000.",
+          "Para 5 kg: 5 × 3.000 = 15.000.",
+          "La relación es directamente proporcional."
+        ]
+      },
+      {
+        "question": "Si 4 obreros hacen una obra en 12 días trabajando al mismo ritmo, ¿cuánto tardan 6 obreros?",
+        "options": [
+          "6 días",
+          "8 días",
+          "12 días",
+          "18 días"
+        ],
+        "answer": "B) 8 días",
+        "hint": "La cantidad de trabajadores y el tiempo son inversamente proporcionales.",
+        "steps": [
+          "El trabajo total es 4 × 12 = 48 días-obrero.",
+          "Con 6 obreros: 48 ÷ 6 = 8 días.",
+          "Más trabajadores tardan menos tiempo."
+        ]
+      },
+      {
+        "question": "¿Cuál de estas relaciones entre x e y es inversamente proporcional?",
+        "options": [
+          "y/x = 4",
+          "x · y = 24",
+          "y = 3x",
+          "y = x + 5"
+        ],
+        "answer": "B) x · y = 24",
+        "hint": "En una proporcionalidad inversa el producto de las dos variables es constante.",
+        "steps": [
+          "Si x aumenta al doble, y debe reducirse a la mitad.",
+          "El producto x · y permanece constante.",
+          "x · y = 24 representa una proporcionalidad inversa."
+        ]
+      }
     ]
   },
   "lenguaje-algebraico-y-polinomios": {
@@ -61,6 +122,67 @@
       12,
       20,
       32
+    ],
+    "project": {
+      "title": "Fórmulas para predecir un costo escolar",
+      "question": "¿Cómo representar con una expresión algebraica el costo de una actividad antes de saber cuántas personas participarán?",
+      "materials": "Hoja, calculadora y una tabla de precios hipotéticos.",
+      "steps": [
+        "Elige un costo fijo, por ejemplo alquiler de un espacio o transporte, y un costo variable por persona.",
+        "Escribe una expresión con x para el total y evalúala para 5, 10 y 20 participantes.",
+        "Simplifica la expresión si hay varios cargos repetidos y explica qué representa cada término."
+      ],
+      "delivery": "Expresión algebraica, tabla de valores, cálculo para tres cantidades y explicación del significado de cada término."
+    },
+    "extra_practice": [
+      {
+        "question": "Simplifica 3x + 5x − 2x.",
+        "options": [
+          "6x",
+          "10x",
+          "6x³",
+          "8x"
+        ],
+        "answer": "A) 6x",
+        "hint": "Combina solo los términos semejantes: todos tienen la misma parte literal x.",
+        "steps": [
+          "Suma los coeficientes: 3 + 5 = 8.",
+          "Resta el coeficiente de −2x: 8 − 2 = 6.",
+          "El resultado es 6x."
+        ]
+      },
+      {
+        "question": "Evalúa 2x² + 1 cuando x = 3.",
+        "options": [
+          "19",
+          "37",
+          "13",
+          "18"
+        ],
+        "answer": "A) 19",
+        "hint": "Resuelve primero la potencia y después multiplica por 2 y suma 1.",
+        "steps": [
+          "x² = 3² = 9.",
+          "2x² = 2 × 9 = 18.",
+          "18 + 1 = 19."
+        ]
+      },
+      {
+        "question": "¿Cuál es el resultado de 4(x + 2)?",
+        "options": [
+          "4x + 2",
+          "4x + 8",
+          "4x + 6",
+          "x + 8"
+        ],
+        "answer": "B) 4x + 8",
+        "hint": "Multiplica el 4 por cada término dentro del paréntesis.",
+        "steps": [
+          "4 × x = 4x.",
+          "4 × 2 = 8.",
+          "Por tanto, 4(x + 2) = 4x + 8."
+        ]
+      }
     ]
   },
   "productos-notables-y-factorizacion": {
@@ -93,6 +215,67 @@
       2,
       8,
       16
+    ],
+    "project": {
+      "title": "Patrones para calcular áreas sin multiplicar todo",
+      "question": "¿Cómo usar productos notables para calcular el área de un cuadrado ampliado y comprobar la factorización de una diferencia de cuadrados?",
+      "materials": "Papel cuadriculado, colores y regla.",
+      "steps": [
+        "Dibuja un cuadrado de lado a y amplíalo añadiendo tiras de ancho b en dos lados y una esquina.",
+        "Expresa el área total como suma de las cuatro regiones y compárala con (a + b)².",
+        "Elige valores numéricos para a y b, calcula el área de ambas formas y explica por qué aparecen los términos 2ab y b²."
+      ],
+      "delivery": "Dibujo con regiones rotuladas, desarrollo algebraico, comprobación numérica y explicación del patrón."
+    },
+    "extra_practice": [
+      {
+        "question": "¿Cuál es el desarrollo de (x + 5)²?",
+        "options": [
+          "x² + 25",
+          "x² + 10x + 25",
+          "x² + 5x + 25",
+          "x² + 10x + 10"
+        ],
+        "answer": "B) x² + 10x + 25",
+        "hint": "Usa (a + b)² = a² + 2ab + b² con a = x y b = 5.",
+        "steps": [
+          "a² = x² y b² = 25.",
+          "El término central es 2ab = 2 × x × 5 = 10x.",
+          "Entonces (x + 5)² = x² + 10x + 25."
+        ]
+      },
+      {
+        "question": "¿Cuál es la factorización de x² − 49?",
+        "options": [
+          "(x − 7)²",
+          "(x − 7)(x + 7)",
+          "(x + 49)(x − 1)",
+          "x(x − 49)"
+        ],
+        "answer": "B) (x − 7)(x + 7)",
+        "hint": "Reconoce una diferencia de cuadrados: a² − b² = (a − b)(a + b).",
+        "steps": [
+          "x² = x · x y 49 = 7².",
+          "x² − 49 = (x − 7)(x + 7).",
+          "Al multiplicar se cancelan −7x y +7x y queda x² − 49."
+        ]
+      },
+      {
+        "question": "¿Cuál es el resultado de (2x + 3)(2x − 3)?",
+        "options": [
+          "4x² − 9",
+          "4x² + 9",
+          "2x² − 9",
+          "4x² − 6x − 9"
+        ],
+        "answer": "A) 4x² − 9",
+        "hint": "Aplica la diferencia de cuadrados con a = 2x y b = 3.",
+        "steps": [
+          "(2x)² = 4x².",
+          "3² = 9.",
+          "El resultado es 4x² − 9; los términos cruzados se cancelan."
+        ]
+      }
     ]
   },
   "funciones-racionales-y-restricciones": {
@@ -125,6 +308,67 @@
       -3,
       0,
       1
+    ],
+    "project": {
+      "title": "Funciones racionales en una factura de servicios",
+      "question": "¿Cómo cambia el costo promedio por unidad cuando aumenta la cantidad de unidades consumidas?",
+      "materials": "Hoja cuadriculada, calculadora y una tabla de consumo hipotética.",
+      "steps": [
+        "Modela el costo promedio como C(x) = (5000 + 800x)/x, donde x es la cantidad de unidades.",
+        "Evalúa C(x) para x = 1, 2, 5, 10 y 20. Anota qué le ocurre al denominador y al valor de la función.",
+        "Explica qué restricción tiene x en este contexto y qué representa la asíntota horizontal cuando x crece."
+      ],
+      "delivery": "Tabla de valores, gráfica aproximada y explicación del dominio y de la asíntota en el contexto."
+    },
+    "extra_practice": [
+      {
+        "question": "¿Qué valores se excluyen del dominio de f(x) = (x + 2)/(x² − 4)?",
+        "options": [
+          "Solo x = −2",
+          "Solo x = 2",
+          "x = −2 y x = 2",
+          "x = 0"
+        ],
+        "answer": "C) x = −2 y x = 2",
+        "hint": "Antes de simplificar, iguala a cero el denominador original.",
+        "steps": [
+          "Factoriza el denominador: x² − 4 = (x − 2)(x + 2).",
+          "El denominador se anula en x = 2 y en x = −2.",
+          "Aunque el factor x + 2 se cancele, ambos valores siguen excluidos de la expresión original."
+        ]
+      },
+      {
+        "question": "En f(x) = (x² − 1)/(x − 1), ¿qué ocurre en x = 1?",
+        "options": [
+          "Hay una asíntota vertical",
+          "Hay un hueco en la gráfica",
+          "f(1) = 2",
+          "f(1) = 0"
+        ],
+        "answer": "B) Hay un hueco en la gráfica",
+        "hint": "Factoriza el numerador y observa si el factor común se cancela.",
+        "steps": [
+          "x² − 1 = (x − 1)(x + 1), entonces la expresión equivale a x + 1 para x ≠ 1.",
+          "En x = 1 el denominador original es cero; la función no está definida.",
+          "Los valores cercanos se acercan a 2, pero el punto (1, 2) queda como hueco."
+        ]
+      },
+      {
+        "question": "¿Cuál es la asíntota vertical de f(x) = 3/(x + 5)?",
+        "options": [
+          "x = 5",
+          "x = −5",
+          "y = 0",
+          "x = 3"
+        ],
+        "answer": "B) x = −5",
+        "hint": "La asíntota vertical aparece donde el denominador se anula y el numerador no.",
+        "steps": [
+          "El denominador x + 5 es cero cuando x = −5.",
+          "El numerador es 3, distinto de cero, así que la gráfica crece o decrece sin cota junto a esa recta.",
+          "La asíntota vertical es x = −5."
+        ]
+      }
     ]
   },
   "limites-y-continuidad": {
@@ -157,6 +401,67 @@
       2,
       5,
       6
+    ],
+    "project": {
+      "title": "Aproximaciones en una tabla de laboratorio",
+      "question": "¿Cómo se comporta una función cerca de un valor aunque no sepamos exactamente cuánto vale en ese punto?",
+      "materials": "Calculadora, hoja de cálculo o tabla hecha a mano y papel milimetrado.",
+      "steps": [
+        "Elige una función polinómica sencilla y evalúala en valores cada vez más cercanos a un punto por izquierda y por derecha.",
+        "Registra los resultados en una tabla con tres columnas: aproximación por izquierda, punto y aproximación por derecha.",
+        "Compara los límites laterales y explica si la función parece continua y por qué."
+      ],
+      "delivery": "Tabla de valores, gráfica y conclusión escrita sobre el límite y la continuidad en el punto."
+    },
+    "extra_practice": [
+      {
+        "question": "Calcula lim(x → 3) (2x + 1).",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "3"
+        ],
+        "answer": "B) 7",
+        "hint": "Es una función polinómica; evalúa directamente.",
+        "steps": [
+          "La función 2x + 1 es continua en todos los reales.",
+          "Sustituye x = 3: 2 × 3 + 1 = 7.",
+          "El límite es 7."
+        ]
+      },
+      {
+        "question": "¿Qué ocurre con lim(x → 0) 1/x?",
+        "options": [
+          "Es 0",
+          "Es 1",
+          "No existe como número real: crece sin cota en valor absoluto",
+          "Es siempre +∞ por ambos lados"
+        ],
+        "answer": "C) No existe como número real: crece sin cota en valor absoluto",
+        "hint": "Observa los valores por izquierda y por derecha del cero.",
+        "steps": [
+          "Por la derecha, 1/x toma valores positivos cada vez más grandes.",
+          "Por la izquierda, 1/x toma valores negativos cada vez más grandes en valor absoluto.",
+          "Los límites laterales no coinciden y no existe un número real como límite."
+        ]
+      },
+      {
+        "question": "Para que una función f sea continua en x = a se necesita que…",
+        "options": [
+          "Solo exista f(a)",
+          "Exista el límite en a y sea igual a f(a)",
+          "Sea derivable en todos los reales",
+          "El denominador sea distinto de cero"
+        ],
+        "answer": "B) Exista el límite en a y sea igual a f(a)",
+        "hint": "La continuidad exige que la gráfica no tenga salto ni hueco en el punto.",
+        "steps": [
+          "Debe existir f(a).",
+          "Debe existir el límite de f(x) cuando x → a.",
+          "Ambos valores deben coincidir: lim(x → a) f(x) = f(a)."
+        ]
+      }
     ]
   },
   "derivadas-y-tasas-de-cambio": {
@@ -189,6 +494,67 @@
       2,
       4,
       16
+    ],
+    "project": {
+      "title": "Pendientes que describen un movimiento",
+      "question": "¿Qué información aporta la pendiente de la recta tangente en una gráfica de posición contra tiempo?",
+      "materials": "Hoja cuadriculada, regla y datos hipotéticos de posición y tiempo.",
+      "steps": [
+        "Construye una tabla con datos de posición para tiempos cercanos a 2 s, por ejemplo 1,9; 1,99; 2,01 y 2,1.",
+        "Calcula la pendiente entre pares de puntos y observa a qué valor se acerca cuando el intervalo se reduce.",
+        "Relaciona el resultado con la velocidad instantánea y explica por qué la tangente no es la altura de la curva."
+      ],
+      "delivery": "Tabla de pendientes, gráfica con secantes y tangente, y explicación de la diferencia entre valor y tasa de cambio."
+    },
+    "extra_practice": [
+      {
+        "question": "Si f(x) = 3x², ¿cuál es f′(x)?",
+        "options": [
+          "6x",
+          "3x",
+          "6x²",
+          "x³"
+        ],
+        "answer": "A) 6x",
+        "hint": "Aplica la regla de la potencia: si f(x) = axⁿ, entonces f′(x) = an xⁿ⁻¹.",
+        "steps": [
+          "El coeficiente es 3 y el exponente es 2.",
+          "Multiplica 3 × 2 y resta 1 al exponente: 6x¹.",
+          "Por tanto, f′(x) = 6x."
+        ]
+      },
+      {
+        "question": "La pendiente de la recta tangente a f(x) = x² en x = 3 es…",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "12"
+        ],
+        "answer": "B) 6",
+        "hint": "Deriva primero y luego sustituye x = 3.",
+        "steps": [
+          "f′(x) = 2x.",
+          "f′(3) = 2 × 3 = 6.",
+          "La altura de la curva es 9, pero la pendiente de la tangente es 6."
+        ]
+      },
+      {
+        "question": "En una gráfica de posición frente al tiempo, la derivada representa…",
+        "options": [
+          "La distancia total",
+          "La velocidad instantánea",
+          "La aceleración constante",
+          "El promedio de las posiciones"
+        ],
+        "answer": "B) La velocidad instantánea",
+        "hint": "Piensa en la razón entre cambio de posición y cambio de tiempo.",
+        "steps": [
+          "La derivada de la posición respecto al tiempo es el límite de Δx/Δt.",
+          "Ese límite corresponde a la velocidad instantánea.",
+          "La aceleración sería la derivada de la velocidad."
+        ]
+      }
     ]
   },
   "area-y-acumulacion-introduccion-a-la-integral": {
@@ -221,6 +587,67 @@
       5,
       6,
       11
+    ],
+    "project": {
+      "title": "Reconstruir una distancia con datos de rapidez",
+      "question": "¿Cómo estimar la distancia recorrida si solo conoces la rapidez en varios instantes?",
+      "materials": "Tabla de datos hipotéticos, papel milimetrado y calculadora.",
+      "steps": [
+        "Usa una tabla de rapidez en m/s para tiempos de 0 a 6 s, con cambios de rapidez por tramos.",
+        "Dibuja los datos y aproxima el área bajo la curva con rectángulos de distinto ancho.",
+        "Compara las aproximaciones y explica qué ocurre con el resultado cuando los rectángulos son más estrechos."
+      ],
+      "delivery": "Gráfica con rectángulos, suma de áreas, comparación entre aproximaciones y conclusión sobre el área como distancia."
+    },
+    "extra_practice": [
+      {
+        "question": "Una rapidez constante de 4 m/s durante 3 s corresponde a un área bajo la gráfica de…",
+        "options": [
+          "12 m/s²",
+          "12 m",
+          "4 m",
+          "7 m"
+        ],
+        "answer": "B) 12 m",
+        "hint": "En una gráfica rapidez-tiempo, el área tiene unidades de (m/s) × s = m.",
+        "steps": [
+          "El área del rectángulo es base × altura.",
+          "base = 3 s y altura = 4 m/s.",
+          "Área = 3 × 4 = 12 m, que representa la distancia recorrida."
+        ]
+      },
+      {
+        "question": "¿Cuánto vale ∫₀² 2x dx?",
+        "options": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "answer": "B) 4",
+        "hint": "Busca una función cuya derivada sea 2x.",
+        "steps": [
+          "Una antiderivada de 2x es x².",
+          "Evalúa entre 0 y 2: 2² − 0² = 4.",
+          "El área con signo es 4."
+        ]
+      },
+      {
+        "question": "Si f(x) es positiva en [a, b], el área entre la gráfica y el eje x se aproxima sumando…",
+        "options": [
+          "Pendientes de tangentes",
+          "Áreas de rectángulos",
+          "Productos escalares",
+          "Promedios de ángulos"
+        ],
+        "answer": "B) Áreas de rectángulos",
+        "hint": "Piensa en la suma de Riemann.",
+        "steps": [
+          "Se divide el intervalo en subintervalos.",
+          "En cada uno se forma un rectángulo cuya altura es un valor de f(x).",
+          "Al sumar las áreas y hacer los subintervalos más pequeños se aproxima la integral."
+        ]
+      }
     ]
   },
   "media-mediana-y-moda": {
@@ -253,6 +680,67 @@
       4,
       6,
       12
+    ],
+    "project": {
+      "title": "¿Cuál es el tiempo típico de traslado al colegio?",
+      "question": "¿Cómo cambian la media, la mediana y la moda cuando hay datos extremos?",
+      "materials": "Tabla de datos hipotéticos o encuesta anónima, calculadora y hoja cuadriculada.",
+      "steps": [
+        "Reúne al menos 10 tiempos de traslado hipotéticos o de una encuesta anónima.",
+        "Calcula media, mediana y moda; luego cambia un dato por un valor extremo y vuelve a calcularlas.",
+        "Explica qué medida describe mejor el caso típico y por qué la media puede alterarse tanto."
+      ],
+      "delivery": "Tabla ordenada, cálculos de las tres medidas, comparación antes y después del dato extremo y conclusión."
+    },
+    "extra_practice": [
+      {
+        "question": "Para los datos 2, 4, 4, 6 y 10, ¿cuál es la mediana?",
+        "options": [
+          "4",
+          "5,2",
+          "6",
+          "10"
+        ],
+        "answer": "A) 4",
+        "hint": "Ordena los datos y busca el valor central.",
+        "steps": [
+          "Los datos ya están ordenados: 2, 4, 4, 6, 10.",
+          "El valor central es el tercero: 4.",
+          "La media es 5,2, pero la mediana es 4."
+        ]
+      },
+      {
+        "question": "En los datos 3, 5, 7, 9, 11 y 40, ¿qué medida cambia más por el valor 40?",
+        "options": [
+          "La media",
+          "La mediana",
+          "La moda",
+          "Ninguna cambia"
+        ],
+        "answer": "A) La media",
+        "hint": "La media usa todos los datos y es sensible a los extremos.",
+        "steps": [
+          "La mediana queda entre 7 y 9; la moda no existe o no se altera por 40.",
+          "La media suma todos los valores y reparte entre 6.",
+          "Un dato extremo grande aumenta mucho la media."
+        ]
+      },
+      {
+        "question": "Para 1, 2, 2, 3, 4, 4 y 4, ¿cuál es la moda?",
+        "options": [
+          "4",
+          "3",
+          "2,86",
+          "2"
+        ],
+        "answer": "A) 4",
+        "hint": "La moda es el dato que aparece con mayor frecuencia.",
+        "steps": [
+          "Cuenta las apariciones: 1 una vez, 2 dos veces, 3 una vez y 4 tres veces.",
+          "El valor con mayor frecuencia es 4.",
+          "Por tanto, la moda es 4."
+        ]
+      }
     ]
   },
   "probabilidad-condicional-e-independencia": {
@@ -285,6 +773,67 @@
       2,
       6,
       10
+    ],
+    "project": {
+      "title": "Probabilidad en encuestas de dos variables",
+      "question": "¿Cómo cambia la probabilidad de una característica cuando sabemos que se cumple otra condición?",
+      "materials": "Tabla de contingencia con datos hipotéticos o de una encuesta escolar anónima.",
+      "steps": [
+        "Construye una tabla de doble entrada, por ejemplo medio de transporte y puntualidad, con totales por fila y columna.",
+        "Calcula una probabilidad condicional usando como denominador los casos que cumplen la condición.",
+        "Compara P(A | B) con P(A) y decide si los eventos parecen independientes."
+      ],
+      "delivery": "Tabla de contingencia, cálculos de probabilidades, interpretación de la independencia y una advertencia sobre no confundir asociación con causa."
+    },
+    "extra_practice": [
+      {
+        "question": "Se lanza un dado justo. Si sabemos que salió par, ¿cuál es P(mayor que 3 | par)?",
+        "options": [
+          "1/2",
+          "2/3",
+          "1/3",
+          "3/6"
+        ],
+        "answer": "B) 2/3",
+        "hint": "Los casos compatibles con “par” son 2, 4 y 6.",
+        "steps": [
+          "Al condicionar a que salió par, el espacio muestral se reduce a {2, 4, 6}.",
+          "Los casos mayores que 3 son {4, 6}, dos de tres.",
+          "La probabilidad condicional es 2/3."
+        ]
+      },
+      {
+        "question": "Si P(A) = 0,5; P(B) = 0,4 y P(A ∩ B) = 0,2, ¿A y B son independientes?",
+        "options": [
+          "Sí, porque 0,5 × 0,4 = 0,2",
+          "No, porque P(A) + P(B) = 0,9",
+          "No, porque P(A ∩ B) > 0",
+          "Nunca pueden ser independientes"
+        ],
+        "answer": "A) Sí, porque 0,5 × 0,4 = 0,2",
+        "hint": "Para independencia se compara P(A ∩ B) con P(A) × P(B).",
+        "steps": [
+          "Calcula P(A) × P(B) = 0,5 × 0,4 = 0,2.",
+          "Coincide con P(A ∩ B) = 0,2.",
+          "Por tanto, los eventos son independientes en este ejemplo."
+        ]
+      },
+      {
+        "question": "En una urna hay 3 bolas rojas y 2 azules. Se saca una roja y no se devuelve. ¿Cuál es P(azul en la segunda | primera roja)?",
+        "options": [
+          "2/5",
+          "1/2",
+          "3/5",
+          "1/3"
+        ],
+        "answer": "B) 1/2",
+        "hint": "Después de sacar una roja quedan 4 bolas en total.",
+        "steps": [
+          "Inicialmente hay 3 rojas y 2 azules: 5 bolas.",
+          "Si la primera es roja y no se devuelve, quedan 4 bolas: 2 rojas y 2 azules.",
+          "La probabilidad de azul es 2/4 = 1/2."
+        ]
+      }
     ]
   },
   "poblacion-muestra-y-sesgos": {
@@ -317,6 +866,67 @@
       160,
       200,
       240
+    ],
+    "project": {
+      "title": "Una encuesta representativa en el colegio",
+      "question": "¿Cómo diseñar una encuesta que represente a todo el estudiantado y no solo a un grupo fácil de consultar?",
+      "materials": "Cuaderno, hoja de cálculo o tabla, urnas o listas para sorteo y preguntas piloto.",
+      "steps": [
+        "Define la población de interés y las variables que quieres conocer.",
+        "Elige un método de muestreo que dé oportunidad de participación a todos los grupos y redacta preguntas claras.",
+        "Realiza una prueba piloto, revisa si hay sesgos de selección o de redacción y propone una mejora."
+      ],
+      "delivery": "Plan de encuesta, pregunta piloto, descripción del muestreo y explicación de al menos un sesgo posible."
+    },
+    "extra_practice": [
+      {
+        "question": "Para conocer cómo llega al colegio todo el estudiantado, ¿qué muestra es más representativa?",
+        "options": [
+          "Solo quienes llegan a pie",
+          "Un sorteo entre estudiantes de todos los grados",
+          "Solo el propio curso",
+          "Quienes respondan un formulario voluntario"
+        ],
+        "answer": "B) Un sorteo entre estudiantes de todos los grados",
+        "hint": "Una buena muestra debe incluir a todos los grupos de la población.",
+        "steps": [
+          "La población incluye todos los grados y medios de transporte.",
+          "Encuestar solo a un grupo excluye a otros y produce sesgo de selección.",
+          "Un sorteo por grado y jornada da oportunidad de participación a todos."
+        ]
+      },
+      {
+        "question": "¿Qué es un sesgo de selección?",
+        "options": [
+          "Un error de suma en los datos",
+          "Cuando algunos grupos tienen más o menos probabilidad de ser incluidos en la muestra",
+          "Cuando la muestra es muy grande",
+          "Cuando se garantiza el anonimato"
+        ],
+        "answer": "B) Cuando algunos grupos tienen más o menos probabilidad de ser incluidos en la muestra",
+        "hint": "Piensa en quién queda dentro y quién queda fuera al elegir participantes.",
+        "steps": [
+          "El sesgo de selección aparece cuando el método de muestreo favorece o excluye sistemáticamente a ciertos grupos.",
+          "Aunque la muestra sea grande, puede representar mal a la población si excluye a un sector.",
+          "Para reducirlo se usa un muestreo probabilístico adecuado y se revisa la tasa de no respuesta."
+        ]
+      },
+      {
+        "question": "Una encuesta con 500 respuestas puede ser sesgada si…",
+        "options": [
+          "Se eligió al azar entre toda la población",
+          "Solo se encuestó a usuarios de una red social",
+          "Las preguntas fueron claras",
+          "Se garantizó el anonimato"
+        ],
+        "answer": "B) Solo se encuestó a usuarios de una red social",
+        "hint": "El tamaño no corrige por sí solo un mal método de selección.",
+        "steps": [
+          "Los usuarios de una red social no representan necesariamente a toda la población.",
+          "Aumentar el número de respuestas de ese mismo grupo no elimina la exclusión de otros grupos.",
+          "El sesgo se reduce mejorando el diseño del muestreo."
+        ]
+      }
     ]
   },
   "perimetros-y-areas": {
@@ -349,6 +959,67 @@
       13,
       26,
       40
+    ],
+    "project": {
+      "title": "Diseñar un huerto escolar de igual perímetro",
+      "question": "¿Cómo distribuir el espacio de un huerto para diferentes cultivos usando la misma cantidad de material para el borde?",
+      "materials": "Cinta métrica, papel cuadriculado, regla y estacas o cinta para marcar.",
+      "steps": [
+        "Elige un perímetro fijo, por ejemplo 20 m, y propón dos rectángulos diferentes con ese perímetro.",
+        "Calcula el área de cada diseño y compárala; luego diseña una figura compuesta con al menos dos figuras simples.",
+        "Justifica qué diseño aprovecha mejor el espacio y qué limitaciones tiene para sembrar."
+      ],
+      "delivery": "Croquis acotado, cálculos de perímetro y área, comparación entre diseños y recomendación justificada."
+    },
+    "extra_practice": [
+      {
+        "question": "¿Cuál es el área de un rectángulo de 12 cm por 5 cm?",
+        "options": [
+          "60 cm²",
+          "34 cm²",
+          "17 cm²",
+          "120 cm²"
+        ],
+        "answer": "A) 60 cm²",
+        "hint": "El área de un rectángulo es base por altura.",
+        "steps": [
+          "A = b × h = 12 cm × 5 cm.",
+          "A = 60 cm².",
+          "El perímetro sería 34 cm, pero la pregunta pide el área."
+        ]
+      },
+      {
+        "question": "Un triángulo tiene base 10 m y altura 6 m. ¿Cuál es su área?",
+        "options": [
+          "60 m²",
+          "30 m²",
+          "16 m²",
+          "15 m²"
+        ],
+        "answer": "B) 30 m²",
+        "hint": "El área del triángulo es base por altura dividida entre 2.",
+        "steps": [
+          "A = (b × h) ÷ 2.",
+          "A = (10 × 6) ÷ 2 = 60 ÷ 2.",
+          "A = 30 m²."
+        ]
+      },
+      {
+        "question": "Un cuadrado tiene área 49 cm². ¿Cuál es su perímetro?",
+        "options": [
+          "28 cm",
+          "14 cm",
+          "49 cm",
+          "196 cm"
+        ],
+        "answer": "A) 28 cm",
+        "hint": "Primero halla el lado como raíz cuadrada del área.",
+        "steps": [
+          "l² = 49, por lo que l = 7 cm.",
+          "P = 4 × l = 4 × 7 = 28 cm.",
+          "No confundas área con perímetro."
+        ]
+      }
     ]
   },
   "radianes-y-funciones-trigonometricas": {
@@ -373,14 +1044,75 @@
     ],
     "hint": "Ubica el punto en el extremo derecho del círculo y lee su coordenada horizontal.",
     "video": {
-      "id": "VYz2D0fQ_yc",
-      "titulo": "Círculo unitario en radianes",
-      "descripcion": "Recurso externo para repasar la explicación."
+      "id": "rldGZ2jgr5A",
+      "titulo": "Cómo recordar el círculo unitario en trigonometría",
+      "descripcion": "Recurso externo verificado para repasar el círculo unitario y los ángulos en radianes."
     },
     "distractors": [
       -1,
       0,
       2
+    ],
+    "project": {
+      "title": "Un círculo unitario para estudiar el movimiento circular",
+      "question": "¿Cómo se relacionan los ángulos en radianes con las coordenadas de un punto que gira sobre una circunferencia?",
+      "materials": "Cartulina, compás, transportador, hilo o cuerda flexible y marcadores.",
+      "steps": [
+        "Construye un círculo de radio 10 cm y marca ángulos de 0, π/6, π/4, π/3, π/2 y π.",
+        "Mide las coordenadas aproximadas (x, y) de cada punto y compáralas con cos θ y sen θ.",
+        "Explica por qué un ángulo de 2π corresponde a una vuelta completa y cómo cambian las coordenadas al avanzar."
+      ],
+      "delivery": "Círculo unitario rotulado, tabla de coordenadas y explicación de la relación entre radianes y vueltas."
+    },
+    "extra_practice": [
+      {
+        "question": "¿A cuántos radianes equivalen 180°?",
+        "options": [
+          "π/2",
+          "π",
+          "2π",
+          "90π"
+        ],
+        "answer": "B) π",
+        "hint": "Una vuelta completa, 360°, equivale a 2π radianes.",
+        "steps": [
+          "360° = 2π rad.",
+          "Divide entre 2: 180° = π rad.",
+          "La equivalencia es exacta."
+        ]
+      },
+      {
+        "question": "En el círculo unitario, el punto correspondiente a π/2 es…",
+        "options": [
+          "(1, 0)",
+          "(0, 1)",
+          "(−1, 0)",
+          "(0, −1)"
+        ],
+        "answer": "B) (0, 1)",
+        "hint": "π/2 es un cuarto de vuelta en sentido antihorario desde (1, 0).",
+        "steps": [
+          "Al avanzar π/2 desde el eje x positivo se llega a la parte superior del círculo.",
+          "En radio 1, la coordenada x es cos(π/2) = 0 y la y es sen(π/2) = 1.",
+          "El punto es (0, 1)."
+        ]
+      },
+      {
+        "question": "¿Cuál es el valor de sen(π/6)?",
+        "options": [
+          "1/2",
+          "√3/2",
+          "1",
+          "0"
+        ],
+        "answer": "A) 1/2",
+        "hint": "π/6 equivale a 30°.",
+        "steps": [
+          "π/6 rad = 180°/6 = 30°.",
+          "En un triángulo rectángulo de 30°, el cateto opuesto a 30° es la mitad de la hipotenusa.",
+          "Por eso sen(30°) = 1/2."
+        ]
+      }
     ]
   },
   "leyes-del-seno-y-del-coseno": {
@@ -413,6 +1145,67 @@
       50,
       60,
       110
+    ],
+    "project": {
+      "title": "Medir distancias que no se pueden alcanzar con una cinta",
+      "question": "¿Cómo estimar la distancia entre dos puntos separados por un obstáculo usando ángulos y una distancia accesible?",
+      "materials": "Cinta métrica, transportador, estacas o cinta de marcar y libreta.",
+      "steps": [
+        "Marca un triángulo con dos puntos accesibles y un tercer punto que quieras localizar sin acercarte demasiado.",
+        "Mide con cinta la base accesible y con transportador los ángulos posibles desde los extremos.",
+        "Aplica la ley del seno o del coseno y compara el resultado con una estimación razonada del error de medición."
+      ],
+      "delivery": "Croquis acotado, datos de ángulos y lados, cálculo con la ley elegida y comentario sobre la precisión."
+    },
+    "extra_practice": [
+      {
+        "question": "En un triángulo, A = 30°, a = 5 m y B = 60°. ¿Cuánto mide b según la ley del seno?",
+        "options": [
+          "5 m",
+          "5√3 m ≈ 8,66 m",
+          "10 m",
+          "2,5 m"
+        ],
+        "answer": "B) 5√3 m ≈ 8,66 m",
+        "hint": "Usa a/sen A = b/sen B y recuerda que sen 30° = 1/2 y sen 60° = √3/2.",
+        "steps": [
+          "Plantea b = a × sen B / sen A.",
+          "b = 5 × (√3/2) / (1/2) = 5√3.",
+          "5√3 ≈ 8,66 m."
+        ]
+      },
+      {
+        "question": "Si a = 3 cm, b = 4 cm y el ángulo comprendido C = 90°, ¿cuánto mide c?",
+        "options": [
+          "5 cm",
+          "7 cm",
+          "√7 cm",
+          "25 cm"
+        ],
+        "answer": "A) 5 cm",
+        "hint": "Aplica c² = a² + b² − 2ab cos C y usa cos 90° = 0.",
+        "steps": [
+          "c² = 3² + 4² − 2(3)(4)(0) = 9 + 16 = 25.",
+          "c es una longitud positiva, por lo que c = √25 = 5 cm.",
+          "Con 90° se recupera el teorema de Pitágoras."
+        ]
+      },
+      {
+        "question": "¿Cuándo es más directa la ley del coseno?",
+        "options": [
+          "Con tres ángulos",
+          "Con dos lados y el ángulo comprendido",
+          "Con un solo lado",
+          "Solo en triángulos equiláteros"
+        ],
+        "answer": "B) Con dos lados y el ángulo comprendido",
+        "hint": "Si conoces dos lados y el ángulo entre ellos, buscas el lado opuesto.",
+        "steps": [
+          "La ley del coseno relaciona tres lados y un ángulo: c² = a² + b² − 2ab cos C.",
+          "Si conoces a, b y C, puedes despejar c directamente.",
+          "La ley del seno suele ser más directa con un lado, su ángulo opuesto y otro ángulo o lado."
+        ]
+      }
     ]
   },
   "distancia-punto-medio-y-rectas": {
@@ -445,6 +1238,67 @@
       3,
       6,
       10
+    ],
+    "project": {
+      "title": "Un mapa a escala del colegio",
+      "question": "¿Cómo usar coordenadas para calcular distancias y puntos intermedios en un plano real?",
+      "materials": "Papel cuadriculado, regla, cinta métrica y plano sencillo del colegio.",
+      "steps": [
+        "Elige un origen y asigna coordenadas a cuatro lugares del colegio.",
+        "Calcula la distancia entre dos lugares y las coordenadas de dos puntos medios usando las fórmulas.",
+        "Compara los resultados con una medición aproximada o con la escala del plano y explica las diferencias."
+      ],
+      "delivery": "Plano cuadriculado con coordenadas, cálculos de distancia y punto medio, y comentario sobre la precisión de la escala."
+    },
+    "extra_practice": [
+      {
+        "question": "¿Cuál es la distancia entre A(1, 2) y B(4, 6)?",
+        "options": [
+          "5",
+          "7",
+          "3",
+          "25"
+        ],
+        "answer": "A) 5",
+        "hint": "Usa d = √((x₂ − x₁)² + (y₂ − y₁)²).",
+        "steps": [
+          "Diferencias: Δx = 4 − 1 = 3 y Δy = 6 − 2 = 4.",
+          "d = √(3² + 4²) = √(9 + 16) = √25 = 5.",
+          "La distancia es 5 unidades."
+        ]
+      },
+      {
+        "question": "El punto medio de A(−2, 3) y B(4, −1) es…",
+        "options": [
+          "(1, 1)",
+          "(2, 2)",
+          "(1, 2)",
+          "(3, 1)"
+        ],
+        "answer": "A) (1, 1)",
+        "hint": "Promedia por separado las coordenadas x y las coordenadas y.",
+        "steps": [
+          "x = (−2 + 4)/2 = 2/2 = 1.",
+          "y = (3 + (−1))/2 = 2/2 = 1.",
+          "El punto medio es (1, 1)."
+        ]
+      },
+      {
+        "question": "La pendiente de la recta que pasa por (0, 1) y (2, 5) es…",
+        "options": [
+          "1/2",
+          "2",
+          "4",
+          "3"
+        ],
+        "answer": "B) 2",
+        "hint": "Usa m = (y₂ − y₁)/(x₂ − x₁).",
+        "steps": [
+          "m = (5 − 1)/(2 − 0).",
+          "m = 4/2 = 2.",
+          "La recta sube 2 unidades por cada unidad que avanza a la derecha."
+        ]
+      }
     ]
   },
   "secciones-conicas": {
@@ -477,6 +1331,503 @@
       14,
       24.5,
       49
+    ],
+    "project": {
+      "title": "Trazar cónicas con hilo, alfileres y regla",
+      "question": "¿Cómo cambian la forma y los elementos de una cónica al modificar sus parámetros?",
+      "materials": "Cartulina, alfileres, hilo, lápiz, regla y hoja cuadriculada.",
+      "steps": [
+        "Construye una circunferencia con compás y una elipse con dos alfileres y un hilo de longitud fija.",
+        "Cambia la distancia entre los focos o el radio y observa cómo se transforma la curva.",
+        "Dibuja una parábola y una hipérbola a partir de sus ecuaciones y compara sus elementos principales."
+      ],
+      "delivery": "Construcciones rotuladas, tabla comparativa de las cuatro cónicas y explicación de cómo los parámetros cambian la forma."
+    },
+    "extra_practice": [
+      {
+        "question": "¿Qué cónica representa x² + y² = 16?",
+        "options": [
+          "Una parábola",
+          "Una circunferencia de radio 4",
+          "Una elipse de eje mayor 8",
+          "Una hipérbola"
+        ],
+        "answer": "B) Una circunferencia de radio 4",
+        "hint": "La forma (x − h)² + (y − k)² = r² describe una circunferencia.",
+        "steps": [
+          "La ecuación tiene centro en (0, 0).",
+          "r² = 16, entonces r = 4.",
+          "Es una circunferencia de radio 4."
+        ]
+      },
+      {
+        "question": "La ecuación y = x² corresponde a una…",
+        "options": [
+          "Circunferencia",
+          "Parábola",
+          "Elipse",
+          "Hipérbola"
+        ],
+        "answer": "B) Parábola",
+        "hint": "Una variable está elevada al cuadrado y la otra aparece lineal.",
+        "steps": [
+          "La ecuación tiene la forma y = ax² + bx + c con a = 1.",
+          "Su gráfica es una parábola que abre hacia arriba.",
+          "El vértice está en (0, 0)."
+        ]
+      },
+      {
+        "question": "En (x − 2)² + (y + 3)² = 9, el centro de la circunferencia es…",
+        "options": [
+          "(2, −3)",
+          "(−2, 3)",
+          "(2, 3)",
+          "(−2, −3)"
+        ],
+        "answer": "A) (2, −3)",
+        "hint": "Compara con (x − h)² + (y − k)² = r².",
+        "steps": [
+          "x − 2 corresponde a x − h, por lo que h = 2.",
+          "y + 3 = y − (−3), por lo que k = −3.",
+          "El centro es (h, k) = (2, −3); el radio es 3."
+        ]
+      }
+    ]
+  },
+  "potencias-y-raices-de-racionales": {
+    "opening": "Si una baldosa cuadrada mide tres cuartos de metro a cada lado, ¿cubre más o menos de tres cuartos de metro cuadrado?",
+    "formula": "(a/b)² = a²/b² · √(a/b) = √a / √b, si a ≥ 0 y b > 0",
+    "criterion": "Para elevar una fracción, multiplica la fracción completa tantas veces como indica el exponente. Para hallar una raíz exacta, comprueba tu respuesta con una potencia del mismo índice.",
+    "error": "En (2/3)² se elevan las dos partes de la fracción. Obtienes 4/9. En cambio, 2/3² significa 2/9 porque el exponente solo actúa sobre el 3.",
+    "control": "Representa primero cada situación con multiplicaciones o con un dibujo cuadriculado. Compara la magnitud y el signo.",
+    "cases": [
+      [
+        "¿Qué parte del metro cuadrado cubre una baldosa de lado 3/4 m?",
+        "Divide un cuadrado de 1 m de lado en 4 filas y 4 columnas. La baldosa cubre 3 filas por 3 columnas: 9 de 16 partes."
+      ],
+      [
+        "¿Tienen el mismo signo (−1/2)² y (−1/2)³?",
+        "Dos factores negativos dan un producto positivo: 1/4. Tres factores negativos dan un producto negativo: −1/8."
+      ],
+      [
+        "¿Qué fracción elevada al cubo da −8/27?",
+        "La base es −2/3. Comprueba multiplicando tres factores iguales: (−2/3)³ = −8/27."
+      ]
+    ],
+    "hint": "Busca una fracción no negativa que, al multiplicarse por sí misma, produzca 9/16.",
+    "video": {
+      "id": "g9JDWZ_Ko4s",
+      "titulo": "Radicación de números racionales",
+      "credito": "Aulas sin Fronteras · Colombia Aprende",
+      "descripcion": "Observa cómo la raíz de una fracción se comprueba con la potencia correspondiente.",
+      "pregunta": "¿Cómo comprobarías que una fracción es la raíz cuadrada de otra?"
+    },
+    "distractors": [
+      0.25,
+      0.5625,
+      1.5
+    ],
+    "project": {
+      "title": "Patrones para un piso de baldosas",
+      "question": "¿Cuánto cambia el área de una baldosa cuadrada al cambiar la fracción que mide su lado?",
+      "materials": "Papel cuadriculado, regla y dos colores.",
+      "steps": [
+        "Dibuja dos cuadrados unitarios en cuadrículas de 4 × 4. Marca en uno una baldosa de lado 1/2 y en el otro una de lado 3/4.",
+        "Cuenta las casillas cubiertas y compara con las potencias (1/2)² y (3/4)².",
+        "Pídele a otro equipo que use una de tus áreas para recuperar el lado, sin ver tu dibujo."
+      ],
+      "delivery": "Dos dibujos con medidas, cálculos y una explicación de cómo recuperar el lado a partir del área."
+    },
+    "extra_practice": [
+      {
+        "question": "En una cuadrícula, ¿qué fracción del área del cuadrado unidad ocupa un cuadrado de lado 2/5?",
+        "options": [
+          "2/25",
+          "4/25",
+          "4/10",
+          "2/5"
+        ],
+        "answer": "B) 4/25",
+        "hint": "Multiplica las dos medidas del cuadrado o cuenta sus casillas.",
+        "steps": [
+          "Divide el cuadrado unidad en 25 casillas iguales.",
+          "Cuenta las dos filas por las dos columnas que ocupa el cuadrado. Son 4 casillas de 25."
+        ]
+      },
+      {
+        "question": "¿Cuál es el resultado de (−3/4)²?",
+        "options": [
+          "−9/16",
+          "−6/8",
+          "9/16",
+          "3/16"
+        ],
+        "answer": "C) 9/16",
+        "hint": "Escribe dos veces la base completa, con el signo negativo.",
+        "steps": [
+          "Multiplica (−3/4) × (−3/4).",
+          "Los dos signos negativos dan un producto positivo. Multiplica 3 × 3 y 4 × 4."
+        ]
+      }
+    ]
+  },
+  "potencias-radicacion-y-logaritmos": {
+    "opening": "¿Cuántas veces hay que multiplicar 2 por sí mismo para obtener 32?",
+    "formula": "aⁿ = b ⇔ log_a b = n · √(a²) = |a| · aᵐ · aⁿ = aᵐ⁺ⁿ",
+    "criterion": "Usa la potencia cuando conoces la base y el exponente; usa la raíz cuando conoces el resultado y buscas la base; usa el logaritmo cuando buscas el exponente.",
+    "error": "Confundir log₂ 8 con 8 ÷ 2. El logaritmo es el exponente al que se eleva la base: 2³ = 8, entonces log₂ 8 = 3.",
+    "control": "Comprueba cada logaritmo con una potencia: si log₂ 8 = 3, entonces 2³ debe dar 8.",
+    "cases": [
+      [
+        "2³ = 8",
+        "log₂ 8 = 3"
+      ],
+      [
+        "3² = 9",
+        "√9 = 3"
+      ],
+      [
+        "10² = 100",
+        "log₁₀ 100 = 2"
+      ]
+    ],
+    "hint": "Escribe el logaritmo como una pregunta: ¿a qué exponente elevo la base para obtener el número?",
+    "video": {
+      "id": "pZTuEHrnOMg",
+      "titulo": "Logaritmos: introducción y concepto básico",
+      "descripcion": "Explica qué es un logaritmo y cómo se relaciona con la potencia."
+    },
+    "distractors": [
+      2,
+      4,
+      8
+    ],
+    "project": {
+      "title": "Dobleces de papel y potencias de 2",
+      "question": "¿Cuántas partes se forman al doblar una hoja varias veces y cómo recuperar el número de dobleces?",
+      "materials": "Hoja de papel, cuaderno y calculadora.",
+      "steps": [
+        "Dobla una hoja por la mitad y anota cuántas partes hay tras 1, 2, 3, 4 y 5 dobleces.",
+        "Escribe cada resultado como potencia de 2.",
+        "Si obtuvieras 128 partes, ¿cuántos dobleces habrías hecho? Explica con un logaritmo."
+      ],
+      "delivery": "Tabla de dobleces y partes, potencias y explicación del logaritmo."
+    },
+    "extra_practice": [
+      {
+        "question": "¿Cuál es el valor de √64?",
+        "options": [
+          "4",
+          "8",
+          "16",
+          "32"
+        ],
+        "answer": "B) 8",
+        "hint": "Busca un número que multiplicado por sí mismo dé 64.",
+        "steps": [
+          "8 × 8 = 64.",
+          "La raíz cuadrada principal es 8."
+        ]
+      },
+      {
+        "question": "Si 5² = 25, entonces log₅ 25 es…",
+        "options": [
+          "2",
+          "5",
+          "10",
+          "25"
+        ],
+        "answer": "A) 2",
+        "hint": "El logaritmo es el exponente.",
+        "steps": [
+          "La base es 5 y el resultado es 25.",
+          "5² = 25, por lo tanto log₅ 25 = 2."
+        ]
+      },
+      {
+        "question": "¿Cuál expresión equivale a 2⁴ · 2³?",
+        "options": [
+          "2⁷",
+          "2¹²",
+          "4⁷",
+          "2¹"
+        ],
+        "answer": "A) 2⁷",
+        "hint": "Cuando multiplicas potencias con la misma base, suma exponentes.",
+        "steps": [
+          "2⁴ · 2³ = 2^(4+3).",
+          "El resultado es 2⁷."
+        ]
+      }
+    ]
+  },
+  "fracciones-algebraicas": {
+    "opening": "¿Por qué (x² − 9)/(x − 3) no está definida en x = 3 aunque al simplificar parezca x + 3?",
+    "formula": "a/c + b/c = (a + b)/c · a/b ÷ c/d = (a·d)/(b·c) · (a + b)(a − b) = a² − b²",
+    "criterion": "Factoriza primero, escribe las restricciones del denominador original y solo después cancela factores comunes; nunca canceles términos que se están sumando.",
+    "error": "Cancelar la x de (x + 2)/2 para obtener x + 1. Solo se cancelan factores comunes del numerador y del denominador, no sumandos.",
+    "control": "Sustituye un valor permitido, por ejemplo x = 4, en la expresión original y en la simplificada: ambas deben coincidir.",
+    "cases": [
+      [
+        "x = 0",
+        "(x² − 9)/(x − 3) = 3"
+      ],
+      [
+        "x = 3",
+        "La expresión original no está definida"
+      ],
+      [
+        "x = 4",
+        "La expresión vale 7"
+      ]
+    ],
+    "hint": "Factoriza el numerador y el denominador; después iguala el denominador original a cero para hallar las restricciones.",
+    "video": {
+      "id": "k7eVL-CHHDc",
+      "titulo": "Suma y resta de fracciones algebraicas",
+      "descripcion": "Explica cómo encontrar el denominador común y operar con fracciones que tienen letras."
+    },
+    "distractors": [
+      1,
+      4,
+      9
+    ],
+    "project": {
+      "title": "Simplificar una expresión de costos",
+      "question": "¿Cómo simplificar una expresión que relaciona costo total y cantidad de unidades?",
+      "materials": "Cuaderno y calculadora.",
+      "steps": [
+        "Escribe una expresión de costo total como 2000x + 4000.",
+        "Factoriza el numerador y simplifica la expresión que representa el costo por unidad.",
+        "Indica qué valor de x no tiene sentido en el contexto y explica por qué."
+      ],
+      "delivery": "Expresión simplificada, restricciones y explicación del significado."
+    },
+    "extra_practice": [
+      {
+        "question": "Simplifica (x² − 4)/(x − 2) para x ≠ 2. ¿Qué valor toma en x = 5?",
+        "options": [
+          "3",
+          "5",
+          "7",
+          "10"
+        ],
+        "answer": "C) 7",
+        "hint": "Factoriza x² − 4 como (x − 2)(x + 2).",
+        "steps": [
+          "(x² − 4)/(x − 2) = (x − 2)(x + 2)/(x − 2) = x + 2 para x ≠ 2.",
+          "En x = 5: 5 + 2 = 7."
+        ]
+      },
+      {
+        "question": "¿Cuál es el denominador común de 1/(x − 1) y 1/(x + 1)?",
+        "options": [
+          "x² − 1",
+          "x² + 1",
+          "2x",
+          "x"
+        ],
+        "answer": "A) x² − 1",
+        "hint": "Multiplica los denominadores distintos (x − 1)(x + 1).",
+        "steps": [
+          "(x − 1)(x + 1) = x² − 1.",
+          "Ese es el mínimo denominador común."
+        ]
+      },
+      {
+        "question": "¿Qué valor se excluye de 3/(x + 5)?",
+        "options": [
+          "x = 5",
+          "x = −5",
+          "x = 3",
+          "x = 0"
+        ],
+        "answer": "B) x = −5",
+        "hint": "El denominador x + 5 no puede ser cero.",
+        "steps": [
+          "x + 5 = 0.",
+          "x = −5 es el valor excluido."
+        ]
+      }
+    ]
+  },
+  "logica-y-conjuntos": {
+    "opening": "Si A = {1, 2, 3} y B = {2, 3, 4}, ¿qué elementos comparten?",
+    "formula": "A ∩ B = {x: x ∈ A y x ∈ B} · A ∪ B = {x: x ∈ A o x ∈ B} · p → q es falsa solo si p es verdadera y q es falsa",
+    "criterion": "Representa los conjuntos, identifica la operación o el conectivo y comprueba cada caso con una tabla de verdad o un diagrama.",
+    "error": "Creer que «o» es exclusivo. En lógica matemática, «p o q» es verdadera si al menos una es verdadera, incluso si ambas lo son, salvo que se diga «o… o…» excluyente.",
+    "control": "Prueba con A = {1, 2, 3} y B = {2, 3, 4}: A ∩ B = {2, 3} y A ∪ B = {1, 2, 3, 4}.",
+    "cases": [
+      [
+        "A ∩ B",
+        "{2, 3}"
+      ],
+      [
+        "A ∪ B",
+        "{1, 2, 3, 4}"
+      ],
+      [
+        "A − B",
+        "{1}"
+      ]
+    ],
+    "hint": "Primero encierra los conjuntos entre llaves; para la intersección busca solo lo que está en ambos.",
+    "video": {
+      "id": "ZsvrCYni9DM",
+      "titulo": "Lógica proposicional: proposiciones y tablas de verdad",
+      "descripcion": "Repasa proposiciones simples, conectivos y construcción de tablas de verdad."
+    },
+    "distractors": [
+      1,
+      3,
+      4
+    ],
+    "project": {
+      "title": "Conjuntos en una encuesta del salón",
+      "question": "¿Cómo usar conjuntos para organizar gustos o actividades de un grupo?",
+      "materials": "Hoja, lápices y lista de gustos o actividades del grupo.",
+      "steps": [
+        "Pregunta a diez compañeros por dos actividades que les gusten.",
+        "Representa los datos en un diagrama de conjuntos con unión e intersección.",
+        "Formula una proposición compuesta sobre los resultados y decide si es verdadera."
+      ],
+      "delivery": "Diagrama de conjuntos, operaciones indicadas y proposición compuesta justificada."
+    },
+    "extra_practice": [
+      {
+        "question": "Si A = {1, 2, 3} y B = {3, 4}, ¿cuántos elementos tiene A ∪ B?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": "B) 4",
+        "hint": "La unión reúne todos los elementos sin repetirlos.",
+        "steps": [
+          "A ∪ B = {1, 2, 3, 4}.",
+          "Tiene 4 elementos."
+        ]
+      },
+      {
+        "question": "La proposición «p y q» es verdadera cuando…",
+        "options": [
+          "ambas son verdaderas.",
+          "al menos una es verdadera.",
+          "ambas son falsas.",
+          "solo p es verdadera."
+        ],
+        "answer": "A) ambas son verdaderas",
+        "hint": "El conectivo «y» exige que se cumplan las dos condiciones.",
+        "steps": [
+          "La conjunción p ∧ q es verdadera únicamente si p y q son verdaderas."
+        ]
+      },
+      {
+        "question": "Si p es verdadera y q es falsa, ¿cómo es p → q?",
+        "options": [
+          "Verdadera",
+          "Falsa",
+          "No se puede saber",
+          "Es una contradicción"
+        ],
+        "answer": "B) Falsa",
+        "hint": "El condicional solo es falso cuando el antecedente es verdadero y el consecuente es falso.",
+        "steps": [
+          "p = V y q = F.",
+          "V → F es falso."
+        ]
+      }
+    ]
+  },
+  "coordenadas-polares-y-esfericas": {
+    "opening": "¿Cómo localizar un punto del plano con una distancia y un ángulo?",
+    "formula": "x = r cos θ · y = r sen θ · r² = x² + y² · tan θ = y/x",
+    "criterion": "Fija primero el polo, el eje polar y el sentido positivo del ángulo. Al convertir, revisa el cuadrante. En tres dimensiones usa (r, θ, φ) con una convención clara.",
+    "error": "Confundir r con la coordenada x o mezclar grados y radianes. r es la distancia al polo; x es la proyección horizontal.",
+    "control": "Comprueba (r = 2, θ = 0°): debe dar (x, y) = (2, 0). Y (r = 2, θ = 90°) debe dar (0, 2).",
+    "cases": [
+      [
+        "(r = 2, θ = 0°)",
+        "(x, y) = (2, 0)"
+      ],
+      [
+        "(r = 2, θ = 90°)",
+        "(x, y) = (0, 2)"
+      ],
+      [
+        "(r = 2, θ = 180°)",
+        "(x, y) = (−2, 0)"
+      ]
+    ],
+    "hint": "Dibuja el radio desde el polo, gira el ángulo y proyecta sobre los ejes x e y.",
+    "video": {
+      "id": "zdtnPzJMH4M",
+      "titulo": "Coordenadas polares",
+      "descripcion": "Introduce el sistema polar: polo, eje polar, distancia y ángulo."
+    },
+    "distractors": [
+      1,
+      3,
+      4
+    ],
+    "project": {
+      "title": "Del plano cartesiano al polar",
+      "question": "¿Cómo representar una misma figura usando coordenadas cartesianas y polares?",
+      "materials": "Papel milimetrado, regla, transportador y compás.",
+      "steps": [
+        "Dibuja una circunferencia de radio 3 centrada en el origen.",
+        "Marca cinco puntos con sus coordenadas polares (r, θ).",
+        "Convierte esos puntos a coordenadas cartesianas y comprueba que caen sobre la misma circunferencia."
+      ],
+      "delivery": "Tabla de puntos en ambos sistemas, figura y comprobación de conversión."
+    },
+    "extra_practice": [
+      {
+        "question": "El punto polar (r = 4, θ = 0°) equivale a…",
+        "options": [
+          "(4, 0)",
+          "(0, 4)",
+          "(−4, 0)",
+          "(0, −4)"
+        ],
+        "answer": "A) (4, 0)",
+        "hint": "Con θ = 0°, el punto está sobre el eje x positivo.",
+        "steps": [
+          "x = 4 cos 0° = 4.",
+          "y = 4 sen 0° = 0."
+        ]
+      },
+      {
+        "question": "¿Cuántas coordenadas se usan en el sistema esférico del espacio?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "C) 3",
+        "hint": "Es una extensión del sistema polar al espacio tridimensional.",
+        "steps": [
+          "Se usan tres coordenadas: r, θ y φ.",
+          "En el plano polar se usan dos; en el espacio esférico, tres."
+        ]
+      },
+      {
+        "question": "El punto polar (r = 3, θ = 90°) equivale a…",
+        "options": [
+          "(3, 0)",
+          "(0, 3)",
+          "(0, −3)",
+          "(−3, 0)"
+        ],
+        "answer": "B) (0, 3)",
+        "hint": "Con θ = 90°, el punto está sobre el eje y positivo.",
+        "steps": [
+          "x = 3 cos 90° = 0.",
+          "y = 3 sen 90° = 3."
+        ]
+      }
     ]
   }
 }

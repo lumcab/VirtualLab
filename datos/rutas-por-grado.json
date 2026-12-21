@@ -9,7 +9,8 @@
       "ecuaciones-e-inecuaciones",
       "fracciones",
       "numeros-decimales",
-      "razones-y-porcentajes"
+      "razones-y-porcentajes",
+      "potencias-radicacion-y-logaritmos"
     ],
     "septimo": [
       "enteros-y-recta-numerica",
@@ -17,14 +18,15 @@
       "numeros-decimales",
       "razones-y-porcentajes",
       "proporcionalidad-directa-e-inversa",
-      "ecuaciones-e-inecuaciones"
+      "ecuaciones-e-inecuaciones",
+      "potencias-y-raices-de-racionales"
     ],
     "octavo": [
       "potencias-raices-y-numeros-reales",
       "lenguaje-algebraico-y-polinomios",
       "productos-notables-y-factorizacion",
       "ecuaciones-e-inecuaciones",
-      "funciones-racionales-y-restricciones"
+      "fracciones-algebraicas"
     ],
     "noveno": [
       "numeros-reales-y-racionalizacion",
@@ -45,6 +47,7 @@
       "funciones-exponenciales-y-logaritmos"
     ],
     "undecimo": [
+      "logica-y-conjuntos",
       "ecuaciones-e-inecuaciones",
       "limites-y-continuidad",
       "derivadas-y-tasas-de-cambio",
@@ -88,8 +91,7 @@
       "secciones-conicas"
     ],
     "undecimo": [
-      "distancia-punto-medio-y-rectas",
-      "secciones-conicas"
+      "coordenadas-polares-y-esfericas"
     ]
   },
   "estadistica": {
@@ -122,7 +124,8 @@
       "poblacion-muestra-y-sesgos",
       "cuartiles-y-datos-agrupados",
       "conteo-y-combinatoria",
-      "probabilidad-condicional-e-independencia"
+      "probabilidad-condicional-e-independencia",
+      "dispersion-y-comparacion-de-datos"
     ],
     "undecimo": [
       "poblacion-muestra-y-sesgos",
@@ -140,26 +143,17 @@
     "septimo": [
       "describir-el-movimiento",
       "fuerzas-y-energia-primeros-pasos",
-      "trabajo-y-energia",
-      "magnetismo",
       "luz-sonido-y-circuitos-primeros-pasos"
     ],
     "octavo": [
-      "magnetismo",
-      "electromagnetismo",
       "materia-volumen-y-densidad",
-      "hidrostatica",
-      "hidrodinamica",
-      "temperatura-y-calor",
-      "termodinamica"
+      "fluidos-en-la-vida-diaria",
+      "calor-y-cambios-de-estado"
     ],
     "noveno": [
       "medir-longitud-masa-y-tiempo",
-      "magnitudes-unidades-y-vectores",
       "describir-el-movimiento",
-      "cinematica",
-      "dinamica-y-equilibrio",
-      "impulso-y-gravitacion"
+      "laboratorio-de-movimiento-y-fuerzas"
     ],
     "decimo": [
       "introduccion-a-la-fisica",

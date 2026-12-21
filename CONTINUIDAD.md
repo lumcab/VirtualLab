@@ -11,6 +11,7 @@
 
 | Orden | Lote | Estado |
 | --- | --- | --- |
+| 21 dic 2026 | Física, Química, Matemáticas y Ciencias 6.º–11.º | Se reorganizaron las rutas de Física 6.º–9.º con laboratorios sencillos y sin fórmulas hasta 10.º; se simplificaron Química 7.º–9.º y se completaron genética de 9.º, potencias/raíces/logaritmos, fracciones algebraicas, lógica y conjuntos, coordenadas polares, dispersión en 10.º y molaridad en 10.º. Verificación: 189 páginas, 93 temas, 0 errores; 9 lecciones de Física inicial y 189 laboratorios enlazados. Documento para Consejo Académico en Trabajo/Paulo VI/Consejo Académico. |
 | 1 | Base técnica y primera lección de Matemáticas | Verificador corregido. «Contar, comparar y operar» tiene portada animada, laboratorio, conceptos visuales, video y práctica. |
 | 2 | Matemáticas · Números y operaciones | Se ampliaron «Enteros y recta numérica» y «Potencias, raíces y números reales». Revisar después las lecciones interactivas de múltiplos, factores, MCM y MCD, fracciones y decimales, en ese orden. |
 | 3 | Matemáticas · Proporcionalidad, álgebra, funciones y cálculo | Ampliar las guías y revisar las lecciones interactivas de esas etapas. |

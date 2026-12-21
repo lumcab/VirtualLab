@@ -18,7 +18,7 @@ from noveno import build_noveno
 from cuadernillos import bloque_cuadernillos
 from proyectos_ciencias import project_data, project_groups, render_catalog, render_project
 from directorio_laboratorios import SUBJECTS, published_laboratories
-from estructura_lecciones import finish_lesson, resource_block
+from estructura_lecciones import GRADE_PRACTICE, finish_lesson, resource_block
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'datos/catalogo.json').read_text())
@@ -119,6 +119,12 @@ def page(title, body, prefix='', area=None, *, styles=(), scripts=(), nav_area=N
 def trail(row):
     """Navegación "tema anterior / siguiente" dentro de una misma área."""
     siblings = [t for t in TEMAS if t['area'] == row['area']]
+    grade = row.get('grado')
+    if grade:
+        grade_routes = json.loads((ROOT / 'datos/rutas-por-grado.json').read_text())
+        by_slug = {topic['id']: topic for topic in siblings}
+        siblings = [by_slug[slug] for slug in grade_routes[row['area']][grade]]
+    index = f'index.html#{grade}' if grade else 'index.html'
     i = siblings.index(row)
     before = siblings[i - 1] if i else None
     after = siblings[i + 1] if i + 1 < len(siblings) else None
@@ -131,7 +137,7 @@ def trail(row):
     return (
         '<nav class="vl-sequence" aria-label="Continuar aprendiendo">\n'
         f'{_ind(prev, 2)}\n'
-        '  <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>\n'
+        f'  <a href="{index}"><small>↑ Índice de la materia</small>Ver los temas</a>\n'
         f'{_ind(next_, 2)}\n'
         '</nav>'
     )
@@ -572,8 +578,11 @@ def _matter_index_page(subject, info, template=None, *, styles=('portada', 'indi
 
 def _science_quiz(questions):
     fields = []
+    default_hint = ('Identifica qué proceso, medida o evidencia describe el enunciado. '
+                    'Elimina las opciones que no se refieren a eso.')
     for number, question in enumerate(questions, 1):
         correct = question['correct']
+        hint = question.get('hint', default_hint)
         options = '\n'.join(
             f'<label><input type="radio" name="pregunta-{number}" value="{index}" required '
             f'data-explanation="{_e(explanation)}"><span>{_e(label)}</span></label>'
@@ -587,8 +596,7 @@ def _science_quiz(questions):
         fields.append(
             f'<fieldset data-answer="{correct}"><legend>{number}. {_e(question["prompt"])}</legend>'
             f'{options}<p data-feedback role="status"></p>'
-            '<details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia '
-            'describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details>'
+            f'<details><summary>Ver una pista</summary><p>{_e(hint)}</p></details>'
             '<details><summary>Ver la solución paso a paso</summary><ol>'
             f'<li>Relaciona lo que indica la pregunta con la explicación: {_e(explanation)}</li>'
             f'<li>Elige {_e(label)}</li><li>Compara las demás opciones:<ul>{eliminated}</ul></li>'
@@ -642,7 +650,22 @@ def _science_case_visual(lab, index):
     return ''
 
 
-def _science_unit_content(unit):
+def _science_unit_content(unit, subject):
+    investigation = unit.get('investigation')
+    catalog = f'../ciencias/aplicaciones/index.html?materia={subject}#temas'
+    if investigation:
+        steps = ''.join(f'<li>{_e(step)}</li>' for step in investigation['steps'])
+        project = (
+            f'<h3>{_e(investigation["title"])}</h3>'
+            f'<p><strong>Materiales.</strong> {_e(investigation["materials"])}</p>'
+            f'<ol>{steps}</ol>'
+            f'<p><strong>Entrega.</strong> {_e(investigation["delivery"])}</p>'
+        )
+    else:
+        project = f'<p><a href="{_e(unit["project_href"])}">{_e(unit["project_title"])} →</a></p>'
+    if investigation or unit['project_href'] != catalog:
+        project += f'<p><a href="{_e(catalog)}">Ver el catálogo de proyectos del área →</a></p>'
+
     lab = unit['lab']
     controls = []
     panels = []
@@ -676,9 +699,9 @@ def _science_unit_content(unit):
     return dict(
         **{key: _e(unit[key]) for key in (
             'question', 'prediction', 'answer', 'goal', 'concept_title', 'example_title', 'example',
-            'key_idea', 'challenge_title', 'challenge', 'criteria', 'project_href', 'project_title',
+            'key_idea', 'challenge_title', 'challenge', 'criteria',
         )},
-        concept_tabs=concept_tabs, concepts=concepts, references=references, lab_title=_e(lab['title']),
+        project=project, concept_tabs=concept_tabs, concepts=concepts, references=references, lab_title=_e(lab['title']),
         lab_intro=_e(lab['intro']), lab_transfer=_e(lab['transfer']),
         controls='\n'.join(controls), cases='\n'.join(panels),
     )
@@ -733,7 +756,7 @@ def build_science_lessons(science=None, subjects=('biologia', 'quimica'), *, wri
                 if lesson['template'] == 'leccion-celula':
                     laboratory = (templates / 'laboratorio-celulas.html').read_text()
                     scripts.append('laboratorio-celulas')
-                unit_fields = _science_unit_content(lesson['unit']) if 'unit' in lesson else {}
+                unit_fields = _science_unit_content(lesson['unit'], subject) if 'unit' in lesson else {}
                 concepts = [name for name, _ in lesson.get('unit', {}).get('concepts', [])]
                 if not concepts:
                     concepts = (('Teoría celular', 'Estructuras de la célula', 'Tipos de células')
@@ -770,7 +793,7 @@ def build_science_lessons(science=None, subjects=('biologia', 'quimica'), *, wri
                     previous_link=_ind(neighbours[0], 4), next_link=_ind(neighbours[1], 4),
                 )
                 write(ROOT / topic['resource']['href'], page(
-                    topic['title'], body.rstrip(), '../', nav_area='fisica',
+                    topic['title'], body.rstrip(), '../', subject, nav_area='fisica',
                     styles=styles, scripts=scripts,
                 ))
     if write_backlog:
@@ -851,11 +874,14 @@ def _catalog_grade_groups(area):
             if stage not in aliases:
                 aliases.add(stage)
                 group['aliases'].append(stage)
+            practice = grade_id in GRADE_PRACTICE.get(slug, {})
+            href = f'{topic["ruta"]}#practica-{grade_id}' if practice else topic['ruta']
+            label = f'Abrir práctica de {grade}' if practice else 'Abrir el tema'
             group['topics'].append(dict(
                 id=f'{grade_id}-{slug}', title=topic['titulo'],
                 description=topic.get('objetivo') or (resumen_de_fisica(slug) if area == 'fisica' else ''),
                 status=topic['tipo'],
-                resource=dict(type='leccion', href=topic['ruta'], label='Abrir el tema'),
+                resource=dict(type='leccion', href=href, label=label),
             ))
         groups.append(group)
     if {slug for slugs in grade_routes.values() for slug in slugs} != topics.keys():
@@ -908,21 +934,67 @@ def _quick_practice(t, *, anchored=False):
 GUIDE_DATA = json.loads((ROOT / 'datos/guia-interactiva.json').read_text(encoding='utf-8'))
 
 
+def _guide_project(guide, area):
+    project = guide.get('project')
+    if not project:
+        return ''
+    steps = ''.join(f'<li>{_e(step)}</li>' for step in project['steps'])
+    catalog = {
+        'matematicas': '../areas/matematicas/aplicaciones.html#matematicas',
+        'geometria': '../areas/matematicas/aplicaciones.html#geometria',
+        'estadistica': '../areas/matematicas/aplicaciones.html#estadistica',
+    }.get(area, '../areas/matematicas/aplicaciones.html#matematicas')
+    return (
+        '<section class="vl-note" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>'
+        f'<h3>{_e(project["title"])}</h3><p>{_e(project["question"])}</p>'
+        f'<p><strong>Materiales.</strong> {_e(project["materials"])}</p>'
+        f'<ol>{steps}</ol><p><strong>Entrega.</strong> {_e(project["delivery"])}</p>'
+        f'<p><a href="{catalog}">Ver el catálogo de proyectos del área →</a></p></section>'
+    )
+
+
+def _guide_extra_practice(guide):
+    items = guide.get('extra_practice', [])
+    if not items:
+        return ''
+    parts = ['<h3>Más preguntas tipo ICFES</h3>']
+    for item in items:
+        options = ''.join(f'<li>{_e(option)}</li>' for option in item['options'])
+        steps = ''.join(f'<li>{_e(step)}</li>' for step in item['steps'])
+        parts.append(
+            '<div class="vl-example vl-guide-question">'
+            f'<h3>{_e(item["question"])}</h3><ol type="A" class="vl-guide-options">{options}</ol>'
+            f'<details><summary>Ver una pista</summary><p>{_e(item["hint"])}</p></details>'
+            '<details><summary>Ver la solución paso a paso</summary>'
+            f'<ol>{steps}</ol><p><strong>Respuesta: {_e(item["answer"])}</strong></p>'
+            '</details></div>'
+        )
+    return ''.join(parts)
+
+
 def _guide_body(t):
-    """Genera todos los bloques de una guía inicial a partir de ejemplos del tema."""
+    """Genera todos los bloques de una lección a partir de los datos del tema."""
     guide = GUIDE_DATA[t['id']]
-    points = (('pregunta', 'Pregunta inicial'), ('conceptos', 'Conceptos'),
-              ('laboratorio', 'Experimenta'), ('video', 'Video'),
-              ('consejos', 'Consejos'), ('errores', 'Errores comunes'), ('practica', 'Ponlo a prueba'))
-    if guide['formula']:
-        points = (*points[:2], ('formulas', 'Fórmulas'), *points[2:])
+    points = [('pregunta', 'Pregunta inicial'), ('conceptos', 'Conceptos')]
+    if guide.get('formula'):
+        points.extend([('formulas', 'Fórmulas'), ('laboratorio', 'Experimenta')])
+    else:
+        points.extend([('formulas', 'Criterios'), ('laboratorio', 'Experimenta')])
+    points.append(('video', 'Video'))
+    if guide.get('project'):
+        points.append(('proyecto-relacionado', 'Proyecto'))
+    points.extend([('consejos', 'Consejos'), ('errores', 'Errores comunes'), ('practica', 'Ponlo a prueba')])
     navigation = ''.join(f'<a href="#{anchor}">{label}</a>' for anchor, label in points)
-    formulas = ''
-    if guide['formula']:
+    if guide.get('formula'):
         formulas = (
             '<section id="formulas" class="vl-note">'
             '<h2>Fórmulas del tema</h2>'
             f'<p class="vl-guide-formula">{_e(guide["formula"])}</p>'
+            f'<p>{_e(guide["criterion"])}</p></section>'
+        )
+    else:
+        formulas = (
+            '<section id="formulas" class="vl-note"><h2>Criterios del tema</h2>'
             f'<p>{_e(guide["criterion"])}</p></section>'
         )
     cases = ''.join(
@@ -938,10 +1010,53 @@ def _guide_body(t):
         opening=_e(guide['opening']), theory=_e(t['teoria']), example=_e(t['ejemplo']),
         formulas=formulas, cases=cases, control=_e(guide['control']),
         video=render_video(guide['video'], t['titulo']), advanced=resource_block(t['id']),
+        project=_guide_project(guide, t['area']),
         criterion=_e(guide['criterion']), error=_e(guide['error']), question=_e(t['pregunta']),
         hint=_e(guide['hint']), options=options,
         answer=_e(str(t['respuesta']).replace('.', ',')), explanation=_e(t['explicacion']),
-        trail=trail(t),
+        extra_practice=_guide_extra_practice(guide), trail=trail(t),
+    )
+
+
+NUMBER_PROJECTS = {
+    'potencias-raices-y-numeros-reales': {
+        'title': 'Potencias y raíces en una hoja que se dobla',
+        'question': '¿Cómo crece el número de partes de una hoja al doblarla y cómo recuperar la cantidad de dobleces a partir del resultado?',
+        'materials': 'Una hoja de papel, tijeras sin punta si se necesita, calculadora y cuaderno.',
+        'steps': [
+            'Dobla una hoja por la mitad varias veces y anota cuántas partes se forman después de 1, 2, 3, 4 y 5 dobleces.',
+            'Relaciona los resultados con potencias de 2 y determina cuántas partes habría con 8 dobleces sin doblar la hoja tantas veces.',
+            'Invierte la pregunta: si hubiera 128 partes, ¿cuántos dobleces serían necesarios? Explica el cálculo con una raíz o logaritmo.',
+        ],
+        'delivery': 'Tabla de resultados, expresiones con potencias, cálculo de raíces o logaritmos y explicación del crecimiento exponencial.',
+    },
+    'enteros-y-recta-numerica': {
+        'title': 'Un ascensor y la recta numérica',
+        'question': '¿Cómo representar en una recta los pisos de un edificio y los movimientos de un ascensor?',
+        'materials': 'Hoja cuadriculada, regla y marcadores de dos colores.',
+        'steps': [
+            'Dibuja una recta vertical con el nivel 0 en la planta baja y marca pisos positivos y sótanos negativos.',
+            'Registra un recorrido de al menos cinco movimientos del ascensor usando sumas y restas de enteros.',
+            'Comprueba la posición final sumando los desplazamientos y explica qué significa un resultado negativo.',
+        ],
+        'delivery': 'Recta vertical rotulada, secuencia de movimientos, cálculo de la posición final y explicación del significado de los signos.',
+    },
+}
+
+
+def _number_project(t):
+    project = NUMBER_PROJECTS.get(t['id'])
+    if not project:
+        return ''
+    steps = ''.join(f'<li>{_e(step)}</li>' for step in project['steps'])
+    return (
+        '<section class="vl-topic-support" id="proyecto-relacionado">'
+        '<h2>Proyectos e investigación</h2>'
+        f'<h3>{_e(project["title"])}</h3><p>{_e(project["question"])}</p>'
+        f'<p><strong>Materiales.</strong> {_e(project["materials"])}</p>'
+        f'<ol>{steps}</ol><p><strong>Entrega.</strong> {_e(project["delivery"])}</p>'
+        '<p><a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></p>'
+        '</section>'
     )
 
 
@@ -1007,6 +1122,7 @@ def _number_lesson_body(t, template):
         graded_practice=_ind(exercises(t), 4), notes=_ind(topic_notes({
             'actividad': t.get('actividad'), 'actividad_solucion': t.get('actividad_solucion'),
         }), 2),
+        project=_number_project(t),
         end=_e(t['cierre']), trail=_ind(trail(t), 2), **extras,
     )
 

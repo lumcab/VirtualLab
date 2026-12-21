@@ -1528,6 +1528,12 @@ html:not([data-theme="light"]) .ph-ej-opcion--error { background: #4d3028; borde
 .ph-cinematica .ph-flight-end { right: 8px; bottom: 4px; color: #ffd193; }
 .ph-cinematica .ph-flight figcaption { font-size: .88rem; line-height: 1.5; color: #cadbf0; }
 
+.nl-player .ph-video-wrap,
+.nl-player .ph-video-preview {
+  width: 100%;
+  height: 100%;
+}
+.nl-player .ph-video-wrap { margin: 0; border: 0; box-shadow: none; }
 .ph-video-wrap:has(.ph-video-preview) { border-color: var(--subject-border, var(--vl-line)); }
 .ph-video-wrap .ph-video-preview {
   width: 100%;
