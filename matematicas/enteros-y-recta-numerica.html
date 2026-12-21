@@ -13,7 +13,7 @@
     <script defer src="../js/laboratorios-numeros.js"></script>
     <script defer src="../js/fisica-video.js"></script>
   </head>
-  <body class="vl-page matematicas">
+  <body id="arriba" class="vl-page matematicas">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -30,6 +30,7 @@
           <div class="nl-hero-copy">
             <h1>Enteros y recta numérica</h1>
             <p>Ubica números negativos y positivos, compara sus posiciones y representa cambios en la recta numérica.</p>
+            <ul class="vl-topic-points"><li>Posición y orden</li><li>Distancia al cero y opuestos</li><li>Sumar y restar en la recta</li></ul>
             <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
           </div>
           <div class="nl-hero-art nv-hero-line" role="img" aria-label="El ascensor sube cuatro pisos desde menos tres hasta uno.">
@@ -38,39 +39,12 @@
           </div>
         </header>
 
-        <nav class="nl-jump" aria-label="Secciones de la lección">
-          <a href="#laboratorio">Explora</a>
-          <a href="#conceptos">Comprende</a>
-          <a href="#video">Mira el video</a>
-          <a href="#practica">Practica</a>
-        </nav>
+        <nav class="nl-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira el video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Practica</a></nav>
 
-        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
-          <div class="nl-lab-copy">
-            <h2 id="nl-lab-title">¿Dónde termina el ascensor?</h2>
-            <p>En este edificio, el piso 0 está al nivel de la calle. Los sótanos tienen números negativos. El ascensor sale del piso −3 y sube 4 pisos. Predice en qué piso termina y compruébalo con la recta.</p>
-            <details>
-              <summary>Ver un ejemplo resuelto</summary>
-              <p>La temperatura pasa de −3 °C a 5 °C: el aumento es 5 − (−3) = 8 °C.</p>
-            </details>
-          </div>
-          <div class="nl-console nv-console" data-number-lab="line" hidden>
-            <div class="nl-control">
-              <label for="nl-start">Piso inicial</label>
-              <output for="nl-start">−3</output>
-            </div>
-            <input id="nl-start" type="range" min="-4" max="4" value="-3">
-            <div class="nl-control">
-              <label for="nl-change">Cambio en pisos</label>
-              <output for="nl-change">+4</output>
-            </div>
-            <input id="nl-change" type="range" min="-4" max="4" value="4" aria-describedby="nl-prediction">
-            <p id="nl-prediction">Un cambio positivo sube. Uno negativo baja. Predice el piso final.</p>
-            <div class="nv-number-line" aria-hidden="true"></div>
-            <p class="nv-legend">I: inicio. F: final.</p>
-            <button class="vl-button nv-check" type="button">Ver el piso final</button>
-            <div class="nl-result" role="status" aria-atomic="true"></div>
-          </div>
+        <section class="vl-topic-support" id="pregunta">
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2>¿Dónde termina el ascensor?</h2>
+          <p>En este edificio, el piso 0 está al nivel de la calle. Los sótanos tienen números negativos. El ascensor sale del piso −3 y sube 4 pisos. Predice en qué piso termina y compruébalo con la recta.</p>
         </section>
 
         <section class="nl-concepts" id="conceptos">
@@ -111,6 +85,35 @@
           </div>
         </section>
 
+      <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Piso final = piso inicial + desplazamiento</p><p>Usa un desplazamiento positivo para subir y negativo para bajar. El cero indica el nivel de referencia.</p></section>
+
+        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+          <div class="nl-lab-copy">
+            <h2 id="nl-lab-title">Mueve el ascensor</h2>
+            <details>
+              <summary>Ver un ejemplo resuelto</summary>
+              <p>La temperatura pasa de −3 °C a 5 °C: el aumento es 5 − (−3) = 8 °C.</p>
+            </details>
+          </div>
+          <div class="nl-console nv-console" data-number-lab="line" hidden>
+            <div class="nl-control">
+              <label for="nl-start">Piso inicial</label>
+              <output for="nl-start">−3</output>
+            </div>
+            <input id="nl-start" type="range" min="-4" max="4" value="-3">
+            <div class="nl-control">
+              <label for="nl-change">Cambio en pisos</label>
+              <output for="nl-change">+4</output>
+            </div>
+            <input id="nl-change" type="range" min="-4" max="4" value="4" aria-describedby="nl-prediction">
+            <p id="nl-prediction">Un cambio positivo sube. Uno negativo baja. Predice el piso final.</p>
+            <div class="nv-number-line" aria-hidden="true"></div>
+            <p class="nv-legend">I: inicio. F: final.</p>
+            <button class="vl-button nv-check" type="button">Ver el piso final</button>
+            <div class="nl-result" role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+
         <section class="nl-video" id="video">
           <div class="nl-video-copy">
             <h2>Recorre la recta numérica</h2>
@@ -129,14 +132,17 @@
           <div class="nl-video-art">
             <div class="nl-video-symbols" aria-hidden="true"><span>−</span><span>0</span><span>+</span><span>→</span></div>
             <div class="nl-player" data-video-id="NEAl5KeyIuQ">
-              <button type="button" aria-label="Reproducir Números enteros en la recta numérica (Sexto Primaria)" hidden>▶</button>
-              <div class="ph-video-frame" hidden>
-                <iframe title="Números enteros en la recta numérica (Sexto Primaria)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              </div>
-            </div>
+  <iframe title="Números enteros en la recta numérica (Sexto Primaria)" src="https://www.youtube-nocookie.com/embed/NEAl5KeyIuQ?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
           </div>
         </section>
 
+        <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye dos desplazamientos opuestos de la misma longitud. Compara distancia recorrida y posición final.</p><iframe class="vl-simulation-frame" title="Recta numérica de enteros · PhET" src="https://phet.colorado.edu/sims/html/number-line-integers/latest/number-line-integers_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/number-line-integers" target="_blank" rel="noopener">Abrir Recta numérica de enteros · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos">
+          <h2>Consejos para recordar</h2>
+          <p>Usa un desplazamiento positivo para subir y negativo para bajar. El cero indica el nivel de referencia.</p>
+        </section>
+      <section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Escribir 6 − (−8) = −2 porque se restan los valores absolutos. Restar un negativo es sumar su opuesto: 6 − (−8) = 6 + 8 = 14.</p></section>
         <div class="nl-practice" id="practica">
             <!-- Práctica con comprobación -->
             <section class="vl-practice">
@@ -252,10 +258,6 @@
         </div>
 
         <section class="vl-note">
-          <h2>Error frecuente</h2>
-          <p>Escribir 6 − (−8) = −2 porque se restan los valores absolutos. Restar un negativo es sumar su opuesto: 6 − (−8) = 6 + 8 = 14.</p>
-        </section>
-        <section class="vl-note">
           <h2>Actividad contextualizada</h2>
           <p>Registra las temperaturas mínimas de tres días: −2 °C, 3 °C y −5 °C. Ordénalas de menor a mayor en una recta numérica y calcula la diferencia entre la mayor y la menor. Explica el desplazamiento que hiciste.</p>
           <details>
@@ -266,17 +268,15 @@
         <p class="nl-ending">En cada problema, distingue el lugar de partida, el cambio con su signo y la posición final. Si te preguntan por una distancia, cuenta unidades sin signo.</p>
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
           <a href="sistemas-de-numeracion.html"><small>← Tema anterior</small>Sistemas de Numeración</a>
+          <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>
           <a href="multiplos-y-divisores.html"><small>Siguiente tema →</small>Múltiplos y Divisores</a>
         </nav>
       </article>
 
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-      </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

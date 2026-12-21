@@ -18,7 +18,7 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -36,6 +36,7 @@
             <p class="science-course">Química · Sexto · Período 3</p>
             <h1>Estados y cambios de la materia</h1>
             <p>Mira el hielo, las gotas y el vapor desde el modelo de partículas. Sigue lo que cambia al ganar o perder energía.</p>
+            <ul class="vl-topic-points"><li>Sólido</li><li>Líquido</li><li>Gas</li></ul>
             <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
               <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
               <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
@@ -43,9 +44,7 @@
           </div>
           <figure><img src="../assets/ciencias/sexto-estados.webp" alt="Vaso con agua y cubos de hielo cubierto de gotas de condensación." fetchpriority="high"></figure>
         </header>
-        <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
-        </nav>
+        <nav class="science-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira la clase</a><a href="#proyecto-relacionado">Proyecto</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo en práctica</a></nav>
         <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
         <div>
           <p class="study-label">🔎 Pregunta inicial</p>
@@ -118,65 +117,57 @@
         <h2>Los estados de la materia y sus cambios</h2>
         <p class="ph-lead">Busca un ejemplo de sólido, líquido y gas.</p>
         <p class="ph-video-credit"><strong>Happy Learning</strong></p>
-        <div class="ph-video-wrap" data-video-id="huVPSc9X61E" data-video-preview>
-          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=huVPSc9X61E" target="_blank" rel="noopener" aria-label="Reproducir: Los estados de la materia y sus cambios">
-            <img class="ph-video-thumb" src="https://img.youtube.com/vi/huVPSc9X61E/hqdefault.jpg" alt="" loading="lazy">
-            <span class="ph-video-overlay">
-              <span class="ph-video-play" aria-hidden="true">▶</span>
-            </span>
-            <span class="ph-video-bar">
-              <strong>Los estados de la materia y sus cambios</strong>
-              <small>Pulsa para reproducir</small>
-            </span>
-          </a>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Los estados de la materia y sus cambios" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          </div>
+        <div class="ph-video-wrap" data-video-id="huVPSc9X61E">
+          <iframe title="Los estados de la materia y sus cambios" src="https://www.youtube-nocookie.com/embed/huVPSc9X61E?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
         <div class="ph-video-access">
           <a class="ph-btn" href="https://www.youtube.com/watch?v=huVPSc9X61E" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
-          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
         </div>
         <div class="ph-video-closing">
           <p><strong>Después del video:</strong> Dibuja un cambio que necesite recibir energía y otro que la libere.</p>
         </div></section>
-      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+      <section class="vl-topic-support" id="proyecto-relacionado">
+        <h2>Aplicación del tema</h2>
+        <p><a href="../ciencias/aplicaciones/evaporacion-y-superficie.html">Agua que se va del plato →</a></p>
+      </section>
+      <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Cambia la temperatura y observa el movimiento y la separación de las partículas. Relaciona lo observado con cada estado.</p><iframe class="vl-simulation-frame" title="Estados de la materia · PhET" src="https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/states-of-matter-basics" target="_blank" rel="noopener">Abrir Estados de la materia · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>En una gráfica de calentamiento, observa tanto la temperatura como el tramo de cambio de estado.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>El vapor de agua es invisible. La nube blanca que ves sobre una olla suele contener gotitas de agua líquida.</p></section>
+<section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
         <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
-        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="0"><legend>1. ¿Cómo se llama el paso de vapor de agua a agua líquida?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Es el cambio de gas a líquido."><span>Condensación.</span></label>
+        <div><form class="science-quiz" data-science-quiz><fieldset data-answer="0"><legend>1. ¿Cómo se llama el paso de vapor de agua a agua líquida?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Es el cambio de gas a líquido."><span>Condensación.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="La fusión es el paso de sólido a líquido."><span>Fusión.</span></label>
-      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="La sublimación es el paso directo de sólido a gas."><span>Sublimación.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="La sublimación es el paso directo de sólido a gas."><span>Sublimación.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Es el cambio de gas a líquido.</li><li>Elige Condensación.</li><li>Compara las demás opciones:<ul><li><strong>Fusión.</strong> La fusión es el paso de sólido a líquido.</li><li><strong>Sublimación.</strong> La sublimación es el paso directo de sólido a gas.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>2. ¿Cuál característica distingue al gas en el modelo de partículas?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="Ese modelo se aproxima al de un sólido cristalino."><span>Las partículas permanecen ordenadas en posiciones fijas.</span></label>
       <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Esto ayuda a explicar la expansión y compresión de los gases."><span>Las partículas están muy separadas y ocupan el espacio disponible.</span></label>
-      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Su forma depende del espacio que ocupa."><span>El gas conserva siempre su forma propia.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Su forma depende del espacio que ocupa."><span>El gas conserva siempre su forma propia.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Esto ayuda a explicar la expansión y compresión de los gases.</li><li>Elige Las partículas están muy separadas y ocupan el espacio disponible.</li><li>Compara las demás opciones:<ul><li><strong>Las partículas permanecen ordenadas en posiciones fijas.</strong> Ese modelo se aproxima al de un sólido cristalino.</li><li><strong>El gas conserva siempre su forma propia.</strong> Su forma depende del espacio que ocupa.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="2"><legend>3. ¿Qué intercambio ocurre durante la fusión?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="Para que el hielo se funda, recibe energía."><span>El sólido siempre pierde energía.</span></label>
       <label><input type="radio" name="pregunta-3" value="1" required data-explanation="Puede haber intercambio aunque la temperatura se mantenga durante el cambio."><span>No hay intercambio con el entorno.</span></label>
-      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="A presión normal, el hielo recibe energía mientras se funde."><span>La sustancia absorbe energía.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="A presión normal, el hielo recibe energía mientras se funde."><span>La sustancia absorbe energía.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: A presión normal, el hielo recibe energía mientras se funde.</li><li>Elige La sustancia absorbe energía.</li><li>Compara las demás opciones:<ul><li><strong>El sólido siempre pierde energía.</strong> Para que el hielo se funda, recibe energía.</li><li><strong>No hay intercambio con el entorno.</strong> Puede haber intercambio aunque la temperatura se mantenga durante el cambio.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>4. ¿Qué diferencia la ebullición de la evaporación?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="La evaporación ocurre principalmente en la superficie."><span>En la ebullición pueden formarse burbujas de vapor dentro del líquido.</span></label>
       <label><input type="radio" name="pregunta-4" value="1" required data-explanation="Ambos procesos producen vapor."><span>Solo la evaporación produce vapor.</span></label>
-      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="La evaporación es un cambio físico."><span>La evaporación requiere una reacción química.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="La evaporación es un cambio físico."><span>La evaporación requiere una reacción química.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: La evaporación ocurre principalmente en la superficie.</li><li>Elige En la ebullición pueden formarse burbujas de vapor dentro del líquido.</li><li>Compara las demás opciones:<ul><li><strong>Solo la evaporación produce vapor.</strong> Ambos procesos producen vapor.</li><li><strong>La evaporación requiere una reacción química.</strong> La evaporación es un cambio físico.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>5. ¿Cuál es un cambio químico?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="Se conserva la composición del agua."><span>Agua que se congela.</span></label>
       <label><input type="radio" name="pregunta-5" value="1" required data-explanation="Se forman compuestos distintos del hierro inicial."><span>Formación de herrumbre en hierro.</span></label>
-      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Solo cambia el estado."><span>Hielo que se funde.</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>Condensación.</strong> Es el cambio de gas a líquido.</li><li><strong>Las partículas están muy separadas y ocupan el espacio disponible.</strong> Esto ayuda a explicar la expansión y compresión de los gases.</li><li><strong>La sustancia absorbe energía.</strong> A presión normal, el hielo recibe energía mientras se funde.</li><li><strong>En la ebullición pueden formarse burbujas de vapor dentro del líquido.</strong> La evaporación ocurre principalmente en la superficie.</li><li><strong>Formación de herrumbre en hierro.</strong> Se forman compuestos distintos del hierro inicial.</li></ol></details></div>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Solo cambia el estado."><span>Hielo que se funde.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Se forman compuestos distintos del hierro inicial.</li><li>Elige Formación de herrumbre en hierro.</li><li>Compara las demás opciones:<ul><li><strong>Agua que se congela.</strong> Se conserva la composición del agua.</li><li><strong>Hielo que se funde.</strong> Solo cambia el estado.</li></ul></li></ol></details></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form></div>
         <div class="science-entry-case science-transfer">
           <div><h3>Compara dos recipientes fríos</h3><p>Con el docente, compara un vaso con hielo y otro a temperatura ambiente. Antes de tocar los vasos, describe dónde aparecen gotas. Escribe un resultado que apoyaría la explicación de la condensación.</p><details><summary>Qué debe mostrar tu respuesta</summary><p>Compara vasos al mismo tiempo y en el mismo sitio. Registra por separado lo observado y explica el cambio de vapor a líquido.</p></details></div>
-          <aside><h3>Aplicación relacionada</h3><a href="../ciencias/aplicaciones/evaporacion-y-superficie.html">Agua que se va del plato →</a></aside>
         </div>
         <p class="science-references">Para ampliar: <a href="https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter">Estados y clasificación de la materia · OpenStax</a>.</p>
       </section>
 
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="propiedades-materia.html"><small>← Tema anterior</small>Propiedades de la materia</a>
           <a href="index.html#estados-cambios">← Índice de Química</a>
           <a href="clasificacion-materia.html"><small>Siguiente tema →</small>Clasificación de la materia</a>
         </nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

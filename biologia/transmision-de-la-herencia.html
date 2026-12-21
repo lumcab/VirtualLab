@@ -13,8 +13,10 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +34,7 @@
             <p class="n9-kicker">Noveno · Ciencias · Biología</p>
             <h1>Transmisión de la herencia</h1>
             <p class="n9-deck">Relaciona genes, alelos y cromosomas. Predice probabilidades en un modelo mendeliano sencillo.</p>
+            <ul class="vl-topic-points"><li>Cromosomas y genes</li><li>Genotipo y fenotipo</li><li>Dominancia completa</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +46,7 @@
             <figcaption>Cada descendiente recibe un alelo de cada progenitor en este modelo.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#laboratorio">Experimenta</a><a href="#simulador-herencia">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Un resultado de 25 % significa que en cada cuatro descendientes uno tendrá el rasgo?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No es una garantía. Cada evento contribuye a una distribución y los resultados de un grupo pequeño pueden diferir de la proporción esperada.</p></details>
@@ -103,7 +103,7 @@
             </section>
           </div>
         </section>
-        <section class="n9-section n9-lab" data-noveno-visual="herencia" hidden>
+        <section class="n9-section n9-lab" id="simulador-herencia" data-vl-laboratory data-noveno-visual="herencia" hidden>
           <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Construye un cuadro de Punnett</h2><p>Cambia los dos genotipos. Predice qué proporción de las casillas tendrá aa antes de leer el resultado.</p></div>
           <div class="n9-panel n9-visual-panel">
             <table class="n9-punnett" aria-label="Cuadro de Punnett"></table>
@@ -112,7 +112,22 @@
             <p class="n9-live" data-visual-result role="status"></p>
           </div>
         </section>
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Leyes de Mendel</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="2osH33Ballk">
+    <iframe title="Leyes de Mendel" src="https://www.youtube-nocookie.com/embed/2osH33Ballk?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=2osH33Ballk" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Sigue la aparición de un rasgo en distintas generaciones y contrasta lo que observas con las probabilidades del cruce de la lección.</p><iframe class="vl-simulation-frame" title="Selección Natural · PhET" src="https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/natural-selection" target="_blank" rel="noopener">Abrir Selección Natural · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Separa los alelos de cada progenitor y combina una posibilidad de cada uno.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Un rasgo dominante puede ser poco común. Dominancia describe cómo se manifiestan los alelos de un gen en un caso concreto.</p></section>
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -196,15 +211,12 @@
         <nav class="n9-section n9-next" aria-label="Continuar la ruta">
           <a href="../noveno/index.html">← Ruta de Noveno</a>
           <a href="../biologia/origen-y-evolucion-de-la-vida.html">Origen y evolución de la vida →</a>
-        </nav>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

@@ -7,8 +7,67 @@ from cuadernillos import bloque_cuadernillos, cuadernillos, enlace
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'datos/noveno.json'
+FLOW = '<div class="n9-flow-stage" aria-hidden="true"></div>'
+BARS = '<div class="n9-bars-stage" aria-hidden="true"><span></span><span></span><span></span><span></span></div>'
+EXTRA_VISUALS = {
+    'funciones-y-graficas': 'entradas',
+    'modelos-polinomicos-y-composicion': 'composicion',
+    'funciones-exponenciales-y-logaritmos': 'exponencial',
+    'sucesiones-y-patrones': 'sucesion',
+    'sumas-y-series': 'serie',
+    'cuerpos-volumenes-y-unidades': 'volumen',
+    'razones-trigonometricas': 'trigonometria',
+    'conteo-y-combinatoria': 'conteo',
+}
 
 VISUAL_LABS = {
+    'entradas': (
+        'Cambia la entrada y observa la salida',
+        'Predice cuál salida será mayor con x = −3. Luego prueba x = 3 y compara las dos reglas.',
+        FLOW, [('x', 'Entrada x', -4, 4, -3)],
+        '<label for="visual-regla">Regla</label><select id="visual-regla" name="regla">'
+        '<option value="lineal">f(x) = 2x + 1</option><option value="cuadrada">f(x) = x²</option></select>',
+    ),
+    'composicion': (
+        'Invierte el orden de dos funciones',
+        'Usa f(x) = x² y g(x) = x + 2. Predice qué ocurre cuando aplicas primero g y luego f.',
+        FLOW, [('x', 'Entrada x', -4, 4, 2)], '',
+    ),
+    'exponencial': (
+        'Recorre el crecimiento y el decrecimiento',
+        'Compara lo que sucede cuando cada paso duplica el valor anterior con lo que sucede cuando lo reduce a la mitad.',
+        BARS, [],
+        '<label for="visual-factor">Factor por paso</label><select id="visual-factor" name="factor">'
+        '<option value="1">Duplicar</option><option value="-1">Dividir entre 2</option></select>',
+    ),
+    'sucesion': (
+        'Construye cuatro términos',
+        'Fija el primer término y cambia solo la diferencia. Predice qué permanece igual y qué se separa.',
+        BARS, [('a', 'Primer término', 1, 4, 2), ('d', 'Diferencia', 1, 5, 2)], '',
+    ),
+    'serie': (
+        'Acumula sumas parciales',
+        'El primer término vale 1 y cada término siguiente vale la mitad del anterior. Añade términos y observa la distancia al límite.',
+        '<div class="n9-series-stage" aria-hidden="true"><i></i></div>',
+        [('n', 'Número de términos', 1, 8, 2)], '',
+    ),
+    'volumen': (
+        'Aumenta la altura del prisma',
+        'Conserva la base de 4 cm por 3 cm. Predice si la capacidad se duplica al duplicar solo la altura.',
+        '<div class="n9-volume-stage" aria-hidden="true"><i></i></div>',
+        [('h', 'Altura en cm', 1, 8, 3)], '',
+    ),
+    'trigonometria': (
+        'Cambia el ángulo de elevación',
+        'Conserva el cateto adyacente en 4 m. Predice qué sucede con el cateto opuesto a medida que crece el ángulo.',
+        '<div class="n9-triangle-stage" aria-hidden="true"><i></i></div>',
+        [('angulo', 'Ángulo en grados', 15, 60, 30)], '',
+    ),
+    'conteo': (
+        'Compara equipos con cargos y sin cargos',
+        'Elige la cantidad de candidatos y de integrantes. Predice por qué asignar cargos produce más resultados para el mismo tamaño de equipo.',
+        FLOW, [('n', 'Candidatos', 3, 8, 6), ('k', 'Integrantes', 1, 3, 3)], '',
+    ),
     'parabola': (
         'Mueve el vértice',
         'Predice qué le pasa al vértice y a la abertura al variar un solo parámetro.',
@@ -135,7 +194,7 @@ def _visual_lab(kind):
         f'type="range" min="{low}" max="{high}" value="{value}"></div>'
         for key, label, low, high, value in ranges
     )
-    return f"""<section class="n9-section n9-lab" data-noveno-visual="{kind}" hidden>
+    return f"""<section class="n9-section n9-lab" id="simulador-{kind}" data-vl-laboratory data-noveno-visual="{kind}" hidden>
   <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>{_escape(title)}</h2><p>{_escape(prompt)}</p></div>
   <div class="n9-panel n9-visual-panel">
     {graphic}
@@ -167,7 +226,8 @@ def _lesson(lesson, meta, links, page):
     title = _escape(lesson['title'])
     prompt, answer = map(_escape, lesson['opening'])
     example, explanation = map(_escape, lesson['example'])
-    visual = _visual_lab(lesson['interactive']) if 'interactive' in lesson else ''
+    visual_type = lesson.get('interactive') or EXTRA_VISUALS.get(lesson['id'])
+    visual = _visual_lab(visual_type) if visual_type else ''
     related = ''
     if 'related' in lesson:
         target, label = map(_escape, lesson['related'])
@@ -180,6 +240,7 @@ def _lesson(lesson, meta, links, page):
       <p class="n9-kicker">Noveno · {_escape(order)}</p>
       <h1>{title}</h1>
       <p class="n9-deck">{_escape(lesson['goal'])}</p>
+      <ul class="vl-topic-points">{''.join(f'<li>{_escape(name)}</li>' for name, _ in lesson['concepts'][:3])}</ul>
       <nav class="n9-hero-actions" aria-label="Empezar el tema">
         <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
         <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -193,7 +254,8 @@ def _lesson(lesson, meta, links, page):
   </header>
   <nav class="n9-jump" aria-label="Secciones de la lección">
     <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-    <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
+    <a href="#laboratorio">Experimenta</a>{('<a href="#simulador-' + visual_type + '">Simulador</a>') if visual_type else ''}
+    <a href="#ejercicios-propuestos">Ejercicios propuestos</a>
   </nav>
   <section class="n9-section n9-card n9-entry" id="mision">
     <p class="study-label">🔎 Pregunta inicial</p>
@@ -260,7 +322,7 @@ def _route_groups(routes, links):
     return '\n'.join(groups)
 
 
-def build_noveno(write, page, only=None):
+def build_noveno(write, page, only=None, *, update_index=True):
     data = json.loads(DATA.read_text(encoding='utf-8'))
     lessons = {lesson['id']: lesson for lesson in data['lessons']}
     if len(lessons) != len(data['lessons']) or len({item['code'] for item in lessons.values()}) != len(lessons):
@@ -273,12 +335,18 @@ def build_noveno(write, page, only=None):
         ordered = [(key, label) for label, ids in units for key in ids]
         for index, (key, order) in enumerate(ordered):
             if key not in lessons or (only and only != subject['id']):
+                if not update_index and key in data['existing'] and only == subject['id']:
+                    href, _ = data['existing'][key]
+                    path = ROOT / href.removeprefix('../')
+                    write(path, path.read_text(encoding='utf-8'))
                 continue
             previous = ordered[index - 1][0] if index else 'noveno'
             next_key = ordered[index + 1][0] if index + 1 < len(ordered) else 'noveno'
             meta = subject['title'], order, previous, next_key
             lesson = lessons[key]
             write(ROOT / lesson['path'], _lesson(lesson, meta, links, page))
+    if not update_index:
+        return
     jumps = '\n'.join(
         f'  <a href="#{subject["id"]}">{_escape(subject["title"])}</a>'
         for subject, _ in data['routes']

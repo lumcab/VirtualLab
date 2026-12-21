@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../css/indices.css">
     <script defer src="../js/rutas.js"></script>
   </head>
-  <body class="vl-page biologia">
+  <body id="arriba" class="vl-page biologia">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -29,9 +29,10 @@
             <h1>Biología</h1>
             <p class="start-intro">Estudia la vida desde la célula hasta los organismos y sus relaciones con el ambiente.</p>
             <nav class="start-science-nav" aria-label="Navegación de la materia">
-              <a class="index-primary" href="#index-stages-title">Elegir mi grado <span aria-hidden="true">↓</span></a>
-              <a href="#temas">Buscar un tema</a>
-              <a id="laboratorio" href="los-seres-vivos-estan-formados-por-celulas.html#laboratorio">Ver el laboratorio de la célula</a>
+              <a class="index-primary" href="#index-stages-title">Grados <span aria-hidden="true">↓</span></a>
+              <a href="#buscar">Buscar tema</a>
+              <a href="../ciencias/aplicaciones/index.html?materia=biologia#temas">Proyectos</a>
+              <a href="../laboratorios/index.html#biologia">Laboratorios</a>
             </nav>
           </div>
           <figure class="subject-cover">
@@ -40,7 +41,7 @@
           </figure>
         </section>
 
-        <nav class="start-science-summary index-stages subject-stages" aria-labelledby="index-stages-title">
+        <nav class="start-science-summary index-stages subject-stages" id="laboratorio" aria-labelledby="index-stages-title">
           <h2 id="index-stages-title">Elige tu grado</h2>
           <ul>
               <li><a href="#sexto">Sexto <span aria-hidden="true">↓</span></a></li>
@@ -215,9 +216,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
       </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

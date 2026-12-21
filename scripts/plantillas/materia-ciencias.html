@@ -5,14 +5,16 @@
       <h1>{title}</h1>
       <p class="start-intro">{intro}</p>
       <nav class="start-science-nav" aria-label="Navegación de la materia">
-        <a class="index-primary" href="{action_target}">{action_label} <span aria-hidden="true">↓</span></a>
-        <a href="#temas">Buscar un tema</a>
-{experiment_nav}{download_nav}      </nav>
+        <a class="index-primary" href="#index-stages-title">Grados <span aria-hidden="true">↓</span></a>
+        <a href="#buscar">Buscar tema</a>
+        <a href="{projects_url}">Proyectos</a>
+        <a href="../laboratorios/index.html#{subject}">Laboratorios</a>
+      </nav>
     </div>
 {cover}
   </section>
 
-  <nav class="start-science-summary index-stages subject-stages" aria-labelledby="index-stages-title">
+  <nav class="start-science-summary index-stages subject-stages"{legacy_anchor} aria-labelledby="index-stages-title">
     <h2 id="index-stages-title">{stage_title}</h2>
     <ul>
 {stages}

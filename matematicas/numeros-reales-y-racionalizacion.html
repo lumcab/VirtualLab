@@ -11,8 +11,11 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
-  </head>
-  <body class="vl-page matematicas">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page matematicas">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -54,16 +57,7 @@
             <figcaption>La diagonal de un cuadrado de lado 1 mide √2, un número entre 1 y 1,5.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a>
-          <a href="#formulas">Consulta las fórmulas</a>
-          <a href="#laboratorio">Experimenta</a>
-          <a href="#demostracion">Demostración</a>
-          <a href="#practica">Ponlo en práctica</a>
-          <a href="#cierre">Reto en contexto</a>
-          <a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#formulas">Consulta las fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#demostracion">Demostración</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#cierre">Reto en contexto</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="n9-kicker">Una pregunta para empezar</p>
           <h2>¿Se puede medir la diagonal exacta con una fracción?</h2>
@@ -187,43 +181,24 @@
             <div class="n9-fraction-row"><span>1/12</span><span class="n9-bar" style="--parts: 12; --amount: 8.3333%"></span></div>
           </div>
         </section>
-        <section class="n9-section" id="practica">
-          <h2>Practica y comprueba</h2>
-          <div class="n9-grid">
-            <form class="n9-question" data-choice aria-labelledby="reales-clasifica">
-              <h3 id="reales-clasifica">¿Cuál número es irracional?</h3>
-              <label><input type="radio" name="opcion" required data-reason="√49 = 7, que es un entero."> √49</label>
-              <label><input type="radio" name="opcion" data-reason="0,272727… repite el bloque 27 y equivale a 3/11."> 0,272727…</label>
-              <label><input type="radio" name="opcion" data-correct data-reason="√5 es la raíz de un entero que no es cuadrado perfecto."> √5</label>
-              <button type="submit">Comprobar</button>
-              <p class="vl-feedback" role="status"></p>
-            </form>
-            <form class="n9-question" data-choice aria-labelledby="reales-suma">
-              <h3 id="reales-suma">Calcula 5/6 + 1/4</h3>
-              <label><input type="radio" name="opcion" required data-reason="Usa un denominador común antes de sumar."> 6/10</label>
-              <label><input type="radio" name="opcion" data-correct data-reason="5/6 = 10/12 y 1/4 = 3/12. Al sumar se obtiene 13/12."> 13/12</label>
-              <label><input type="radio" name="opcion" data-reason="Con denominador 12 necesitas convertir también 1/4 en 3/12."> 11/12</label>
-              <button type="submit">Comprobar</button>
-              <p class="vl-feedback" role="status"></p>
-            </form>
-            <form class="n9-question" data-choice aria-labelledby="reales-division">
-              <h3 id="reales-division">Calcula (−3/4) ÷ (3/2)</h3>
-              <label><input type="radio" name="opcion" required data-correct data-reason="Multiplica −3/4 por 2/3 y simplifica −6/12 a −1/2."> −1/2</label>
-              <label><input type="radio" name="opcion" data-reason="−9/8 sale al multiplicar por 3/2. Para dividir, invierte la segunda fracción."> −9/8</label>
-              <label><input type="radio" name="opcion" data-reason="Un número negativo dividido por uno positivo da un resultado negativo."> 1/2</label>
-              <button type="submit">Comprobar</button>
-              <p class="vl-feedback" role="status"></p>
-            </form>
-            <form class="n9-question" data-choice aria-labelledby="reales-racionaliza">
-              <h3 id="reales-racionaliza">Racionaliza 4/(√5 + 1)</h3>
-              <label><input type="radio" name="opcion" required data-reason="El conjugado de √5 + 1 cambia el signo del segundo término."> √5 + 1</label>
-              <label><input type="radio" name="opcion" data-reason="Multiplica por (√5 − 1)/(√5 − 1) y calcula 5 − 1 en el denominador."> 4√5 − 4</label>
-              <label><input type="radio" name="opcion" data-correct data-reason="El producto en el denominador vale 4 y se cancela con el 4 del numerador."> √5 − 1</label>
-              <button type="submit">Comprobar</button>
-              <p class="vl-feedback" role="status"></p>
-            </form>
-          </div>
-        </section>
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Números reales: racionalización</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="ILmYDk5IWwM">
+  <iframe title="Números reales: racionalización" src="https://www.youtube-nocookie.com/embed/ILmYDk5IWwM?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=ILmYDk5IWwM" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Compara 1/√2 y √2/2 en la recta numérica. Cambia 2 por 3 y verifica tu propia racionalización.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Una diagonal a escala</summary><p>¿Qué diferencia hay entre conservar una raíz exacta y redondearla antes de calcular?</p><p><strong>Materiales.</strong> Papel cuadriculado, regla y calculadora.</p><ol><li>Dibuja un cuadrado de 8 cm de lado y calcula su diagonal exacta mediante Pitágoras.</li><li>Calcula la razón entre el lado y la diagonal. Escribe dos expresiones equivalentes, una con raíz en el denominador y otra racionalizada.</li><li>Compara el resultado decimal usando uno, dos y tres decimales. Explica qué error introduce cada redondeo.</li></ol><p><strong>Entrega.</strong> Dibujo a escala, equivalencias y una tabla que compare las aproximaciones con el valor de referencia.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Comprueba que numerador y denominador se multiplican por la misma expresión.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>El conjugado de a + b es a − b. Cambiar el signo de toda la expresión no produce el producto de conjugados.</p></section>
         <section class="n9-section n9-card" id="cierre">
           <p class="n9-kicker">Cierre · 5 minutos</p>
           <h2>La diagonal del patio</h2>
@@ -233,7 +208,11 @@
             <p>1,4² = 1,96 &lt; 2 &lt; 2,25 = 1,5². Por tanto 1,4 &lt; √2 &lt; 1,5. Además, 1/√2 = √2/2 porque multiplicas numerador y denominador por √2.</p>
           </details>
         </section>
-        <section class="n9-section" id="ejercicios-propuestos">
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="n9-kicker">Banco de práctica</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en el cuaderno y luego comprueba tu respuesta. En los ejercicios de cálculo puedes escribir una fracción como −3/4 o un decimal exacto. Abre la solución para comparar el procedimiento.</p>
@@ -548,18 +527,53 @@
             </div>
           </details>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar el período">
-          <a href="index.html#noveno">← Matemáticas de Noveno</a>
-          <a href="numeros-imaginarios-y-complejos.html">Siguiente · Números imaginarios y complejos →</a>
-        </nav>
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="practica">
+          <h2>Practica y comprueba</h2>
+          <div class="n9-grid">
+            <form class="n9-question" data-choice aria-labelledby="reales-clasifica">
+              <h3 id="reales-clasifica">¿Cuál número es irracional?</h3>
+              <label><input type="radio" name="opcion" required data-reason="√49 = 7, que es un entero."> √49</label>
+              <label><input type="radio" name="opcion" data-reason="0,272727… repite el bloque 27 y equivale a 3/11."> 0,272727…</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="√5 es la raíz de un entero que no es cuadrado perfecto."> √5</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="reales-suma">
+              <h3 id="reales-suma">Calcula 5/6 + 1/4</h3>
+              <label><input type="radio" name="opcion" required data-reason="Usa un denominador común antes de sumar."> 6/10</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="5/6 = 10/12 y 1/4 = 3/12. Al sumar se obtiene 13/12."> 13/12</label>
+              <label><input type="radio" name="opcion" data-reason="Con denominador 12 necesitas convertir también 1/4 en 3/12."> 11/12</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="reales-division">
+              <h3 id="reales-division">Calcula (−3/4) ÷ (3/2)</h3>
+              <label><input type="radio" name="opcion" required data-correct data-reason="Multiplica −3/4 por 2/3 y simplifica −6/12 a −1/2."> −1/2</label>
+              <label><input type="radio" name="opcion" data-reason="−9/8 sale al multiplicar por 3/2. Para dividir, invierte la segunda fracción."> −9/8</label>
+              <label><input type="radio" name="opcion" data-reason="Un número negativo dividido por uno positivo da un resultado negativo."> 1/2</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+            <form class="n9-question" data-choice aria-labelledby="reales-racionaliza">
+              <h3 id="reales-racionaliza">Racionaliza 4/(√5 + 1)</h3>
+              <label><input type="radio" name="opcion" required data-reason="El conjugado de √5 + 1 cambia el signo del segundo término."> √5 + 1</label>
+              <label><input type="radio" name="opcion" data-reason="Multiplica por (√5 − 1)/(√5 − 1) y calcula 5 − 1 en el denominador."> 4√5 − 4</label>
+              <label><input type="radio" name="opcion" data-correct data-reason="El producto en el denominador vale 4 y se cancela con el 4 del numerador."> √5 − 1</label>
+              <button type="submit">Comprobar</button>
+              <p class="vl-feedback" role="status"></p>
+            </form>
+          </div>
+        </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Matemáticas</a><a href="numeros-imaginarios-y-complejos.html"><small>Siguiente tema de Noveno →</small>Números imaginarios y complejos</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-      </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

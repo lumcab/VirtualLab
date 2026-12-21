@@ -55,6 +55,7 @@
   }
 
   for (const quiz of document.querySelectorAll('[data-science-quiz]')) {
+    const submit = quiz.querySelector('button[type="submit"]');
     const reset = quiz.querySelector('button[type="reset"]');
     const score = quiz.querySelector('[data-score]');
     const questions = [...quiz.querySelectorAll('fieldset')];
@@ -85,6 +86,6 @@
       reset.hidden = true;
     });
     if (solutions) solutions.hidden = true;
-    quiz.hidden = false;
+    submit.hidden = false;
   }
 })();

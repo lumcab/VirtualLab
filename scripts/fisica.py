@@ -15,6 +15,7 @@ from fisica_figuras import figura
 from fisica_portadas import portada_visual
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECT_PROPOSALS = json.loads((ROOT / 'datos/proyectos-de-fisica.json').read_text(encoding='utf-8'))
 _e = html.escape
 _PRACTICA_CACHE = None
 
@@ -54,29 +55,29 @@ def art(kind):
     )
 
 
-def show_video_previews(source):
-    """Conserva la imagen y el acceso directo incluso al abrir el HTML local."""
-    card = re.compile(
-        r'(<div class="ph-video-wrap" data-video-id="(?P<video>[A-Za-z0-9_-]{11})")>'
-        r'(?P<spacing>\s*)<button type="button" class="ph-video-card" '
-        r'aria-label="(?P<label>[^"]*)" hidden>(?P<content>.*?)</button>',
-        re.DOTALL,
+def youtube_iframe(video_id, title):
+    """Devuelve el reproductor integrado de YouTube para un video válido."""
+    if not re.fullmatch(r'[A-Za-z0-9_-]{11}', str(video_id)):
+        raise ValueError('El video debe indicar un ID de YouTube válido de 11 caracteres.')
+    return (
+        f'<iframe title="{_e(title)}" '
+        f'src="https://www.youtube-nocookie.com/embed/{video_id}?rel=0&amp;playsinline=1" '
+        'loading="lazy" referrerpolicy="strict-origin-when-cross-origin" '
+        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
     )
 
-    def preview(match):
-        video = match['video']
-        return (
-            f'{match[1]} data-video-preview>{match["spacing"]}'
-            '<a class="ph-video-card ph-video-preview" '
-            f'href="https://www.youtube.com/watch?v={video}" target="_blank" rel="noopener" '
-            f'aria-label="{match["label"]}">{match["content"]}</a>'
-        )
 
-    return card.sub(preview, source)
+def video_embed(video_id, title):
+    """Incrusta el reproductor de YouTube directamente en la lección."""
+    return (
+        f'<div class="ph-video-wrap" data-video-id="{video_id}">\n'
+        f'  {youtube_iframe(video_id, title)}\n'
+        '</div>'
+    )
 
 
 def render_video(video, topic_title, *, anchor="video"):
-    """Sección de video: miniatura clic-a-reproducir con acceso alternativo."""
+    """Sección de video con reproductor integrado y enlace externo separado."""
     vid = video.get('id') if isinstance(video, dict) else None
     if not vid:
         return (
@@ -92,7 +93,8 @@ def render_video(video, topic_title, *, anchor="video"):
             '</section>'
         )
 
-    vtitle = _e(video.get('titulo', f'Clase: {topic_title}'))
+    raw_title = video.get('titulo', f'Clase: {topic_title}')
+    vtitle = _e(raw_title)
     vdesc = _e(video.get('descripcion', 'Acompaña la explicación con esta clase en video del docente.'))
     credit = _e(video.get('credito', ''))
     credit_html = f'<p class="ph-video-credit"><strong>{credit}</strong></p>\n' if credit else ''
@@ -104,37 +106,18 @@ def render_video(video, topic_title, *, anchor="video"):
         '</div>'
     ) if vclosing else ''
 
-    if not re.fullmatch(r'[A-Za-z0-9_-]{11}', str(vid)):
-        raise ValueError('El video debe indicar un ID de YouTube válido de 11 caracteres.')
-
-    return show_video_previews(
+    return (
         f'<section class="ph-section ph-video-section" id="{_e(anchor)}">\n'
         '  <p class="ph-kicker">CLASE EN VIDEO</p>\n'
         f'  <h2>{vtitle}</h2>\n'
         f'  <p class="ph-lead">{vdesc}</p>\n'
         f'{_ind(credit_html, 2) if credit_html else ""}'
-        f'  <div class="ph-video-wrap" data-video-id="{vid}">\n'
-        f'    <button type="button" class="ph-video-card" aria-label="Reproducir: {vtitle}" hidden>\n'
-        f'      <img class="ph-video-thumb" src="https://img.youtube.com/vi/{vid}/hqdefault.jpg" '
-        'alt="" loading="lazy">\n'
-        '      <span class="ph-video-overlay">\n'
-        '        <span class="ph-video-play" aria-hidden="true">▶</span>\n'
-        '      </span>\n'
-        '      <span class="ph-video-bar">\n'
-        f'        <strong>{vtitle}</strong>\n'
-        '        <small>Pulsa para reproducir</small>\n'
-        '      </span>\n'
-        '    </button>\n'
-        '    <div class="ph-video-frame" hidden>\n'
-        f'      <iframe title="{vtitle}" referrerpolicy="strict-origin-when-cross-origin" '
-        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>\n'
-        '    </div>\n'
-        '  </div>\n'
+        f'{_ind(video_embed(str(vid), raw_title), 2)}\n'
         '  <div class="ph-video-access">\n'
         f'    <a class="ph-btn" href="https://www.youtube.com/watch?v={vid}" '
         'target="_blank" rel="noopener">Abrir video en YouTube ↗</a>\n'
-        '    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. '
-        'Necesitas conexión a internet.</p>\n'
+        '    <p data-video-help>El reproductor está integrado en la lección. '
+        'Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>\n'
         '  </div>\n'
         f'{_ind(closing_html, 2) if closing_html else ""}'
         '</section>'
@@ -148,21 +131,38 @@ def _project_links(topic):
         (slug, item['title']) for slug, item in project_data().items()
         if any(origin.partition('#')[0] == topic['ruta'] for origin in item.get('origen', ()))
     ]
-    if not related:
-        return ''
     links = '\n'.join(
         f'    <li><a href="../ciencias/aplicaciones/{_e(slug)}.html">{_e(title)} <span aria-hidden="true">→</span></a></li>'
         for slug, title in related
     )
+    content = f'  <ul>\n{links}\n  </ul>\n' if links else _project_proposal(topic['id'])
+    if not content:
+        return ''
     return (
         '<!-- PHYSICS-PROJECT-LINKS -->\n'
         '<section class="ph-entry ph-project-links" id="proyectos-aplicaciones">\n'
         '  <h2>Proyectos e investigación</h2>\n'
         '  <p>Consulta el montaje, el paso a paso y lo que debe entregar tu equipo.</p>\n'
-        f'  <ul>\n{links}\n  </ul>\n'
+        f'{content}'
         '  <a href="../ciencias/aplicaciones/index.html?materia=fisica#temas">Ver el catálogo de proyectos de Física →</a>\n'
         '</section>\n'
         '<!-- /PHYSICS-PROJECT-LINKS -->\n'
+    )
+
+
+def _project_proposal(slug):
+    project = PROJECT_PROPOSALS.get(slug)
+    if not project:
+        return ''
+    steps = ''.join(f'<li>{_e(step)}</li>' for step in project['pasos'])
+    return (
+        '  <details class="ph-project-proposal">\n'
+        f'    <summary>{_e(project["titulo"])}</summary>\n'
+        f'    <p>{_e(project["pregunta"])}</p>\n'
+        f'    <p><strong>Montaje.</strong> {_e(project["montaje"])}</p>\n'
+        f'    <ol>{steps}</ol>\n'
+        f'    <p><strong>Entrega.</strong> {_e(project["entrega"])}</p>\n'
+        '  </details>\n'
     )
 
 
@@ -183,7 +183,9 @@ def render(topic, lesson, page, trail):
 
     # Simuladores: el tema de ondas usa tres laboratorios.
     labs = '\n'.join(
-        f'<div class="ph-lab" data-lab="{lab}"></div>'
+        (f'<section id="laboratorio-{lab}" data-vl-laboratory="{LAB_LABELS[lab]}">'
+         f'<div class="ph-lab" data-lab="{lab}"></div></section>')
+        if lesson['sim'] == 'ondas' else f'<div class="ph-lab" data-lab="{lab}"></div>'
         for lab in (['onda', 'luz', 'circuito'] if lesson['sim'] == 'ondas' else [lesson['sim']])
     )
 
@@ -207,10 +209,7 @@ def render(topic, lesson, page, trail):
 
     has_video = isinstance(lesson.get('video'), dict) and bool(lesson['video'].get('id'))
     video_tag = '<span>Clase en video</span>' if has_video else ''
-    tags = (
-        f'{video_tag}<span>Laboratorio interactivo</span>'
-        '<span>Ejemplos resueltos</span><span>5 preguntas para practicar</span>'
-    )
+    tags = video_tag + ''.join(f'<span>{_e(title)}</span>' for title, _ in lesson['concepts'][:3])
     video_section = render_video(lesson.get('video'), topic['titulo'])
     project_section = _project_links(topic)
     practice_section = real_practice(topic)
@@ -221,6 +220,7 @@ def render(topic, lesson, page, trail):
 
     jump = (
         '<nav class="ph-jump" aria-label="Explora esta lección">\n'
+        '  <a href="#mision">Pregunta inicial</a>\n'
         '  <a href="#ideas">Comprende</a>\n'
         '  <a href="#ejemplos">Ejemplo guiado</a>\n'
         '  <a href="#laboratorio">Experimenta</a>\n'
@@ -243,7 +243,6 @@ def render(topic, lesson, page, trail):
         '    <div>\n'
         '      <p class="ph-kicker">FÍSICA</p>\n'
         f'      <h1>{_e(topic["titulo"])}</h1>\n'
-        f'      <p class="ph-hook">{_e(lesson["hook"])}</p>\n'
         f'      <p>{_e(lesson["mission"])}</p>\n'
         '      <div class="ph-hero-actions">'
         '<a class="ph-start-button" href="#ideas">Empezar la lección ↓</a>'
@@ -255,6 +254,11 @@ def render(topic, lesson, page, trail):
         '  </header>\n'
         f'{_ind(jump, 2)}\n'
         '\n'
+        '  <section class="ph-entry" id="mision">\n'
+        '    <p class="study-label">🔎 Pregunta inicial</p>\n'
+        f'    <h2>{_e(lesson["hook"])}</h2>\n'
+        f'    <p>{_e(lesson["challenge"][0])}</p>\n'
+        '  </section>\n'
         '  <!-- 1. Comprende -->\n'
         '  <section class="ph-section" id="ideas">\n'
         '    <p class="study-label">📖 Teoría</p>\n'
@@ -273,13 +277,9 @@ def render(topic, lesson, page, trail):
         '    <div class="ph-examples">\n'
         f'{_ind(examples, 6)}\n'
         '    </div>\n'
-        '    <aside class="ph-myth">\n'
-        '      <strong>Una idea para revisar</strong>\n'
-        f'      <p>«{_e(lesson["misconception"][0])}»</p>\n'
-        f'      <p>{_e(lesson["misconception"][1])}</p>\n'
-        '    </aside>\n'
         '  </section>\n'
         '\n'
+        f'{_formula_block(topic["id"])}'
         '  <!-- 3. Experimenta -->\n'
         '  <section class="ph-section" id="laboratorio">\n'
         '    <p class="study-label">🧪 Experimenta</p>\n'
@@ -301,6 +301,7 @@ def render(topic, lesson, page, trail):
         '    </div>\n'
         '  </section>\n'
         '\n'
+        f'{_ind(video_section, 2)}\n'
         '  <!-- 4. Investiga -->\n'
         '  <section class="ph-section" id="prueba">\n'
         '    <p class="ph-kicker">FUERA DE LA PANTALLA</p>\n'
@@ -316,6 +317,16 @@ def render(topic, lesson, page, trail):
         '    </div>\n'
         '  </section>\n'
         '\n'
+        f'{_ind(project_section, 2) if project_section else ""}\n'
+        '  <section class="vl-topic-support" id="consejos">\n'
+        '    <h2>Consejos para recordar</h2>\n'
+        f'    <p>{_e(lesson["concepts"][-1][1])}</p>\n'
+        '  </section>\n'
+        '  <section class="ph-section ph-myth" id="errores">\n'
+        '    <h2>Errores comunes</h2>\n'
+        f'    <p>«{_e(lesson["misconception"][0])}»</p>\n'
+        f'    <p>{_e(lesson["misconception"][1])}</p>\n'
+        '  </section>\n'
         '  <!-- 5. Ponte a prueba -->\n'
         '  <section class="ph-section" id="reto">\n'
         '    <p class="study-label">🧠 Comprueba lo aprendido</p>\n'
@@ -327,12 +338,10 @@ def render(topic, lesson, page, trail):
         '  </section>\n'
         '\n'
         f'{_ind(practice_section, 2) if practice_section else ""}\n'
-        f'{_ind(video_section, 2)}\n'
         '  <p class="ph-sources">Referencia para ampliar: '
         '<a href="https://openstax.org/details/books/physics" target="_blank" rel="noopener">'
         'Physics, OpenStax</a>. Explicaciones y actividades elaboradas para VirtualLab; '
         'cada laboratorio indica sus simplificaciones.</p>\n'
-        f'{_ind(project_section, 2) if project_section else ""}'
         f'{_ind(trail(topic), 2)}\n'
         '</article>'
     )
@@ -356,6 +365,30 @@ def render(topic, lesson, page, trail):
             1,
         )
     return doc
+
+
+LAB_LABELS = {'onda': 'Una señal que vibra', 'luz': 'El espejo de los ángulos',
+              'circuito': 'Cierra el camino'}
+
+EARLY_FORMULAS = {
+    'medir-longitud-masa-y-tiempo': ('L = lectura final − lectura inicial',
+                                    'Usa la misma unidad en ambas lecturas. Por ejemplo, 17 cm − 5 cm = 12 cm.'),
+    'materia-volumen-y-densidad': ('ρ = m/V', 'Si m se mide en gramos y V en cm³, ρ se expresa en g/cm³.'),
+    'describir-el-movimiento': ('Rapidez media = d/Δt · Velocidad media = Δx/Δt',
+                                'Divide la distancia total d o el desplazamiento Δx entre el tiempo. Con metros y segundos el resultado está en m/s.'),
+    'fuerzas-y-energia-primeros-pasos': ('F neta = ma',
+                                        'Una fuerza neta en newtons dividida entre la masa en kilogramos da la aceleración en m/s².'),
+    'luz-sonido-y-circuitos-primeros-pasos': ('I = V/R · θᵢ = θᵣ',
+                                             'En un circuito óhmico cerrado usa voltios, ohmios y amperios. En reflexión mide los dos ángulos desde la normal.'),
+}
+
+
+def _formula_block(slug):
+    if slug not in EARLY_FORMULAS:
+        return ''
+    formula, detail = map(_e, EARLY_FORMULAS[slug])
+    return ('<section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2>'
+            f'<p class="vl-guide-formula">{formula}</p><p>{detail}</p></section>\n')
 
 
 # Preguntas breves contextualizadas para entrar a las lecciones conservadas.
@@ -398,8 +431,7 @@ def numeric_challenge(topic):
     return (
         '<!-- PHYSICS-PRACTICE -->\n'
         '<section class="ph-practice" id="reto-aplicacion">\n'
-        '  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>\n'
-        f'  <h2>{_e(r["titulo"])}</h2>\n'
+        f'  <h3>{_e(r["titulo"])}</h3>\n'
         f'  <p>{_e(r["pregunta"])}</p>\n'
         f'  <form data-ph-answer="{r["respuesta"]}" data-ph-tolerance="{r["tolerancia"]}">\n'
         f'    <label for="ph-respuesta">Tu respuesta en {_e(r["unidad"])}</label>\n'
@@ -555,10 +587,7 @@ def real_practice(topic):
         '<!-- PHYSICS-EXERCISES -->\n'
         '<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" '
         'aria-labelledby="ejercicios-propuestos-titulo">\n'
-        '  <p class="ph-kicker">PRACTICA A TU RITMO</p>\n'
-        '  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>\n'
-        '  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. '
-        'Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>\n'
+        '  <h3 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h3>\n'
         '  <div class="ph-ejercicios">\n'
         f'{items}\n'
         '  </div>\n'
@@ -570,11 +599,26 @@ def real_practice(topic):
 def _practice_action(practice):
     if not practice:
         return ''
-    return '<a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>'
+    return '<a class="ph-hero-practice" href="#evaluacion">¿Entendiste el tema? ↓</a>'
+
+
+HERO_POINTS = {
+    'calorimetria-y-cambios-de-fase': ('Calor sensible', 'Calor latente', 'Curvas de calentamiento'),
+    'materia-y-fisica-moderna': ('Modelos de la materia', 'Semivida', 'Evidencia y predicciones'),
+    'proyecto-calor-y-energia': ('Transferencia de calor', 'Diseño de una prueba', 'Análisis de datos'),
+    'proyecto-ondas-y-campos': ('Ondas y campos', 'Control de variables', 'Medición y conclusiones'),
+}
+
+
+def unwrap_assessment(source):
+    return re.sub(r'<!-- PHYSICS-ASSESSMENT-UI -->.*?<!-- /PHYSICS-ASSESSMENT-UI -->\n?',
+                  '', source, flags=re.S)
 
 
 def _legacy_cover(source, slug, practice):
     source = re.sub(r'<!-- PHYSICS-COVER -->.*?<!-- /PHYSICS-COVER -->\n?', '', source, flags=re.S)
+    source = re.sub(r'<!-- PHYSICS-HERO-POINTS -->.*?<!-- /PHYSICS-HERO-POINTS -->\n?', '',
+                    source, flags=re.S)
     source = re.sub(r'<a class="ph-hero-practice"[^>]*>[^<]*</a>', '', source)
     pattern = r'(<(section|header)\b[^>]*\bclass="((?:v2|p4)-hero(?: [^"]*)?)"[^>]*>)(.*?)(</\2>)'
 
@@ -587,6 +631,13 @@ def _legacy_cover(source, slug, practice):
         )
         if classes.startswith('p4-hero') and '<div class="ph-hero-copy">' not in content:
             content = '<div class="ph-hero-copy">' + content + '</div>'
+        if slug in HERO_POINTS:
+            points = ''.join(f'<li>{_e(point)}</li>' for point in HERO_POINTS[slug])
+            summary = ('<!-- PHYSICS-HERO-POINTS -->'
+                       f'<ul class="ph-hero-points">{points}</ul>'
+                       '<!-- /PHYSICS-HERO-POINTS -->')
+            content = re.sub(r'(<h1\b[^>]*>.*?</h1>\s*<p\b[^>]*>.*?</p>)',
+                             lambda intro: intro[1] + summary, content, count=1, flags=re.S)
         drawing = '<!-- PHYSICS-COVER -->' + portada_visual(slug) + '<!-- /PHYSICS-COVER -->\n'
         return start + content + drawing + end
 
@@ -597,6 +648,7 @@ def enhance_existing(topic, *, source=None):
     """Acompaña una lección heredada de VirtualLab-3.0 sin tocar su contenido."""
     p = ROOT / topic['ruta']
     s = p.read_text(encoding='utf-8') if source is None else source
+    s = unwrap_assessment(s)
     key = topic['id']
     if key not in ENTRADAS:
         return s
@@ -604,6 +656,8 @@ def enhance_existing(topic, *, source=None):
     hook, goal, q, answer, task = ENTRADAS[key]
     projects = _project_links(topic)
     s = re.sub(r'<!-- PHYSICS-PROJECT-LINKS -->.*?<!-- /PHYSICS-PROJECT-LINKS -->\n?', '', s, flags=re.S)
+    s = re.sub(r'<section class="ph-entry ph-project-links" id="proyectos-aplicaciones">.*?</section>\n?',
+               '', s, flags=re.S)
 
     # Retirar versiones anteriores de los bloques insertados (idempotente).
     s = re.sub(r'<!-- PHYSICS-ENTRY -->.*?<!-- /PHYSICS-ENTRY -->\n?', '', s, flags=re.S)
@@ -616,7 +670,7 @@ def enhance_existing(topic, *, source=None):
     anchors = re.findall(r'<section[^>]+id="([^"]+)"', s)
     theory = next((x for x in ['sec-teoria', 'modelos', 'calorimetria', 'ideas'] if x in anchors),
                   anchors[0] if anchors else '')
-    lab = next((x for x in ['sec-sim', 'sec-conv', 'laboratorio-fases', 'modelo-semivida', 'investigacion']
+    lab = next((x for x in ['sec-sim', 'sec-conv', 'laboratorio-fases', 'modelo-semivida', 'laboratorio-diseno', 'investigacion']
                 if x in anchors), '')
     quiz = next((x for x in ['sec-quiz', 'comprueba', 'mi-propuesta'] if x in anchors), '')
 
@@ -682,26 +736,29 @@ def enhance_existing(topic, *, source=None):
     if 'ph-legacy' not in s:
         s = s.replace('class="vl-migrated"', 'class="vl-migrated ph-legacy"')
     if projects:
-        s = s.replace('</main>', projects + '</main>', 1)
+        destination = re.search(
+            r'<section\b[^>]*\bid="(?:sec-tips|consejos|errores|sec-quiz|comprueba|mi-propuesta|reto-aplicacion)"',
+            s,
+        )
+        start = destination.start() if destination else s.index('</main>')
+        s = s[:start] + projects + s[start:]
         catalog_url = '../ciencias/aplicaciones/index.html?materia=fisica#temas'
         s = re.sub(
             r'href="proyecto-(?:calor-y-energia|ondas-y-campos)\.html"(?=[^>]*>(?:🛠️ )?(?:Proyectos e investigación|Investigar un proyecto))',
             f'href="{catalog_url}"', s
         )
-    return show_video_previews(_legacy_cover(s, key, exercises))
+    return _legacy_cover(s, key, exercises)
 
 
-def build_physics(topics, page, trail):
+def build_physics(topics, page, trail, write):
     """Genera las lecciones de Física y acompaña las heredadas."""
     lessons = json.loads((ROOT / 'datos/fisica-lecciones.json').read_text())
     for t in topics:
         if t['area'] != 'fisica':
             continue
         if t['id'] in lessons:
-            (ROOT / t['ruta']).write_text(render(t, lessons[t['id']], page, trail))
+            write(ROOT / t['ruta'], render(t, lessons[t['id']], page, trail))
         elif 'origen' in t:
             path = ROOT / t['ruta']
             original = path.read_text(encoding='utf-8')
-            updated = enhance_existing(t, source=original)
-            if updated != original:
-                path.write_text(updated, encoding='utf-8')
+            write(path, enhance_existing(t, source=original))

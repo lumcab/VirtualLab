@@ -130,8 +130,9 @@
   <link rel="stylesheet" href="../css/factores-primos.css">
   <script defer src="../js/pestanas-leccion.js"></script>
   <script defer src="../js/fisica-video.js"></script>
+<script src="../js/pistas-lecciones.js"></script>
 </head>
-<body class="vl-migrated fp-page">
+<body id="arriba" class="vl-migrated fp-page">
 <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
 <div id="page-progress"></div>
@@ -164,14 +165,8 @@
       <div class="nl-equation" aria-hidden="true"><strong>2² × 3 × 5</strong><span>=</span><strong>60</strong></div>
     </div>
   </header>
-  <nav class="nl-jump" aria-label="Secciones de la lección">
-    <a href="#sec-teoria">Comprende</a>
-    <a href="#sec-sim">Explora</a>
-    <a href="#sec-video">Mira el video</a>
-    <a href="#sec-juegos">Juega</a>
-    <a href="#sec-quiz">Practica</a>
-  </nav>
-  <section class="fp-mission" aria-labelledby="fp-mission-title">
+  <nav class="nl-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#formulas">Fórmulas</a><a href="#sec-sim">Explora</a><a href="#sec-video">Mira el video</a><a href="#sec-juegos">Juega</a><a href="#proyecto-relacionado">Proyecto</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
+  <section class="fp-mission" id="pregunta" aria-labelledby="fp-mission-title">
     <h2 id="fp-mission-title">¿Y si empiezas por 4 × 15?</h2>
     <p>El árbol de la portada empieza por 6 × 10. Dibuja otro que empiece por 4 × 15 y divide cada factor hasta llegar a los primos. ¿Cuáles se repiten?</p>
     <details>
@@ -335,6 +330,7 @@
 <hr class="v2-hr">
 
 <!-- SIMULADORES -->
+<section class="vl-topic-support" id="formulas"><h2>Descomposición en primos</h2><p class="vl-guide-formula">72 = 2³ × 3²</p><p>Descompón un número mayor que 1 hasta que todos los factores sean primos. El exponente indica cuántas veces aparece cada primo. El número 1 no es primo.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-sim">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
@@ -411,11 +407,8 @@
       <div class="nl-video-art">
         <div class="nl-video-symbols" aria-hidden="true"><span>2</span><span>3</span><span>5</span><span>7</span></div>
         <div class="nl-player" data-video-id="w0khd7qpw7I">
-          <button type="button" aria-label="Reproducir Los átomos matemáticos" hidden>▶</button>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Los átomos matemáticos, de Luis Miguel Cabrera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </div>
-        </div>
+  <iframe title="Los átomos matemáticos, de Luis Miguel Cabrera" src="https://www.youtube-nocookie.com/embed/w0khd7qpw7I?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
       </div>
     </div>
   </div>
@@ -496,10 +489,13 @@
 </section>
 
 <!-- TIPS Y ERRORES -->
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Dos árboles para el mismo número</summary><p>¿Cambia la descomposición en primos si empiezas por factores distintos?</p><p><strong>Materiales.</strong> Papel o fichas, y el simulador de factores de la página.</p><ol><li>Construye dos árboles para 72. Empieza por 8 × 9 en uno y por 6 × 12 en el otro.</li><li>Continúa hasta que cada rama termine en un primo. Ordena los primos de ambos árboles.</li><li>Escribe la descomposición con exponentes y multiplica para comprobar el resultado.</li></ol><p><strong>Entrega.</strong> Dos árboles y una explicación de por qué coinciden sus factores finales.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
   <div class="grid-2" style="margin-bottom:2rem;">
     <div class="tip-card">
@@ -523,7 +519,9 @@
       <p>El número 1 <strong>no es primo ni compuesto</strong>. Es un error muy común en los exámenes. Un número primo debe tener exactamente 2 divisores; el 1 solo tiene uno (él mismo). Si te preguntan cuántos primos hay entre 1 y 10, la respuesta es 4: {2, 3, 5, 7}.</p>
     </div>
   </div>
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
     <div class="err-row">
@@ -546,6 +544,17 @@
 </section>
 
 <!-- QUIZ -->
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+</div>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise" id="ejercicio-sexto"><h3>Ejercicio con contexto · Sexto</h3><p>Dos grupos descomponen 60. ¿Cuál escritura es una descomposición completa en números primos?</p><ol type="A"><li>6 × 10</li><li>3 × 4 × 5</li><li>2² × 3 × 5</li><li>2 × 30</li></ol><details><summary>Ver una pista</summary><p>Multiplica para comprobar el resultado y revisa que cada base tenga solo dos divisores positivos.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Una descomposición puede empezar con 60 = 6 × 10.</li><li>Como 6 = 2 × 3 y 10 = 2 × 5, resulta 2 × 2 × 3 × 5.</li><li>La respuesta es C. Las otras expresiones dan 60, pero conservan algún factor compuesto.</li></ol></details></article>
+
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz</div>
@@ -573,30 +582,15 @@
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- Navegación inferior -->
-<div class="v2-wrap">
-  <hr class="v2-hr">
-  
-</div>
-
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="multiplos-y-divisores.html"><small>← Tema anterior</small>Múltiplos y Divisores</a><a href="mcm-y-mcd.html"><small>Siguiente tema →</small>MCM y MCD</a></nav>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="multiplos-y-divisores.html"><small>← Tema anterior de Sexto</small>Múltiplos y Divisores</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="mcm-y-mcd.html"><small>Siguiente tema de Sexto →</small>MCM y MCD</a></nav>
 </main>
-<footer class="v2-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-avatar">LC</div>
-      <div>
-        <div class="footer-name">Docente Luis Miguel Cabrera</div>
-        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
-      </div>
-    </div>
-    <div class="footer-right">
-      <span class="footer-badge">🔢 VirtualLab 2026</span>
-      <span class="footer-tag">lumcab</span>
-    </div>
-  </div>
-</footer>
+<footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 /* ── BARRA DE PROGRESO ── */
@@ -1013,6 +1007,7 @@ document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
     answered = false;
     const p = preguntas[current];
     $('qText').textContent = p.q;
+    window.actualizarAyudaDelEjercicio?.(p);
     $('quizCnt').textContent = `Pregunta ${current + 1} de ${preguntas.length}`;
     $('quizFill').style.width = (current / preguntas.length * 100) + '%';
     $('qFb').className = 'quiz-fb'; $('qFb').textContent = '';

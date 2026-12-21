@@ -18,7 +18,7 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -36,6 +36,7 @@
             <p class="science-course">Biología · Sexto · Período 3</p>
             <h1>Clasificación de los seres vivos</h1>
             <p>Identifica semejanzas, encuentra diferencias y aprende qué información hace falta para ubicar un organismo en el árbol de la vida.</p>
+            <ul class="vl-topic-points"><li>Criterios visibles</li><li>Dominios</li><li>Reinos eucariotas</li></ul>
             <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
               <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
               <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
@@ -43,9 +44,7 @@
           </div>
           <figure><img src="../assets/ciencias/sexto-clasificacion.webp" alt="Mesa de observación con hojas de distintas formas, un hongo y una lupa." fetchpriority="high"></figure>
         </header>
-        <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
-        </nav>
+        <nav class="science-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira la clase</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo en práctica</a></nav>
         <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
         <div>
           <p class="study-label">🔎 Pregunta inicial</p>
@@ -116,65 +115,56 @@
         <h2>Los tres dominios de la naturaleza</h2>
         <p class="ph-lead">Compara Bacteria, Archaea y Eukarya. Identifica un rasgo que sirva para distinguir cada grupo.</p>
         <p class="ph-video-credit"><strong>Homo No Sapiens</strong></p>
-        <div class="ph-video-wrap" data-video-id="QkWft2SOwY0" data-video-preview>
-          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=QkWft2SOwY0" target="_blank" rel="noopener" aria-label="Reproducir: Los tres dominios de la naturaleza">
-            <img class="ph-video-thumb" src="https://img.youtube.com/vi/QkWft2SOwY0/hqdefault.jpg" alt="" loading="lazy">
-            <span class="ph-video-overlay">
-              <span class="ph-video-play" aria-hidden="true">▶</span>
-            </span>
-            <span class="ph-video-bar">
-              <strong>Los tres dominios de la naturaleza</strong>
-              <small>Pulsa para reproducir</small>
-            </span>
-          </a>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Los tres dominios de la naturaleza" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          </div>
+        <div class="ph-video-wrap" data-video-id="QkWft2SOwY0">
+          <iframe title="Los tres dominios de la naturaleza" src="https://www.youtube-nocookie.com/embed/QkWft2SOwY0?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
         <div class="ph-video-access">
           <a class="ph-btn" href="https://www.youtube.com/watch?v=QkWft2SOwY0" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
-          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
         </div>
         <div class="ph-video-closing">
           <p><strong>Después del video:</strong> Explica por qué Bacteria y Archaea se separan aunque ambos grupos carezcan de núcleo delimitado.</p>
         </div></section>
-      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+      <section class="vl-topic-support" id="proyecto-relacionado">
+        <h2>Aplicación del tema</h2>
+        <p><a href="../ciencias/aplicaciones/biodiversidad-escolar.html">Exploradores del patio →</a></p>
+      </section>
+      <section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Aplica un criterio claro en cada paso y registra qué rasgo justifica la decisión.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Clasificar por hábitat puede reunir organismos lejanos entre sí. Para una clasificación biológica, considera rasgos y relaciones de parentesco.</p></section>
+<section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
         <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
-        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="2"><legend>1. ¿Cuáles son los tres dominios del esquema estudiado?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Son grupos de organismos eucariotas."><span>Animalia, Plantae y Fungi.</span></label>
+        <div><form class="science-quiz" data-science-quiz><fieldset data-answer="2"><legend>1. ¿Cuáles son los tres dominios del esquema estudiado?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Son grupos de organismos eucariotas."><span>Animalia, Plantae y Fungi.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="Son categorías taxonómicas, no dominios."><span>Género, familia y especie.</span></label>
-      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="Esos son los tres dominios de la clasificación escolar."><span>Bacteria, Archaea y Eukarya.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="Esos son los tres dominios de la clasificación escolar."><span>Bacteria, Archaea y Eukarya.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Esos son los tres dominios de la clasificación escolar.</li><li>Elige Bacteria, Archaea y Eukarya.</li><li>Compara las demás opciones:<ul><li><strong>Animalia, Plantae y Fungi.</strong> Son grupos de organismos eucariotas.</li><li><strong>Género, familia y especie.</strong> Son categorías taxonómicas, no dominios.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>2. ¿Por qué es insuficiente decir que los hongos son plantas porque no caminan?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="Los hongos obtienen nutrientes por absorción."><span>El movimiento no basta y su forma de obtener nutrientes es diferente.</span></label>
       <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Hay numerosos organismos inmóviles con células eucariotas."><span>Todos los organismos inmóviles son bacterias.</span></label>
-      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Los hongos sí tienen células eucariotas."><span>Los hongos no están formados por células.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Los hongos sí tienen células eucariotas."><span>Los hongos no están formados por células.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Los hongos obtienen nutrientes por absorción.</li><li>Elige El movimiento no basta y su forma de obtener nutrientes es diferente.</li><li>Compara las demás opciones:<ul><li><strong>Todos los organismos inmóviles son bacterias.</strong> Hay numerosos organismos inmóviles con células eucariotas.</li><li><strong>Los hongos no están formados por células.</strong> Los hongos sí tienen células eucariotas.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>3. ¿Qué evidencia ayuda a separar Bacteria de Archaea?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="Ninguno tiene núcleo delimitado."><span>Ver si los dos tienen núcleo.</span></label>
       <label><input type="radio" name="pregunta-3" value="1" required data-explanation="Ambos grupos carecen de núcleo; se necesitan datos adicionales."><span>Comparar características celulares y secuencias.</span></label>
-      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El lugar donde se encuentran no decide por sí solo."><span>Preguntar si viven cerca de plantas.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El lugar donde se encuentran no decide por sí solo."><span>Preguntar si viven cerca de plantas.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Ambos grupos carecen de núcleo; se necesitan datos adicionales.</li><li>Elige Comparar características celulares y secuencias.</li><li>Compara las demás opciones:<ul><li><strong>Ver si los dos tienen núcleo.</strong> Ninguno tiene núcleo delimitado.</li><li><strong>Preguntar si viven cerca de plantas.</strong> El lugar donde se encuentran no decide por sí solo.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="2"><legend>4. En Homo sapiens, ¿qué indica Homo?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="El filo es una categoría más amplia."><span>El filo.</span></label>
       <label><input type="radio" name="pregunta-4" value="1" required data-explanation="La familia agrupa uno o varios géneros emparentados."><span>La familia.</span></label>
-      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="El primer término del nombre científico corresponde al género."><span>El género.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="El primer término del nombre científico corresponde al género."><span>El género.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: El primer término del nombre científico corresponde al género.</li><li>Elige El género.</li><li>Compara las demás opciones:<ul><li><strong>El filo.</strong> El filo es una categoría más amplia.</li><li><strong>La familia.</strong> La familia agrupa uno o varios géneros emparentados.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>5. ¿Por qué puede cambiar una clasificación científica?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="Las clasificaciones científicas se ajustan a la evidencia."><span>Porque nuevas evidencias permiten revisar los parentescos.</span></label>
       <label><input type="radio" name="pregunta-5" value="1" required data-explanation="Los nombres comunes no determinan los parentescos."><span>Porque cambia el nombre común en otro país.</span></label>
-      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="El dominio no depende de la edad del organismo."><span>Porque todos los organismos cambian de dominio con la edad.</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>Bacteria, Archaea y Eukarya.</strong> Esos son los tres dominios de la clasificación escolar.</li><li><strong>El movimiento no basta y su forma de obtener nutrientes es diferente.</strong> Los hongos obtienen nutrientes por absorción.</li><li><strong>Comparar características celulares y secuencias.</strong> Ambos grupos carecen de núcleo; se necesitan datos adicionales.</li><li><strong>El género.</strong> El primer término del nombre científico corresponde al género.</li><li><strong>Porque nuevas evidencias permiten revisar los parentescos.</strong> Las clasificaciones científicas se ajustan a la evidencia.</li></ol></details></div>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="El dominio no depende de la edad del organismo."><span>Porque todos los organismos cambian de dominio con la edad.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Las clasificaciones científicas se ajustan a la evidencia.</li><li>Elige Porque nuevas evidencias permiten revisar los parentescos.</li><li>Compara las demás opciones:<ul><li><strong>Porque cambia el nombre común en otro país.</strong> Los nombres comunes no determinan los parentescos.</li><li><strong>Porque todos los organismos cambian de dominio con la edad.</strong> El dominio no depende de la edad del organismo.</li></ul></li></ol></details></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form></div>
         <div class="science-entry-case science-transfer">
           <div><h3>Haz una guía del patio</h3><p>Escoge tres organismos que se puedan observar sin tocarlos. Dibújalos o descríbelos, registra dos rasgos por muestra y propón una agrupación con una pregunta que permita distinguirlos.</p><details><summary>Qué debe mostrar tu respuesta</summary><p>Incluye un criterio observable, un grupo propuesto y una duda. Si faltan datos para identificar la especie, escribe cuál información buscarías.</p></details></div>
-          <aside><h3>Aplicación relacionada</h3><a href="../ciencias/aplicaciones/biodiversidad-escolar.html">Exploradores del patio →</a></aside>
         </div>
         <p class="science-references">Para ampliar: <a href="https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/bio/guia-biologia2/caractersticas_generales_de_los_dominios_y_los_reinos.html">Dominios y reinos · CCH-UNAM</a> · <a href="https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea">Bacterias y arqueas · OpenStax</a>.</p>
       </section>
 
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="caracteristicas-seres-vivos.html"><small>← Tema anterior</small>Características de los seres vivos</a>
           <a href="index.html#clasificacion-seres-vivos">← Índice de Biología</a>
           <a href="nutricion.html"><small>Siguiente tema →</small>Nutrición en los seres vivos</a>
         </nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

@@ -1,0 +1,58 @@
+<article class="vl-lesson vl-study-guide">
+  <a class="vl-back" href="index.html">← {subject}</a>
+  <header class="vl-guide-hero vl-guide-visual">
+    <div>
+      <h1>{title}</h1>
+      <p class="vl-intro">{objective}</p>
+      <ul class="vl-guide-key"><li>Reconoce la idea en un ejemplo.</li><li>Compara qué cambia al probar otros casos.</li></ul>
+    </div>
+    {cover}
+  </header>
+  <nav class="vl-study-jump" aria-label="Mapa de la lección">{navigation}</nav>
+
+  <section class="vl-note" id="pregunta">
+    <p class="study-label">🔎 Pregunta inicial</p>
+    <h2>{opening}</h2>
+    <p>Haz una predicción y retómala después de comparar los casos del laboratorio.</p>
+  </section>
+
+  <section id="conceptos">
+    <h2>Conceptos esenciales</h2>
+    <div class="vl-study-note vl-study-concept" data-kind="idea">
+      <h3>💡 {title}</h3><p>{theory}</p>
+    </div>
+    <div class="vl-example">
+      <h3>Ejemplo explicado</h3><p>{example}</p>
+    </div>
+  </section>
+{formulas}
+
+  <section class="vl-note" id="laboratorio" data-vl-laboratory>
+    <h2>Prueba y compara</h2>
+    <p>{control} Predice el resultado antes de abrir cada caso.</p>
+    <div class="vl-guide-cases">{cases}</div>
+  </section>
+
+  {video}
+{advanced}
+
+  <section class="vl-note" id="consejos">
+    <h2>Consejos para recordar</h2><p>{criterion}</p>
+  </section>
+
+  <section class="vl-note" id="errores">
+    <h2>Errores comunes</h2><p>{error}</p>
+  </section>
+
+  <section class="vl-practice" id="practica">
+    <h2>¿Entendiste el tema?</h2>
+    <p>{question}</p>
+    <ol type="A" class="vl-guide-options">{options}</ol>
+    <details><summary>Ver una pista</summary><p>{hint}</p></details>
+    <details><summary>Ver la solución paso a paso</summary>
+      <ol><li>{hint}</li><li>{explanation}</li></ol>
+      <p><strong>Respuesta: {answer}</strong></p>
+    </details>
+  </section>
+  {trail}
+</article>

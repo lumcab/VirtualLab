@@ -4,28 +4,23 @@
     <div class="nl-hero-copy">
       <h1>{title}</h1>
       <p>{objective}</p>
+      <ul class="vl-topic-points">{point_items}</ul>
       <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
     </div>
 {hero}
   </header>
 
   <nav class="nl-jump" aria-label="Secciones de la lección">
-    <a href="#laboratorio">Explora</a>
+    <a href="#pregunta">Pregunta inicial</a>
     <a href="#conceptos">Comprende</a>
     <a href="#video">Mira el video</a>
     <a href="#practica">Practica</a>
   </nav>
 
-  <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
-    <div class="nl-lab-copy">
-      <h2 id="nl-lab-title">{opening_title}</h2>
-      <p>{opening_text}</p>
-      <details>
-        <summary>Ver un ejemplo resuelto</summary>
-        <p>{example}</p>
-      </details>
-    </div>
-{controls}
+  <section class="vl-topic-support" id="pregunta">
+    <p class="study-label">🔎 Pregunta inicial</p>
+    <h2>{opening_title}</h2>
+    <p>{opening_text}</p>
   </section>
 
   <section class="nl-concepts" id="conceptos">
@@ -38,6 +33,19 @@
       <h3>Ejemplos explicados</h3>
 {examples}
     </div>
+  </section>
+
+{formula_block}
+
+  <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+    <div class="nl-lab-copy">
+      <h2 id="nl-lab-title">{laboratory_title}</h2>
+      <details>
+        <summary>Ver un ejemplo resuelto</summary>
+        <p>{example}</p>
+      </details>
+    </div>
+{controls}
   </section>
 
   <section class="nl-video" id="video">
@@ -56,14 +64,16 @@
     <div class="nl-video-art">
       <div class="nl-video-symbols" aria-hidden="true">{video_art}</div>
       <div class="nl-player" data-video-id="{video_id}">
-        <button type="button" aria-label="Reproducir {video_title}" hidden>▶</button>
-        <div class="ph-video-frame" hidden>
-          <iframe title="{video_title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
+        <iframe title="{video_title}" src="https://www.youtube-nocookie.com/embed/{video_id}?rel=0&amp;playsinline=1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
     </div>
   </section>
 
+  <section class="vl-topic-support" id="consejos">
+    <h2>Consejos para recordar</h2>
+    <p>{tip}</p>
+  </section>
+{error_note}
   <div class="nl-practice" id="practica">
 {quick_practice}
 {graded_practice}

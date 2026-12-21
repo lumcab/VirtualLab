@@ -121,12 +121,16 @@
   </style>
   <link rel="stylesheet" href="../css/visual-refresh.css">
 <link rel="stylesheet" href="../css/rutas.css">
+<script src="../js/pistas-lecciones.js"></script>
+<script defer src="../js/practicas-sexto.js"></script>
+<link rel="stylesheet" href="../css/fisica-lab.css">
 </head>
-<body class="vl-migrated">
+<body id="arriba" class="vl-migrated">
 
 <div id="page-progress"></div>
 
-<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header>
+<main id="contenido"><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
 
 <!-- HERO -->
 <section class="v2-hero">
@@ -169,14 +173,7 @@
 
 <hr class="v2-hr">
 
-<nav class="vl-study-jump" aria-label="Secciones de la lección">
-  <a href="#pregunta-inicial">Pregunta inicial</a>
-  <a href="#sec-teoria">Comprende</a>
-  <a href="#ejemplo-guiado">Ejemplo guiado</a>
-  <a href="#sec-sim">Experimenta</a>
-  <a href="#sec-video">Mira la clase</a>
-  <a href="#sec-quiz">Ponlo en práctica</a>
-</nav>
+<nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#pregunta-inicial">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#ejemplo-guiado">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#laboratorio-coordenadas">Mueve las coordenadas</a><a href="#sec-video">Mira la clase</a><a href="#sec-juegos">Juegos</a><a href="#proyecto-relacionado">Proyecto</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 
 <section class="v2-wrap study-legacy-section" id="pregunta-inicial" aria-labelledby="pregunta-inicial-titulo">
   <div class="vl-study-note" data-kind="idea">
@@ -268,6 +265,7 @@
 </section>
 
 <!-- SIMULADORES -->
+<section class="vl-topic-support" id="formulas"><h2>Reglas para ubicar puntos</h2><p class="vl-guide-formula">(x, y) = (posición horizontal, posición vertical)</p><p>Parte del origen. Un x negativo queda a la izquierda y un y negativo debajo. Si una coordenada es cero, el punto está sobre un eje.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-sim">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Simulador interactivo</div>
@@ -300,38 +298,28 @@
 <hr class="v2-hr">
 
 <!-- VIDEO -->
+<section class="vl-topic-support vl-sexto-lab" id="laboratorio-coordenadas" data-vl-laboratory data-sexto-model="coordenadas">
+<h2>Mueve un punto por el plano</h2><p>Cambia solo x para observar el movimiento horizontal. Luego cambia solo y. Predice cuándo el punto queda sobre un eje.</p>
+<div class="vl-sexto-layout" hidden><div class="vl-sexto-plane" aria-hidden="true"><span class="vl-sexto-axis-x">x</span><span class="vl-sexto-axis-y">y</span><i></i></div><div><label for="vl-sexto-x">Coordenada x <output for="vl-sexto-x">-3</output></label>
+<input id="vl-sexto-x" name="x" type="range" min="-4" max="4" value="-3">
+<label for="vl-sexto-y">Coordenada y <output for="vl-sexto-y">2</output></label>
+<input id="vl-sexto-y" name="y" type="range" min="-4" max="4" value="2">
+<p role="status" data-sexto-result></p></div></div>
+<noscript><p>Activa JavaScript para cambiar los valores de esta práctica.</p></noscript>
+</section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-video">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
     <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
-    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+    <p class="v2-sec-desc">Mira el video directamente dentro de esta lección.</p>
   </div>
-  <div class="yt-player-wrap" id="ytPlayerWrap">
-    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('UHfZRqGnivE')">
-      <img class="yt-thumb-img"
-           src="https://img.youtube.com/vi/UHfZRqGnivE/hqdefault.jpg"
-           onerror="this.src='../assets/icons/favicon.ico'; this.style.filter='brightness(0.5)';"
-           alt="Plano Cartesiano">
-      <div class="yt-thumb-overlay">
-        <div class="yt-big-play">&#9654;</div>
-      </div>
-      <div class="yt-info-bar">
-        <div class="yt-title-bar">
-          Plano Cartesiano y Coordenadas — Docente Luis Miguel Cabrera<br>
-          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Ejes, Puntos y Cuadrantes</span>
-        </div>
-        <a class="yt-ext-btn"
-           href="https://youtu.be/UHfZRqGnivE"
-           target="_blank" rel="noopener"
-           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
-      </div>
-    </div>
-    <div class="yt-embed-frame" id="ytEmbedFrame">
-      <iframe id="ytIframe" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="UHfZRqGnivE">
+  <iframe title="Plano Cartesiano" src="https://www.youtube-nocookie.com/embed/UHfZRqGnivE?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+<div class="ph-video-access">
+  <a class="ph-btn" href="https://www.youtube.com/watch?v=UHfZRqGnivE" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+  <p>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+</div>
 </section>
 
 <!-- MINIJUEGOS -->
@@ -411,10 +399,13 @@
 </section>
 
 <!-- TIPS Y ERRORES -->
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Una búsqueda del tesoro con coordenadas</summary><p>¿Cómo dar instrucciones que lleven a todos al mismo punto?</p><p><strong>Materiales.</strong> Papel cuadriculado y lápices de colores.</p><ol><li>Marca un origen y los cuatro cuadrantes. Oculta tres tesoros en posiciones con coordenadas enteras.</li><li>Intercambia la lista de coordenadas y localiza los puntos sin mirar el mapa del otro equipo.</li><li>Incluye un punto sobre un eje. Explica cómo cambia una ubicación si se intercambian las coordenadas.</li></ol><p><strong>Entrega.</strong> Dos mapas, una lista de coordenadas y una explicación de un error de lectura.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#geometria">Ver el catálogo de proyectos del área →</a></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
   <div class="grid-2" style="margin-bottom:2rem;">
     <div class="tip-card">
@@ -428,7 +419,9 @@
       <p>Si la coordenada X es 0 (ej: (0, 5)), el punto se queda clavado sobre el Eje Y. Si la coordenada Y es 0 (ej: (4, 0)), el punto se queda sobre el Eje X.</p>
     </div>
   </div>
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
     <div class="err-row">
@@ -443,6 +436,17 @@
 </section>
 
 <!-- QUIZ -->
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+</div>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise" id="ejercicio-sexto"><h3>Ejercicio con contexto · Sexto</h3><p>En un mapa, el tesoro está en (−3, 2). ¿Cómo llegas desde el origen?</p><ol type="A"><li>Tres a la derecha y dos arriba</li><li>Dos a la izquierda y tres arriba</li><li>Tres a la izquierda y dos arriba</li><li>Tres a la izquierda y dos abajo</li></ol><details><summary>Ver una pista</summary><p>Lee primero x y después y. El signo indica el sentido.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>x = −3 indica tres unidades hacia la izquierda.</li><li>y = 2 indica dos unidades hacia arriba.</li><li>La respuesta es C. Intercambiar x y y cambia el destino.</li></ol></details></article>
+
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz</div>
@@ -470,29 +474,15 @@
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- Navegación inferior -->
-<div class="v2-wrap">
-  <hr class="v2-hr">
-  
-</div>
-
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="construccion-de-angulos.html"><small>← Tema anterior</small>Construcción de ángulos</a><a href="poligonos.html"><small>Siguiente tema →</small>Polígonos</a></nav>
-<footer class="v2-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-avatar">LC</div>
-      <div>
-        <div class="footer-name">Docente Luis Miguel Cabrera</div>
-        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
-      </div>
-    </div>
-    <div class="footer-right">
-      <span class="footer-badge">⚛️ VirtualLab 2026</span>
-      <span class="footer-tag">lumcab</span>
-    </div>
-  </div>
-</footer>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="construccion-de-angulos.html"><small>← Tema anterior de Sexto</small>Construcción de ángulos</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="poligonos.html"><small>Siguiente tema de Sexto →</small>Polígonos</a></nav>
+</main>
+<footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 /* ── UI BÁSICA ── */
@@ -861,6 +851,7 @@ function loadQ() {
   
   const q = qData[qI];
   document.getElementById('qText').textContent = q.q;
+    window.actualizarAyudaDelEjercicio?.(q);
   
   const c = document.getElementById('qOpts');
   c.innerHTML = '';

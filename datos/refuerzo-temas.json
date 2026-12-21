@@ -1,0 +1,435 @@
+{
+  "numeros-reales-y-racionalizacion": [
+    "ILmYDk5IWwM",
+    "Números reales: racionalización",
+    "Comprueba que numerador y denominador se multiplican por la misma expresión.",
+    "El conjugado de a + b es a − b. Cambiar el signo de toda la expresión no produce el producto de conjugados."
+  ],
+  "numeros-imaginarios-y-complejos": [
+    "XQI4O1WDfFU",
+    "Introducción a los números complejos",
+    "Ubica a + bi como el punto (a, b) en el plano complejo.",
+    "i² vale −1. Cuando elevas una expresión a una potencia, distribuye esa potencia solo sobre factores."
+  ],
+  "sistemas-de-ecuaciones": [
+    "E-ugflM8Vis",
+    "Sistemas de ecuaciones por el método gráfico",
+    "Comprueba la solución sustituyendo las dos coordenadas en ambas ecuaciones.",
+    "El punto que satisface una sola ecuación está en una recta. La solución del sistema debe estar en ambas.",
+    [
+      "a₁x + b₁y = c₁ · a₂x + b₂y = c₂",
+      "El par (x, y) es solución si satisface las dos igualdades."
+    ]
+  ],
+  "funciones-y-graficas": [
+    "uuUS53gC_IY",
+    "Introducción a las funciones",
+    "Busca una única salida para cada entrada del dominio.",
+    "Que dos entradas compartan salida es compatible con una función. El problema aparece cuando una entrada tiene dos salidas.",
+    [
+      "y = f(x)",
+      "La variable x es la entrada del dominio. Para cada entrada admitida hay una sola salida y."
+    ]
+  ],
+  "funcion-lineal-y-pendiente": [
+    "KQI7KHIBeGE",
+    "Introducción a la función lineal",
+    "Identifica la pendiente como cambio vertical por unidad de cambio horizontal.",
+    "En y = mx + b, b indica la altura al cortar el eje vertical. Cambiar b desplaza la recta sin cambiar su inclinación.",
+    [
+      "y = mx + b · m = (y₂ − y₁)/(x₂ − x₁)",
+      "Usa dos puntos con entradas distintas para hallar m. El corte vertical está en (0, b)."
+    ]
+  ],
+  "ecuaciones-y-funciones-cuadraticas": [
+    "Sdekx5IV43M",
+    "La función cuadrática con GeoGebra",
+    "Relaciona las raíces, cuando son reales, con los cortes en el eje horizontal.",
+    "El vértice indica un máximo o un mínimo. Las raíces son los puntos donde la gráfica alcanza y = 0.",
+    [
+      "y = a(x − h)² + k, con a ≠ 0",
+      "El vértice está en (h, k). Si a es positivo, la parábola abre hacia arriba."
+    ]
+  ],
+  "modelos-polinomicos-y-composicion": [
+    "YRt_Vy-4bI0",
+    "Composición de funciones",
+    "En f(g(x)), calcula g(x) primero y usa el resultado como entrada de f.",
+    "Componer funciones significa aplicar una después de la otra. Multiplicar f(x) por g(x) produce otra operación.",
+    [
+      "(f ∘ g)(x) = f(g(x))",
+      "La salida de g tiene que estar en el dominio de f."
+    ]
+  ],
+  "funciones-exponenciales-y-logaritmos": [
+    "hgxqvO_cYQY",
+    "Funciones exponencial y logarítmica",
+    "Busca un factor constante entre pasos iguales para reconocer una relación exponencial.",
+    "Aumentar por la misma cantidad distingue un cambio lineal. En un cambio exponencial se mantiene el factor.",
+    [
+      "logᵦ(x) = y ⇔ bʸ = x",
+      "La base b es positiva y distinta de 1. En los números reales, x debe ser positivo."
+    ]
+  ],
+  "sucesiones-y-patrones": [
+    "W83feEwqnPg",
+    "Introducción a las sucesiones",
+    "Usa la posición n como entrada y comprueba la regla con varios términos.",
+    "Una lista corta puede admitir más de una regla. Justifica la que usas mediante los datos o la condición del problema.",
+    [
+      "aₙ = a₁ + (n − 1)d · aₙ = a₁rⁿ⁻¹",
+      "Usa la primera expresión para una diferencia común d y la segunda para una razón común r."
+    ]
+  ],
+  "sumas-y-series": [
+    "ZVZtrCq80og",
+    "Series geométricas",
+    "Distingue un término individual de la suma de todos los términos hasta ese punto.",
+    "Que los términos se acerquen a cero es necesario para que una serie converja. Por sí solo no lo garantiza.",
+    [
+      "Sₙ = a₁(1 − rⁿ)/(1 − r), si r ≠ 1",
+      "La fórmula da la suma de n términos de una progresión geométrica de razón r. Si |r| < 1, el límite es a₁/(1 − r)."
+    ]
+  ],
+  "dispersion-y-comparacion-de-datos": [
+    "QkCZqpw-qx4",
+    "Medidas de dispersión",
+    "Compara el centro y la dispersión antes de afirmar que dos grupos se parecen.",
+    "Dos grupos con igual media pueden tener datos muy separados en uno y muy juntos en el otro.",
+    [
+      "Rango = máximo − mínimo",
+      "El rango tiene las mismas unidades que los datos. Compara también la posición de los valores intermedios."
+    ]
+  ],
+  "cuartiles-y-datos-agrupados": [
+    "V-hEZLu164c",
+    "Cuartiles en datos agrupados y sin agrupar",
+    "Ubica la posición de cada cuartil usando el orden de los datos o la frecuencia acumulada.",
+    "En datos agrupados la frecuencia de un intervalo cuenta los datos dentro de ese intervalo. La acumulada también incluye todos los anteriores.",
+    [
+      "RIC = Q₃ − Q₁",
+      "El rango intercuartílico representa la amplitud del tramo central de los datos. Usa el método de cuartiles indicado en el ejercicio."
+    ]
+  ],
+  "conteo-y-combinatoria": [
+    "UxbkEgJSy8E",
+    "Introducción a variaciones, permutaciones y combinaciones",
+    "Decide primero si importa el orden y si puede repetirse una elección.",
+    "Elegir a Ana y Luis para un comité produce el mismo grupo que elegir a Luis y Ana. Para asignar cargos diferentes, sí importa el orden.",
+    [
+      "P(n, k) = n!/(n − k)! · C(n, k) = n!/[k!(n − k)!]",
+      "En ambos casos no se repiten elementos. Usa P si importa el orden y C si solo importa el grupo."
+    ]
+  ],
+  "correlacion-e-interpretacion-critica": [
+    "iADwK7_wPSE",
+    "Correlación y causalidad",
+    "Describe dirección, forma y casos atípicos antes de interpretar una nube de puntos.",
+    "Dos variables asociadas pueden compartir una causa. Busca evidencia adicional antes de afirmar que una provoca la otra.",
+    [
+      "Dirección · forma · intensidad",
+      "Si al aumentar x los valores de y tienden a aumentar, la asociación es positiva. Describe si la nube sigue una línea o una curva y señala los valores atípicos. La dirección y la cercanía de los puntos a una tendencia ayudan a describirla.",
+      "Criterios para interpretar la gráfica"
+    ]
+  ],
+  "cuerpos-volumenes-y-unidades": [
+    "P_f2TtpgyTA",
+    "Volumen de cuerpos geométricos",
+    "Comprueba que todas las medidas estén en la misma unidad antes de hallar el volumen.",
+    "Las unidades cuadradas miden superficie. Un volumen necesita unidades cúbicas.",
+    [
+      "V del prisma o cilindro = A de la base × altura",
+      "Usa unidades compatibles. Por ejemplo, cm² por cm da cm³."
+    ]
+  ],
+  "congruencia-y-teorema-de-pitagoras": [
+    "cY0yA44dJpQ",
+    "Semejanza de triángulos",
+    "Antes de usar Pitágoras identifica el ángulo recto y el lado que queda enfrente.",
+    "Dos figuras semejantes pueden tener distinto tamaño. Para que sean congruentes, la razón de sus lados correspondientes debe ser 1.",
+    [
+      "c² = a² + b²",
+      "En un triángulo rectángulo, c es la hipotenusa y a y b son los catetos."
+    ]
+  ],
+  "circunferencia-y-circulo": [
+    "T1jY-02OFKI",
+    "Perímetro y área del círculo",
+    "Distingue radio y diámetro antes de elegir la fórmula.",
+    "Usar el diámetro como si fuera el radio duplica la longitud calculada y cuadruplica el área.",
+    [
+      "L = 2πr · A = πr²",
+      "r representa el radio. La longitud se expresa en unidades lineales y el área en unidades cuadradas."
+    ]
+  ],
+  "razones-trigonometricas": [
+    "7pUi5lvLf7c",
+    "¿Qué son las razones trigonométricas?",
+    "Etiqueta los lados con respecto al ángulo que se está usando.",
+    "El cateto opuesto a un ángulo agudo es el adyacente al otro. La hipotenusa conserva su papel.",
+    [
+      "sen θ = opuesto/hipotenusa · cos θ = adyacente/hipotenusa · tan θ = opuesto/adyacente",
+      "Los nombres opuesto y adyacente dependen del ángulo θ en el triángulo rectángulo."
+    ]
+  ],
+  "distribucion-de-los-seres-vivos": [
+    "A7IbfT-1EDE",
+    "Distribución de los seres vivos",
+    "Compara humedad, temperatura, recursos y barreras antes de explicar una diferencia entre lugares.",
+    "No observar una especie en un muestreo puede deberse al horario, al esfuerzo de búsqueda o a una detección difícil."
+  ],
+  "origen-y-evolucion-de-la-vida": [
+    "8c-jV439nnQ",
+    "El origen de la vida y el código genético",
+    "Distingue qué evidencia se refiere al origen de la vida y cuál muestra cambios en poblaciones a lo largo del tiempo.",
+    "Obtener moléculas orgánicas en un experimento muestra que pueden formarse en ciertas condiciones. Eso no equivale a haber producido un organismo."
+  ],
+  "taxonomia-y-clasificacion": [
+    "4McSw_mUW9g",
+    "Clasificación de los seres vivos y taxonomía",
+    "Clasifica con rasgos observables y compara varias características.",
+    "Una apariencia parecida puede resultar de adaptaciones similares. Para inferir parentesco, compara otras evidencias."
+  ],
+  "transmision-de-la-herencia": [
+    "2osH33Ballk",
+    "Leyes de Mendel",
+    "Separa los alelos de cada progenitor y combina una posibilidad de cada uno.",
+    "Un rasgo dominante puede ser poco común. Dominancia describe cómo se manifiestan los alelos de un gen en un caso concreto."
+  ],
+  "acidos-y-bases": [
+    "RjhQ2qr-mCo",
+    "Ácidos y bases: explicación y ejemplos",
+    "Interpreta el pH en la escala y considera las condiciones de la muestra.",
+    "Un cambio de una unidad de pH representa un factor de diez en la actividad de los iones hidrógeno.",
+    [
+      "pH = −log₁₀(a de H⁺)",
+      "La actividad de los iones hidrógeno es adimensional. En soluciones diluidas se puede aproximar a partir de su concentración relativa al estado estándar."
+    ]
+  ],
+  "concentracion-de-soluciones": [
+    "e869TuquKko",
+    "Concentración porcentual de soluciones",
+    "Lee el tipo de porcentaje antes de decidir qué magnitud va arriba y cuál abajo.",
+    "En porcentaje en masa, el denominador es la masa total de la solución. Usar solo la del solvente da otro resultado.",
+    [
+      "% m/m = (masa de soluto/masa de solución) × 100",
+      "Expresa las dos masas en la misma unidad. La masa de solución incluye soluto y solvente."
+    ]
+  ],
+  "introduccion-a-la-quimica-inorganica": [
+    "6S4-8qtKDDA",
+    "Familias de compuestos inorgánicos",
+    "Usa la composición y las cargas para revisar que la fórmula sea coherente.",
+    "Reconocer oxígeno en una fórmula no basta para clasificarla. Revisa también los otros elementos o grupos presentes."
+  ],
+  "soluciones": [
+    "Rhbs8z6sd-A",
+    "Introducción a las soluciones químicas",
+    "Identifica soluto, solvente y qué cantidad total estás comparando.",
+    "Disolver una sustancia cambia su distribución en la mezcla. La sustancia sigue presente y conserva su aporte a la masa total."
+  ],
+  "los-seres-vivos-estan-formados-por-celulas": [
+    "",
+    "",
+    "Identifica varias estructuras visibles y considera qué muestra observaste.",
+    "Las células vegetales tienen membrana plasmática además de pared celular. Encontrar una pared no descarta la membrana."
+  ],
+  "caracteristicas-seres-vivos": [
+    "",
+    "",
+    "Busca evidencia de varios procesos, como intercambio de materia, respuesta al entorno y crecimiento.",
+    "Un objeto que se mueve no tiene por eso las características de un ser vivo. El movimiento es una observación que debe interpretarse junto con otras evidencias."
+  ],
+  "clasificacion-seres-vivos": [
+    "",
+    "",
+    "Aplica un criterio claro en cada paso y registra qué rasgo justifica la decisión.",
+    "Clasificar por hábitat puede reunir organismos lejanos entre sí. Para una clasificación biológica, considera rasgos y relaciones de parentesco."
+  ],
+  "nutricion": [
+    "",
+    "",
+    "Sigue el recorrido de la materia desde su entrada hasta las células.",
+    "La digestión y la absorción son procesos distintos. La primera transforma los alimentos y la segunda permite que las sustancias atraviesen una superficie como la intestinal."
+  ],
+  "la-quimica-como-ciencia": [
+    "",
+    "",
+    "Distingue la observación, la medición y la interpretación antes de defender una conclusión.",
+    "Un cambio visible puede tener varias explicaciones. Usa evidencia adicional para decidir si aparecieron sustancias diferentes."
+  ],
+  "propiedades-materia": [
+    "",
+    "",
+    "Compara propiedades en las mismas condiciones y anota la unidad de medida.",
+    "La masa cambia al tomar más material. Si es el mismo material homogéneo y se mantienen las condiciones, su densidad se conserva.",
+    [
+      "ρ = m/V",
+      "m representa masa y V representa volumen. Con gramos y centímetros cúbicos, la densidad queda en g/cm³."
+    ]
+  ],
+  "estados-cambios": [
+    "",
+    "",
+    "En una gráfica de calentamiento, observa tanto la temperatura como el tramo de cambio de estado.",
+    "El vapor de agua es invisible. La nube blanca que ves sobre una olla suele contener gotitas de agua líquida."
+  ],
+  "clasificacion-materia": [
+    "",
+    "",
+    "Identifica primero qué componentes hay y luego elige la propiedad que permite separarlos.",
+    "Una mezcla homogénea puede verse uniforme y aun así contener más de una sustancia."
+  ],
+  "introduccion-a-la-fisica": [
+    "",
+    "",
+    "Registra número, unidad e instrumento. Repite mediciones y compara cuánto cambian.",
+    "Dos mediciones cercanas pueden diferir por la resolución del instrumento o por el procedimiento. Compara antes de descartar el dato.",
+    [
+      "Valor en la unidad final = valor inicial × factor de conversión",
+      "Usa una razón que represente la misma cantidad y cancela las unidades. Por ejemplo, 2,5 km × (1000 m / 1 km) = 2500 m. Para convertir superficies o volúmenes, eleva el factor al cuadrado o al cubo."
+    ]
+  ],
+  "calorimetria-y-cambios-de-fase": [
+    "",
+    "",
+    "Lee primero si la gráfica muestra una pendiente o una meseta. Decide si cambia la temperatura o la fase.",
+    "Una meseta puede aparecer aunque siga entrando energía. Durante un cambio de fase de una sustancia pura en equilibrio, esa energía no eleva la temperatura.",
+    [
+      "Q = mcΔT · Q = mL",
+      "Usa la primera relación cuando cambia la temperatura sin cambio de fase y la segunda para la magnitud del calor latente de una transición completa. Con masa en kg, c en J/(kg·K) y L en J/kg, Q se expresa en J."
+    ]
+  ],
+  "materia-y-fisica-moderna": [
+    "",
+    "",
+    "La semivida permite estimar qué fracción queda de un grupo grande de núcleos.",
+    "La semivida no predice cuál núcleo individual se desintegrará. Es una descripción estadística del conjunto.",
+    [
+      "N = N₀(1/2)^(t/T½)",
+      "N₀ es el número inicial y T½ la semivida. Usa la misma unidad de tiempo para t y T½. El resultado es una predicción para el conjunto."
+    ]
+  ],
+  "proyecto-calor-y-energia": [
+    "",
+    "",
+    "Cambia un solo factor y usa el mismo termómetro, volumen y tiempos de medida en cada prueba.",
+    "Si cambias material y volumen a la vez, la diferencia de temperatura no basta para identificar cuál factor influyó."
+  ],
+  "proyecto-ondas-y-campos": [
+    "",
+    "",
+    "Define qué vas a medir, dónde lo medirás y qué condiciones mantendrás constantes.",
+    "Cambiar la distancia a la fuente al mismo tiempo que el material dificulta atribuir el cambio observado a uno de esos factores."
+  ],
+  "fracciones": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "a/b + c/b = (a + c)/b · (a/b)(c/d) = ac/bd",
+      "Los denominadores deben ser distintos de cero. Para sumar fracciones con denominadores distintos, lleva ambas a un denominador común."
+    ]
+  ],
+  "razones-y-porcentajes": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "Porcentaje = (parte ÷ total) × 100",
+      "Usa un total distinto de cero e identifica qué cantidad representa el 100 %. En una rebaja, resta el importe del descuento al precio inicial."
+    ]
+  ],
+  "ecuaciones-e-inecuaciones": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "Si a = b, entonces a + c = b + c · Si a < b y c < 0, entonces ac > bc",
+      "Opera en ambos miembros. Al multiplicar o dividir una desigualdad por un número negativo, invierte el sentido del signo."
+    ]
+  ],
+  "mcm-y-mcd": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "MCD: factores primos comunes con el menor exponente · MCM: todos con el mayor exponente",
+      "Usa enteros positivos. Busca el MCM para coincidencias y el MCD cuando necesitas el mayor divisor común."
+    ]
+  ],
+  "poligonos": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "Suma de ángulos interiores = (n − 2) × 180° · A del polígono regular = P × apotema/2",
+      "n es el número de lados de un polígono simple. La segunda fórmula usa el perímetro y la apotema de un polígono regular."
+    ]
+  ],
+  "semejanza-y-escala": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "k = longitud nueva/longitud original · Área nueva = k² × área original",
+      "Compara lados correspondientes en la misma unidad. La escala lineal k es positiva."
+    ]
+  ],
+  "transformaciones-geometricas": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "Traslación: (x, y) → (x + a, y + b) · Reflexión respecto del eje y: (x, y) → (−x, y)",
+      "Los valores a y b indican cuánto se mueve el punto en cada eje. En la reflexión respecto del eje y, se conserva la coordenada vertical."
+    ]
+  ],
+  "estadistica-y-aleatoriedad": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "Frecuencia relativa = veces que ocurre el resultado ÷ número de ensayos",
+      "Compara la frecuencia observada con la probabilidad del modelo. Pocas repeticiones pueden dar una diferencia grande."
+    ]
+  ],
+  "introduccion-a-la-estadistica": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "Media = suma de datos ÷ número de datos",
+      "Usa la media para datos numéricos. Para la mediana, coloca los datos en orden antes de buscar el centro."
+    ]
+  ],
+  "probabilidad-y-conjuntos": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+      "A ∪ B reúne los resultados de al menos uno de los eventos. Resta la intersección, que se contó dos veces."
+    ]
+  ],
+  "tablas-y-graficos": [
+    "",
+    "",
+    "",
+    "",
+    [
+      "Frecuencia relativa = frecuencia de la categoría ÷ total · Porcentaje = frecuencia relativa × 100",
+      "La frecuencia absoluta es un conteo. Verifica que los porcentajes sumen aproximadamente 100 % si las categorías cubren todos los datos y no se traslapan."
+    ]
+  ]
+}

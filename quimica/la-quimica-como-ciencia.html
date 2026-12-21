@@ -18,7 +18,7 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -36,6 +36,7 @@
             <p class="science-course">Química · Sexto · Período 1</p>
             <h1>La química como ciencia</h1>
             <p>Sigue las pistas que dejan los cambios de la materia. Aprende a distinguir lo que observas, lo que explicas y lo que puedes comprobar.</p>
+            <ul class="vl-topic-points"><li>Evidencias</li><li>Cambios de la materia</li><li>Instrumentos de medida</li></ul>
             <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
               <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
               <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
@@ -43,9 +44,7 @@
           </div>
           <figure><img src="../assets/ciencias/laboratorio-quimica.webp" alt="Probeta y vaso de precipitados en una mesa de laboratorio, junto a cubos de hielo." fetchpriority="high"></figure>
         </header>
-        <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
-        </nav>
+        <nav class="science-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira la clase</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo en práctica</a></nav>
         <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
         <div>
           <p class="study-label">🔎 Pregunta inicial</p>
@@ -167,66 +166,57 @@
         <h2>Reacciones químicas</h2>
         <p class="ph-lead">Fíjate en las evidencias que ayudan a reconocer cuándo se forman sustancias nuevas.</p>
         <p class="ph-video-credit"><strong>Portal Académico del CCH-UNAM</strong></p>
-        <div class="ph-video-wrap" data-video-id="MBxYkh9gcKk" data-video-preview>
-          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=MBxYkh9gcKk" target="_blank" rel="noopener" aria-label="Reproducir: Reacciones químicas">
-            <img class="ph-video-thumb" src="https://img.youtube.com/vi/MBxYkh9gcKk/hqdefault.jpg" alt="" loading="lazy">
-            <span class="ph-video-overlay">
-              <span class="ph-video-play" aria-hidden="true">▶</span>
-            </span>
-            <span class="ph-video-bar">
-              <strong>Reacciones químicas</strong>
-              <small>Pulsa para reproducir</small>
-            </span>
-          </a>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Reacciones químicas" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          </div>
+        <div class="ph-video-wrap" data-video-id="MBxYkh9gcKk">
+          <iframe title="Reacciones químicas" src="https://www.youtube-nocookie.com/embed/MBxYkh9gcKk?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
         <div class="ph-video-access">
           <a class="ph-btn" href="https://www.youtube.com/watch?v=MBxYkh9gcKk" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
-          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
         </div>
         <div class="ph-video-closing">
           <p><strong>Después del video:</strong> Compara una reacción del video con un cambio de estado que hayas observado.</p>
         </div></section>
+      <section class="vl-topic-support" id="proyecto-relacionado">
+        <h2>Aplicación del tema</h2>
+        <p><a href="../ciencias/aplicaciones/sal-y-temperatura.html">Compara cuánto tarda la sal en disolverse →</a></p>
+      </section>
 
-      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+      <section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Distingue la observación, la medición y la interpretación antes de defender una conclusión.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Un cambio visible puede tener varias explicaciones. Usa evidencia adicional para decidir si aparecieron sustancias diferentes.</p></section>
+<section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
         <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
-        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="0"><legend>1. Un cubo de hielo se funde. ¿Cómo se clasifica el cambio?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="El agua cambia de estado y conserva su composición."><span>Físico</span></label>
+        <div><form class="science-quiz" data-science-quiz><fieldset data-answer="0"><legend>1. Un cubo de hielo se funde. ¿Cómo se clasifica el cambio?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="El agua cambia de estado y conserva su composición."><span>Físico</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="Para hablar de reacción debe formarse alguna sustancia diferente."><span>Químico</span></label>
-      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="El paso de sólido a líquido es un cambio físico."><span>No existe un cambio</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="El paso de sólido a líquido es un cambio físico."><span>No existe un cambio</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: El agua cambia de estado y conserva su composición.</li><li>Elige Físico</li><li>Compara las demás opciones:<ul><li><strong>Químico</strong> Para hablar de reacción debe formarse alguna sustancia diferente.</li><li><strong>No existe un cambio</strong> El paso de sólido a líquido es un cambio físico.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>2. ¿Qué anotación es una observación directa?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="Es una explicación del fenómeno y requiere respaldo."><span>El oxígeno produjo una reacción.</span></label>
       <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Describe algo que puede registrarse directamente."><span>Apareció una zona marrón en el corte.</span></label>
-      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="La observación del color por sí sola no permite saberlo."><span>La muestra ya no contiene agua.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="La observación del color por sí sola no permite saberlo."><span>La muestra ya no contiene agua.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Describe algo que puede registrarse directamente.</li><li>Elige Apareció una zona marrón en el corte.</li><li>Compara las demás opciones:<ul><li><strong>El oxígeno produjo una reacción.</strong> Es una explicación del fenómeno y requiere respaldo.</li><li><strong>La muestra ya no contiene agua.</strong> La observación del color por sí sola no permite saberlo.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="2"><legend>3. ¿Qué instrumento permite medir un volumen de agua de 25 mL?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="Sostiene tubos de ensayo."><span>Gradilla</span></label>
       <label><input type="radio" name="pregunta-3" value="1" required data-explanation="La balanza indica masa."><span>Balanza</span></label>
-      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="La graduación permite leer el volumen."><span>Probeta graduada</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="La graduación permite leer el volumen."><span>Probeta graduada</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: La graduación permite leer el volumen.</li><li>Elige Probeta graduada</li><li>Compara las demás opciones:<ul><li><strong>Gradilla</strong> Sostiene tubos de ensayo.</li><li><strong>Balanza</strong> La balanza indica masa.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>4. ¿Qué harías si encuentras un derrame desconocido?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="Evita la exposición a sustancias desconocidas."><span>Acercarme a olerlo para identificarlo.</span></label>
       <label><input type="radio" name="pregunta-4" value="1" required data-explanation="El protocolo depende del contenido del derrame y lo dirige el docente."><span>Avisar al docente y mantener despejada la zona.</span></label>
-      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Mover un líquido desconocido puede extender el derrame."><span>Trasladarlo a otro lugar.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Mover un líquido desconocido puede extender el derrame."><span>Trasladarlo a otro lugar.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: El protocolo depende del contenido del derrame y lo dirige el docente.</li><li>Elige Avisar al docente y mantener despejada la zona.</li><li>Compara las demás opciones:<ul><li><strong>Acercarme a olerlo para identificarlo.</strong> Evita la exposición a sustancias desconocidas.</li><li><strong>Trasladarlo a otro lugar.</strong> Mover un líquido desconocido puede extender el derrame.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>5. ¿Qué pregunta pertenece a la química analítica?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="La química analítica identifica y cuantifica sustancias."><span>¿Cuánta sal contiene esta muestra de agua?</span></label>
       <label><input type="radio" name="pregunta-5" value="1" required data-explanation="La fecha se investiga con registros históricos."><span>¿En qué año se fundó el colegio?</span></label>
-      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Se responde con una medida de longitud."><span>¿Cuánto mide el patio?</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>Físico</strong> El agua cambia de estado y conserva su composición.</li><li><strong>Apareció una zona marrón en el corte.</strong> Describe algo que puede registrarse directamente.</li><li><strong>Probeta graduada</strong> La graduación permite leer el volumen.</li><li><strong>Avisar al docente y mantener despejada la zona.</strong> El protocolo depende del contenido del derrame y lo dirige el docente.</li><li><strong>¿Cuánta sal contiene esta muestra de agua?</strong> La química analítica identifica y cuantifica sustancias.</li></ol></details></div>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Se responde con una medida de longitud."><span>¿Cuánto mide el patio?</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: La química analítica identifica y cuantifica sustancias.</li><li>Elige ¿Cuánta sal contiene esta muestra de agua?</li><li>Compara las demás opciones:<ul><li><strong>¿En qué año se fundó el colegio?</strong> La fecha se investiga con registros históricos.</li><li><strong>¿Cuánto mide el patio?</strong> Se responde con una medida de longitud.</li></ul></li></ol></details></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form></div>
         <div class="science-entry-case science-transfer">
           <div><h3>Diseña una prueba justa</h3><p>Propón cómo comparar el tiempo de fusión de dos cubos a la sombra y en un lugar más tibio. Elige una sola condición para cambiar, conserva el tamaño de los cubos y decide cuándo termina el cronómetro.</p></div>
-          <aside><h3>Proyecto relacionado</h3><a href="../ciencias/aplicaciones/sal-y-temperatura.html">Compara cuánto tarda la sal en disolverse →</a></aside>
         </div>
         <p class="science-references">Para ampliar: <a href="https://e1.portalacademico.cch.unam.mx/alumno/quimica1/unidad1/reaccionesQuimicas/cambiofisicoquimico">Cambio físico y químico · CCH-UNAM</a> · <a href="https://openstax.org/books/chemistry-2e/pages/1-3-physical-and-chemical-properties">Propiedades y cambios de la materia · OpenStax</a> · <a href="https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/">Lavoisier · Science History Institute</a>.</p>
       </section>
 
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+
           <a href="index.html#quimica-como-ciencia">← Índice de Química</a>
           <a href="propiedades-materia.html"><small>Siguiente tema →</small>Propiedades de la materia</a>
         </nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

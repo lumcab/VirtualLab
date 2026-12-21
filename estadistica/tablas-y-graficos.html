@@ -152,12 +152,15 @@
   </style>
   <link rel="stylesheet" href="../css/visual-refresh.css">
 <link rel="stylesheet" href="../css/rutas.css">
+<script src="../js/pistas-lecciones.js"></script>
+<link rel="stylesheet" href="../css/fisica-lab.css">
 </head>
-<body class="vl-migrated">
+<body id="arriba" class="vl-migrated">
 
 <div id="page-progress"></div>
 
-<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Estadística · Leer y organizar datos</a>
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header>
+<main id="contenido"><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Estadística · Leer y organizar datos</a>
 
 <!-- HERO -->
 <section class="v2-hero">
@@ -202,15 +205,7 @@
 
 <hr class="v2-hr">
 
-<nav class="vl-study-jump" aria-label="Secciones de la lección">
-  <a href="#pregunta-inicial">Pregunta inicial</a>
-  <a href="#sec-teoria">Comprende</a>
-  <a href="#ejemplo-guiado">Ejemplo guiado</a>
-  <a href="#sec-sim">Experimenta</a>
-  <a href="#sec-sim-2">Segundo laboratorio</a>
-  <a href="#sec-video">Mira la clase</a>
-  <a href="#sec-quiz">Ponlo en práctica</a>
-</nav>
+<nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#pregunta-inicial">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#ejemplo-guiado">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-sim-2">Segundo laboratorio</a><a href="#sec-video">Mira la clase</a><a href="#sec-juegos">Juegos</a><a href="#proyecto-relacionado">Proyecto</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 
 <section class="v2-wrap study-legacy-section" id="pregunta-inicial" aria-labelledby="pregunta-inicial-titulo">
   <div class="vl-study-note" data-kind="idea">
@@ -406,6 +401,7 @@ Porcentaje = (12 ÷ 30) × 100 = 40 %
 </section>
 
 <!-- SIMULADOR 1: GRÁFICO DE BARRAS -->
+<section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Frecuencia relativa = frecuencia de la categoría ÷ total · Porcentaje = frecuencia relativa × 100</p><p>La frecuencia absoluta es un conteo. Verifica que los porcentajes sumen aproximadamente 100 % si las categorías cubren todos los datos y no se traslapan.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-sim">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📈 Simulador 1</div>
@@ -481,22 +477,13 @@ Porcentaje = (12 ÷ 30) × 100 = 40 %
     <div class="v2-sec-label text-accent">🎬 Video del docente</div>
     <h2 class="v2-sec-title">Explicación en video</h2>
   </div>
-  <div class="yt-player-wrap">
-    <div class="yt-thumb-card" id="ytThumb" onclick="playVideo()">
-      <img class="yt-thumb-img" src="https://img.youtube.com/vi/aD_EZUH1xnQ/hqdefault.jpg"
-           onerror="this.src='https://img.youtube.com/vi/aD_EZUH1xnQ/mqdefault.jpg'" alt="Tablas y gráficos">
-      <div class="yt-thumb-overlay">
-        <button class="yt-big-play" aria-label="Reproducir">▶</button>
-      </div>
-      <div class="yt-info-bar">
-        <span class="yt-title-bar">Tablas y Gráficos — Docente Luis Miguel Cabrera</span>
-        <a class="yt-ext-btn" href="https://youtu.be/aD_EZUH1xnQ" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ YouTube</a>
-      </div>
-    </div>
-    <div class="yt-embed-frame" id="ytFrame">
-      <iframe src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="aD_EZUH1xnQ">
+  <iframe title="Tablas y gráficos" src="https://www.youtube-nocookie.com/embed/aD_EZUH1xnQ?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+<div class="ph-video-access">
+  <a class="ph-btn" href="https://www.youtube.com/watch?v=aD_EZUH1xnQ" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+  <p>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+</div>
 </section>
 
 <!-- MINI-JUEGOS -->
@@ -569,10 +556,14 @@ Porcentaje = (12 ÷ 30) × 100 = 40 %
 </section>
 
 <!-- TIPS Y ERRORES -->
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Sexto · La fruta preferida del grupo</summary><p>¿Cómo puedes mostrar con claridad la opción más elegida y la diferencia entre dos opciones?</p><p><strong>Materiales.</strong> Papel cuadriculado y una encuesta breve o tabla de ejemplo.</p><ol><li>Elige tres frutas y registra una respuesta por tarjeta. Compara el total de tarjetas con la suma de las frecuencias.</li><li>Representa las frecuencias en un gráfico de barras. Empieza el eje de conteo en cero y usa la misma separación entre marcas.</li><li>Escribe dos afirmaciones que se puedan comprobar en el gráfico y señala cuál barra representa cada una.</li></ol><p><strong>Entrega.</strong> Tabla, gráfico con nombre de los ejes y dos conclusiones verificables.</p></details>
+<details class="vl-noveno-project"><summary>Noveno · Un informe visual de la biblioteca</summary><p>¿Con qué gráfica se entiende mejor la diferencia entre categorías de libros?</p><p><strong>Materiales.</strong> Conteo de una muestra de libros o una tabla de ejemplo, papel o una hoja de cálculo.</p><ol><li>Elige categorías sin superposición y clasifica un conjunto de libros. Registra conteos y porcentajes.</li><li>Representa los mismos datos en un gráfico de barras y uno circular.</li><li>Escribe dos afirmaciones apoyadas en los datos y compara qué se percibe con mayor claridad en cada gráfica.</li></ol><p><strong>Entrega.</strong> Tabla de frecuencias, dos gráficas con títulos y una justificación de cuál usarías.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#estadistica">Ver el catálogo de proyectos del área →</a></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
   <div class="grid-2" style="margin-bottom:2rem;">
     <div class="tip-card">
@@ -596,7 +587,9 @@ Porcentaje = (12 ÷ 30) × 100 = 40 %
       <p>En gráficos de barras y de líneas, los ejes X e Y deben indicar qué variable representan y en qué unidad (°C, estudiantes, kg, meses…).</p>
     </div>
   </div>
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
     <div class="err-row"><div class="err-cell err-bad">Usar gráfico circular con datos que NO suman un total claro (ej. temperaturas)</div><div class="err-cell err-good">El circular solo se usa cuando los datos representan partes de un mismo todo (100%)</div></div>
@@ -607,6 +600,19 @@ Porcentaje = (12 ÷ 30) × 100 = 40 %
 </section>
 
 <!-- QUIZ -->
+<!-- NAVEGACIÓN -->
+<div class="v2-wrap" style="display:flex;justify-content:space-between;gap:1rem;padding-bottom:2rem;flex-wrap:wrap;">
+  <a class="v2-btn v2-btn-ghost" href="../matematicas/mcm-y-mcd.html">← MCM y MCD</a>
+  <a class="v2-btn v2-btn-primary" href="index.html#etapa-1">Leer y organizar datos →</a>
+</div>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise"><h3>Ejercicio con contexto</h3><p>Dos cursos eligieron un proyecto. En A lo escogieron 12 de 30 estudiantes, y en B lo hicieron 15 de 50. ¿Qué curso tuvo mayor proporción de apoyo?</p><ol type="A"><li>El curso A, con 40 %</li><li>El curso B, con 50 %</li><li>El curso B, porque 15 es mayor que 12</li><li>Los dos cursos, con 30 %</li></ol><details><summary>Ver una pista</summary><p>Divide los votos a favor entre la cantidad total de estudiantes de su propio curso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>En A, 12/30 = 0,4, es decir, 40 %.</li><li>En B, 15/50 = 0,3, es decir, 30 %.</li><li>La respuesta es A. B recibió más votos, pero también tenía más estudiantes.</li></ol></details></article>
+
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz</div>
@@ -634,29 +640,17 @@ Porcentaje = (12 ÷ 30) × 100 = 40 %
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- NAVEGACIÓN -->
-<div class="v2-wrap" style="display:flex;justify-content:space-between;gap:1rem;padding-bottom:2rem;flex-wrap:wrap;">
-  <a class="v2-btn v2-btn-ghost" href="../matematicas/mcm-y-mcd.html">← MCM y MCD</a>
-  <a class="v2-btn v2-btn-primary" href="index.html#etapa-1">Leer y organizar datos →</a>
-</div>
-
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="introduccion-a-la-estadistica.html"><small>← Tema anterior</small>Introducción a la Estadística</a><a href="media-mediana-y-moda.html"><small>Siguiente tema →</small>Media, mediana y moda</a></nav>
-<footer class="v2-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-avatar">LC</div>
-      <div>
-        <div class="footer-name">Docente Luis Miguel Cabrera</div>
-        <div class="footer-role">I.E. Paulo VI · Huila, Colombia · Física &amp; Matemáticas</div>
-      </div>
-    </div>
-    <div class="footer-right">
-      <span class="footer-badge">⚛️ VirtualLab 2026</span>
-      <span class="footer-tag">lumcab</span>
-    </div>
-  </div>
-</footer>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Estadística</a><a href="cuartiles-y-datos-agrupados.html"><small>Siguiente tema de Noveno →</small>Cuartiles y datos agrupados</a></nav>
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="introduccion-a-la-estadistica.html"><small>← Tema anterior de Sexto</small>Introducción a la Estadística</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="estadistica-y-aleatoriedad.html"><small>Siguiente tema de Sexto →</small>Estadística y Aleatoriedad</a></nav>
+<details class="vl-topic-support"><summary>Otras rutas de la materia</summary><nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="introduccion-a-la-estadistica.html"><small>← Tema anterior</small>Introducción a la Estadística</a><a href="media-mediana-y-moda.html"><small>Siguiente tema →</small>Media, mediana y moda</a><a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav></details>
+</main>
+<footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 /* ── DATOS ── */
@@ -1124,6 +1118,7 @@ function playVideo() {
     fill.style.width = (cur / QS.length * 100) + '%';
     cnt.textContent = `Pregunta ${cur + 1} de ${QS.length}`;
     qText.innerHTML = q.q;
+    window.actualizarAyudaDelEjercicio?.(q);
     qFb.innerHTML = ''; qFb.className = 'quiz-fb';
     qNext.style.display = 'none';
     qOpts.innerHTML = '';

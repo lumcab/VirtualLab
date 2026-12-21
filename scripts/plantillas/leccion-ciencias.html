@@ -5,6 +5,7 @@
       <p class="science-course">{subject_name} · {grade} · {period}</p>
       <h1>{title}</h1>
       <p>{intro}</p>
+      <ul class="vl-topic-points">{topics}</ul>
       <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
         <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
         <a href="{experiment_href}">Experimentar <span aria-hidden="true">↓</span></a>
@@ -17,7 +18,8 @@
   </nav>
   {content}
   <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+{previous_link}
     <a href="index.html#{topic_id}">← Índice de {subject_name}</a>
-    <a href="{next_href}"><small>Siguiente tema →</small>{next_title}</a>
+{next_link}
   </nav>
 </article>

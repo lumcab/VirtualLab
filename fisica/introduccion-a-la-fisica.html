@@ -248,7 +248,7 @@
 <link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
 <script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
 <script defer src="../js/fisica-practica.js"></script></head>
-<body class="vl-migrated ph-legacy">
+<body id="arriba" class="vl-migrated ph-legacy">
 <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
 
@@ -281,7 +281,7 @@
         <span class="h-tag">📏 Errores de medición</span>
         <span class="h-tag">⚡ Convertidor SI</span>
       </div>
-      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-conv">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-conv">Experimentar ↓</a><a class="ph-hero-practice" href="#evaluacion">¿Entendiste el tema? ↓</a></nav>
     </div>
   </div>
   <div class="hero-visual-wrap" aria-hidden="true">
@@ -299,7 +299,7 @@
 
 <!-- ═══ TEORÍA ═══ -->
 <!-- PHYSICS-ENTRY -->
-<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-conv">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#formulas">Fórmulas</a><a href="#sec-conv">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyectos-aplicaciones">Proyectos</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 <section class="ph-entry" id="mision">
   <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
   <h2>¿Cómo decidir si una afirmación sobre el mundo tiene evidencia?</h2>
@@ -445,6 +445,7 @@
 <hr class="v2-hr">
 
 <!-- ═══ CONVERTIDOR DE UNIDADES ═══ -->
+<section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Valor en la unidad final = valor inicial × factor de conversión</p><p>Usa una razón que represente la misma cantidad y cancela las unidades. Por ejemplo, 2,5 km × (1000 m / 1 km) = 2500 m. Para convertir superficies o volúmenes, eleva el factor al cuadrado o al cubo.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-conv">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Herramienta interactiva</div>
@@ -556,21 +557,9 @@
   <h2>Física: Interrogar la Realidad</h2>
   <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
   <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
-  <div class="ph-video-wrap" data-video-id="itQgerXdwWw" data-video-preview>
-    <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=itQgerXdwWw" target="_blank" rel="noopener" aria-label="Reproducir: Física: Interrogar la Realidad">
-      <img class="ph-video-thumb" src="https://img.youtube.com/vi/itQgerXdwWw/hqdefault.jpg" alt="" loading="lazy">
-      <span class="ph-video-overlay">
-        <span class="ph-video-play" aria-hidden="true">▶</span>
-      </span>
-      <span class="ph-video-bar">
-        <strong>Física: Interrogar la Realidad</strong>
-        <small>Pulsa para reproducir</small>
-      </span>
-    </a>
-    <div class="ph-video-frame" hidden>
-      <iframe title="Física: Interrogar la Realidad" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="itQgerXdwWw">
+  <iframe title="Física: Interrogar la Realidad" src="https://www.youtube-nocookie.com/embed/itQgerXdwWw?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
   <div class="ph-video-access">
     <a class="ph-btn" href="https://www.youtube.com/watch?v=itQgerXdwWw" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
     <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
@@ -582,33 +571,31 @@
 <hr class="v2-hr">
 
 <!-- ═══ QUIZ ═══ -->
-<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
-  <div class="mb-md">
-    <div class="v2-sec-label text-accent">🎯 Quiz ICFES</div>
-    <h2 class="v2-sec-title">Practica y evalúate</h2>
-    <p class="v2-sec-desc">5 preguntas estilo ICFES. Lee con calma y selecciona la mejor respuesta.</p>
-  </div>
-  <div class="v2-card" id="quizWrap">
-    <div class="quiz-progress-bar"><div class="quiz-prog-fill" id="quizProgFill" style="width:0%"></div></div>
-    <div class="quiz-counter" id="quizCounter">Pregunta 1 de 5</div>
-    <div id="quizQWrap"></div>
-    <div style="margin-top:1.2rem;display:flex;justify-content:flex-end;">
-      <button class="v2-btn v2-btn-primary" id="quizNextBtn" style="display:none" onclick="quizNext()">Siguiente →</button>
-    </div>
-    <div id="quizResult" style="display:none;text-align:center;padding:2rem 1rem;">
-      <div class="score-ring" id="scoreRing" style="width:90px;height:90px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:1rem;box-shadow:0 0 30px rgba(67,97,238,.5)"></div>
-      <div style="font-size:1.3rem;font-weight:800;margin-bottom:.4rem" id="scoreMsg"></div>
-      <div style="color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem" id="scoreSub"></div>
-      <button class="v2-btn v2-btn-primary" onclick="quizReset()">🔄 Intentar de nuevo</button>
-    </div>
-  </div>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Haz dos mediciones de masa y volumen, anota unidades y explica cómo las observaciones apoyan tu predicción.</p><iframe class="vl-simulation-frame" title="Densidad · PhET" src="https://phet.colorado.edu/sims/html/density/latest/density_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/density" target="_blank" rel="noopener">Abrir Densidad · PhET en otra pestaña ↗</a></p></section>
+<!-- PHYSICS-PROJECT-LINKS -->
+<section class="ph-entry ph-project-links" id="proyectos-aplicaciones">
+  <h2>Proyectos e investigación</h2>
+  <p>Consulta el montaje, el paso a paso y lo que debe entregar tu equipo.</p>
+  <details class="ph-project-proposal">
+    <summary>Una afirmación a prueba</summary>
+    <p>¿Un avión de papel vuela más lejos al cambiar solo el tamaño de sus alas?</p>
+    <p><strong>Montaje.</strong> Hojas del mismo tipo, cinta métrica y una línea de lanzamiento en un espacio despejado.</p>
+    <ol><li>Construyan dos aviones iguales salvo por el ancho de las alas. Escriban qué esperan observar y por qué.</li><li>Láncenlos por turnos desde la misma línea, con la misma persona y a una altura similar. Hagan al menos tres intentos por diseño.</li><li>Comparen las distancias medidas y expliquen qué aspecto del lanzamiento real es difícil mantener constante.</li></ol>
+    <p><strong>Entrega.</strong> Hipótesis, tabla de distancias, conclusión y una limitación del procedimiento.</p>
+  </details>
+  <a href="../ciencias/aplicaciones/index.html?materia=fisica#temas">Ver el catálogo de proyectos de Física →</a>
 </section>
-
+<!-- /PHYSICS-PROJECT-LINKS -->
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Registra número, unidad e instrumento. Repite mediciones y compara cuánto cambian.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Dos mediciones cercanas pueden diferir por la resolución del instrumento o por el procedimiento. Compara antes de descartar el dato.</p></section>
 <!-- ═══ FOOTER ═══ -->
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
 <!-- PHYSICS-PRACTICE -->
 <section class="ph-practice" id="reto-aplicacion">
-  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
-  <h2>La longitud del cuaderno</h2>
+  <h3>La longitud del cuaderno</h3>
   <p>Una hoja mide 0,28 m. ¿Cuántos centímetros mide?</p>
   <form data-ph-answer="28" data-ph-tolerance="0.001">
     <label for="ph-respuesta">Tu respuesta en cm</label>
@@ -635,9 +622,7 @@
 <!-- /PHYSICS-PRACTICE -->
 <!-- PHYSICS-EXERCISES -->
 <section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
-  <p class="ph-kicker">PRACTICA A TU RITMO</p>
-  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
-  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <h3 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h3>
   <div class="ph-ejercicios">
     <article class="ph-ejercicio" id="ph-ej-1001-P1-C1-Q1" data-ph-ejercicio data-tipo="opcion" data-respuesta="2">
       <p class="ph-ej-num">Ejercicio 1</p>
@@ -724,15 +709,37 @@
   </div>
 </section>
 <!-- /PHYSICS-EXERCISES -->
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="materia-volumen-y-densidad.html"><small>← Tema anterior</small>Materia, volumen y densidad</a><a href="magnitudes-unidades-y-vectores.html"><small>Siguiente tema →</small>Magnitudes, Unidades y Vectores</a></nav>
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">🎯 Quiz ICFES</div>
+    <h2 class="v2-sec-title">Practica y evalúate</h2>
+    <p class="v2-sec-desc">5 preguntas estilo ICFES. Lee con calma y selecciona la mejor respuesta.</p>
+  </div>
+  <div class="v2-card" id="quizWrap">
+    <div class="quiz-progress-bar"><div class="quiz-prog-fill" id="quizProgFill" style="width:0%"></div></div>
+    <div class="quiz-counter" id="quizCounter">Pregunta 1 de 5</div>
+    <div id="quizQWrap"></div>
+    <div style="margin-top:1.2rem;display:flex;justify-content:flex-end;">
+      <button class="v2-btn v2-btn-primary" id="quizNextBtn" style="display:none" onclick="quizNext()">Siguiente →</button>
+    </div>
+    <div id="quizResult" style="display:none;text-align:center;padding:2rem 1rem;">
+      <div class="score-ring" id="scoreRing" style="width:90px;height:90px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:1rem;box-shadow:0 0 30px rgba(67,97,238,.5)"></div>
+      <div style="font-size:1.3rem;font-weight:800;margin-bottom:.4rem" id="scoreMsg"></div>
+      <div style="color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem" id="scoreSub"></div>
+      <button class="v2-btn v2-btn-primary" onclick="quizReset()">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="materia-volumen-y-densidad.html"><small>← Tema anterior</small>Materia, volumen y densidad</a><a href="magnitudes-unidades-y-vectores.html"><small>Siguiente tema →</small>Magnitudes, Unidades y Vectores</a><a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
 </main>
 <footer class="vl-footer">
-  <div>
-    <strong>VirtualLab</strong>
-    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-  </div>
-  <a href="../index.html">Explorar las dos áreas ↑</a>
-</footer>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 

@@ -13,8 +13,10 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +34,7 @@
             <p class="n9-kicker">Noveno · Tablas, gráficos y dispersión</p>
             <h1>Dispersión y comparación de datos</h1>
             <p class="n9-deck">Compara conjuntos con centro parecido usando rango, RIC y variabilidad en las unidades apropiadas.</p>
+            <ul class="vl-topic-points"><li>Rango</li><li>RIC</li><li>Varianza poblacional</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +46,7 @@
             <figcaption>Compara la posición central y la variación alrededor de ella.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-dispersion">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Dos grupos con promedio 10 pueden tener comportamientos muy distintos?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Sí. 9, 10, 11 y 2, 10, 18 tienen media 10, pero el segundo grupo tiene mayor separación entre medidas.</p></details>
@@ -71,7 +71,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Compara los valores 2, 4 y 6</h2><p>La media es 4. Las desviaciones son −2, 0 y 2. Para toda esta población la varianza es 8/3 y la desviación estándar es aproximadamente 1,63.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Rango = máximo − mínimo</p><p>El rango tiene las mismas unidades que los datos. Compara también la posición de los valores intermedios.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>¿Qué cambia y qué se conserva?</h2>
@@ -103,7 +104,7 @@
             </section>
           </div>
         </section>
-        <section class="n9-section n9-lab" data-noveno-visual="dispersion" hidden>
+        <section class="n9-section n9-lab" id="simulador-dispersion" data-vl-laboratory data-noveno-visual="dispersion" hidden>
           <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Mueve el dato extremo</h2><p>Los tres primeros datos son 2, 4 y 6. Aumenta el cuarto dato y compara la media, la mediana y el rango.</p></div>
           <div class="n9-panel n9-visual-panel">
             <div class="n9-bars-stage" aria-hidden="true"><span>2</span><span>4</span><span>6</span><span>8</span></div>
@@ -112,7 +113,29 @@
             <p class="n9-live" data-visual-result role="status"></p>
           </div>
         </section>
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Medidas de dispersión</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="QkCZqpw-qx4">
+    <iframe title="Medidas de dispersión" src="https://www.youtube-nocookie.com/embed/QkCZqpw-qx4?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=QkCZqpw-qx4" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye dos histogramas con distinta cantidad de filas. Compara su centro y qué tan extendidos quedan los resultados.</p><iframe class="vl-simulation-frame" title="Probabilidad Plinko · PhET" src="https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/plinko-probability" target="_blank" rel="noopener">Abrir Probabilidad Plinko · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>¿Qué equipo fue más constante?</summary><p>¿Dos equipos con el mismo promedio pueden mostrar distinta regularidad?</p><p><strong>Materiales.</strong> Dos registros ficticios de tiempos, papel y calculadora.</p><ol><li>Usa las series 8, 9, 10, 11, 12 y 4, 7, 10, 13, 16, en segundos. Calcula media, mediana y rango.</li><li>Dibuja las series sobre el mismo eje. Decide cuál tiene resultados más concentrados y justifica con una medida.</li><li>Reemplaza 16 por 24 en la segunda serie y compara cuánto cambia el rango y cuánto cambia la mediana.</li></ol><p><strong>Entrega.</strong> Representación de las series, medidas comparadas y una conclusión que distinga centro y dispersión.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#estadistica">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Compara el centro y la dispersión antes de afirmar que dos grupos se parecen.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Dos grupos con igual media pueden tener datos muy separados en uno y muy juntos en el otro.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -189,18 +212,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../estadistica/cuartiles-y-datos-agrupados.html">← Cuartiles y datos agrupados</a>
-          <a href="../estadistica/probabilidad-y-conjuntos.html">Probabilidad y Conjuntos →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="cuartiles-y-datos-agrupados.html"><small>← Tema anterior de Noveno</small>Cuartiles y datos agrupados</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Estadística</a><a href="probabilidad-y-conjuntos.html"><small>Siguiente tema de Noveno →</small>Probabilidad y Conjuntos</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

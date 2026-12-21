@@ -13,8 +13,10 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +34,7 @@
             <p class="n9-kicker">Noveno · Ciencias · Química</p>
             <h1>Ácidos y bases</h1>
             <p class="n9-deck">Interpreta la escala de pH, compara muestras hipotéticas y explica el alcance de un indicador.</p>
+            <ul class="vl-topic-points"><li>Ácidos y bases en agua</li><li>Referencia neutra</li><li>Lectura de indicadores</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +46,7 @@
             <figcaption>Una unidad de pH implica un factor diez en la actividad de H⁺.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-ph">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿De pH 3 a pH 6 la acidez baja a la mitad?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. Son tres unidades en una escala logarítmica. La actividad de H⁺ en la de pH 3 es mil veces mayor que en la de pH 6.</p></details>
@@ -71,7 +71,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Compara dos muestras con pH 3 y 5</h2><p>La muestra de pH 3 es más ácida. Dos unidades representan un factor 10² = 100 en actividad de H⁺.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">pH = −log₁₀(a de H⁺)</p><p>La actividad de los iones hidrógeno es adimensional. En soluciones diluidas se puede aproximar a partir de su concentración relativa al estado estándar.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>Laboratorio virtual de indicadores</h2>
@@ -103,7 +104,7 @@
             </section>
           </div>
         </section>
-        <section class="n9-section n9-lab" data-noveno-visual="ph" hidden>
+        <section class="n9-section n9-lab" id="simulador-ph" data-vl-laboratory data-noveno-visual="ph" hidden>
           <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Lee el medidor virtual</h2><p>Mueve el cursor y clasifica una muestra acuosa a 25 °C. El color es una ayuda visual del modelo.</p></div>
           <div class="n9-panel n9-visual-panel">
             <div class="n9-ph-scale" aria-hidden="true"><span class="n9-ph-tick"></span></div>
@@ -112,7 +113,22 @@
             <p class="n9-live" data-visual-result role="status"></p>
           </div>
         </section>
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Ácidos y bases: explicación y ejemplos</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="RjhQ2qr-mCo">
+    <iframe title="Ácidos y bases: explicación y ejemplos" src="https://www.youtube-nocookie.com/embed/RjhQ2qr-mCo?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=RjhQ2qr-mCo" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Compara dos muestras y predice cómo afecta agregar agua a la lectura de pH.</p><iframe class="vl-simulation-frame" title="Escala de pH · PhET" src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/ph-scale" target="_blank" rel="noopener">Abrir Escala de pH · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Interpreta el pH en la escala y considera las condiciones de la muestra.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Un cambio de una unidad de pH representa un factor de diez en la actividad de los iones hidrógeno.</p></section>
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -196,15 +212,12 @@
         <nav class="n9-section n9-next" aria-label="Continuar la ruta">
           <a href="../quimica/concentracion-de-soluciones.html">← Concentración de soluciones</a>
           <a href="../quimica/introduccion-a-la-quimica-inorganica.html">Introducción a la química inorgánica →</a>
-        </nav>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

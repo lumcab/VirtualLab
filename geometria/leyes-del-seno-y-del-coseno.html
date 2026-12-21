@@ -7,9 +7,13 @@
     <title>Leyes del seno y del coseno · VirtualLab</title>
     <link rel="icon" href="../assets/icons/favicon.ico">
     <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/portada.css">
+    <link rel="stylesheet" href="../css/fisica-lab.css">
     <script defer src="../js/rutas.js"></script>
-  </head>
-  <body class="vl-page geometria">
+    <script defer src="../js/fisica-video.js"></script>
+  <script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page geometria">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -21,59 +25,87 @@
     </header>
     <main id="contenido">
       <article class="vl-lesson vl-study-guide">
-        <a class="vl-back" href="index.html">← Ruta de Geometría</a>
-        <header class="vl-guide-hero">
-          <p class="vl-eyebrow">Relacionar figuras / GUÍA INICIAL</p>
-          <h1>Leyes del seno y del coseno</h1>
-          <p class="vl-intro">Resolver triángulos que no tienen un ángulo recto.</p>
+        <a class="vl-back" href="index.html">← Geometría</a>
+        <header class="vl-guide-hero vl-guide-visual">
+          <div>
+            <h1>Leyes del seno y del coseno</h1>
+            <p class="vl-intro">Resolver triángulos que no tienen un ángulo recto.</p>
+            <ul class="vl-guide-key"><li>Reconoce la idea en un ejemplo.</li><li>Compara qué cambia al probar otros casos.</li></ul>
+          </div>
+          <figure class="subject-cover">
+        <img src="../assets/portada-geometria.webp" width="1200" height="960" fetchpriority="high" alt="Triángulo inscrito en una circunferencia, con un compás y un sólido de caras triangulares.">
+        <figcaption>Dibuja, mide y compara las formas.</figcaption>
+      </figure>
         </header>
-        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
-        <p class="vl-prerequisite">Antes de empezar, repasa <a href="radianes-y-funciones-trigonometricas.html">Radianes y funciones trigonométricas</a>.</p>
+        <nav class="vl-study-jump" aria-label="Mapa de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Conceptos</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo a prueba</a></nav>
 
-        <!-- Explicación principal -->
+        <section class="vl-note" id="pregunta">
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2>Si conoces dos lados de un triángulo, ¿cuánto cambia el tercero al abrir el ángulo entre ellos?</h2>
+          <p>Haz una predicción y retómala después de comparar los casos del laboratorio.</p>
+        </section>
+
         <section id="conceptos">
-          <p class="study-label">📖 Teoría</p>
-          <h2>La idea principal</h2>
-          <p>Si a, b y c son opuestos a A, B y C, la ley del seno dice a/sen A = b/sen B = c/sen C. La ley del coseno establece c² = a² + b² − 2ab cos C. Con dos lados y el ángulo comprendido puedes usar la segunda. Algunos datos de lado-lado-ángulo pueden admitir más de un triángulo.</p>
+          <h2>Conceptos esenciales</h2>
+          <div class="vl-study-note vl-study-concept" data-kind="idea">
+            <h3>💡 Leyes del seno y del coseno</h3><p>Si a, b y c son opuestos a A, B y C, la ley del seno dice a/sen A = b/sen B = c/sen C. La ley del coseno establece c² = a² + b² − 2ab cos C. Con dos lados y el ángulo comprendido puedes usar la segunda. Algunos datos de lado-lado-ángulo pueden admitir más de un triángulo.</p>
+          </div>
+          <div class="vl-example">
+            <h3>Ejemplo explicado</h3><p>Con lados 3 y 4 y ángulo comprendido de 90°, c² = 9 + 16 − 24 cos 90° = 25.</p>
+          </div>
+        </section>
+      <section id="formulas" class="vl-note"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">a/sen A = b/sen B = c/sen C · c² = a² + b² − 2ab cos C</p><p>Cada ángulo se empareja con su lado opuesto. Con dos lados y el ángulo comprendido, usa la ley del coseno.</p></section>
+
+        <section class="vl-note" id="laboratorio" data-vl-laboratory>
+          <h2>Prueba y compara</h2>
+          <p>Conserva a = 3 m y b = 4 m. Cambia el ángulo entre los lados y observa la longitud del tercero. Predice el resultado antes de abrir cada caso.</p>
+          <div class="vl-guide-cases"><details name="casos-laboratorio"><summary>C = 60°</summary><p>c = √13 m ≈ 3,61 m</p></details><details name="casos-laboratorio"><summary>C = 90°</summary><p>c = 5 m</p></details><details name="casos-laboratorio"><summary>C = 120°</summary><p>c = √37 m ≈ 6,08 m</p></details></div>
         </section>
 
-        <!-- Ejemplo resuelto -->
-        <section class="vl-example" id="ejemplo">
-          <p class="study-label">💡 Ejemplo guiado</p>
-          <h2>Un ejemplo para entenderlo</h2>
-          <p>Con lados 3 y 4 y ángulo comprendido de 90°, c² = 9 + 16 − 24 cos 90° = 25.</p>
+        <section class="ph-section ph-video-section" id="video">
+        <p class="ph-kicker">CLASE EN VIDEO</p>
+        <h2>Introducción a la ley de senos y cosenos</h2>
+        <p class="ph-lead">Recurso externo para repasar la explicación.</p>
+        <div class="ph-video-wrap" data-video-id="XahSUsyTBhs">
+          <iframe title="Introducción a la ley de senos y cosenos" src="https://www.youtube-nocookie.com/embed/XahSUsyTBhs?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="ph-video-access">
+          <a class="ph-btn" href="https://www.youtube.com/watch?v=XahSUsyTBhs" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+        </div>
+      </section>
+      <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye dos segmentos de longitudes 3 y 4 que formen un ángulo entre ellos. Mide el tercer lado para 60° y 120° y compáralo con la ley del coseno.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+
+
+        <section class="vl-note" id="consejos">
+          <h2>Consejos para recordar</h2><p>Cada ángulo se empareja con su lado opuesto. Con dos lados y el ángulo comprendido, usa la ley del coseno.</p>
         </section>
 
-        <!-- Práctica con comprobación -->
+        <section class="vl-note" id="errores">
+          <h2>Errores comunes</h2><p>Para la ley del coseno con a y b, el ángulo C es el que forman esos dos lados y queda frente a c.</p>
+        </section>
+
         <section class="vl-practice" id="practica">
-          <p class="study-label">🧠 Comprueba lo aprendido</p>
-          <h2>Ahora prueba tú</h2>
-          <form data-answer="70" data-explanation="Los ángulos interiores suman 180°: 180 − 50 − 60 = 70°.">
-            <label for="respuesta">En un triángulo, A = 50° y B = 60°. ¿Cuánto vale C en grados?</label>
-            <div class="vl-answer">
-              <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
-              <button class="vl-button" type="submit">Comprobar</button>
-            </div>
-            <p class="vl-feedback" role="status" aria-live="polite"></p>
-          </form>
-          <details>
-            <summary>Ver la solución razonada</summary>
-            <p>Los ángulos interiores suman 180°: 180 − 50 − 60 = 70°.</p>
+          <h2>¿Entendiste el tema?</h2>
+          <p>En un triángulo, A = 50° y B = 60°. ¿Cuánto vale C en grados?</p>
+          <ol type="A" class="vl-guide-options"><li>50</li><li>60</li><li>70</li><li>110</li></ol>
+          <details><summary>Ver una pista</summary><p>En un triángulo plano, los ángulos interiores suman 180°.</p></details>
+          <details><summary>Ver la solución paso a paso</summary>
+            <ol><li>En un triángulo plano, los ángulos interiores suman 180°.</li><li>Los ángulos interiores suman 180°: 180 − 50 − 60 = 70°.</li></ol>
+            <p><strong>Respuesta: 70</strong></p>
           </details>
         </section>
-        <aside class="vl-help">Esta guía es una primera aproximación al tema. Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.</aside>
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
-          <a href="radianes-y-funciones-trigonometricas.html"><small>← Tema anterior</small>Radianes y funciones trigonométricas</a>
-          <a href="distancia-punto-medio-y-rectas.html"><small>Siguiente tema →</small>Distancia, punto medio y rectas</a>
-        </nav>
+        <a href="radianes-y-funciones-trigonometricas.html"><small>← Tema anterior</small>Radianes y funciones trigonométricas</a>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>
+        <a href="distancia-punto-medio-y-rectas.html"><small>Siguiente tema →</small>Distancia, punto medio y rectas</a>
+      </nav>
       </article>
+
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

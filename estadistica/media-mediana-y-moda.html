@@ -7,9 +7,13 @@
     <title>Media, mediana y moda · VirtualLab</title>
     <link rel="icon" href="../assets/icons/favicon.ico">
     <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/portada.css">
+    <link rel="stylesheet" href="../css/fisica-lab.css">
     <script defer src="../js/rutas.js"></script>
-  </head>
-  <body class="vl-page estadistica">
+    <script defer src="../js/fisica-video.js"></script>
+  <script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page estadistica">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -21,59 +25,87 @@
     </header>
     <main id="contenido">
       <article class="vl-lesson vl-study-guide">
-        <a class="vl-back" href="index.html">← Ruta de Estadística</a>
-        <header class="vl-guide-hero">
-          <p class="vl-eyebrow">Describir y comparar / GUÍA INICIAL</p>
-          <h1>Media, mediana y moda</h1>
-          <p class="vl-intro">Elegir una medida que describa el centro de los datos.</p>
+        <a class="vl-back" href="index.html">← Estadística</a>
+        <header class="vl-guide-hero vl-guide-visual">
+          <div>
+            <h1>Media, mediana y moda</h1>
+            <p class="vl-intro">Elegir una medida que describa el centro de los datos.</p>
+            <ul class="vl-guide-key"><li>Reconoce la idea en un ejemplo.</li><li>Compara qué cambia al probar otros casos.</li></ul>
+          </div>
+          <figure class="subject-cover">
+        <img src="../assets/portada-estadistica.webp" width="1200" height="960" fetchpriority="high" alt="Columnas de distintas alturas y grupos de fichas sobre una cuadrícula.">
+        <figcaption>Organiza, compara e interpreta datos.</figcaption>
+      </figure>
         </header>
-        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
-        <p class="vl-prerequisite">Antes de empezar, repasa <a href="tablas-y-graficos.html">Tablas y Gráficos</a>.</p>
+        <nav class="vl-study-jump" aria-label="Mapa de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Conceptos</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo a prueba</a></nav>
 
-        <!-- Explicación principal -->
+        <section class="vl-note" id="pregunta">
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2>¿Un solo dato muy grande puede cambiar lo que llamamos un valor típico?</h2>
+          <p>Haz una predicción y retómala después de comparar los casos del laboratorio.</p>
+        </section>
+
         <section id="conceptos">
-          <p class="study-label">📖 Teoría</p>
-          <h2>La idea principal</h2>
-          <p>La media suma los datos y divide por su cantidad. La mediana ocupa el centro de la lista ordenada; con cantidad par se promedian los dos valores centrales. La moda es el valor de mayor frecuencia; puede haber varias. Un valor extremo puede cambiar mucho la media.</p>
+          <h2>Conceptos esenciales</h2>
+          <div class="vl-study-note vl-study-concept" data-kind="idea">
+            <h3>💡 Media, mediana y moda</h3><p>La media suma los datos y divide por su cantidad. La mediana ocupa el centro de la lista ordenada; con cantidad par se promedian los dos valores centrales. La moda es el valor de mayor frecuencia; puede haber varias. Un valor extremo puede cambiar mucho la media.</p>
+          </div>
+          <div class="vl-example">
+            <h3>Ejemplo explicado</h3><p>En 2, 3, 3, 4, 18 la media es 6, la mediana 3 y la moda 3. La mediana describe mejor el centro de este grupo con un valor extremo.</p>
+          </div>
+        </section>
+      <section id="formulas" class="vl-note"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Media = suma de los datos ÷ número de datos</p><p>Para hallar la mediana, ordena primero los datos. Para hallar la moda, cuenta sus frecuencias.</p></section>
+
+        <section class="vl-note" id="laboratorio" data-vl-laboratory>
+          <h2>Prueba y compara</h2>
+          <p>Conserva los cuatro primeros datos 1, 4, 5 y 8. Cambia el último y compara media y mediana. Predice el resultado antes de abrir cada caso.</p>
+          <div class="vl-guide-cases"><details name="casos-laboratorio"><summary>Último dato: 8</summary><p>Media: 5,2. Mediana: 5. Moda: 8.</p></details><details name="casos-laboratorio"><summary>Último dato: 12</summary><p>Media: 6. Mediana: 5. Cada dato aparece una vez.</p></details><details name="casos-laboratorio"><summary>Último dato: 42</summary><p>Media: 12. Mediana: 5. El extremo altera mucho la media.</p></details></div>
         </section>
 
-        <!-- Ejemplo resuelto -->
-        <section class="vl-example" id="ejemplo">
-          <p class="study-label">💡 Ejemplo guiado</p>
-          <h2>Un ejemplo para entenderlo</h2>
-          <p>En 2, 3, 3, 4, 18 la media es 6, la mediana 3 y la moda 3. La mediana describe mejor el centro de este grupo con un valor extremo.</p>
+        <section class="ph-section ph-video-section" id="video">
+        <p class="ph-kicker">CLASE EN VIDEO</p>
+        <h2>Medidas de tendencia central</h2>
+        <p class="ph-lead">Recurso externo para repasar la explicación.</p>
+        <div class="ph-video-wrap" data-video-id="dfxCsCZ1c3A">
+          <iframe title="Medidas de tendencia central" src="https://www.youtube-nocookie.com/embed/dfxCsCZ1c3A?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="ph-video-access">
+          <a class="ph-btn" href="https://www.youtube.com/watch?v=dfxCsCZ1c3A" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+        </div>
+      </section>
+      <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Coloca cinco puntos con distintas alturas. Calcula la media y la mediana de sus coordenadas verticales. Mueve uno de los puntos y vuelve a comparar.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+
+
+        <section class="vl-note" id="consejos">
+          <h2>Consejos para recordar</h2><p>Para hallar la mediana, ordena primero los datos. Para hallar la moda, cuenta sus frecuencias.</p>
         </section>
 
-        <!-- Práctica con comprobación -->
+        <section class="vl-note" id="errores">
+          <h2>Errores comunes</h2><p>El valor mayor de la lista es su máximo. Solo será moda si alcanza la mayor frecuencia.</p>
+        </section>
+
         <section class="vl-practice" id="practica">
-          <p class="study-label">🧠 Comprueba lo aprendido</p>
-          <h2>Ahora prueba tú</h2>
-          <form data-answer="5" data-explanation="La lista está ordenada; el tercer dato es el central.">
-            <label for="respuesta">¿Cuál es la mediana de 1, 4, 5, 8, 12?</label>
-            <div class="vl-answer">
-              <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
-              <button class="vl-button" type="submit">Comprobar</button>
-            </div>
-            <p class="vl-feedback" role="status" aria-live="polite"></p>
-          </form>
-          <details>
-            <summary>Ver la solución razonada</summary>
-            <p>La lista está ordenada; el tercer dato es el central.</p>
+          <h2>¿Entendiste el tema?</h2>
+          <p>¿Cuál es la mediana de 1, 4, 5, 8, 12?</p>
+          <ol type="A" class="vl-guide-options"><li>4</li><li>5</li><li>6</li><li>12</li></ol>
+          <details><summary>Ver una pista</summary><p>Con cinco datos ordenados hay dos a cada lado de la mediana.</p></details>
+          <details><summary>Ver la solución paso a paso</summary>
+            <ol><li>Con cinco datos ordenados hay dos a cada lado de la mediana.</li><li>La lista está ordenada; el tercer dato es el central.</li></ol>
+            <p><strong>Respuesta: 5</strong></p>
           </details>
         </section>
-        <aside class="vl-help">Esta guía es una primera aproximación al tema. Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.</aside>
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
-          <a href="tablas-y-graficos.html"><small>← Tema anterior</small>Tablas y Gráficos</a>
-          <a href="dispersion-y-comparacion-de-datos.html"><small>Siguiente tema →</small>Dispersión y comparación de datos</a>
-        </nav>
+        <a href="tablas-y-graficos.html"><small>← Tema anterior</small>Tablas y Gráficos</a>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>
+        <a href="dispersion-y-comparacion-de-datos.html"><small>Siguiente tema →</small>Dispersión y comparación de datos</a>
+      </nav>
       </article>
+
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

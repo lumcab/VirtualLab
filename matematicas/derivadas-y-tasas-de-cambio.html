@@ -7,9 +7,13 @@
     <title>Derivadas y tasas de cambio · VirtualLab</title>
     <link rel="icon" href="../assets/icons/favicon.ico">
     <link rel="stylesheet" href="../css/rutas.css">
+    <link rel="stylesheet" href="../css/portada.css">
+    <link rel="stylesheet" href="../css/fisica-lab.css">
     <script defer src="../js/rutas.js"></script>
-  </head>
-  <body class="vl-page matematicas">
+    <script defer src="../js/fisica-video.js"></script>
+  <script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page matematicas">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -21,59 +25,87 @@
     </header>
     <main id="contenido">
       <article class="vl-lesson vl-study-guide">
-        <a class="vl-back" href="index.html">← Ruta de Matemáticas</a>
-        <header class="vl-guide-hero">
-          <p class="vl-eyebrow">Variación y cálculo / GUÍA INICIAL</p>
-          <h1>Derivadas y tasas de cambio</h1>
-          <p class="vl-intro">Relacionar la derivada con la pendiente instantánea.</p>
+        <a class="vl-back" href="index.html">← Matemáticas</a>
+        <header class="vl-guide-hero vl-guide-visual">
+          <div>
+            <h1>Derivadas y tasas de cambio</h1>
+            <p class="vl-intro">Relacionar la derivada con la pendiente instantánea.</p>
+            <ul class="vl-guide-key"><li>Reconoce la idea en un ejemplo.</li><li>Compara qué cambia al probar otros casos.</li></ul>
+          </div>
+          <figure class="subject-cover">
+        <img src="../assets/portada-matematicas.webp" width="1200" height="960" fetchpriority="high" alt="Cuaderno cuadriculado con una curva dorada y grupos de cubos azules.">
+        <figcaption>De los números a las funciones.</figcaption>
+      </figure>
         </header>
-        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
-        <p class="vl-prerequisite">Antes de empezar, repasa <a href="limites-y-continuidad.html">Límites y continuidad</a>.</p>
+        <nav class="vl-study-jump" aria-label="Mapa de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Conceptos</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo a prueba</a></nav>
 
-        <!-- Explicación principal -->
+        <section class="vl-note" id="pregunta">
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2>¿Cómo estima un velocímetro lo rápido que vas en un instante?</h2>
+          <p>Haz una predicción y retómala después de comparar los casos del laboratorio.</p>
+        </section>
+
         <section id="conceptos">
-          <p class="study-label">📖 Teoría</p>
-          <h2>La idea principal</h2>
-          <p>La tasa promedio es Δy/Δx. La derivada se obtiene como límite de esas tasas cuando el intervalo se hace pequeño: f′(x) = lim[h→0] (f(x+h) − f(x))/h, cuando existe. En una gráfica representa la pendiente de la tangente. Para xⁿ, con n entero positivo, la derivada es nxⁿ⁻¹.</p>
+          <h2>Conceptos esenciales</h2>
+          <div class="vl-study-note vl-study-concept" data-kind="idea">
+            <h3>💡 Derivadas y tasas de cambio</h3><p>La tasa promedio es Δy/Δx. La derivada se obtiene como límite de esas tasas cuando el intervalo se hace pequeño: f′(x) = lim[h→0] (f(x+h) − f(x))/h, cuando existe. En una gráfica representa la pendiente de la tangente. Para xⁿ, con n entero positivo, la derivada es nxⁿ⁻¹.</p>
+          </div>
+          <div class="vl-example">
+            <h3>Ejemplo explicado</h3><p>Si la posición es s(t) = t² metros, entonces v(t) = 2t metros por segundo. A los 3 segundos, v = 6 m/s.</p>
+          </div>
+        </section>
+      <section id="formulas" class="vl-note"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Tasa media = Δy/Δx · Si f(x) = xⁿ, f′(x) = nxⁿ⁻¹</p><p>Usa la tasa media entre dos puntos distintos. Si buscas la tasa instantánea, toma el límite cuando la separación tiende a cero.</p></section>
+
+        <section class="vl-note" id="laboratorio" data-vl-laboratory>
+          <h2>Prueba y compara</h2>
+          <p>Acerca el segundo punto a x = 4 en la gráfica de f(x) = x². Compara las pendientes de las secantes. Predice el resultado antes de abrir cada caso.</p>
+          <div class="vl-guide-cases"><details name="casos-laboratorio"><summary>h = 1</summary><p>(25 − 16) ÷ 1 = 9</p></details><details name="casos-laboratorio"><summary>h = 0,5</summary><p>(20,25 − 16) ÷ 0,5 = 8,5</p></details><details name="casos-laboratorio"><summary>h = 0,1</summary><p>(16,81 − 16) ÷ 0,1 = 8,1</p></details></div>
         </section>
 
-        <!-- Ejemplo resuelto -->
-        <section class="vl-example" id="ejemplo">
-          <p class="study-label">💡 Ejemplo guiado</p>
-          <h2>Un ejemplo para entenderlo</h2>
-          <p>Si la posición es s(t) = t² metros, entonces v(t) = 2t metros por segundo. A los 3 segundos, v = 6 m/s.</p>
+        <section class="ph-section ph-video-section" id="video">
+        <p class="ph-kicker">CLASE EN VIDEO</p>
+        <h2>La derivada como razón de cambio</h2>
+        <p class="ph-lead">Recurso externo para repasar la explicación.</p>
+        <div class="ph-video-wrap" data-video-id="n-RZqlkAkyc">
+          <iframe title="La derivada como razón de cambio" src="https://www.youtube-nocookie.com/embed/n-RZqlkAkyc?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="ph-video-access">
+          <a class="ph-btn" href="https://www.youtube.com/watch?v=n-RZqlkAkyc" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+        </div>
+      </section>
+      <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Grafica f(x) = x². Traza secantes desde el punto (4, 16) hasta otros puntos de la curva. Busca a qué recta se aproximan.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+
+
+        <section class="vl-note" id="consejos">
+          <h2>Consejos para recordar</h2><p>Usa la tasa media entre dos puntos distintos. Si buscas la tasa instantánea, toma el límite cuando la separación tiende a cero.</p>
         </section>
 
-        <!-- Práctica con comprobación -->
+        <section class="vl-note" id="errores">
+          <h2>Errores comunes</h2><p>La altura de una gráfica expresa el valor de la función. La pendiente de la tangente expresa su tasa de cambio.</p>
+        </section>
+
         <section class="vl-practice" id="practica">
-          <p class="study-label">🧠 Comprueba lo aprendido</p>
-          <h2>Ahora prueba tú</h2>
-          <form data-answer="8" data-explanation="f′(x) = 2x y f′(4) = 8.">
-            <label for="respuesta">Para f(x) = x², ¿cuánto vale f′(4)?</label>
-            <div class="vl-answer">
-              <input id="respuesta" name="respuesta" inputmode="decimal" autocomplete="off" required placeholder="Escribe un número">
-              <button class="vl-button" type="submit">Comprobar</button>
-            </div>
-            <p class="vl-feedback" role="status" aria-live="polite"></p>
-          </form>
-          <details>
-            <summary>Ver la solución razonada</summary>
-            <p>f′(x) = 2x y f′(4) = 8.</p>
+          <h2>¿Entendiste el tema?</h2>
+          <p>Para f(x) = x², ¿cuánto vale f′(4)?</p>
+          <ol type="A" class="vl-guide-options"><li>2</li><li>4</li><li>8</li><li>16</li></ol>
+          <details><summary>Ver una pista</summary><p>Aplica la regla de la potencia a x² y luego sustituye x = 4.</p></details>
+          <details><summary>Ver la solución paso a paso</summary>
+            <ol><li>Aplica la regla de la potencia a x² y luego sustituye x = 4.</li><li>f′(x) = 2x y f′(4) = 8.</li></ol>
+            <p><strong>Respuesta: 8</strong></p>
           </details>
         </section>
-        <aside class="vl-help">Esta guía es una primera aproximación al tema. Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.</aside>
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
-          <a href="limites-y-continuidad.html"><small>← Tema anterior</small>Límites y continuidad</a>
-          <a href="area-y-acumulacion-introduccion-a-la-integral.html"><small>Siguiente tema →</small>Área y acumulación: introducción a la integral</a>
-        </nav>
+        <a href="limites-y-continuidad.html"><small>← Tema anterior</small>Límites y continuidad</a>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>
+        <a href="area-y-acumulacion-introduccion-a-la-integral.html"><small>Siguiente tema →</small>Área y acumulación: introducción a la integral</a>
+      </nav>
       </article>
+
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

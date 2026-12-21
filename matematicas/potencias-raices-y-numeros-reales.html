@@ -13,7 +13,7 @@
     <script defer src="../js/laboratorios-numeros.js"></script>
     <script defer src="../js/fisica-video.js"></script>
   </head>
-  <body class="vl-page matematicas">
+  <body id="arriba" class="vl-page matematicas">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -30,6 +30,7 @@
           <div class="nl-hero-copy">
             <h1>Potencias, raíces y números reales</h1>
             <p>Construye cuadrados para relacionar potencias y raíces, y distingue números racionales e irracionales.</p>
+            <ul class="vl-topic-points"><li>Base y exponente</li><li>La raíz responde por el lado</li><li>Racionales, irracionales y reales</li></ul>
             <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
           </div>
           <div class="nl-hero-art nv-hero-grid" role="img" aria-label="Tres filas de tres fichas forman un cuadrado de nueve fichas.">
@@ -40,34 +41,12 @@
           </div>
         </header>
 
-        <nav class="nl-jump" aria-label="Secciones de la lección">
-          <a href="#laboratorio">Explora</a>
-          <a href="#conceptos">Comprende</a>
-          <a href="#video">Mira el video</a>
-          <a href="#practica">Practica</a>
-        </nav>
+        <nav class="nl-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira el video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Practica</a></nav>
 
-        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
-          <div class="nl-lab-copy">
-            <h2 id="nl-lab-title">¿Cuántas baldosas cubren un cuadrado?</h2>
-            <p>Imagina un piso cuadrado con cuatro baldosas en cada fila y cuatro filas. Estima cuántas baldosas necesitas y compruébalo en el tablero. Luego intenta el camino al revés: si tienes 16 baldosas, ¿cuántas van por lado?</p>
-            <details>
-              <summary>Ver un ejemplo resuelto</summary>
-              <p>2³ = 8; √49 = 7. Al multiplicar potencias de igual base se suman exponentes: 2² × 2³ = 2⁵ = 32.</p>
-            </details>
-          </div>
-          <div class="nl-console nv-console" data-number-lab="square" hidden>
-            <div class="nl-control">
-              <label for="nl-side">Fichas por lado</label>
-              <output for="nl-side">4</output>
-            </div>
-            <input id="nl-side" type="range" min="1" max="8" value="4" aria-describedby="nl-prediction">
-            <div class="nl-scale" aria-hidden="true"><span>1</span><span>8</span></div>
-            <p id="nl-prediction">Predice cuántas fichas hay en todo el cuadrado. Después, comprueba la potencia y su raíz.</p>
-            <div class="nv-square nv-lab-square" aria-hidden="true"></div>
-            <button class="vl-button nv-check" type="button">Contar las fichas</button>
-            <div class="nl-result" role="status" aria-atomic="true"></div>
-          </div>
+        <section class="vl-topic-support" id="pregunta">
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2>¿Cuántas baldosas cubren un cuadrado?</h2>
+          <p>Imagina un piso cuadrado con cuatro baldosas en cada fila y cuatro filas. Estima cuántas baldosas necesitas y compruébalo en el tablero. Luego intenta el camino al revés: si tienes 16 baldosas, ¿cuántas van por lado?</p>
         </section>
 
         <section class="nl-concepts" id="conceptos">
@@ -108,6 +87,30 @@
           </div>
         </section>
 
+      <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">A = l² · l = √A</p><p>El área se expresa en unidades cuadradas. Al recuperar el lado desde el área usa la raíz positiva.</p></section>
+
+        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+          <div class="nl-lab-copy">
+            <h2 id="nl-lab-title">Cambia el lado del cuadrado</h2>
+            <details>
+              <summary>Ver un ejemplo resuelto</summary>
+              <p>2³ = 8; √49 = 7. Al multiplicar potencias de igual base se suman exponentes: 2² × 2³ = 2⁵ = 32.</p>
+            </details>
+          </div>
+          <div class="nl-console nv-console" data-number-lab="square" hidden>
+            <div class="nl-control">
+              <label for="nl-side">Fichas por lado</label>
+              <output for="nl-side">4</output>
+            </div>
+            <input id="nl-side" type="range" min="1" max="8" value="4" aria-describedby="nl-prediction">
+            <div class="nl-scale" aria-hidden="true"><span>1</span><span>8</span></div>
+            <p id="nl-prediction">Predice cuántas fichas hay en todo el cuadrado. Después, comprueba la potencia y su raíz.</p>
+            <div class="nv-square nv-lab-square" aria-hidden="true"></div>
+            <button class="vl-button nv-check" type="button">Contar las fichas</button>
+            <div class="nl-result" role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+
         <section class="nl-video" id="video">
           <div class="nl-video-copy">
             <h2>Mira cómo se obtiene una raíz</h2>
@@ -126,14 +129,17 @@
           <div class="nl-video-art">
             <div class="nl-video-symbols" aria-hidden="true"><span>²</span><span>×</span><span>√</span><span>=</span></div>
             <div class="nl-player" data-video-id="gPV5VqQ3Ajg">
-              <button type="button" aria-label="Reproducir Raíz cuadrada, de Daniel Carreón" hidden>▶</button>
-              <div class="ph-video-frame" hidden>
-                <iframe title="Raíz cuadrada, de Daniel Carreón" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              </div>
-            </div>
+  <iframe title="Raíz cuadrada, de Daniel Carreón" src="https://www.youtube-nocookie.com/embed/gPV5VqQ3Ajg?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
           </div>
         </section>
 
+        <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye cuadrados de lados 3, 4 y 5. Compara las áreas y reconstruye el lado a partir de cada área.</p><iframe class="vl-simulation-frame" title="Constructor de Áreas · PhET" src="https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/area-builder" target="_blank" rel="noopener">Abrir Constructor de Áreas · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos">
+          <h2>Consejos para recordar</h2>
+          <p>El área se expresa en unidades cuadradas. Al recuperar el lado desde el área usa la raíz positiva.</p>
+        </section>
+      <section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Escribir √81 = ±9 mezcla dos preguntas. √81 es la raíz principal: 9. Si te preguntan qué números cumplen x² = 81, puedes responder 9 y −9.</p></section>
         <div class="nl-practice" id="practica">
             <!-- Práctica con comprobación -->
             <section class="vl-practice">
@@ -249,10 +255,6 @@
         </div>
 
         <section class="vl-note">
-          <h2>Error frecuente</h2>
-          <p>Escribir √81 = ±9 mezcla dos preguntas. √81 es la raíz principal: 9. Si te preguntan qué números cumplen x² = 81, puedes responder 9 y −9.</p>
-        </section>
-        <section class="vl-note">
           <h2>Actividad contextualizada</h2>
           <p>Un tablero cuadrado tiene 81 cm² de área. Halla la medida de su lado y explica si es un número racional. Después calcula el volumen de un cubo de 3 cm de arista y compara el tipo de operación usada en cada caso.</p>
           <details>
@@ -262,18 +264,16 @@
         </section>
         <p class="nl-ending">Si conoces el lado entero de un cuadrado, elévalo al cuadrado para saber cuántas fichas lo cubren. Si conoces cuántas fichas lo cubren, usa la raíz cuadrada para hallar el lado.</p>
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
-          <a href="numeros-decimales.html"><small>← Tema anterior</small>Números Decimales</a>
+          <a href="numeros-imaginarios-y-complejos.html"><small>← Tema anterior</small>Números imaginarios y complejos</a>
+          <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>
           <a href="razones-y-porcentajes.html"><small>Siguiente tema →</small>Razones y Porcentajes</a>
         </nav>
       </article>
 
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-      </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

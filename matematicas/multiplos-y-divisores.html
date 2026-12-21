@@ -125,8 +125,9 @@
   <link rel="stylesheet" href="../css/multiplos-y-divisores.css">
   <script defer src="../js/pestanas-leccion.js"></script>
   <script defer src="../js/fisica-video.js"></script>
+<script src="../js/pistas-lecciones.js"></script>
 </head>
-<body class="vl-migrated md-page">
+<body id="arriba" class="vl-migrated md-page">
 <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
 <div id="page-progress"></div>
@@ -152,14 +153,8 @@
       <div class="nl-equation" aria-hidden="true"><strong>4 × 6</strong> <span>=</span> <strong>24</strong></div>
     </div>
   </header>
-  <nav class="nl-jump" aria-label="Secciones de la lección">
-    <a href="#sec-teoria">Comprende</a>
-    <a href="#sec-sim">Explora</a>
-    <a href="#sec-video">Mira el video</a>
-    <a href="#sec-juegos">Juega</a>
-    <a href="#sec-quiz">Practica</a>
-  </nav>
-  <section class="md-mission" aria-labelledby="md-mission-title">
+  <nav class="nl-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#formulas">Fórmulas</a><a href="#sec-sim">Explora</a><a href="#sec-video">Mira el video</a><a href="#sec-juegos">Juega</a><a href="#proyecto-relacionado">Proyecto</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
+  <section class="md-mission" id="pregunta" aria-labelledby="md-mission-title">
     <h2 id="md-mission-title">¿De cuántas formas puedes organizar 24 fichas?</h2>
     <p>La portada muestra 4 filas de 6. Intenta proponer otra forma en la que todas las filas tengan el mismo número de fichas. Usa el buscador de divisores para comprobarla.</p>
     <details>
@@ -323,6 +318,7 @@
 <hr class="v2-hr">
 
 <!-- SIMULADORES -->
+<section class="vl-topic-support" id="formulas"><h2>Reglas de divisibilidad</h2><p class="vl-guide-formula">n = d × k ⇔ d es divisor de n</p><p>Para enteros positivos, si al dividir n entre d el residuo es 0, n es múltiplo de d. Los pares de factores ayudan a encontrar divisores sin repetirlos.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-sim">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
@@ -407,11 +403,8 @@
       <div class="nl-video-art">
         <div class="nl-video-symbols" aria-hidden="true"><span>2</span><span>3</span><span>5</span><span>10</span></div>
         <div class="nl-player" data-video-id="pGTyI-aSwMI">
-          <button type="button" aria-label="Reproducir Trucos Matemáticos" hidden>▶</button>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Trucos Matemáticos, de Luis Miguel Cabrera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </div>
-        </div>
+  <iframe title="Trucos Matemáticos, de Luis Miguel Cabrera" src="https://www.youtube-nocookie.com/embed/pGTyI-aSwMI?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
       </div>
     </div>
   </div>
@@ -493,10 +486,13 @@
 </section>
 
 <!-- TIPS Y ERRORES -->
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Bandejas para una feria</summary><p>¿De cuántas maneras puedes organizar 36 fichas en filas iguales?</p><p><strong>Materiales.</strong> 36 fichas, tapas o cuadritos de papel.</p><ol><li>Forma todos los rectángulos posibles usando las 36 fichas sin que sobre ninguna.</li><li>Registra filas y fichas por fila. Indica qué medidas son divisores de 36.</li><li>Prueba con 37 fichas. Compara los pares de factores y explica qué diferencia encuentras.</li></ol><p><strong>Entrega.</strong> Dibujos de los arreglos y una tabla de pares de factores.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
   <div class="grid-2" style="margin-bottom:2rem;">
     <div class="tip-card">
@@ -520,7 +516,9 @@
       <p>Cuando ves que <strong>M es múltiplo de N</strong>, inmediatamente sabes que <strong>N es divisor de M</strong>. Nunca digas "48 es divisor de 6" — el número mayor nunca puede ser divisor del menor (a menos que sean iguales).</p>
     </div>
   </div>
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
     <div class="err-row">
@@ -543,6 +541,17 @@
 </section>
 
 <!-- QUIZ -->
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+</div>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise" id="ejercicio-sexto"><h3>Ejercicio con contexto · Sexto</h3><p>Con 36 tarjetas se quieren hacer filas de 5, 6, 7 u 8 tarjetas. ¿Qué opción permite usar todas en filas iguales?</p><ol type="A"><li>5 por fila</li><li>6 por fila</li><li>7 por fila</li><li>8 por fila</li></ol><details><summary>Ver una pista</summary><p>Busca una opción que divida a 36 con residuo cero.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Prueba 36 ÷ 6 = 6, sin residuo.</li><li>Con 5, 7 u 8 queda al menos una tarjeta sin ubicar.</li><li>La respuesta es B: seis filas con seis tarjetas cada una.</li></ol></details></article>
+
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz</div>
@@ -570,30 +579,15 @@
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- Navegación inferior -->
-<div class="v2-wrap">
-  <hr class="v2-hr">
-  
-</div>
-
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="enteros-y-recta-numerica.html"><small>← Tema anterior</small>Enteros y recta numérica</a><a href="factores-primos.html"><small>Siguiente tema →</small>Factores Primos</a></nav>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="sistemas-de-numeracion.html"><small>← Tema anterior de Sexto</small>Sistemas de Numeración</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="factores-primos.html"><small>Siguiente tema de Sexto →</small>Factores Primos</a></nav>
 </main>
-<footer class="v2-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-avatar">LC</div>
-      <div>
-        <div class="footer-name">Docente Luis Miguel Cabrera</div>
-        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
-      </div>
-    </div>
-    <div class="footer-right">
-      <span class="footer-badge">🔢 VirtualLab 2026</span>
-      <span class="footer-tag">lumcab</span>
-    </div>
-  </div>
-</footer>
+<footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 /* ── BARRA DE PROGRESO ── */
@@ -939,6 +933,7 @@ document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
     answered = false;
     const p = preguntas[current];
     $('qText').textContent = p.q;
+    window.actualizarAyudaDelEjercicio?.(p);
     $('quizCnt').textContent = `Pregunta ${current + 1} de ${preguntas.length}`;
     $('quizFill').style.width = (current / preguntas.length * 100) + '%';
     $('qFb').className = 'quiz-fb'; $('qFb').textContent = '';

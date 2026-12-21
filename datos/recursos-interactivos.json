@@ -1,0 +1,326 @@
+{
+  "proporcionalidad-directa-e-inversa": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica y = 12/x para valores positivos y y = 3x. Compara qué sucede en cada gráfica al duplicar x.",
+    "geogebra:graphing"
+  ],
+  "lenguaje-algebraico-y-polinomios": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica y = 4x + 3 e y = 4x. Explica qué costo representa la separación entre las rectas.",
+    "geogebra:graphing"
+  ],
+  "productos-notables-y-factorizacion": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica y = (x + 2)² e y = x² + 4. Compara los resultados cuando x = 0 y cuando x = 3. Identifica el término que hace la diferencia.",
+    "geogebra:graphing"
+  ],
+  "funciones-racionales-y-restricciones": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Compara las gráficas de y = 1/(x − 3) y de y = (x² − 9)/(x − 3). Comprueba con la tabla si la expresión acepta x = 3.",
+    "geogebra:graphing"
+  ],
+  "limites-y-continuidad": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica y = (x² − 4)/(x − 2). Usa la tabla para acercarte a x = 2 desde ambos lados. Explica el valor al que se aproxima.",
+    "geogebra:graphing"
+  ],
+  "derivadas-y-tasas-de-cambio": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica f(x) = x². Traza secantes desde el punto (4, 16) hasta otros puntos de la curva. Busca a qué recta se aproximan.",
+    "geogebra:graphing"
+  ],
+  "area-y-acumulacion-introduccion-a-la-integral": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Dibuja y = x entre x = 0 y x = 4. Calcula el área con un triángulo y luego compárala con Integral(x, 0, 4).",
+    "geogebra:graphing"
+  ],
+  "media-mediana-y-moda": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Coloca cinco puntos con distintas alturas. Calcula la media y la mediana de sus coordenadas verticales. Mueve uno de los puntos y vuelve a comparar.",
+    "geogebra:graphing"
+  ],
+  "probabilidad-condicional-e-independencia": [
+    "Probabilidad Plinko · PhET",
+    "https://phet.colorado.edu/es/simulations/plinko-probability",
+    "Compara pocas y muchas bolas. Fija la atención en las que llegan a la mitad izquierda y compara esa selección con todos los resultados.",
+    "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_es.html"
+  ],
+  "poblacion-muestra-y-sesgos": [
+    "Probabilidad Plinko · PhET",
+    "https://phet.colorado.edu/es/simulations/plinko-probability",
+    "Compara una muestra de pocas bolas con una corrida grande. Registra luego únicamente los resultados de un lado y explica qué información pierdes.",
+    "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_es.html"
+  ],
+  "perimetros-y-areas": [
+    "Constructor de Áreas · PhET",
+    "https://phet.colorado.edu/es/simulations/area-builder",
+    "Construye dos figuras de área 12 unidades cuadradas y perímetros distintos. Repite para dos figuras de igual perímetro y área diferente.",
+    "https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html"
+  ],
+  "radianes-y-funciones-trigonometricas": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Dibuja x² + y² = 1 y marca los puntos de 0, π/2, π y 3π/2. Comprueba sus coordenadas con las gráficas de seno y coseno.",
+    "geogebra:graphing"
+  ],
+  "leyes-del-seno-y-del-coseno": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Construye dos segmentos de longitudes 3 y 4 que formen un ángulo entre ellos. Mide el tercer lado para 60° y 120° y compáralo con la ley del coseno.",
+    "geogebra:graphing"
+  ],
+  "distancia-punto-medio-y-rectas": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Coloca dos puntos y construye el punto medio. Mueve un extremo y verifica la nueva ubicación con el promedio de las coordenadas.",
+    "geogebra:graphing"
+  ],
+  "secciones-conicas": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica una circunferencia, una parábola y una elipse. Cambia los parámetros y explica qué propiedades conservan.",
+    "geogebra:graphing"
+  ],
+  "contar-comparar-y-operar": [
+    "Constructor de Áreas · PhET",
+    "https://phet.colorado.edu/es/simulations/area-builder",
+    "Construye figuras con cuatro filas de seis unidades. Agrupa las casillas de otra forma y explica con qué operaciones verificaste el total.",
+    "https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html"
+  ],
+  "funcion-lineal-y-pendiente": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica y = 2x + 1 y y = 2x − 3. Explica qué tienen en común y qué cambio las separa.",
+    "geogebra:graphing"
+  ],
+  "sistemas-de-ecuaciones": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Construye un sistema con una solución y otro sin solución. Predice cómo se verá cada uno antes de graficar.",
+    "geogebra:graphing"
+  ],
+  "funciones-y-graficas": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Dibuja una parábola y una circunferencia. Usa rectas verticales para comparar si cada x tiene una salida o más.",
+    "geogebra:graphing"
+  ],
+  "ecuaciones-y-funciones-cuadraticas": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Cambia el coeficiente de x² y la altura de la parábola. Encuentra un ejemplo con dos raíces, con una y sin raíces reales.",
+    "geogebra:graphing"
+  ],
+  "modelos-polinomicos-y-composicion": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Define f(x) = x² y g(x) = x + 2. Dibuja f(g(x)) y g(f(x)). Encuentra un valor donde las salidas sean distintas.",
+    "geogebra:graphing"
+  ],
+  "funciones-exponenciales-y-logaritmos": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica y = 2^x e y = log(2,x). Compara los puntos (3,8) y (8,3) y explica qué relación tienen.",
+    "geogebra:graphing"
+  ],
+  "sucesiones-y-patrones": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica los primeros cinco puntos (n, 3n + 2) usando n entero. Decide qué puntos corresponden a la lista y por qué.",
+    "geogebra:graphing"
+  ],
+  "sumas-y-series": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Grafica los puntos (n, 1 − 1/2^n) para n entero positivo. Representan sumas de términos 1/2, 1/4, 1/8 y así sucesivamente. Observa a qué altura se acercan.",
+    "geogebra:graphing"
+  ],
+  "numeros-imaginarios-y-complejos": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Representa z = 3 + 2i y su conjugado como puntos del plano. Mide la distancia al origen y describe qué cambió.",
+    "geogebra:graphing"
+  ],
+  "dispersion-y-comparacion-de-datos": [
+    "Probabilidad Plinko · PhET",
+    "https://phet.colorado.edu/es/simulations/plinko-probability",
+    "Construye dos histogramas con distinta cantidad de filas. Compara su centro y qué tan extendidos quedan los resultados.",
+    "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_es.html"
+  ],
+  "cuartiles-y-datos-agrupados": [
+    "Probabilidad Plinko · PhET",
+    "https://phet.colorado.edu/es/simulations/plinko-probability",
+    "Agrupa los resultados por columna y acumula sus frecuencias de izquierda a derecha. Localiza aproximadamente dónde se alcanza la mitad de la muestra.",
+    "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_es.html"
+  ],
+  "correlacion-e-interpretacion-critica": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Coloca cinco puntos que muestren una tendencia ascendente y agrega uno atípico. Usa el ajuste lineal y explica qué no permite concluir el modelo sobre causas.",
+    "geogebra:graphing"
+  ],
+  "circunferencia-y-circulo": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Construye círculos de radios 2, 4 y 6. Compara la longitud del borde y el área. Comprueba cómo cambian al duplicar el radio.",
+    "geogebra:graphing"
+  ],
+  "congruencia-y-teorema-de-pitagoras": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Dibuja un triángulo rectángulo de catetos 3 y 4. Construye otro al doble de escala y compara las áreas de los cuadrados sobre sus lados.",
+    "geogebra:graphing"
+  ],
+  "razones-trigonometricas": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Construye dos triángulos rectángulos que tengan el mismo ángulo agudo y distinto tamaño. Confirma qué cocientes entre lados se conservan.",
+    "geogebra:graphing"
+  ],
+  "acidos-y-bases": [
+    "Escala de pH · PhET",
+    "https://phet.colorado.edu/es/simulations/ph-scale",
+    "Compara dos muestras y predice cómo afecta agregar agua a la lectura de pH.",
+    "https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_es.html"
+  ],
+  "concentracion-de-soluciones": [
+    "Concentración · PhET",
+    "https://phet.colorado.edu/es/simulations/concentration",
+    "Conserva el soluto y cambia el volumen. Compara lo que sucede si agregas agua con lo que sucede si agregas soluto.",
+    "https://phet.colorado.edu/sims/html/concentration/latest/concentration_es.html"
+  ],
+  "soluciones": [
+    "Concentración · PhET",
+    "https://phet.colorado.edu/es/simulations/concentration",
+    "Agrega soluto por etapas hasta que sobre material sin disolver. Explica la diferencia entre la cantidad agregada y la cantidad disuelta.",
+    "https://phet.colorado.edu/sims/html/concentration/latest/concentration_es.html"
+  ],
+  "origen-y-evolucion-de-la-vida": [
+    "Selección Natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Compara generaciones bajo dos condiciones ambientales. Identifica el mecanismo evolutivo que simulas y qué pregunta sobre el origen de la vida queda fuera del modelo.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
+  ],
+  "materia-volumen-y-densidad": [
+    "Densidad · PhET",
+    "https://phet.colorado.edu/es/simulations/density",
+    "Compara bloques de masa igual y volumen diferente. Predice cuáles flotan antes de ponerlos en el agua.",
+    "https://phet.colorado.edu/sims/html/density/latest/density_es.html"
+  ],
+  "propiedades-materia": [
+    "Densidad · PhET",
+    "https://phet.colorado.edu/es/simulations/density",
+    "Escoge dos objetos de volúmenes distintos. Registra sus masas y calcula la densidad para comparar sus materiales.",
+    "https://phet.colorado.edu/sims/html/density/latest/density_es.html"
+  ],
+  "estados-cambios": [
+    "Estados de la materia · PhET",
+    "https://phet.colorado.edu/es/simulations/states-of-matter-basics",
+    "Cambia la temperatura y observa el movimiento y la separación de las partículas. Relaciona lo observado con cada estado.",
+    "https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_es.html"
+  ],
+  "calorimetria-y-cambios-de-fase": [
+    "Estados de la materia · PhET",
+    "https://phet.colorado.edu/es/simulations/states-of-matter-basics",
+    "Calienta una muestra y observa cuándo cambia el movimiento y la separación de las partículas. Compara las observaciones con la curva de calentamiento de esta lección.",
+    "https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_es.html"
+  ],
+  "enteros-y-recta-numerica": [
+    "Recta numérica de enteros · PhET",
+    "https://phet.colorado.edu/es/simulations/number-line-integers",
+    "Construye dos desplazamientos opuestos de la misma longitud. Compara distancia recorrida y posición final.",
+    "https://phet.colorado.edu/sims/html/number-line-integers/latest/number-line-integers_es.html"
+  ],
+  "potencias-raices-y-numeros-reales": [
+    "Constructor de Áreas · PhET",
+    "https://phet.colorado.edu/es/simulations/area-builder",
+    "Construye cuadrados de lados 3, 4 y 5. Compara las áreas y reconstruye el lado a partir de cada área.",
+    "https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html"
+  ],
+  "numeros-reales-y-racionalizacion": [
+    "GeoGebra",
+    "https://www.geogebra.org/graphing?lang=es",
+    "Compara 1/√2 y √2/2 en la recta numérica. Cambia 2 por 3 y verifica tu propia racionalización.",
+    "geogebra:graphing"
+  ],
+  "cuerpos-volumenes-y-unidades": [
+    "Graficadora 3D · GeoGebra",
+    "https://www.geogebra.org/3d?lang=es",
+    "Dibuja un prisma o cilindro, aumenta únicamente la altura y predice el factor de cambio de su volumen.",
+    "geogebra:3d"
+  ],
+  "conteo-y-combinatoria": [
+    "GeoGebra",
+    "https://www.geogebra.org/calculator",
+    "Compara 6!/(6−2)! y 6!/(2!(6−2)!). Explica cuál cuenta una pareja sin cargos y cuál asigna un primer y un segundo puesto.",
+    "geogebra:suite"
+  ],
+  "medir-longitud-masa-y-tiempo": [
+    "Razón unitaria · PhET",
+    "https://phet.colorado.edu/es/simulations/unit-rates",
+    "Compara las escalas y explica cómo convertir los valores para medir lo mismo en unidades distintas.",
+    "https://phet.colorado.edu/sims/html/unit-rates/latest/unit-rates_es.html"
+  ],
+  "introduccion-a-la-fisica": [
+    "Densidad · PhET",
+    "https://phet.colorado.edu/es/simulations/density",
+    "Haz dos mediciones de masa y volumen, anota unidades y explica cómo las observaciones apoyan tu predicción.",
+    "https://phet.colorado.edu/sims/html/density/latest/density_es.html"
+  ],
+  "fuerzas-y-energia-primeros-pasos": [
+    "Fuerzas y Movimiento · PhET",
+    "https://phet.colorado.edu/es/simulations/forces-and-motion-basics",
+    "Mantén la fuerza aplicada y cambia la masa. Compara la aceleración y repite variando el rozamiento.",
+    "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html"
+  ],
+  "distribucion-de-los-seres-vivos": [
+    "BiomeViewer · HHMI BioInteractive",
+    "https://www.biointeractive.org/classroom-resources/biomeviewer",
+    "Compara dos lugares con temperaturas similares y precipitaciones distintas. Describe qué información del mapa apoya tu comparación.",
+    "https://media.hhmi.org/biointeractive/biomeviewer_web/index.html"
+  ],
+  "taxonomia-y-clasificacion": [
+    "Lizard Evolution Virtual Lab · HHMI BioInteractive",
+    "https://www.biointeractive.org/classroom-resources/lizard-evolution-virtual-lab",
+    "Compara rasgos de lagartos de distintos hábitats. Observa cuándo una semejanza visible necesita otras evidencias para interpretar el parentesco.",
+    "https://media.hhmi.org/biointeractive/vlabs/lizard2/"
+  ],
+  "transmision-de-la-herencia": [
+    "Selección Natural · PhET",
+    "https://phet.colorado.edu/es/simulations/natural-selection",
+    "Sigue la aparición de un rasgo en distintas generaciones y contrasta lo que observas con las probabilidades del cruce de la lección.",
+    "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html"
+  ],
+  "introduccion-a-la-quimica-inorganica": [
+    "Tabla periódica interactiva · Ptable",
+    "https://ptable.com/?lang=es",
+    "Identifica sodio, cloro y oxígeno en la tabla. Compara su ubicación y clasifica NaCl, Na₂O y HCl con los criterios de la lección.",
+    "https://ptable.com/?lang=es"
+  ],
+  "materia-y-fisica-moderna": [
+    "Ley de la desintegración radiactiva · Walter Fendt",
+    "https://www.walter-fendt.de/html5/phes/lawdecay_es.htm",
+    "Repite la simulación y compara cuántos núcleos permanecen después de una y dos semividas. Distingue la tendencia esperada de las fluctuaciones de cada corrida.",
+    "https://www.walter-fendt.de/html5/phes/lawdecay_es.htm"
+  ],
+  "proyecto-calor-y-energia": [
+    "Formas y Cambios de Energía · PhET",
+    "https://phet.colorado.edu/es/simulations/energy-forms-and-changes",
+    "Aplica energía durante el mismo intervalo a dos materiales del simulador. Registra cómo cambian sus temperaturas y elige una variable que controlarías en el montaje de tu equipo.",
+    "https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_es.html"
+  ],
+  "proyecto-ondas-y-campos": [
+    "Onda en una Cuerda · PhET",
+    "https://phet.colorado.edu/es/simulations/wave-on-a-string",
+    "Repite dos pruebas con la misma frecuencia y amplitud inicial. Cambia el amortiguamiento y compara la amplitud en una posición fija. Usa esa comparación para planear cómo registrarías la atenuación en tu proyecto.",
+    "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_es.html"
+  ]
+}

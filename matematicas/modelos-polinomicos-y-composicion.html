@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Tercer período · Funciones y modelos</p>
             <h1>Modelos polinómicos y composición</h1>
             <p class="n9-deck">Reconoce términos dominantes, evalúa cúbicas y compón funciones cuidando el orden y el dominio.</p>
+            <ul class="vl-topic-points"><li>Grado y coeficiente principal</li><li>Comportamiento en los extremos</li><li>Cúbicas y raíces</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>La salida de f se convierte en la entrada de g.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-composicion">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Sale igual duplicar un precio y añadir $500 que añadir $500 antes de duplicarlo?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. Con x = 2000, duplicar y después sumar da 4500. Al sumar primero y duplicar después se obtiene 5000.</p></details>
@@ -71,7 +72,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Compón f(x) = 2x + 1 y g(x) = x²</h2><p>g(f(x)) = (2x + 1)², mientras f(g(x)) = 2x² + 1. Para x = 2 dan 25 y 9. El orden importa.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">(f ∘ g)(x) = f(g(x))</p><p>La salida de g tiene que estar en el dominio de f.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>¿Qué cambia al invertir el orden?</h2>
@@ -103,8 +105,38 @@
             </section>
           </div>
         </section>
-
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="n9-section n9-lab" id="simulador-composicion" data-vl-laboratory data-noveno-visual="composicion" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Invierte el orden de dos funciones</h2><p>Usa f(x) = x² y g(x) = x + 2. Predice qué ocurre cuando aplicas primero g y luego f.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-flow-stage" aria-hidden="true"></div>
+            <div class="n9-control"><label for="visual-x">Entrada x <output for="visual-x"></output></label><input id="visual-x" name="x" type="range" min="-4" max="4" value="2"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Composición de funciones</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="YRt_Vy-4bI0">
+    <iframe title="Composición de funciones" src="https://www.youtube-nocookie.com/embed/YRt_Vy-4bI0?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=YRt_Vy-4bI0" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Define f(x) = x² y g(x) = x + 2. Dibuja f(g(x)) y g(f(x)). Encuentra un valor donde las salidas sean distintas.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>El orden de dos transformaciones</summary><p>¿Se obtiene la misma área si duplicas el lado de un mosaico y luego añades 2 cm, o si haces lo contrario?</p><p><strong>Materiales.</strong> Papel cuadriculado y regla.</p><ol><li>Define f(x) = 2x y g(x) = x + 2 con x como longitud positiva. Escribe las dos composiciones.</li><li>Dibuja el mosaico resultante de cada proceso para tres tamaños iniciales. Calcula el área de los cuadrados.</li><li>Compara los resultados y separa el cambio de longitud del cambio de área.</li></ol><p><strong>Entrega.</strong> Dos composiciones, dibujos con medida y una explicación de por qué el orden cambia el resultado.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>En f(g(x)), calcula g(x) primero y usa el resultado como entrada de f.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Componer funciones significa aplicar una después de la otra. Multiplicar f(x) por g(x) produce otra operación.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -181,18 +213,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../matematicas/ecuaciones-y-funciones-cuadraticas.html">← Ecuaciones y funciones cuadráticas</a>
-          <a href="../matematicas/funciones-exponenciales-y-logaritmos.html">Funciones exponenciales y logaritmos →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="ecuaciones-y-funciones-cuadraticas.html"><small>← Tema anterior de Noveno</small>Ecuaciones y funciones cuadráticas</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Matemáticas</a><a href="funciones-exponenciales-y-logaritmos.html"><small>Siguiente tema de Noveno →</small>Funciones exponenciales y logaritmos</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

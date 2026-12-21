@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Correlación y modelos · Apoyo de Matemáticas</p>
             <h1>Correlación e interpretación crítica</h1>
             <p class="n9-deck">Describe asociación en diagramas de dispersión, compara ajustes lineal, exponencial y logarítmico y evita conclusiones causales injustificadas.</p>
+            <ul class="vl-topic-points"><li>Dispersión y r</li><li>Residuo</li><li>Ajustes no lineales</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>El coeficiente r mide asociación lineal de dos variables cuantitativas.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>Si dos mediciones aumentan juntas, ¿sabemos que una causa la otra?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Puedes detectar una asociación. Para hablar de causa necesitas evidencia adicional, considerar variables de confusión y revisar cómo se obtuvieron los datos.</p></details>
@@ -73,7 +74,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Compara dos predicciones</h2><p>Para un valor observado de 12, el ajuste A predice 11 y B predice 14. Los residuos son 1 y −2, respectivamente. En este punto A tiene menor error absoluto; eso no basta para elegir el mejor modelo para todos los datos.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Criterios para interpretar la gráfica</h2><p class="vl-guide-formula">Dirección · forma · intensidad</p><p>Si al aumentar x los valores de y tienden a aumentar, la asociación es positiva. Describe si la nube sigue una línea o una curva y señala los valores atípicos. La dirección y la cercanía de los puntos a una tendencia ayudan a describirla.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>¿Qué patrón sugiere la tabla?</h2>
@@ -106,7 +108,29 @@
           </div>
         </section>
 
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Correlación y causalidad</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="iADwK7_wPSE">
+    <iframe title="Correlación y causalidad" src="https://www.youtube-nocookie.com/embed/iADwK7_wPSE?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=iADwK7_wPSE" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Coloca cinco puntos que muestren una tendencia ascendente y agrega uno atípico. Usa el ajuste lineal y explica qué no permite concluir el modelo sobre causas.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>¿Qué muestra la nube de puntos?</summary><p>¿Una tendencia visible basta para afirmar que una variable causa cambios en la otra?</p><p><strong>Materiales.</strong> Papel cuadriculado y datos de ejemplo, o el recurso de ajuste de curvas de la lección.</p><ol><li>Representa los pares (1, 2), (2, 3), (3, 4), (4, 4) y (5, 6). Describe la dirección y la forma de la nube.</li><li>Añade (6, 1), conserva la escala y compara qué cambia. Explica cómo influye ese caso en una línea de tendencia.</li><li>Inventa un contexto posible para las dos variables y plantea una tercera variable que podría explicar la asociación.</li></ol><p><strong>Entrega.</strong> Dos nubes en la misma escala, una comparación y una conclusión que especifique qué permiten inferir los datos.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#estadistica">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Describe dirección, forma y casos atípicos antes de interpretar una nube de puntos.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Dos variables asociadas pueden compartir una causa. Busca evidencia adicional antes de afirmar que una provoca la otra.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -187,18 +211,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../estadistica/conteo-y-combinatoria.html">← Conteo y combinatoria</a>
-          <a href="../noveno/index.html">Ruta de Noveno →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="conteo-y-combinatoria.html"><small>← Tema anterior de Noveno</small>Conteo y combinatoria</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Estadística</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

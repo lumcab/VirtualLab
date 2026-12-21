@@ -13,8 +13,10 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +34,7 @@
             <p class="n9-kicker">Noveno · Ciencias · Biología</p>
             <h1>Origen y evolución de la vida</h1>
             <p class="n9-deck">Distingue las preguntas sobre el origen de la vida y explica la evolución de poblaciones con evidencias.</p>
+            <ul class="vl-topic-points"><li>Origen de la vida</li><li>Evolución de poblaciones</li><li>Selección natural</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +46,7 @@
             <figcaption>La evolución se observa en cambios heredables en poblaciones a través del tiempo.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Un fósil por sí solo explica cómo se originó la vida?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Un fósil puede aportar datos sobre organismos que vivieron en el pasado. El origen de la vida estudia cómo pudieron formarse sistemas capaces de mantenerse y reproducirse.</p></details>
@@ -104,7 +104,22 @@
           </div>
         </section>
 
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>El origen de la vida y el código genético</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="8c-jV439nnQ">
+    <iframe title="El origen de la vida y el código genético" src="https://www.youtube-nocookie.com/embed/8c-jV439nnQ?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=8c-jV439nnQ" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Compara generaciones bajo dos condiciones ambientales. Identifica el mecanismo evolutivo que simulas y qué pregunta sobre el origen de la vida queda fuera del modelo.</p><iframe class="vl-simulation-frame" title="Selección Natural · PhET" src="https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/natural-selection" target="_blank" rel="noopener">Abrir Selección Natural · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Distingue qué evidencia se refiere al origen de la vida y cuál muestra cambios en poblaciones a lo largo del tiempo.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Obtener moléculas orgánicas en un experimento muestra que pueden formarse en ciertas condiciones. Eso no equivale a haber producido un organismo.</p></section>
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -190,15 +205,12 @@
         <nav class="n9-section n9-next" aria-label="Continuar la ruta">
           <a href="../biologia/transmision-de-la-herencia.html">← Transmisión de la herencia</a>
           <a href="../biologia/taxonomia-y-clasificacion.html">Taxonomía y clasificación →</a>
-        </nav>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

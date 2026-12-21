@@ -18,7 +18,7 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -36,6 +36,7 @@
             <p class="science-course">Química · Sexto · Período 2</p>
             <h1>Propiedades de la materia</h1>
             <p>Compara materiales por lo que puedes observar y medir. Usa la masa y el volumen para explicar por qué dos muestras iguales de tamaño se comportan distinto.</p>
+            <ul class="vl-topic-points"><li>Masa y volumen</li><li>Propiedades generales</li><li>Propiedades físicas específicas</li></ul>
             <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
               <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
               <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
@@ -43,9 +44,7 @@
           </div>
           <figure><img src="../assets/ciencias/sexto-propiedades.webp" alt="Balanza con una pieza metálica y probeta con agua, junto a una pieza de corcho." fetchpriority="high"></figure>
         </header>
-        <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
-        </nav>
+        <nav class="science-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#mesa-interactiva">Experimenta</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira la clase</a><a href="#proyecto-relacionado">Proyecto</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo en práctica</a></nav>
         <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
         <div>
           <p class="study-label">🔎 Pregunta inicial</p>
@@ -75,7 +74,8 @@
         <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">Un cubo de 24 g que ocupa 8 cm³</h2><p>Divide la masa entre el volumen: ρ = 24 g ÷ 8 cm³ = 3 g/cm³. Si cortas el mismo material en dos porciones iguales, cada una tendrá 12 g y 4 cm³. El cociente sigue siendo 3 g/cm³.</p></div>
         <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>En un material homogéneo y bajo las mismas condiciones, duplicar el tamaño de la muestra duplica su masa y su volumen. La densidad se conserva.</p></aside>
       </section>
-      <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="density">
+      <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">ρ = m/V</p><p>m representa masa y V representa volumen. Con gramos y centímetros cúbicos, la densidad queda en g/cm³.</p></section>
+<section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="density">
         <script type="application/json" data-lab-config>{"kind": "density", "title": "Ajusta la masa y el volumen del bloque", "intro": "Cambia un deslizador, predice si el bloque flotará y ponlo en el agua. Luego ensaya con masas y volúmenes iguales, o cambia ambos en la misma proporción.", "fallback": "Un bloque de 30 g y 50 cm³ tiene densidad 0,6 g/cm³ y flotaría en este modelo ideal. Con 50 g y 50 cm³ su densidad sería igual a la del agua."}</script>
         <div class="lab-live-heading">
           <h2 id="lab-live-title">Ajusta la masa y el volumen del bloque</h2>
@@ -116,65 +116,57 @@
         <h2>Cómo calcular la densidad</h2>
         <p class="ph-lead">Sigue cómo se divide la masa entre el volumen y qué unidad se obtiene en cada ejemplo.</p>
         <p class="ph-video-credit"><strong>Jorge Cogollo</strong></p>
-        <div class="ph-video-wrap" data-video-id="83TZdXEAIM4" data-video-preview>
-          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=83TZdXEAIM4" target="_blank" rel="noopener" aria-label="Reproducir: Cómo calcular la densidad">
-            <img class="ph-video-thumb" src="https://img.youtube.com/vi/83TZdXEAIM4/hqdefault.jpg" alt="" loading="lazy">
-            <span class="ph-video-overlay">
-              <span class="ph-video-play" aria-hidden="true">▶</span>
-            </span>
-            <span class="ph-video-bar">
-              <strong>Cómo calcular la densidad</strong>
-              <small>Pulsa para reproducir</small>
-            </span>
-          </a>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Cómo calcular la densidad" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          </div>
+        <div class="ph-video-wrap" data-video-id="83TZdXEAIM4">
+          <iframe title="Cómo calcular la densidad" src="https://www.youtube-nocookie.com/embed/83TZdXEAIM4?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
         <div class="ph-video-access">
           <a class="ph-btn" href="https://www.youtube.com/watch?v=83TZdXEAIM4" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
-          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
         </div>
         <div class="ph-video-closing">
           <p><strong>Después del video:</strong> Plantea cómo medirías el volumen de una pieza irregular.</p>
         </div></section>
-      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+      <section class="vl-topic-support" id="proyecto-relacionado">
+        <h2>Aplicación del tema</h2>
+        <p><a href="../ciencias/aplicaciones/torre-de-densidades.html">La torre de los líquidos →</a></p>
+      </section>
+      <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Escoge dos objetos de volúmenes distintos. Registra sus masas y calcula la densidad para comparar sus materiales.</p><iframe class="vl-simulation-frame" title="Densidad · PhET" src="https://phet.colorado.edu/sims/html/density/latest/density_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/density" target="_blank" rel="noopener">Abrir Densidad · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Compara propiedades en las mismas condiciones y anota la unidad de medida.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>La masa cambia al tomar más material. Si es el mismo material homogéneo y se mantienen las condiciones, su densidad se conserva.</p></section>
+<section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
         <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
-        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="1"><legend>1. Una muestra de 30 g ocupa 10 cm³. ¿Cuál es su densidad?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Multiplicar las dos magnitudes no da densidad."><span>300 g/cm³.</span></label>
+        <div><form class="science-quiz" data-science-quiz><fieldset data-answer="1"><legend>1. Una muestra de 30 g ocupa 10 cm³. ¿Cuál es su densidad?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Multiplicar las dos magnitudes no da densidad."><span>300 g/cm³.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="Divide 30 g entre 10 cm³."><span>3 g/cm³.</span></label>
-      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="Restar masa y volumen mezclaría magnitudes diferentes."><span>20 g/cm³.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="Restar masa y volumen mezclaría magnitudes diferentes."><span>20 g/cm³.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Divide 30 g entre 10 cm³.</li><li>Elige 3 g/cm³.</li><li>Compara las demás opciones:<ul><li><strong>300 g/cm³.</strong> Multiplicar las dos magnitudes no da densidad.</li><li><strong>20 g/cm³.</strong> Restar masa y volumen mezclaría magnitudes diferentes.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="2"><legend>2. ¿Cuál depende de la cantidad de muestra?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="Se mantiene al aumentar la muestra en las mismas condiciones."><span>La densidad de un material homogéneo.</span></label>
       <label><input type="radio" name="pregunta-2" value="1" required data-explanation="La masa total no determina el punto de fusión a la misma presión."><span>El punto de fusión de una sustancia pura.</span></label>
-      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Dos porciones iguales del mismo material suman el doble de masa."><span>La masa.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Dos porciones iguales del mismo material suman el doble de masa."><span>La masa.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Dos porciones iguales del mismo material suman el doble de masa.</li><li>Elige La masa.</li><li>Compara las demás opciones:<ul><li><strong>La densidad de un material homogéneo.</strong> Se mantiene al aumentar la muestra en las mismas condiciones.</li><li><strong>El punto de fusión de una sustancia pura.</strong> La masa total no determina el punto de fusión a la misma presión.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>3. ¿Cuál es una propiedad química?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="La oxidación produce sustancias distintas."><span>La tendencia del hierro a oxidarse.</span></label>
       <label><input type="radio" name="pregunta-3" value="1" required data-explanation="Se puede medir sin cambiar la composición."><span>El volumen de una barra.</span></label>
-      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El brillo se puede observar sin provocar una reacción."><span>El brillo de una superficie.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El brillo se puede observar sin provocar una reacción."><span>El brillo de una superficie.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: La oxidación produce sustancias distintas.</li><li>Elige La tendencia del hierro a oxidarse.</li><li>Compara las demás opciones:<ul><li><strong>El volumen de una barra.</strong> Se puede medir sin cambiar la composición.</li><li><strong>El brillo de una superficie.</strong> El brillo se puede observar sin provocar una reacción.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>4. ¿Qué mide una probeta graduada?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="La masa se mide con una balanza."><span>Masa.</span></label>
       <label><input type="radio" name="pregunta-4" value="1" required data-explanation="Lee la escala y registra la unidad."><span>Volumen.</span></label>
-      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="La temperatura se mide con un termómetro."><span>Temperatura.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="La temperatura se mide con un termómetro."><span>Temperatura.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Lee la escala y registra la unidad.</li><li>Elige Volumen.</li><li>Compara las demás opciones:<ul><li><strong>Masa.</strong> La masa se mide con una balanza.</li><li><strong>Temperatura.</strong> La temperatura se mide con un termómetro.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="2"><legend>5. Una misma pieza se corta en dos mitades iguales. ¿Qué pasa con la densidad de cada mitad?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="La reducción del volumen viene acompañada de la misma reducción de masa."><span>Se duplica.</span></label>
       <label><input type="radio" name="pregunta-5" value="1" required data-explanation="Cortar la pieza no determina su composición ni su densidad."><span>Siempre queda por debajo de la del agua.</span></label>
-      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Tanto su masa como su volumen se reducen en la misma proporción."><span>Se conserva si el material es homogéneo.</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>3 g/cm³.</strong> Divide 30 g entre 10 cm³.</li><li><strong>La masa.</strong> Dos porciones iguales del mismo material suman el doble de masa.</li><li><strong>La tendencia del hierro a oxidarse.</strong> La oxidación produce sustancias distintas.</li><li><strong>Volumen.</strong> Lee la escala y registra la unidad.</li><li><strong>Se conserva si el material es homogéneo.</strong> Tanto su masa como su volumen se reducen en la misma proporción.</li></ol></details></div>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Tanto su masa como su volumen se reducen en la misma proporción."><span>Se conserva si el material es homogéneo.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Tanto su masa como su volumen se reducen en la misma proporción.</li><li>Elige Se conserva si el material es homogéneo.</li><li>Compara las demás opciones:<ul><li><strong>Se duplica.</strong> La reducción del volumen viene acompañada de la misma reducción de masa.</li><li><strong>Siempre queda por debajo de la del agua.</strong> Cortar la pieza no determina su composición ni su densidad.</li></ul></li></ol></details></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form></div>
         <div class="science-entry-case science-transfer">
           <div><h3>Identifica una muestra con tus medidas</h3><p>Si una pieza tiene 45 g y eleva el nivel de la probeta de 30 a 45 mL, calcula el volumen desplazado y su densidad. Compárala con la del agua y justifica tu predicción.</p><details><summary>Qué debe mostrar tu respuesta</summary><p>El volumen desplazado es 15 mL y la densidad 3 g/mL. Da una predicción razonada y aclara que para aplicarla la pieza debe estar completamente sumergida al medir el volumen.</p></details></div>
-          <aside><h3>Aplicación relacionada</h3><a href="../ciencias/aplicaciones/torre-de-densidades.html">La torre de los líquidos →</a></aside>
         </div>
         <p class="science-references">Para ampliar: <a href="https://openstax.org/books/chemistry-2e/pages/1-3-physical-and-chemical-properties">Propiedades físicas y químicas · OpenStax</a> · <a href="../fisica/materia-volumen-y-densidad.html">Materia, volumen y densidad · VirtualLab</a>.</p>
       </section>
 
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="la-quimica-como-ciencia.html"><small>← Tema anterior</small>La química como ciencia</a>
           <a href="index.html#propiedades-materia">← Índice de Química</a>
           <a href="estados-cambios.html"><small>Siguiente tema →</small>Estados y cambios de la materia</a>
         </nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

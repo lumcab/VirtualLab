@@ -828,6 +828,13 @@ html[data-theme=dark] .ph-practice {
   box-shadow: 0 4px 20px rgba(15,23,28,.08);
   margin: 20px 0
 }
+.ph-video-wrap > iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  background: #000
+}
 .ph-video-card {
   position: relative;
   aspect-ratio: 16/9;
@@ -1296,6 +1303,52 @@ html:not([data-theme="light"]) .ph-hero-practice { color: var(--subject-bright);
   gap: 12px; border: 1px solid var(--ph-line); border-radius: 9px; color: var(--ph-ink); text-decoration: none;
 }
 .ph-project-links li a:hover { border-color: var(--ph-teal); background: var(--ph-soft); }
+.ph-project-proposal {
+  margin-block: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--ph-line);
+  border-radius: 10px;
+  background: var(--ph-soft);
+}
+.ph-project-proposal summary, .ph-optional-review summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--ph-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.ph-project-proposal ol { padding-inline-start: 1.5rem; }
+.ph-project-proposal ol li + li { margin-top: 6px; }
+.ph-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.ph-hero-points li {
+  border: 1px solid #ffffff45;
+  border-radius: 7px;
+  padding: 5px 8px;
+  background: #ffffff12;
+  color: inherit;
+  font-size: .87rem;
+}
+.ph-common-errors { scroll-margin-top: 18px; }
+.ph-assessment :is(.ph-practice, .ph-section, .v2-section, .p4-section) {
+  margin: 12px 0;
+  max-width: none;
+}
+.ph-assessment .ph-practice { padding: clamp(12px, 2.5vw, 20px); box-shadow: none; }
+.ph-assessment #sec-quiz > .mb-md,
+.ph-assessment #reto > :is(.study-label, h2) { display: none; }
+.ph-optional-review {
+  margin-top: 16px;
+  padding-inline: 12px;
+  border: 1px solid var(--ph-line);
+  border-radius: 10px;
+}
 
 /* Ejercicios propuestos: práctica a ritmo propio por tema. */
 .ph-practice-list { scroll-margin-top: 18px; }

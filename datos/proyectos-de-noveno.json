@@ -1,0 +1,278 @@
+{
+  "numeros-reales-y-racionalizacion": {
+    "titulo": "Una diagonal a escala",
+    "pregunta": "¿Qué diferencia hay entre conservar una raíz exacta y redondearla antes de calcular?",
+    "materiales": "Papel cuadriculado, regla y calculadora.",
+    "pasos": [
+      "Dibuja un cuadrado de 8 cm de lado y calcula su diagonal exacta mediante Pitágoras.",
+      "Calcula la razón entre el lado y la diagonal. Escribe dos expresiones equivalentes, una con raíz en el denominador y otra racionalizada.",
+      "Compara el resultado decimal usando uno, dos y tres decimales. Explica qué error introduce cada redondeo."
+    ],
+    "entrega": "Dibujo a escala, equivalencias y una tabla que compare las aproximaciones con el valor de referencia."
+  },
+  "numeros-imaginarios-y-complejos": {
+    "titulo": "Diseña un mosaico en el plano complejo",
+    "pregunta": "¿Cómo puedes girar una figura 90° alrededor del origen con una sola multiplicación?",
+    "materiales": "Cuadrícula cartesiana, regla y colores o GeoGebra.",
+    "pasos": [
+      "Marca tres números complejos como vértices de un triángulo. Etiqueta sus partes real e imaginaria.",
+      "Multiplica cada vértice por i y representa la imagen. Repite hasta completar cuatro giros.",
+      "Compara el módulo de cada vértice antes y después. Justifica en qué giro reaparece el triángulo inicial."
+    ],
+    "entrega": "Mosaico con los vértices etiquetados, tabla de operaciones y una explicación del giro."
+  },
+  "funciones-y-graficas": {
+    "titulo": "Modela un pedido de cuadernos",
+    "pregunta": "¿Cómo representar el precio total si el envío se paga una sola vez?",
+    "materiales": "Tabla, papel cuadriculado o una hoja de cálculo. Usa precios de ejemplo.",
+    "pasos": [
+      "Fija un costo unitario y un envío. Define la cantidad permitida de cuadernos y expresa el costo con una regla.",
+      "Calcula y representa cinco pares de valores. Explica por qué, en este contexto, los puntos entre cantidades enteras no son pedidos posibles.",
+      "Compara con una oferta sin envío y otro costo unitario. Indica en qué pedidos conviene cada opción."
+    ],
+    "entrega": "Dos reglas, tabla, gráfica con unidades y una recomendación fundada en el costo total."
+  },
+  "funcion-lineal-y-pendiente": {
+    "titulo": "¿Cuánta agua entra por minuto?",
+    "pregunta": "¿Cómo se distinguen en la gráfica el agua inicial y la cantidad que se agrega cada minuto?",
+    "materiales": "Recipiente con marcas, taza medidora y cronómetro o una tabla simulada.",
+    "pasos": [
+      "Fija un volumen inicial. Agrega la misma cantidad de agua a intervalos iguales y registra los valores sin llenar hasta el borde.",
+      "Grafica volumen contra tiempo, calcula el cambio por minuto y explica el corte vertical.",
+      "Repite con otro volumen inicial y el mismo ritmo. Compara las dos pendientes y los valores iniciales."
+    ],
+    "entrega": "Tabla con unidades, dos gráficas y una explicación de la pendiente y el intercepto."
+  },
+  "sistemas-de-ecuaciones": {
+    "titulo": "Compara dos planes para una salida",
+    "pregunta": "¿Para cuántos estudiantes cuestan lo mismo dos opciones de transporte?",
+    "materiales": "Precios hipotéticos, hoja cuadriculada y calculadora.",
+    "pasos": [
+      "Asigna a cada plan un cargo fijo y otro por estudiante. Escribe ambas ecuaciones con las mismas unidades.",
+      "Encuentra la intersección con una gráfica y resuélvela por sustitución. Valida el resultado en ambas ecuaciones.",
+      "Compara una cantidad de estudiantes menor y otra mayor. Si la intersección no es entera, explica qué cantidades sí son posibles."
+    ],
+    "entrega": "Ecuaciones, gráfica e indicación del plan más económico en cada intervalo."
+  },
+  "ecuaciones-y-funciones-cuadraticas": {
+    "titulo": "Un huerto de área máxima",
+    "pregunta": "Con 20 m de cuerda para tres lados y un muro para el cuarto, ¿qué medidas dan el área mayor?",
+    "materiales": "Papel cuadriculado, regla y el graficador de la lección.",
+    "pasos": [
+      "Dibuja el huerto y llama x a cada lado perpendicular al muro. Deduce la longitud del tercer lado y expresa el área.",
+      "Prueba cuatro valores posibles de x. Grafica la función y localiza el vértice dentro del dominio físico.",
+      "Repite con 24 m y compara cuánto cambian las dimensiones que maximizan el área."
+    ],
+    "entrega": "Bocetos, fórmulas, gráfica y una recomendación de medidas con unidades."
+  },
+  "modelos-polinomicos-y-composicion": {
+    "titulo": "El orden de dos transformaciones",
+    "pregunta": "¿Se obtiene la misma área si duplicas el lado de un mosaico y luego añades 2 cm, o si haces lo contrario?",
+    "materiales": "Papel cuadriculado y regla.",
+    "pasos": [
+      "Define f(x) = 2x y g(x) = x + 2 con x como longitud positiva. Escribe las dos composiciones.",
+      "Dibuja el mosaico resultante de cada proceso para tres tamaños iniciales. Calcula el área de los cuadrados.",
+      "Compara los resultados y separa el cambio de longitud del cambio de área."
+    ],
+    "entrega": "Dos composiciones, dibujos con medida y una explicación de por qué el orden cambia el resultado."
+  },
+  "funciones-exponenciales-y-logaritmos": {
+    "titulo": "Ahorro por suma y ahorro por factor",
+    "pregunta": "¿En qué semana un ahorro multiplicado por un factor supera a uno que aumenta siempre lo mismo?",
+    "materiales": "Papel cuadriculado o una hoja de cálculo con datos simulados.",
+    "pasos": [
+      "Parte de 10 unidades en ambos modelos. En uno suma 3 unidades por semana y en el otro multiplica por 1,2.",
+      "Construye una tabla de la semana 0 a la 10 y grafica. Indica la primera semana completa en que el segundo modelo supera al primero.",
+      "Explica en cuál caso la diferencia semanal es constante y en cuál lo es el factor. Comprueba cada regla en dos semanas."
+    ],
+    "entrega": "Tabla y gráfica comparativa, semana de cruce y una explicación de cómo detectaste cada tipo de crecimiento."
+  },
+  "sucesiones-y-patrones": {
+    "titulo": "Planea la distribución de un auditorio",
+    "pregunta": "¿Cuántas sillas se necesitan si cada fila tiene dos más que la anterior?",
+    "materiales": "Cuadrícula, regla o fichas para simular las sillas.",
+    "pasos": [
+      "Modela una primera fila con 8 sillas y dibuja cuatro filas siguientes. Escribe una regla para el número de sillas en la fila n.",
+      "Con 14 filas, calcula cuántas sillas le corresponden a la última. Comprueba distinguiendo el número de fila del número de sillas.",
+      "Cambia la diferencia entre filas y compara cómo cambia la última fila y el espacio que ocuparía."
+    ],
+    "entrega": "Plano, sucesión, regla general y justificación del diseño."
+  },
+  "sumas-y-series": {
+    "titulo": "¿Cuánto recorre una pelota que rebota?",
+    "pregunta": "¿Cómo cambia la distancia acumulada cuando cada rebote alcanza la mitad de la altura anterior?",
+    "materiales": "Tabla de cálculo o cuadrícula. Trabaja con un modelo simulado.",
+    "pasos": [
+      "Supón una caída de 1 m y rebotes a alturas de 0,5 m, 0,25 m y así sucesivamente. Distingue la caída inicial de los recorridos de subida y bajada.",
+      "Calcula el total hasta completar seis rebotes. Dibuja las alturas y grafica las sumas parciales.",
+      "Repite con una razón de 0,6. Compara qué modelo acumula más distancia y a qué límite se acerca cada uno."
+    ],
+    "entrega": "Dos tablas, gráfica de acumulación y explicación de cómo se construye cada suma."
+  },
+  "congruencia-y-teorema-de-pitagoras": {
+    "titulo": "Dos refuerzos para una repisa",
+    "pregunta": "¿Dos soportes son iguales si tienen la misma diagonal, o hay que comparar también sus lados?",
+    "materiales": "Cartulina, regla, escuadra y papel cuadriculado.",
+    "pasos": [
+      "Dibuja dos triángulos rectángulos con catetos de 6 y 8 cm. Calcula la diagonal y comprueba la congruencia al superponerlos.",
+      "Dibuja un soporte de lados al doble de escala. Comprueba si es semejante y señala el factor.",
+      "Compara las diagonales, los ángulos y las áreas. Explica qué medidas usarías al copiar el soporte original."
+    ],
+    "entrega": "Plantillas con medidas, cálculos y justificación de congruencia o semejanza en cada comparación."
+  },
+  "semejanza-y-escala": {
+    "titulo": "Un plano del salón a escala",
+    "pregunta": "¿Cómo representas un salón sin deformar su forma ni cambiar las proporciones?",
+    "materiales": "Cinta métrica, regla y papel cuadriculado.",
+    "pasos": [
+      "Mide dos dimensiones principales y un objeto de referencia. Convierte todas las medidas a la misma unidad.",
+      "Dibuja el plano a escala 1:50 y comprueba la representación de una medida con el proceso inverso.",
+      "Redibuja a escala 1:25 un detalle pequeño. Compara qué pasa con las longitudes y el área en el dibujo."
+    ],
+    "entrega": "Plano acotado, dos escalas identificadas y una comparación de longitudes y áreas.",
+    "ejercicio": [
+      "Un plano a escala 1:25 muestra un patio cuadrado de lado 8 cm. Si el mismo patio se dibuja a escala 1:50, ¿qué lado y qué área tendrá en el nuevo plano?",
+      [
+        "4 cm y 32 cm²",
+        "4 cm y 16 cm²",
+        "16 cm y 256 cm²",
+        "8 cm y 64 cm²"
+      ],
+      "Compara cuántos centímetros reales representa 1 cm en cada escala. El área depende de dos lados.",
+      [
+        "La escala 1:50 representa el doble de distancia por centímetro de dibujo. El lado dibujado se reduce a la mitad: 8 ÷ 2 = 4 cm.",
+        "El área del cuadrado se calcula con lado por lado: 4 × 4 = 16 cm².",
+        "La respuesta es B. Dividir el área inicial entre dos, en vez de entre cuatro, da el distractor A."
+      ]
+    ]
+  },
+  "circunferencia-y-circulo": {
+    "titulo": "Diseña un jardín circular",
+    "pregunta": "¿Cuánta cerca y cuánta superficie cambian si duplicas el radio?",
+    "materiales": "Compás, regla y papel cuadriculado.",
+    "pasos": [
+      "Dibuja dos diseños a la misma escala con radios de 2 y 4 m. Indica cuál magnitud corresponde al borde y cuál a la superficie.",
+      "Calcula la cerca necesaria y el área de cada diseño. Anota un valor exacto con π y una aproximación.",
+      "Con un límite de 20 m de cerca, estima el radio máximo y comprueba si cabe en un espacio cuadrado de 8 m de lado."
+    ],
+    "entrega": "Dos planos y una tabla de longitudes y áreas con una recomendación justificada."
+  },
+  "cuerpos-volumenes-y-unidades": {
+    "titulo": "Dos envases para la misma capacidad",
+    "pregunta": "¿Qué medidas deben tener una caja y un cilindro para contener cerca de un litro?",
+    "materiales": "Cartulina, regla, papel y calculadora. Trabaja con dimensiones interiores de un modelo.",
+    "pasos": [
+      "Convierte un litro a centímetros cúbicos. Diseña una caja rectangular con esa capacidad.",
+      "Elige un radio para un cilindro y estima su altura. Comprueba el volumen con las medidas redondeadas.",
+      "Compara el error relativo frente al litro y explica qué cambia si se miden dimensiones exteriores en vez de interiores."
+    ],
+    "entrega": "Bocetos acotados, volúmenes con unidades y una propuesta de ajuste."
+  },
+  "razones-trigonometricas": {
+    "titulo": "Estima la altura de un objeto",
+    "pregunta": "¿Cómo calculas una altura sin medirla directamente desde el suelo hasta la cima?",
+    "materiales": "Cinta métrica, transportador y papel. Elige un objeto estable en suelo plano.",
+    "pasos": [
+      "Mide la distancia horizontal al objeto y estima el ángulo de elevación hacia la parte superior. Registra la altura desde el suelo hasta el punto de observación.",
+      "Usa la tangente para estimar la altura por encima del punto de observación y suma la altura de ese punto.",
+      "Repite desde otra distancia. Compara los resultados y señala cómo afecta un error pequeño al medir el ángulo."
+    ],
+    "entrega": "Dos croquis, cálculos con unidades y una estimación razonada de la altura."
+  },
+  "tablas-y-graficos": {
+    "titulo": "Un informe visual de la biblioteca",
+    "pregunta": "¿Con qué gráfica se entiende mejor la diferencia entre categorías de libros?",
+    "materiales": "Conteo de una muestra de libros o una tabla de ejemplo, papel o una hoja de cálculo.",
+    "pasos": [
+      "Elige categorías sin superposición y clasifica un conjunto de libros. Registra conteos y porcentajes.",
+      "Representa los mismos datos en un gráfico de barras y uno circular.",
+      "Escribe dos afirmaciones apoyadas en los datos y compara qué se percibe con mayor claridad en cada gráfica."
+    ],
+    "entrega": "Tabla de frecuencias, dos gráficas con títulos y una justificación de cuál usarías.",
+    "ejercicio": [
+      "Dos cursos eligieron un proyecto. En A lo escogieron 12 de 30 estudiantes, y en B lo hicieron 15 de 50. ¿Qué curso tuvo mayor proporción de apoyo?",
+      [
+        "El curso A, con 40 %",
+        "El curso B, con 50 %",
+        "El curso B, porque 15 es mayor que 12",
+        "Los dos cursos, con 30 %"
+      ],
+      "Divide los votos a favor entre la cantidad total de estudiantes de su propio curso.",
+      [
+        "En A, 12/30 = 0,4, es decir, 40 %.",
+        "En B, 15/50 = 0,3, es decir, 30 %.",
+        "La respuesta es A. B recibió más votos, pero también tenía más estudiantes."
+      ]
+    ]
+  },
+  "cuartiles-y-datos-agrupados": {
+    "titulo": "Dos resúmenes de una misma medición",
+    "pregunta": "¿Cuánto cambia el resumen al agrupar los datos por intervalos?",
+    "materiales": "Veinte mediciones de longitudes u observaciones simuladas, una tabla y papel.",
+    "pasos": [
+      "Ordena los datos y calcula Q₁, Q₂ y Q₃ con el método señalado en la lección. Conserva el registro original.",
+      "Agrupa los datos en intervalos sin superposición y calcula las frecuencias acumuladas. Identifica el intervalo que contiene cada cuartil.",
+      "Compara la lectura agrupada con los valores exactos y explica por qué la agrupación pierde detalle."
+    ],
+    "entrega": "Datos ordenados, tabla agrupada y comparación de los tres cuartiles."
+  },
+  "dispersion-y-comparacion-de-datos": {
+    "titulo": "¿Qué equipo fue más constante?",
+    "pregunta": "¿Dos equipos con el mismo promedio pueden mostrar distinta regularidad?",
+    "materiales": "Dos registros ficticios de tiempos, papel y calculadora.",
+    "pasos": [
+      "Usa las series 8, 9, 10, 11, 12 y 4, 7, 10, 13, 16, en segundos. Calcula media, mediana y rango.",
+      "Dibuja las series sobre el mismo eje. Decide cuál tiene resultados más concentrados y justifica con una medida.",
+      "Reemplaza 16 por 24 en la segunda serie y compara cuánto cambia el rango y cuánto cambia la mediana."
+    ],
+    "entrega": "Representación de las series, medidas comparadas y una conclusión que distinga centro y dispersión."
+  },
+  "probabilidad-y-conjuntos": {
+    "titulo": "Diseña un sorteo con dos condiciones",
+    "pregunta": "¿Qué diferencia hay entre ganar por cumplir al menos una condición y ganar por cumplir ambas?",
+    "materiales": "Doce fichas numeradas del 1 al 12, una bolsa opaca y un registro.",
+    "pasos": [
+      "Usa como eventos sacar un múltiplo de 2 y sacar un múltiplo de 3. Enumera la unión y la intersección.",
+      "Calcula ambas probabilidades. Luego haz 30 extracciones con reposición y registra los dos eventos.",
+      "Compara frecuencias observadas y probabilidades teóricas. Propón un cambio que aumente la probabilidad de obtener ambos eventos."
+    ],
+    "entrega": "Diagrama, cálculos, registro del sorteo y una explicación de las diferencias.",
+    "ejercicio": [
+      "En una bolsa hay fichas numeradas del 1 al 12. Una ficha gana si es múltiplo de 2 o de 3, incluidos los números que cumplen ambas condiciones. ¿Cuál es la probabilidad de ganar?",
+      [
+        "10/12",
+        "6/12",
+        "8/12",
+        "2/12"
+      ],
+      "Enumera ambos grupos. Cuenta una sola vez cada número que esté en los dos.",
+      [
+        "Hay seis múltiplos de 2 y cuatro de 3.",
+        "El 6 y el 12 aparecen en los dos grupos. La unión tiene 6 + 4 − 2 = 8 fichas.",
+        "La respuesta es C, 8/12 = 2/3. La opción A cuenta dos veces el 6 y el 12."
+      ]
+    ]
+  },
+  "conteo-y-combinatoria": {
+    "titulo": "Comités y cargos para una feria",
+    "pregunta": "¿Por qué hay más maneras de asignar cargos que de elegir un equipo del mismo tamaño?",
+    "materiales": "Seis fichas con letras y una cuadrícula de registro.",
+    "pasos": [
+      "Elige tres fichas como integrantes de un equipo sin cargos. Cuenta los grupos sin repetir los que solo cambian de orden.",
+      "Asigna coordinación, materiales y registro a tres fichas distintas. Registra un árbol parcial y calcula todas las posibilidades.",
+      "Compara ambos conteos y explica cuántas asignaciones de cargos corresponden a un mismo equipo."
+    ],
+    "entrega": "Árbol o tabla de conteo, cálculos de los dos casos y justificación del efecto del orden."
+  },
+  "correlacion-e-interpretacion-critica": {
+    "titulo": "¿Qué muestra la nube de puntos?",
+    "pregunta": "¿Una tendencia visible basta para afirmar que una variable causa cambios en la otra?",
+    "materiales": "Papel cuadriculado y datos de ejemplo, o el recurso de ajuste de curvas de la lección.",
+    "pasos": [
+      "Representa los pares (1, 2), (2, 3), (3, 4), (4, 4) y (5, 6). Describe la dirección y la forma de la nube.",
+      "Añade (6, 1), conserva la escala y compara qué cambia. Explica cómo influye ese caso en una línea de tendencia.",
+      "Inventa un contexto posible para las dos variables y plantea una tercera variable que podría explicar la asociación."
+    ],
+    "entrega": "Dos nubes en la misma escala, una comparación y una conclusión que especifique qué permiten inferir los datos."
+  }
+}

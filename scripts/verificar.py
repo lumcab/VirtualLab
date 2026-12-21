@@ -8,6 +8,7 @@ import subprocess
 
 from proyectos_ciencias import project_data
 from cuadernillos import comprobar_cuadernillos
+from directorio_laboratorios import SUBJECTS, published_laboratories
 
 ROOT = Path(__file__).resolve().parents[1]
 AREAS = {'matematicas', 'estadistica', 'geometria', 'fisica'}
@@ -79,7 +80,8 @@ def main():
     }
     projects = {f'ciencias/aplicaciones/{slug}.html' for slug in project_data()}
     expected = {
-        'index.html', 'areas/matematicas/index.html', 'ciencias/index.html', 'ciencias/aplicaciones/index.html',
+        'index.html', 'areas/matematicas/index.html', 'areas/matematicas/aplicaciones.html',
+        'ciencias/index.html', 'ciencias/aplicaciones/index.html',
         'biologia/index.html', 'quimica/index.html', 'noveno/index.html', 'laboratorios/index.html',
         *(f'{area}/index.html' for area in AREAS), *routes, *projects, *science_lessons,
     }
@@ -109,6 +111,16 @@ def main():
                 errors.append(f'{label}: ancla inexistente {ref}')
         for index, (mode, source) in enumerate(page.scripts, 1):
             check_javascript(f'{label} (script {index})', errors, mode=mode, source=source)
+
+    directory = pages.get(ROOT / 'laboratorios/index.html')
+    if directory:
+        lab_links = Counter(directory.refs)
+        for subject in SUBJECTS:
+            if not directory.ids[subject]:
+                errors.append(f'El directorio no tiene sección para {subject}.')
+            for href, _, _ in published_laboratories(ROOT, subject):
+                if lab_links[href] != 1:
+                    errors.append(f'El directorio debe enlazar una vez a {href}.')
 
     for path in sorted((ROOT / 'js').glob('*.js')):
         if '.sync-conflict-' not in path.name:

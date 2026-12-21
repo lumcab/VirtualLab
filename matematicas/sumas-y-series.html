@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Cuarto período · Sucesiones y series</p>
             <h1>Sumas y series</h1>
             <p class="n9-deck">Calcula sumas aritméticas y geométricas y distingue una suma parcial de una serie convergente.</p>
+            <ul class="vl-topic-points"><li>Término y suma</li><li>Serie aritmética finita</li><li>Serie geométrica</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>La sucesión de sumas parciales indica qué ocurre al añadir términos.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-serie">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Pueden infinitas cantidades tener una suma finita?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Sí. 1/2 + 1/4 + 1/8 + … converge a 1. Sus sumas parciales se acercan a 1 porque la distancia restante se reduce a la mitad.</p></details>
@@ -71,7 +72,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Suma los primeros 8 múltiplos positivos de 3</h2><p>El primero es 3 y el octavo 24. S₈ = 8(3 + 24)/2 = 108.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Sₙ = a₁(1 − rⁿ)/(1 − r), si r ≠ 1</p><p>La fórmula da la suma de n términos de una progresión geométrica de razón r. Si |r| &lt; 1, el límite es a₁/(1 − r).</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>¿Se acerca la suma a un límite?</h2>
@@ -103,8 +105,38 @@
             </section>
           </div>
         </section>
-
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="n9-section n9-lab" id="simulador-serie" data-vl-laboratory data-noveno-visual="serie" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Acumula sumas parciales</h2><p>El primer término vale 1 y cada término siguiente vale la mitad del anterior. Añade términos y observa la distancia al límite.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-series-stage" aria-hidden="true"><i></i></div>
+            <div class="n9-control"><label for="visual-n">Número de términos <output for="visual-n"></output></label><input id="visual-n" name="n" type="range" min="1" max="8" value="2"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Series geométricas</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="ZVZtrCq80og">
+    <iframe title="Series geométricas" src="https://www.youtube-nocookie.com/embed/ZVZtrCq80og?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=ZVZtrCq80og" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Grafica los puntos (n, 1 − 1/2^n) para n entero positivo. Representan sumas de términos 1/2, 1/4, 1/8 y así sucesivamente. Observa a qué altura se acercan.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>¿Cuánto recorre una pelota que rebota?</summary><p>¿Cómo cambia la distancia acumulada cuando cada rebote alcanza la mitad de la altura anterior?</p><p><strong>Materiales.</strong> Tabla de cálculo o cuadrícula. Trabaja con un modelo simulado.</p><ol><li>Supón una caída de 1 m y rebotes a alturas de 0,5 m, 0,25 m y así sucesivamente. Distingue la caída inicial de los recorridos de subida y bajada.</li><li>Calcula el total hasta completar seis rebotes. Dibuja las alturas y grafica las sumas parciales.</li><li>Repite con una razón de 0,6. Compara qué modelo acumula más distancia y a qué límite se acerca cada uno.</li></ol><p><strong>Entrega.</strong> Dos tablas, gráfica de acumulación y explicación de cómo se construye cada suma.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Distingue un término individual de la suma de todos los términos hasta ese punto.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Que los términos se acerquen a cero es necesario para que una serie converja. Por sí solo no lo garantiza.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -181,18 +213,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../matematicas/sucesiones-y-patrones.html">← Sucesiones y patrones</a>
-          <a href="../noveno/index.html">Ruta de Noveno →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="sucesiones-y-patrones.html"><small>← Tema anterior de Noveno</small>Sucesiones y patrones</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Matemáticas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

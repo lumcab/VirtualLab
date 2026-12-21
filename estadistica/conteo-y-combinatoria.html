@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Probabilidad y conteo</p>
             <h1>Conteo y combinatoria</h1>
             <p class="n9-deck">Decide si importa el orden, si se permiten repeticiones y cómo usar el conteo para calcular probabilidades.</p>
+            <ul class="vl-topic-points"><li>Principio multiplicativo</li><li>Orden y repetición</li><li>Combinaciones</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>Si cada primera opción permite las mismas n segundas opciones, multiplica.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-conteo">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Elegir dos representantes equivale a elegir presidencia y secretaría?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. Dos representantes forman un grupo sin cargos. En presidencia y secretaría intercambiar los cargos cambia el resultado.</p></details>
@@ -71,7 +72,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Selecciona un equipo de 2 entre 5 personas</h2><p>Hay 5·4 = 20 parejas ordenadas. Como intercambiar integrantes no crea otro equipo, se divide entre 2 y quedan 10.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">P(n, k) = n!/(n − k)! · C(n, k) = n!/[k!(n − k)!]</p><p>En ambos casos no se repiten elementos. Usa P si importa el orden y C si solo importa el grupo.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>El orden cambia el conteo</h2>
@@ -103,8 +105,39 @@
             </section>
           </div>
         </section>
-
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="n9-section n9-lab" id="simulador-conteo" data-vl-laboratory data-noveno-visual="conteo" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Compara equipos con cargos y sin cargos</h2><p>Elige la cantidad de candidatos y de integrantes. Predice por qué asignar cargos produce más resultados para el mismo tamaño de equipo.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-flow-stage" aria-hidden="true"></div>
+            <div class="n9-control"><label for="visual-n">Candidatos <output for="visual-n"></output></label><input id="visual-n" name="n" type="range" min="3" max="8" value="6"></div>
+            <div class="n9-control"><label for="visual-k">Integrantes <output for="visual-k"></output></label><input id="visual-k" name="k" type="range" min="1" max="3" value="3"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Introducción a variaciones, permutaciones y combinaciones</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="UxbkEgJSy8E">
+    <iframe title="Introducción a variaciones, permutaciones y combinaciones" src="https://www.youtube-nocookie.com/embed/UxbkEgJSy8E?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=UxbkEgJSy8E" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Compara 6!/(6−2)! y 6!/(2!(6−2)!). Explica cuál cuenta una pareja sin cargos y cuál asigna un primer y un segundo puesto.</p><div class="vl-simulation-frame" data-geogebra-app="suite" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/calculator" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Comités y cargos para una feria</summary><p>¿Por qué hay más maneras de asignar cargos que de elegir un equipo del mismo tamaño?</p><p><strong>Materiales.</strong> Seis fichas con letras y una cuadrícula de registro.</p><ol><li>Elige tres fichas como integrantes de un equipo sin cargos. Cuenta los grupos sin repetir los que solo cambian de orden.</li><li>Asigna coordinación, materiales y registro a tres fichas distintas. Registra un árbol parcial y calcula todas las posibilidades.</li><li>Compara ambos conteos y explica cuántas asignaciones de cargos corresponden a un mismo equipo.</li></ol><p><strong>Entrega.</strong> Árbol o tabla de conteo, cálculos de los dos casos y justificación del efecto del orden.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#estadistica">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Decide primero si importa el orden y si puede repetirse una elección.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Elegir a Ana y Luis para un comité produce el mismo grupo que elegir a Luis y Ana. Para asignar cargos diferentes, sí importa el orden.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -177,18 +210,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../estadistica/probabilidad-y-conjuntos.html">← Probabilidad y Conjuntos</a>
-          <a href="../estadistica/correlacion-e-interpretacion-critica.html">Correlación e interpretación crítica →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="probabilidad-y-conjuntos.html"><small>← Tema anterior de Noveno</small>Probabilidad y Conjuntos</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Estadística</a><a href="correlacion-e-interpretacion-critica.html"><small>Siguiente tema de Noveno →</small>Correlación e interpretación crítica</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

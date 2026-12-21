@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Tercer período · Funciones y modelos</p>
             <h1>Ecuaciones y funciones cuadráticas</h1>
             <p class="n9-deck">Interpreta el vértice, el eje y las raíces para explicar qué cambia al modificar una parábola.</p>
+            <ul class="vl-topic-points"><li>Forma general</li><li>Vértice y simetría</li><li>Raíces y discriminante</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>El vértice es (h; k). El signo de a determina hacia dónde abre.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-parabola">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿En qué instante una pelota alcanza su altura máxima?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Si su altura es h(t) = −(t − 2)² + 5, el cuadrado es mínimo cuando t = 2. En ese instante la altura es 5.</p></details>
@@ -71,7 +72,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Encuentra el mínimo de f(x) = x² − 4x + 1</h2><p>El eje es x = 4/2 = 2. Al evaluar f(2) obtienes 4 − 8 + 1 = −3. Como a es positivo, ese valor es el mínimo.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">y = a(x − h)² + k, con a ≠ 0</p><p>El vértice está en (h, k). Si a es positivo, la parábola abre hacia arriba.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>¿Mover, abrir o cortar?</h2>
@@ -103,7 +105,7 @@
             </section>
           </div>
         </section>
-        <section class="n9-section n9-lab" data-noveno-visual="parabola" hidden>
+        <section class="n9-section n9-lab" id="simulador-parabola" data-vl-laboratory data-noveno-visual="parabola" hidden>
           <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Mueve el vértice</h2><p>Predice qué le pasa al vértice y a la abertura al variar un solo parámetro.</p></div>
           <div class="n9-panel n9-visual-panel">
             <canvas width="360" height="260" aria-hidden="true"></canvas>
@@ -113,7 +115,29 @@
             <p class="n9-live" data-visual-result role="status"></p>
           </div>
         </section>
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>La función cuadrática con GeoGebra</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="Sdekx5IV43M">
+    <iframe title="La función cuadrática con GeoGebra" src="https://www.youtube-nocookie.com/embed/Sdekx5IV43M?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=Sdekx5IV43M" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Cambia el coeficiente de x² y la altura de la parábola. Encuentra un ejemplo con dos raíces, con una y sin raíces reales.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Un huerto de área máxima</summary><p>Con 20 m de cuerda para tres lados y un muro para el cuarto, ¿qué medidas dan el área mayor?</p><p><strong>Materiales.</strong> Papel cuadriculado, regla y el graficador de la lección.</p><ol><li>Dibuja el huerto y llama x a cada lado perpendicular al muro. Deduce la longitud del tercer lado y expresa el área.</li><li>Prueba cuatro valores posibles de x. Grafica la función y localiza el vértice dentro del dominio físico.</li><li>Repite con 24 m y compara cuánto cambian las dimensiones que maximizan el área.</li></ol><p><strong>Entrega.</strong> Bocetos, fórmulas, gráfica y una recomendación de medidas con unidades.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Relaciona las raíces, cuando son reales, con los cortes en el eje horizontal.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>El vértice indica un máximo o un mínimo. Las raíces son los puntos donde la gráfica alcanza y = 0.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -188,18 +212,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../matematicas/sistemas-de-ecuaciones.html">← Sistemas de ecuaciones</a>
-          <a href="../matematicas/modelos-polinomicos-y-composicion.html">Modelos polinómicos y composición →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="sistemas-de-ecuaciones.html"><small>← Tema anterior de Noveno</small>Sistemas de ecuaciones</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Matemáticas</a><a href="modelos-polinomicos-y-composicion.html"><small>Siguiente tema de Noveno →</small>Modelos polinómicos y composición</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

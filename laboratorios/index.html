@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../css/entrada.css">
     <script defer src="../js/rutas.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -27,60 +27,207 @@
         <a class="index-back" href="../index.html">← Inicio</a>
         <header class="lab-directory-hero">
           <h1>Laboratorios</h1>
-          <p>Elige una actividad, cambia una variable y observa qué ocurre.</p>
+          <p>Elige una materia y abre la práctica en su lección.</p>
         </header>
-        <ul class="welcome-labs">
-          <li class="matematicas">
-            <a class="welcome-lab" href="../matematicas/contar-comparar-y-operar.html#laboratorio">
-              <div class="welcome-numbers-art" aria-hidden="true"><span>5 + 8</span><span>13</span></div>
-              <div class="welcome-lab-copy"><span>Matemáticas</span><h2>Calcula un presupuesto</h2><p>Compara el costo de distintas compras.</p></div>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="geometria">
-            <a class="welcome-lab" href="../geometria/semejanza-y-escala.html#sec-sim">
-              <div class="welcome-geometry-art" aria-hidden="true"><i></i><i></i></div>
-              <div class="welcome-lab-copy"><span>Geometría</span><h2>Explora la semejanza</h2><p>Cambia la escala y compara los lados de las figuras.</p></div>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="estadistica">
-            <a class="welcome-lab" href="../estadistica/dispersion-y-comparacion-de-datos.html#laboratorio">
-              <div class="welcome-statistics-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="welcome-lab-copy"><span>Estadística</span><h2>Compara la dispersión de datos</h2><p>Observa qué tan separados están los valores de dos grupos.</p></div>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="fisica">
-            <a class="welcome-lab" href="../fisica/cinematica.html#sec-sim">
-              <div class="welcome-motion-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <div class="welcome-lab-copy"><span>Física</span><h2>Experimenta con el movimiento</h2><p>Cambia la velocidad y observa la gráfica de posición.</p></div>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="biologia">
-            <a class="welcome-lab" href="../biologia/los-seres-vivos-estan-formados-por-celulas.html#laboratorio">
-              <img src="../assets/ciencias/microscopio.webp" width="1152" height="768" loading="lazy" alt="">
-              <div class="welcome-lab-copy"><span>Biología</span><h2>Observa una célula</h2><p>Compara las estructuras de una célula animal y una vegetal.</p></div>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="quimica">
-            <a class="welcome-lab" href="../quimica/estados-cambios.html#mesa-interactiva">
-              <img src="../assets/ciencias/laboratorio-quimica.webp" width="1152" height="768" loading="lazy" alt="">
-              <div class="welcome-lab-copy"><span>Química</span><h2>Estados y cambios de la materia</h2><p>Calienta una muestra de agua y observa sus cambios de estado.</p></div>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
+        <nav class="start-science-nav" aria-label="Laboratorios por materia">
+      <a href="#matematicas">Matemáticas</a>
+      <a href="#geometria">Geometría</a>
+      <a href="#estadistica">Estadística</a>
+      <a href="#biologia">Biología</a>
+      <a href="#quimica">Química</a>
+      <a href="#fisica">Física</a>
+        </nav>
+      <section class="welcome-section" id="matematicas" aria-labelledby="matematicas-title">
+        <h2 id="matematicas-title">Matemáticas</h2>
+        <div class="start-science-grid">
+          <a class="start-science-card matematicas" href="../matematicas/area-y-acumulacion-introduccion-a-la-integral.html#laboratorio"><h3>Prueba y compara</h3><p>Área y acumulación: introducción a la integral</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/contar-comparar-y-operar.html#laboratorio"><h3>Calcula un presupuesto</h3><p>Contar, comparar y operar</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/derivadas-y-tasas-de-cambio.html#laboratorio"><h3>Prueba y compara</h3><p>Derivadas y tasas de cambio</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/ecuaciones-e-inecuaciones.html#sec-sim"><h3>Balanza de Ecuaciones</h3><p>Ecuaciones e inecuaciones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/ecuaciones-y-funciones-cuadraticas.html#laboratorio"><h3>¿Mover, abrir o cortar?</h3><p>Ecuaciones y funciones cuadráticas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/ecuaciones-y-funciones-cuadraticas.html#simulador-parabola"><h3>Mueve el vértice</h3><p>Ecuaciones y funciones cuadráticas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/enteros-y-recta-numerica.html#laboratorio"><h3>Mueve el ascensor</h3><p>Enteros y recta numérica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/factores-primos.html#sec-sim"><h3>Experimenta en tiempo real</h3><p>Factores Primos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/fracciones.html#sec-sim"><h3>Representación visual de fracciones</h3><p>Fracciones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/fracciones.html#sec-phet"><h3>Fracciones: Introducción</h3><p>Fracciones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/funcion-lineal-y-pendiente.html#laboratorio"><h3>¿Qué mueve la recta y qué la inclina?</h3><p>Función lineal y pendiente</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/funciones-exponenciales-y-logaritmos.html#laboratorio"><h3>¿Cuándo conviene usar un factor?</h3><p>Funciones exponenciales y logaritmos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/funciones-exponenciales-y-logaritmos.html#simulador-exponencial"><h3>Recorre el crecimiento y el decrecimiento</h3><p>Funciones exponenciales y logaritmos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/funciones-racionales-y-restricciones.html#laboratorio"><h3>Prueba y compara</h3><p>Funciones racionales y restricciones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/funciones-y-graficas.html#laboratorio"><h3>Lee una regla en tres representaciones</h3><p>Funciones y gráficas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/funciones-y-graficas.html#simulador-entradas"><h3>Cambia la entrada y observa la salida</h3><p>Funciones y gráficas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/lenguaje-algebraico-y-polinomios.html#laboratorio"><h3>Prueba y compara</h3><p>Lenguaje algebraico y polinomios</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/limites-y-continuidad.html#laboratorio"><h3>Prueba y compara</h3><p>Límites y continuidad</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/mcm-y-mcd.html#sec-sim"><h3>¿Cuándo vuelven a coincidir?</h3><p>MCM y MCD</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/mcm-y-mcd.html#sec-sim-2"><h3>¿Cuántos paquetes iguales salen?</h3><p>MCM y MCD</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/modelos-polinomicos-y-composicion.html#laboratorio"><h3>¿Qué cambia al invertir el orden?</h3><p>Modelos polinómicos y composición</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/modelos-polinomicos-y-composicion.html#simulador-composicion"><h3>Invierte el orden de dos funciones</h3><p>Modelos polinómicos y composición</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/multiplos-y-divisores.html#sec-sim"><h3>Explora los números en vivo</h3><p>Múltiplos y Divisores</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/numeros-decimales.html#sec-sim"><h3>Experimenta en tiempo real</h3><p>Números decimales</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/numeros-decimales.html#laboratorio-comparacion-decimal"><h3>Compara dos decimales sobre la recta</h3><p>Números decimales</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/numeros-imaginarios-y-complejos.html#laboratorio"><h3>Mueve un punto; predice su reflejo</h3><p>Números imaginarios y complejos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/numeros-reales-y-racionalizacion.html#laboratorio"><h3>¿Dónde cae la raíz?</h3><p>Números reales y racionalización</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/potencias-raices-y-numeros-reales.html#laboratorio"><h3>Cambia el lado del cuadrado</h3><p>Potencias, raíces y números reales</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/productos-notables-y-factorizacion.html#laboratorio"><h3>Prueba y compara</h3><p>Productos notables y factorización</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/proporcionalidad-directa-e-inversa.html#laboratorio"><h3>Prueba y compara</h3><p>Proporcionalidad directa e inversa</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/razones-y-porcentajes.html#sec-sim"><h3>Experimenta en tiempo real</h3><p>Razones y porcentajes</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/sistemas-de-ecuaciones.html#laboratorio"><h3>¿Cuántos puntos tienen en común?</h3><p>Sistemas de ecuaciones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/sistemas-de-numeracion.html#sec-sim"><h3>Convertidores en vivo</h3><p>Sistemas de Numeración</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/sucesiones-y-patrones.html#laboratorio"><h3>¿Qué patrón mantiene la lista?</h3><p>Sucesiones y patrones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/sucesiones-y-patrones.html#simulador-sucesion"><h3>Construye cuatro términos</h3><p>Sucesiones y patrones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/sumas-y-series.html#laboratorio"><h3>¿Se acerca la suma a un límite?</h3><p>Sumas y series</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card matematicas" href="../matematicas/sumas-y-series.html#simulador-serie"><h3>Acumula sumas parciales</h3><p>Sumas y series</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+        </div>
+      </section>
+      <section class="welcome-section" id="geometria" aria-labelledby="geometria-title">
+        <h2 id="geometria-title">Geometría</h2>
+        <div class="start-science-grid">
+          <a class="start-science-card geometria" href="../geometria/circunferencia-y-circulo.html#laboratorio"><h3>Del círculo al sector</h3><p>Circunferencia y círculo</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/circunferencia-y-circulo.html#simulador-circulo"><h3>Aumenta el radio</h3><p>Circunferencia y círculo</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/conceptos-basicos-de-geometria.html#sec-sim"><h3>Experimenta en tiempo real</h3><p>Conceptos básicos de geometría</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/conceptos-y-clasificacion-de-angulos.html#sec-sim"><h3>Experimenta en tiempo real</h3><p>Conceptos y clasificación de ángulos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/congruencia-y-teorema-de-pitagoras.html#laboratorio"><h3>Compara el efecto de la escala</h3><p>Congruencia y teorema de Pitágoras</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/construccion-de-angulos.html#sec-sim"><h3>Construye paso a paso</h3><p>Construcción de ángulos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/construccion-de-angulos.html#laboratorio-giro"><h3>Construye y compara giros</h3><p>Construcción de ángulos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/construccion-de-rectas.html#sec-sim"><h3>Construye paso a paso</h3><p>Construcción de rectas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/cuerpos-volumenes-y-unidades.html#laboratorio"><h3>Misma altura, distintas bases</h3><p>Cuerpos, volúmenes y unidades</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/cuerpos-volumenes-y-unidades.html#simulador-volumen"><h3>Aumenta la altura del prisma</h3><p>Cuerpos, volúmenes y unidades</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/distancia-punto-medio-y-rectas.html#laboratorio"><h3>Prueba y compara</h3><p>Distancia, punto medio y rectas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/leyes-del-seno-y-del-coseno.html#laboratorio"><h3>Prueba y compara</h3><p>Leyes del seno y del coseno</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/perimetros-y-areas.html#laboratorio"><h3>Prueba y compara</h3><p>Perímetros y áreas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/plano-cartesiano.html#sec-sim"><h3>Radar de Coordenadas</h3><p>Plano Cartesiano</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/plano-cartesiano.html#laboratorio-coordenadas"><h3>Mueve un punto por el plano</h3><p>Plano Cartesiano</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/poligonos.html#sec-sim"><h3>Constructor de Áreas</h3><p>Polígonos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/radianes-y-funciones-trigonometricas.html#laboratorio"><h3>Prueba y compara</h3><p>Radianes y funciones trigonométricas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/razones-trigonometricas.html#laboratorio"><h3>Cambia el ángulo de observación</h3><p>Razones trigonométricas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/razones-trigonometricas.html#simulador-trigonometria"><h3>Cambia el ángulo de elevación</h3><p>Razones trigonométricas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/secciones-conicas.html#laboratorio"><h3>Prueba y compara</h3><p>Secciones cónicas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/semejanza-y-escala.html#sec-sim"><h3>Comprueba la semejanza</h3><p>Semejanza y Escala</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card geometria" href="../geometria/transformaciones-geometricas.html#sec-sim"><h3>Transforma figuras en el Plano</h3><p>Transformaciones geométricas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+        </div>
+      </section>
+      <section class="welcome-section" id="estadistica" aria-labelledby="estadistica-title">
+        <h2 id="estadistica-title">Estadística</h2>
+        <div class="start-science-grid">
+          <a class="start-science-card estadistica" href="../estadistica/conteo-y-combinatoria.html#laboratorio"><h3>El orden cambia el conteo</h3><p>Conteo y combinatoria</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/conteo-y-combinatoria.html#simulador-conteo"><h3>Compara equipos con cargos y sin cargos</h3><p>Conteo y combinatoria</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/correlacion-e-interpretacion-critica.html#laboratorio"><h3>¿Qué patrón sugiere la tabla?</h3><p>Correlación e interpretación crítica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/cuartiles-y-datos-agrupados.html#laboratorio"><h3>¿Qué te dice cada resumen?</h3><p>Cuartiles y datos agrupados</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/dispersion-y-comparacion-de-datos.html#laboratorio"><h3>¿Qué cambia y qué se conserva?</h3><p>Dispersión y comparación de datos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/dispersion-y-comparacion-de-datos.html#simulador-dispersion"><h3>Mueve el dato extremo</h3><p>Dispersión y comparación de datos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/estadistica-y-aleatoriedad.html#sec-sim"><h3>Probabilidad Experimental vs Teórica</h3><p>Estadística y Aleatoriedad</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/introduccion-a-la-estadistica.html#sec-sim"><h3>Calculadora de Medidas</h3><p>Introducción a la Estadística</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/media-mediana-y-moda.html#laboratorio"><h3>Prueba y compara</h3><p>Media, mediana y moda</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/poblacion-muestra-y-sesgos.html#laboratorio"><h3>Prueba y compara</h3><p>Población, muestra y sesgos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/probabilidad-condicional-e-independencia.html#laboratorio"><h3>Prueba y compara</h3><p>Probabilidad condicional e independencia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/probabilidad-y-conjuntos.html#sec-sim"><h3>Experimenta el azar y los conjuntos</h3><p>Probabilidad y Conjuntos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/tablas-y-graficos.html#sec-sim"><h3>Gráfico de barras interactivo</h3><p>Tablas y Gráficos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card estadistica" href="../estadistica/tablas-y-graficos.html#sec-sim-2"><h3>Gráfico circular y tabla de frecuencias</h3><p>Tablas y Gráficos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+        </div>
+      </section>
+      <section class="welcome-section" id="biologia" aria-labelledby="biologia-title">
+        <h2 id="biologia-title">Biología</h2>
+        <div class="start-science-grid">
+          <a class="start-science-card biologia" href="../biologia/caracteristicas-seres-vivos.html#mesa-interactiva"><h3>Cambia la concentración y predice la difusión</h3><p>Características de los seres vivos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/caracteristicas-seres-vivos.html#laboratorio"><h3>Sigue tres procesos de una semilla</h3><p>Características de los seres vivos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/clasificacion-seres-vivos.html#mesa-interactiva"><h3>Sigue una clave para identificar la muestra</h3><p>Clasificación de los seres vivos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/clasificacion-seres-vivos.html#laboratorio"><h3>Clasifica las muestras con pistas</h3><p>Clasificación de los seres vivos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/distribucion-de-los-seres-vivos.html#laboratorio"><h3>¿Por qué aparece aquí?</h3><p>Distribución de los seres vivos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/los-seres-vivos-estan-formados-por-celulas.html#laboratorio"><h3>Laboratorio de Biología · Observa una célula</h3><p>Los seres vivos están formados por células</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/los-seres-vivos-estan-formados-por-celulas.html#mesa-interactiva"><h3>Identifica la muestra al microscopio</h3><p>Los seres vivos están formados por células</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/nutricion.html#mesa-interactiva"><h3>Construye el recorrido de un nutriente</h3><p>Nutrición en los seres vivos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/nutricion.html#laboratorio"><h3>Sigue el viaje de la materia</h3><p>Nutrición en los seres vivos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/origen-y-evolucion-de-la-vida.html#laboratorio"><h3>¿Qué explicación encaja con los datos?</h3><p>Origen y evolución de la vida</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/taxonomia-y-clasificacion.html#laboratorio"><h3>Identifica usando criterios</h3><p>Taxonomía y clasificación</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/transmision-de-la-herencia.html#laboratorio"><h3>Laboratorio de cruces hipotéticos</h3><p>Transmisión de la herencia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card biologia" href="../biologia/transmision-de-la-herencia.html#simulador-herencia"><h3>Construye un cuadro de Punnett</h3><p>Transmisión de la herencia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+        </div>
+      </section>
+      <section class="welcome-section" id="quimica" aria-labelledby="quimica-title">
+        <h2 id="quimica-title">Química</h2>
+        <div class="start-science-grid">
+          <a class="start-science-card quimica" href="../quimica/acidos-y-bases.html#laboratorio"><h3>Laboratorio virtual de indicadores</h3><p>Ácidos y bases</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/acidos-y-bases.html#simulador-ph"><h3>Lee el medidor virtual</h3><p>Ácidos y bases</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/clasificacion-materia.html#mesa-interactiva"><h3>Recupera el componente pedido</h3><p>Clasificación de la materia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/clasificacion-materia.html#laboratorio"><h3>Elige cómo separar cada mezcla</h3><p>Clasificación de la materia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/concentracion-de-soluciones.html#laboratorio"><h3>Compara cantidades y volúmenes</h3><p>Concentración de soluciones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/estados-cambios.html#mesa-interactiva"><h3>Reconstruye la curva de calentamiento</h3><p>Estados y cambios de la materia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/estados-cambios.html#laboratorio"><h3>Recorre tres cambios de estado</h3><p>Estados y cambios de la materia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/introduccion-a-la-quimica-inorganica.html#laboratorio"><h3>Identifica la familia y revisa las cargas</h3><p>Introducción a la química inorgánica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/la-quimica-como-ciencia.html#mesa-interactiva"><h3>Investiga qué cambió en la muestra</h3><p>La química como ciencia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/la-quimica-como-ciencia.html#laboratorio"><h3>Elige el instrumento según la tarea</h3><p>La química como ciencia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/propiedades-materia.html#mesa-interactiva"><h3>Ajusta la masa y el volumen del bloque</h3><p>Propiedades de la materia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/propiedades-materia.html#laboratorio"><h3>Compara tres muestras por densidad</h3><p>Propiedades de la materia</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card quimica" href="../quimica/soluciones.html#laboratorio"><h3>Simula qué ocurre al añadir soluto</h3><p>Soluciones</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+        </div>
+      </section>
+      <section class="welcome-section" id="fisica" aria-labelledby="fisica-title">
+        <h2 id="fisica-title">Física</h2>
+        <div class="start-science-grid">
+          <a class="start-science-card fisica" href="../fisica/calorimetria-y-cambios-de-fase.html#laboratorio-fases"><h3>Explora: de hielo a agua</h3><p>Calorimetría y cambios de fase</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/cinematica.html#sec-sim"><h3>Experimenta el movimiento</h3><p>Cinemática</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/cinematica.html#sec-phet"><h3>Simulación de Movimiento Proyectil</h3><p>Cinemática</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/describir-el-movimiento.html#laboratorio"><h3>¿Qué pasa si lo cambias?</h3><p>Describir el movimiento</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/dinamica-y-equilibrio.html#sec-sim"><h3>Experimenta con fuerzas</h3><p>Dinámica y Equilibrio</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/dinamica-y-equilibrio.html#sec-phet"><h3>Fuerzas y Movimiento</h3><p>Dinámica y Equilibrio</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/ecuacion-de-bernoulli.html#sec-sim"><h3>Efecto Venturi en Acción</h3><p>Ecuación de Bernoulli</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/ecuacion-de-bernoulli.html#sec-phet"><h3>Presión y Profundidad</h3><p>Ecuación de Bernoulli</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/electrodinamica.html#sec-sim"><h3>Ley de Ohm y Circuitos</h3><p>Electrodinámica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/electrodinamica.html#sec-phet"><h3>Kit de Construcción de Circuitos</h3><p>Electrodinámica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/electromagnetismo.html#sec-sim"><h3>Inducción Electromagnética</h3><p>Electromagnetismo</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/electromagnetismo.html#sec-phet"><h3>Ley de Faraday</h3><p>Electromagnetismo</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/electrostatica.html#sec-sim"><h3>Ley de Coulomb en Acción</h3><p>Electrostática</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/electrostatica.html#sec-phet"><h3>Cargas y Campos</h3><p>Electrostática</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/fuerzas-y-energia-primeros-pasos.html#laboratorio"><h3>¿Qué pasa si lo cambias?</h3><p>Fuerzas y energía: primeros pasos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/hidrodinamica.html#sec-sim"><h3>Ecuación de Continuidad</h3><p>Hidrodinámica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/hidrodinamica.html#sec-phet"><h3>Presión en Fluidos</h3><p>Hidrodinámica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/hidrostatica.html#sec-sim"><h3>Flota o se hunde</h3><p>Hidrostática</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/hidrostatica.html#sec-phet"><h3>Bajo Presión</h3><p>Hidrostática</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/impulso-y-gravitacion.html#sec-sim"><h3>Choques en una dimensión</h3><p>Impulso y Gravitación</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/impulso-y-gravitacion.html#sec-phet"><h3>Gravedad y Órbitas</h3><p>Impulso y Gravitación</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/introduccion-a-la-fisica.html#sec-conv"><h3>Convertidor de Unidades</h3><p>Introducción a la Física</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/la-fisica-en-la-vida-cotidiana.html#laboratorio"><h3>¿Qué pasa si lo cambias?</h3><p>La física en la vida cotidiana</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/luz-sonido-y-circuitos-primeros-pasos.html#laboratorio"><h3>¿Qué pasa si lo cambias?</h3><p>Luz, sonido y circuitos: primeros pasos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/luz-sonido-y-circuitos-primeros-pasos.html#laboratorio-onda"><h3>Una señal que vibra</h3><p>Luz, sonido y circuitos: primeros pasos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/luz-sonido-y-circuitos-primeros-pasos.html#laboratorio-luz"><h3>El espejo de los ángulos</h3><p>Luz, sonido y circuitos: primeros pasos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/luz-sonido-y-circuitos-primeros-pasos.html#laboratorio-circuito"><h3>Cierra el camino</h3><p>Luz, sonido y circuitos: primeros pasos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/magnetismo.html#sec-sim"><h3>Líneas de Campo Magnético</h3><p>Magnetismo</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/magnetismo.html#sec-phet"><h3>Imanes y Electroimanes</h3><p>Magnetismo</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/magnitudes-unidades-y-vectores.html#sec-sim"><h3>Suma vectores en tiempo real</h3><p>Magnitudes, Unidades y Vectores</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/magnitudes-unidades-y-vectores.html#sec-phet"><h3>Simulación de Adición de Vectores</h3><p>Magnitudes, Unidades y Vectores</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/materia-volumen-y-densidad.html#laboratorio"><h3>¿Qué pasa si lo cambias?</h3><p>Materia, volumen y densidad</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/materia-y-fisica-moderna.html#modelo-semivida"><h3>Explora la curva esperada</h3><p>Materia y física moderna</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/medir-longitud-masa-y-tiempo.html#laboratorio"><h3>¿Qué pasa si lo cambias?</h3><p>Medir: longitud, masa y tiempo</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/movimiento-armonico-simple.html#sec-sim"><h3>Ondas y Resortes</h3><p>Movimiento Armónico Simple</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/movimiento-armonico-simple.html#pendulo"><h3>Péndulo simple</h3><p>Movimiento Armónico Simple</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/movimiento-armonico-simple.html#sec-phet"><h3>Masas y Resortes</h3><p>Movimiento Armónico Simple</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/naturaleza-de-la-luz.html#sec-sim"><h3>Ley de Snell en Acción</h3><p>Naturaleza de la Luz</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/naturaleza-de-la-luz.html#sec-phet"><h3>Curvando la Luz</h3><p>Naturaleza de la Luz</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/ondas-y-sonido.html#osciloscopio"><h3>Generador de tono y osciloscopio</h3><p>Ondas y Sonido</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/ondas-y-sonido.html#sec-sim"><h3>Ondas de Choque y Doppler</h3><p>Ondas y Sonido</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/ondas-y-sonido.html#sec-phet"><h3>Onda en una Cuerda</h3><p>Ondas y Sonido</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/proyecto-calor-y-energia.html#laboratorio-diseno"><h3>Compara diseños de investigación</h3><p>Proyecto: calor y energía</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/proyecto-ondas-y-campos.html#laboratorio-diseno"><h3>Compara diseños de investigación</h3><p>Proyecto: ondas y campos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/refraccion-e-instrumentos-opticos.html#sec-sim"><h3>Formación de Imágenes en Lentes</h3><p>Refracción e Instrumentos Ópticos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/refraccion-e-instrumentos-opticos.html#sec-phet"><h3>Óptica Geométrica</h3><p>Refracción e Instrumentos Ópticos</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/sismica-y-ondas-sismicas.html#sec-sim"><h3>Propagación P y S desde el Epicentro</h3><p>Sísmica y Ondas Sísmicas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/sismica-y-ondas-sismicas.html#sec-phet"><h3>Interferencia de Ondas</h3><p>Sísmica y Ondas Sísmicas</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/temperatura-y-calor.html#sec-sim"><h3>Equilibrio Térmico</h3><p>Temperatura y Calor</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/temperatura-y-calor.html#sec-phet"><h3>Formas y Cambios de Energía</h3><p>Temperatura y Calor</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/termodinamica.html#sec-sim"><h3>Gas Ideal y Pistón</h3><p>Termodinámica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/termodinamica.html#sec-phet"><h3>Propiedades de los Gases</h3><p>Termodinámica</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/trabajo-y-energia.html#sec-sim"><h3>Conservación en acción</h3><p>Trabajo y Energía</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+          <a class="start-science-card fisica" href="../fisica/trabajo-y-energia.html#sec-phet"><h3>Parque de Patinaje — Energía</h3><p>Trabajo y Energía</p><span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>
+        </div>
+      </section>
       </div>
     </main>
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
       </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

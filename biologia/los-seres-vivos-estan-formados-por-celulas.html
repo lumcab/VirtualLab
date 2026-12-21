@@ -19,7 +19,7 @@
     <script defer src="../js/laboratorios-ciencias.js"></script>
     <script defer src="../js/laboratorio-celulas.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -37,6 +37,7 @@
             <p class="science-course">Biología · Sexto · Período 1</p>
             <h1>Los seres vivos están formados por células</h1>
             <p>Mira de cerca una hoja y una célula animal. Compara sus estructuras y aprende a calcular el aumento del microscopio.</p>
+            <ul class="vl-topic-points"><li>Teoría celular</li><li>Estructuras de la célula</li><li>Tipos de células</li></ul>
             <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
               <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
               <a href="#laboratorio">Experimentar <span aria-hidden="true">↓</span></a>
@@ -44,9 +45,7 @@
           </div>
           <figure><img src="../assets/ciencias/microscopio.webp" alt="Microscopio óptico con un portaobjetos, junto a una hoja verde." fetchpriority="high"></figure>
         </header>
-        <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#laboratorio">Explora la célula</a><a href="#mesa-interactiva">Mesa interactiva</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
-        </nav>
+        <nav class="science-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#laboratorio">Explora la célula</a><a href="#mesa-interactiva">Mesa interactiva</a><a href="#video">Mira la clase</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo en práctica</a></nav>
         <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
         <div>
           <p class="study-label">🔎 Pregunta inicial</p>
@@ -227,66 +226,57 @@
         <h2>Introducción a la célula</h2>
         <p class="ph-lead">Repasa la idea de célula antes de comparar los modelos.</p>
         <p class="ph-video-credit"><strong>Khan Academy en Español</strong></p>
-        <div class="ph-video-wrap" data-video-id="EBjcb2C6RW0" data-video-preview>
-          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=EBjcb2C6RW0" target="_blank" rel="noopener" aria-label="Reproducir: Introducción a la célula">
-            <img class="ph-video-thumb" src="https://img.youtube.com/vi/EBjcb2C6RW0/hqdefault.jpg" alt="" loading="lazy">
-            <span class="ph-video-overlay">
-              <span class="ph-video-play" aria-hidden="true">▶</span>
-            </span>
-            <span class="ph-video-bar">
-              <strong>Introducción a la célula</strong>
-              <small>Pulsa para reproducir</small>
-            </span>
-          </a>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Introducción a la célula" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          </div>
+        <div class="ph-video-wrap" data-video-id="EBjcb2C6RW0">
+          <iframe title="Introducción a la célula" src="https://www.youtube-nocookie.com/embed/EBjcb2C6RW0?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
         <div class="ph-video-access">
           <a class="ph-btn" href="https://www.youtube.com/watch?v=EBjcb2C6RW0" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
-          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
         </div>
         <div class="ph-video-closing">
           <p><strong>Después del video:</strong> Anota qué evidencia usarías para decir que una muestra está formada por células.</p>
         </div></section>
+      <section class="vl-topic-support" id="proyecto-relacionado">
+        <h2>Aplicación del tema</h2>
+        <p><a href="../ciencias/aplicaciones/frijoles-y-luz.html">Investiga la germinación del fríjol →</a></p>
+      </section>
 
-      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+      <section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Identifica varias estructuras visibles y considera qué muestra observaste.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Las células vegetales tienen membrana plasmática además de pared celular. Encontrar una pared no descarta la membrana.</p></section>
+<section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
         <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
-        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="1"><legend>1. La lámina vegetal tiene una capa rígida externa. ¿Qué estructura estás describiendo?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="El núcleo está dentro de la célula y contiene la mayor parte del ADN."><span>Núcleo</span></label>
+        <div><form class="science-quiz" data-science-quiz><fieldset data-answer="1"><legend>1. La lámina vegetal tiene una capa rígida externa. ¿Qué estructura estás describiendo?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="El núcleo está dentro de la célula y contiene la mayor parte del ADN."><span>Núcleo</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="La pared está por fuera de la membrana y ayuda a sostener la célula vegetal."><span>Pared celular</span></label>
-      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="La vacuola almacena sustancias dentro de la célula."><span>Vacuola</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="La vacuola almacena sustancias dentro de la célula."><span>Vacuola</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: La pared está por fuera de la membrana y ayuda a sostener la célula vegetal.</li><li>Elige Pared celular</li><li>Compara las demás opciones:<ul><li><strong>Núcleo</strong> El núcleo está dentro de la célula y contiene la mayor parte del ADN.</li><li><strong>Vacuola</strong> La vacuola almacena sustancias dentro de la célula.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>2. Una célula tiene ADN y ribosomas, pero carece de núcleo delimitado. ¿Qué tipo de célula describe el caso?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="Su material genético está en una región sin envoltura nuclear."><span>Procariota</span></label>
       <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Las células animales del modelo son eucariotas y tienen núcleo."><span>Animal típica</span></label>
-      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Las células vegetales del modelo son eucariotas y tienen núcleo."><span>Vegetal típica</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Las células vegetales del modelo son eucariotas y tienen núcleo."><span>Vegetal típica</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Su material genético está en una región sin envoltura nuclear.</li><li>Elige Procariota</li><li>Compara las demás opciones:<ul><li><strong>Animal típica</strong> Las células animales del modelo son eucariotas y tienen núcleo.</li><li><strong>Vegetal típica</strong> Las células vegetales del modelo son eucariotas y tienen núcleo.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="2"><legend>3. Si el ocular dice 15× y el objetivo 10×, ¿cuál es el aumento total?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="La suma de los aumentos no da el aumento total."><span>25×</span></label>
       <label><input type="radio" name="pregunta-3" value="1" required data-explanation="Ese valor corresponde solo al objetivo."><span>10×</span></label>
-      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El aumento total es 15 × 10 = 150×."><span>150×</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El aumento total es 15 × 10 = 150×."><span>150×</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: El aumento total es 15 × 10 = 150×.</li><li>Elige 150×</li><li>Compara las demás opciones:<ul><li><strong>25×</strong> La suma de los aumentos no da el aumento total.</li><li><strong>10×</strong> Ese valor corresponde solo al objetivo.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>4. En una célula de raíz no observas cloroplastos. ¿Qué explicación encaja con lo estudiado?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="Una célula de raíz puede ser vegetal aunque no tenga cloroplastos."><span>Es necesariamente una célula animal.</span></label>
       <label><input type="radio" name="pregunta-4" value="1" required data-explanation="La función del tejido y la exposición a la luz ayudan a explicar esta diferencia con la hoja."><span>Muchas células de raíz carecen de cloroplastos.</span></label>
-      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Raíces y tallos también están formados por células."><span>Una planta está formada solo por células de hoja.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Raíces y tallos también están formados por células."><span>Una planta está formada solo por células de hoja.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: La función del tejido y la exposición a la luz ayudan a explicar esta diferencia con la hoja.</li><li>Elige Muchas células de raíz carecen de cloroplastos.</li><li>Compara las demás opciones:<ul><li><strong>Es necesariamente una célula animal.</strong> Una célula de raíz puede ser vegetal aunque no tenga cloroplastos.</li><li><strong>Una planta está formada solo por células de hoja.</strong> Raíces y tallos también están formados por células.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>5. ¿Qué afirmación forma parte de la teoría celular?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="Las células aparecen por división de células preexistentes."><span>Una célula proviene de otra célula.</span></label>
       <label><input type="radio" name="pregunta-5" value="1" required data-explanation="También hay organismos unicelulares."><span>Todo ser vivo tiene muchas células.</span></label>
-      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Las procariotas carecen de núcleo delimitado."><span>Todas las células tienen núcleo.</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>Pared celular</strong> La pared está por fuera de la membrana y ayuda a sostener la célula vegetal.</li><li><strong>Procariota</strong> Su material genético está en una región sin envoltura nuclear.</li><li><strong>150×</strong> El aumento total es 15 × 10 = 150×.</li><li><strong>Muchas células de raíz carecen de cloroplastos.</strong> La función del tejido y la exposición a la luz ayudan a explicar esta diferencia con la hoja.</li><li><strong>Una célula proviene de otra célula.</strong> Las células aparecen por división de células preexistentes.</li></ol></details></div>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Las procariotas carecen de núcleo delimitado."><span>Todas las células tienen núcleo.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Las células aparecen por división de células preexistentes.</li><li>Elige Una célula proviene de otra célula.</li><li>Compara las demás opciones:<ul><li><strong>Todo ser vivo tiene muchas células.</strong> También hay organismos unicelulares.</li><li><strong>Todas las células tienen núcleo.</strong> Las procariotas carecen de núcleo delimitado.</li></ul></li></ol></details></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form></div>
         <div class="science-entry-case science-transfer">
           <div><h3>Tu explicación en tres dibujos</h3><p>Compara una célula de hoja, una animal y una bacteriana. Marca en las tres dónde está el ADN. Haz una leyenda con una estructura común y una diferencia explicada.</p></div>
-          <aside><h3>Proyecto relacionado</h3><a href="../ciencias/aplicaciones/frijoles-y-luz.html">Investiga la germinación del fríjol →</a></aside>
         </div>
         <p class="science-references">Para ampliar: <a href="https://es.khanacademy.org/science/biology/structure-of-a-cell/prokaryotic-and-eukaryotic-cells">Estructura celular · Khan Academy</a> · <a href="https://openstax.org/books/biology-2e/pages/4-1-studying-cells">Microscopía y teoría celular · OpenStax</a> · <a href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells">Células eucariotas · OpenStax</a>.</p>
       </section>
 
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+
           <a href="index.html#celula">← Índice de Biología</a>
           <a href="caracteristicas-seres-vivos.html"><small>Siguiente tema →</small>Características de los seres vivos</a>
         </nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

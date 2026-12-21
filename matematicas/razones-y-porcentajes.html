@@ -137,12 +137,15 @@
   </style>
   <link rel="stylesheet" href="../css/visual-refresh.css">
 <link rel="stylesheet" href="../css/rutas.css">
+<script src="../js/pistas-lecciones.js"></script>
+<link rel="stylesheet" href="../css/fisica-lab.css">
 </head>
-<body class="vl-migrated">
+<body id="arriba" class="vl-migrated">
 
 <div id="page-progress"></div>
 
-<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-2">Ver ruta de Matemáticas · Proporcionalidad y álgebra</a>
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header>
+<main id="contenido"><a class="vl-route-return" href="index.html#etapa-2">Ver ruta de Matemáticas · Proporcionalidad y álgebra</a>
 
 <!-- HERO -->
 <section class="v2-hero">
@@ -186,14 +189,7 @@
 
 <hr class="v2-hr">
 
-<nav class="vl-study-jump" aria-label="Secciones de la lección">
-  <a href="#pregunta-inicial">Pregunta inicial</a>
-  <a href="#sec-teoria">Comprende</a>
-  <a href="#ejemplo-guiado">Ejemplo guiado</a>
-  <a href="#sec-sim">Experimenta</a>
-  <a href="#sec-video">Mira la clase</a>
-  <a href="#sec-quiz">Ponlo en práctica</a>
-</nav>
+<nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#pregunta-inicial">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#ejemplo-guiado">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-juegos">Juegos</a><a href="#proyecto-relacionado">Proyecto</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 
 <section class="v2-wrap study-legacy-section" id="pregunta-inicial" aria-labelledby="pregunta-inicial-titulo">
   <div class="vl-study-note" data-kind="idea">
@@ -311,6 +307,7 @@
 </section>
 
 <!-- SIMULADORES -->
+<section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Porcentaje = (parte ÷ total) × 100</p><p>Usa un total distinto de cero e identifica qué cantidad representa el 100 %. En una rebaja, resta el importe del descuento al precio inicial.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-sim">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
@@ -381,34 +378,15 @@
   <div class="mb-md">
     <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
     <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
-    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+    <p class="v2-sec-desc">Mira el video directamente dentro de esta lección.</p>
   </div>
-  <div class="yt-player-wrap" id="ytPlayerWrap">
-    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('UwsINiFvpBk')">
-      <img class="yt-thumb-img"
-           src="https://img.youtube.com/vi/UwsINiFvpBk/hqdefault.jpg"
-           onerror="this.src='https://img.youtube.com/vi/UwsINiFvpBk/mqdefault.jpg'"
-           alt="Razones y Porcentajes">
-      <div class="yt-thumb-overlay">
-        <div class="yt-big-play">&#9654;</div>
-      </div>
-      <div class="yt-info-bar">
-        <div class="yt-title-bar">
-          Razones y Porcentajes — Docente Luis Miguel Cabrera<br>
-          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Regla de tres, porcentajes y cálculos rápidos · Toca para reproducir</span>
-        </div>
-        <a class="yt-ext-btn"
-           href="https://youtu.be/UwsINiFvpBk"
-           target="_blank" rel="noopener"
-           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
-      </div>
-    </div>
-    <div class="yt-embed-frame" id="ytEmbedFrame">
-      <iframe id="ytIframe" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="UwsINiFvpBk">
+  <iframe title="Razones y Porcentajes" src="https://www.youtube-nocookie.com/embed/UwsINiFvpBk?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+<div class="ph-video-access">
+  <a class="ph-btn" href="https://www.youtube.com/watch?v=UwsINiFvpBk" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+  <p>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+</div>
 </section>
 
 <!-- MINIJUEGOS -->
@@ -486,10 +464,13 @@
 </section>
 
 <!-- TIPS Y ERRORES -->
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Compara dos ofertas del mismo producto</summary><p>¿Una oferta con el porcentaje de descuento más alto siempre deja el precio más bajo?</p><p><strong>Materiales.</strong> Dos precios de ejemplo, papel y calculadora opcional.</p><ol><li>Escribe los precios originales y los descuentos porcentuales de dos ofertas.</li><li>Calcula el descuento en pesos y el precio final en los dos casos.</li><li>Inventa una tercera oferta y explica una regla para decidir cuál comprar sin fijarte solo en el porcentaje.</li></ol><p><strong>Entrega.</strong> Una tabla de precios, descuentos y costos finales, con una elección explicada.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
   <div class="grid-2" style="margin-bottom:2rem;">
     <div class="tip-card">
@@ -513,7 +494,9 @@
       <p>En la regla de tres simple <strong>directa</strong>, siempre se multiplica en cruz (equis) y se divide por el que sobra. No multipliques en línea recta a menos que sea proporcionalidad <strong>inversa</strong>.</p>
     </div>
   </div>
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
     <div class="err-row">
@@ -532,6 +515,17 @@
 </section>
 
 <!-- QUIZ -->
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+</div>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise" id="ejercicio-sexto"><h3>Ejercicio con contexto · Sexto</h3><p>La tienda A vende una mochila de $50.000 con 20 % de descuento. La tienda B la vende a $46.000 con 10 % de descuento. ¿Dónde cuesta menos?</p><ol type="A"><li>En A, cuesta $40.000</li><li>En B, cuesta $36.000</li><li>En B, cuesta $41.400 frente a $50.000</li><li>En las dos cuesta $40.000</li></ol><details><summary>Ver una pista</summary><p>Calcula el precio final de cada tienda sobre su propio precio inicial.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>En A el descuento es $10.000 y el precio final $40.000.</li><li>En B el descuento es $4.600 y el precio final $41.400.</li><li>La respuesta es A. Compara los precios después de descontar, no solo el porcentaje.</li></ol></details></article>
+
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz</div>
@@ -559,29 +553,16 @@
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- Navegación inferior -->
-<div class="v2-wrap">
-  <hr class="v2-hr">
-  
-</div>
-
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="potencias-raices-y-numeros-reales.html"><small>← Tema anterior</small>Potencias, raíces y números reales</a><a href="proporcionalidad-directa-e-inversa.html"><small>Siguiente tema →</small>Proporcionalidad directa e inversa</a></nav>
-<footer class="v2-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-avatar">LC</div>
-      <div>
-        <div class="footer-name">Docente Luis Miguel Cabrera</div>
-        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
-      </div>
-    </div>
-    <div class="footer-right">
-      <span class="footer-badge">🔢 VirtualLab 2026</span>
-      <span class="footer-tag">lumcab</span>
-    </div>
-  </div>
-</footer>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="potencias-raices-y-numeros-reales.html"><small>← Tema anterior</small>Potencias, raíces y números reales</a><a href="proporcionalidad-directa-e-inversa.html"><small>Siguiente tema →</small>Proporcionalidad directa e inversa</a><a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="numeros-decimales.html"><small>← Tema anterior de Sexto</small>Números Decimales</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a></nav>
+</main>
+<footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 /* ── VIDEO ── */
@@ -953,6 +934,7 @@ function renderQ() {
   const q = questions[qState.idx];
   document.getElementById('quizCnt').textContent = `Pregunta ${qState.idx+1} de ${questions.length}`;
   document.getElementById('qText').textContent = q.q;
+    window.actualizarAyudaDelEjercicio?.(q);
   document.getElementById('qFb').textContent = '';
   document.getElementById('qFb').className = 'quiz-fb';
   qNextBtn.style.display = 'none';

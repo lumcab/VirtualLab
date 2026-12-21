@@ -17,6 +17,8 @@ from fisica_portadas import resumen_de as resumen_de_fisica
 from noveno import build_noveno
 from cuadernillos import bloque_cuadernillos
 from proyectos_ciencias import project_data, project_groups, render_catalog, render_project
+from directorio_laboratorios import SUBJECTS, published_laboratories
+from estructura_lecciones import finish_lesson, resource_block
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'datos/catalogo.json').read_text())
@@ -60,14 +62,12 @@ def nav(prefix='', area=None):
 
 def footer(prefix=''):
     """Pie de página común."""
-    link = f'<a href="{prefix}index.html">Volver al inicio <span aria-hidden="true">↖</span></a>' if prefix else (
-        '<a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>'
-    )
+    link = '<a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>'
     return (
         '<footer class="vl-footer">\n'
         '  <div>\n'
         '    <strong>VirtualLab</strong>\n'
-        '    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>\n'
+        '    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>\n'
         '  </div>\n'
         f'  {link}\n'
         '</footer>'
@@ -84,7 +84,6 @@ def page(title, body, prefix='', area=None, *, styles=(), scripts=(), nav_area=N
         f'    <script defer src="{prefix}js/{_e(script)}.js"></script>\n'
         for script in scripts
     )
-    top_anchor = ' id="arriba"' if not prefix else ''
     return (
         '<!doctype html>\n'
         '<html lang="es">\n'
@@ -100,7 +99,7 @@ def page(title, body, prefix='', area=None, *, styles=(), scripts=(), nav_area=N
         f'    <script defer src="{prefix}js/rutas.js"></script>\n'
         f'{extra_scripts}'
         '  </head>\n'
-        f'  <body{top_anchor} class="vl-page{(" " + area) if area else ""}">\n'
+        f'  <body id="arriba" class="vl-page{(" " + area) if area else ""}">\n'
         '    <a class="vl-skip" href="#contenido">Saltar al contenido</a>\n'
         '\n'
         f'{_ind(nav(prefix, nav_area or area), 4)}\n'
@@ -125,14 +124,15 @@ def trail(row):
     after = siblings[i + 1] if i + 1 < len(siblings) else None
 
     prev = (f'<a href="{before["id"]}.html"><small>← Tema anterior</small>{_e(before["titulo"])}</a>'
-            if before else '<a href="index.html">← Ver la ruta completa</a>')
+            if before else '')
     next_ = (f'<a href="{after["id"]}.html"><small>Siguiente tema →</small>{_e(after["titulo"])}</a>'
-             if after else '<a href="index.html">Volver a la ruta completa →</a>')
+             if after else '')
 
     return (
         '<nav class="vl-sequence" aria-label="Continuar aprendiendo">\n'
-        f'  {prev}\n'
-        f'  {next_}\n'
+        f'{_ind(prev, 2)}\n'
+        '  <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a>\n'
+        f'{_ind(next_, 2)}\n'
         '</nav>'
     )
 
@@ -248,6 +248,9 @@ def topic_notes(row):
 def write(path, content):
     """Escribe un archivo solo si su contenido cambió (idempotente)."""
     path = ROOT / path if not path.is_absolute() else path
+    if (path.suffix == '.html' and path.stem != 'index' and path.parent.parent == ROOT
+            and path.parent.name in SUBJECTS):
+        content = finish_lesson(content, path.stem)
     if not path.exists() or path.read_text() != content:
         path.write_text(content)
 
@@ -351,19 +354,50 @@ def _home_body(template=None):
 
 def _home_page(template=None):
     return page('Aprende desde los fundamentos', _home_body(template),
-                styles=('portada', 'indices', 'entrada'), scripts=('calendario-academico',))
+                styles=('portada', 'indices', 'entrada'),
+                scripts=('portada-escenas', 'calendario-academico'))
 
 
 def _laboratories_page():
     template = (ROOT / 'scripts/plantillas/laboratorios.html').read_text(encoding='utf-8')
-    return page('Laboratorios', template.rstrip(), '../', styles=('portada', 'indices', 'entrada'))
+    shortcuts = []
+    groups = []
+    for subject, name in SUBJECTS.items():
+        shortcuts.append(f'<a href="#{subject}">{name}</a>')
+        cards = '\n'.join(
+            f'<a class="start-science-card {subject}" href="{_e(href)}">'
+            f'<h3>{_e(title)}</h3><p>{_e(lesson)}</p>'
+            '<span class="start-card-action">Abrir práctica <span aria-hidden="true">→</span></span></a>'
+            for href, title, lesson in published_laboratories(ROOT, subject)
+        )
+        groups.append(
+            f'<section class="welcome-section" id="{subject}" aria-labelledby="{subject}-title">\n'
+            f'  <h2 id="{subject}-title">{name}</h2>\n'
+            f'  <div class="start-science-grid">\n{_ind(cards, 4)}\n  </div>\n</section>'
+        )
+    body = template.format(shortcuts='\n'.join(shortcuts), groups='\n'.join(groups))
+    return page('Laboratorios', body.rstrip(), '../', styles=('portada', 'indices', 'entrada'))
 
 
 def build_entry_pages():
     write(ROOT / 'index.html', _home_page())
+
+
+def build_laboratory_directory():
     directory = ROOT / 'laboratorios'
     directory.mkdir(exist_ok=True)
     write(directory / 'index.html', _laboratories_page())
+
+
+def build_math_area():
+    directory = ROOT / 'areas/matematicas'
+    directory.mkdir(parents=True, exist_ok=True)
+    write(directory / 'index.html', _math_area_page())
+    applications = (ROOT / 'scripts/plantillas/aplicaciones-matematicas.html').read_text()
+    write(directory / 'aplicaciones.html', page(
+        'Aplicaciones de Matemáticas', applications.rstrip(), '../../', 'matematicas',
+        styles=('portada', 'indices'),
+    ))
 
 
 SCIENCE_ROUTES = {
@@ -462,6 +496,8 @@ _SUBJECT_COVERS = {
                  'Observa la vida desde la célula hasta el ecosistema.'),
     'quimica': ('Cristal mineral y recipientes transparentes con agua y hielo.',
                 'Explora cómo se compone y se transforma la materia.'),
+    'fisica': ('Un péndulo y un prisma que separa la luz sobre una mesa de laboratorio.',
+               'Observa, mide y explica fenómenos físicos.'),
 }
 
 
@@ -480,9 +516,7 @@ def _matter_index_page(subject, info, template=None, *, styles=('portada', 'indi
     if subject == 'aplicaciones':
         return render_catalog(info, page, template)
     if template is None:
-        plantilla = 'indice-fisica.html' if subject == 'fisica' else 'materia-ciencias.html'
-        template = (ROOT / 'scripts/plantillas' / plantilla).read_text(encoding='utf-8')
-    biology = subject == 'biologia'
+        template = (ROOT / 'scripts/plantillas/materia-ciencias.html').read_text(encoding='utf-8')
     prefix = '../'
     stages = []
     blocks = []
@@ -513,7 +547,11 @@ def _matter_index_page(subject, info, template=None, *, styles=('portada', 'indi
     parent_math = subject in ('matematicas', 'geometria', 'estadistica')
     fields = dict(
         title=_e(info['title']), intro=_e(info['intro']),
-        cover=_ind(_subject_cover(subject, prefix), 4) if subject in _SUBJECT_COVERS else '',
+        cover=_ind(_subject_cover(subject, prefix), 4),
+        subject=subject,
+        projects_url=(f'../areas/matematicas/aplicaciones.html#{subject}' if parent_math
+                      else f'../ciencias/aplicaciones/index.html?materia={subject}#temas'),
+        legacy_anchor=' id="laboratorio"' if subject == 'biologia' else '',
         area_url=prefix + ('areas/matematicas/index.html' if parent_math else 'ciencias/index.html'),
         area_name='Área de Matemáticas' if parent_math else 'Área de Ciencias',
         units_heading=_e(info['units_heading']),
@@ -522,27 +560,11 @@ def _matter_index_page(subject, info, template=None, *, styles=('portada', 'indi
             'biologia': 'Prueba con célula, ecosistemas o noveno…',
             'quimica': 'Prueba con materia, enlaces o bioquímica…',
         }.get(subject, 'Prueba con un tema o un grado…'))), 4),
-        laboratory='',
-        opening='', stage_title='Elige tu grado',
-        action_target='#index-stages-title', action_label='Elegir mi grado',
-        experiment_nav=(
-            '        <a id="laboratorio" href="los-seres-vivos-estan-formados-por-celulas.html#laboratorio">Ver el laboratorio de la célula</a>\n' if biology else
-            '        <a href="estados-cambios.html#mesa-interactiva">Ver el laboratorio de cambios de estado</a>\n' if subject == 'quimica' else ''
-        ),
+        stage_title='Elige tu grado',
         route_style=' vl-subject' if has_downloads else '',
-        download_nav='',
     )
     if has_downloads:
         styles = (*styles, 'cuadernillos', 'entrada')
-        if subject == 'fisica':
-            fields['download_nav'] = (
-                '        <a href="#cuadernillos-decimo-fisica">Cuadernillos de Décimo</a>\n'
-                '        <a href="#cuadernillos-undecimo-fisica">Cuadernillos de Undécimo</a>\n'
-            )
-        else:
-            fields['download_nav'] = (
-                f'        <a href="#cuadernillos-noveno-{_e(subject)}">Cuadernillos de Noveno</a>\n'
-            )
     return page(info['title'], template.format(**fields).rstrip(), prefix, subject,
                 styles=styles,
                 nav_area='matematicas' if parent_math else 'fisica')
@@ -550,7 +572,6 @@ def _matter_index_page(subject, info, template=None, *, styles=('portada', 'indi
 
 def _science_quiz(questions):
     fields = []
-    solutions = []
     for number, question in enumerate(questions, 1):
         correct = question['correct']
         options = '\n'.join(
@@ -558,19 +579,27 @@ def _science_quiz(questions):
             f'data-explanation="{_e(explanation)}"><span>{_e(label)}</span></label>'
             for index, (label, explanation) in enumerate(question['options'])
         )
+        label, explanation = question['options'][correct]
+        eliminated = ''.join(
+            f'<li><strong>{_e(candidate)}</strong> {_e(reason)}</li>'
+            for index, (candidate, reason) in enumerate(question['options']) if index != correct
+        )
         fields.append(
             f'<fieldset data-answer="{correct}"><legend>{number}. {_e(question["prompt"])}</legend>'
-            f'{options}<p data-feedback role="status"></p></fieldset>'
+            f'{options}<p data-feedback role="status"></p>'
+            '<details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia '
+            'describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details>'
+            '<details><summary>Ver la solución paso a paso</summary><ol>'
+            f'<li>Relaciona lo que indica la pregunta con la explicación: {_e(explanation)}</li>'
+            f'<li>Elige {_e(label)}</li><li>Compara las demás opciones:<ul>{eliminated}</ul></li>'
+            '</ol></details></fieldset>'
         )
-        label, explanation = question['options'][correct]
-        solutions.append(f'<li><strong>{_e(label)}</strong> {_e(explanation)}</li>')
     return (
-        '<div><form class="science-quiz" data-science-quiz hidden>'
+        '<div><form class="science-quiz" data-science-quiz>'
         + '\n'.join(fields)
-        + '<div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button>'
+        + '<div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button>'
         '<button class="science-primary" type="reset" hidden>Volver a intentar</button></div>'
-        '<p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary>'
-        '<ol>' + ''.join(solutions) + '</ol></details></div>'
+        '<p data-score role="status"></p></form></div>'
     )
 
 
@@ -673,18 +702,25 @@ def build_science_lessons(science=None, subjects=('biologia', 'quimica'), *, wri
     for subject in subjects:
         info = science[subject]
         write(ROOT / subject / 'index.html', _science_subject_page(subject, data=science))
+        published = [topic for group in info['groups'] for topic in group['topics']
+                     if topic.get('resource', {}).get('type') == 'leccion']
         for group in info['groups']:
             topics = group['topics']
-            for index, topic in enumerate(topics):
+            for topic in topics:
                 if 'lesson' not in topic:
                     continue
                 lesson = topic['lesson']
-                next_topic = topics[index + 1] if index + 1 < len(topics) else None
-                if next_topic and 'lesson' in next_topic:
-                    next_href = Path(next_topic['resource']['href']).name
-                else:
-                    next_href = 'index.html#' + (next_topic['id'] if next_topic else group['id'])
-                next_title = next_topic['title'] if next_topic else 'Ver la ruta de ' + group['title']
+                index = published.index(topic)
+                neighbours = []
+                for neighbour, label in (
+                    (index - 1, '← Tema anterior'), (index + 1, 'Siguiente tema →'),
+                ):
+                    if 0 <= neighbour < len(published):
+                        entry = published[neighbour]
+                        href = _e(Path(entry['resource']['href']).name)
+                        neighbours.append(f'<a href="{href}"><small>{label}</small>{_e(entry["title"])}</a>')
+                    else:
+                        neighbours.append('')
                 scripts = ['fisica-video', 'lecciones-ciencias', 'pestanas-leccion']
                 styles = ['portada', 'indices', 'fisica-lab', 'lecciones-ciencias']
                 experiment = ''
@@ -698,6 +734,10 @@ def build_science_lessons(science=None, subjects=('biologia', 'quimica'), *, wri
                     laboratory = (templates / 'laboratorio-celulas.html').read_text()
                     scripts.append('laboratorio-celulas')
                 unit_fields = _science_unit_content(lesson['unit']) if 'unit' in lesson else {}
+                concepts = [name for name, _ in lesson.get('unit', {}).get('concepts', [])]
+                if not concepts:
+                    concepts = (('Teoría celular', 'Estructuras de la célula', 'Tipos de células')
+                                if laboratory else ('Evidencias', 'Cambios de la materia', 'Instrumentos de medida'))
                 content = (templates / (lesson['template'] + '.html')).read_text().format(
                     laboratory=laboratory, experiment=experiment,
                     video=_science_video(lesson['video'], topic['title']),
@@ -725,8 +765,9 @@ def build_science_lessons(science=None, subjects=('biologia', 'quimica'), *, wri
                     subject=_e(subject), topic_id=_e(topic['id']), subject_name=_e(info['title']),
                     grade=_e(group['title']), period=_e(lesson['period']), title=_e(topic['title']),
                     intro=_e(lesson['intro']), cover=cover, content=content, sections=sections,
+                    topics=''.join(f'<li>{_e(name)}</li>' for name in concepts[:3]),
                     experiment_href='#' + experiment_target,
-                    next_href=_e(next_href), next_title=_e(next_title),
+                    previous_link=_ind(neighbours[0], 4), next_link=_ind(neighbours[1], 4),
                 )
                 write(ROOT / topic['resource']['href'], page(
                     topic['title'], body.rstrip(), '../', nav_area='fisica',
@@ -831,12 +872,11 @@ def _area_page(area, template=None):
         'estadistica': 'Prueba con datos, probabilidad o noveno…',
         'fisica': 'Prueba con séptimo, movimiento o electricidad…',
     }
-    physics_styles = ('portada', 'indices', 'fisica-indice') if area == 'fisica' else ('portada', 'indices')
     return _matter_index_page(area, dict(
         title=info['nombre'], intro=info['descripcion'], tone=area,
         units_heading='Temas por grado', groups=groups, search_hint=descriptions[area],
         first_href='#' + groups[0]['id'],
-    ), template, styles=physics_styles)
+    ), template)
 
 
 def _quick_practice(t, *, anchored=False):
@@ -865,78 +905,43 @@ def _quick_practice(t, *, anchored=False):
     )
 
 
+GUIDE_DATA = json.loads((ROOT / 'datos/guia-interactiva.json').read_text(encoding='utf-8'))
+
+
 def _guide_body(t):
-    """Cuerpo de una guía inicial: explicación, ejemplo, práctica y notas."""
-    a = AREAS[t['area']]
-    items = [x for x in TEMAS if x['area'] == t['area']]
-    idx = items.index(t)
-
-    prereq = (f'Antes de empezar, repasa <a href="{items[idx - 1]["id"]}.html">'
-              f'{_e(items[idx - 1]["titulo"])}</a>.'
-              if idx else 'Puedes empezar aquí. No necesitas haber completado otra lección.')
-
-    # Bloques opcionales (solo se incluyen si el catálogo los define).
-    extra = _ind(extra_examples(t), 2)
-    practica = _ind(exercises(t), 2)
-    notas = _ind(topic_notes(t), 2)
-    apertura = t.get('apertura')
-    pregunta_inicial = (
-        '  <section class="vl-note" id="pregunta">\n'
-        '    <p class="study-label">🔎 Pregunta inicial</p>\n'
-        f'    <h2>{_e(apertura["titulo"])}</h2>\n'
-        f'    <p>{_e(apertura["texto"])}</p>\n'
-        '  </section>\n\n'
-        if apertura else ''
+    """Genera todos los bloques de una guía inicial a partir de ejemplos del tema."""
+    guide = GUIDE_DATA[t['id']]
+    points = (('pregunta', 'Pregunta inicial'), ('conceptos', 'Conceptos'),
+              ('laboratorio', 'Experimenta'), ('video', 'Video'),
+              ('consejos', 'Consejos'), ('errores', 'Errores comunes'), ('practica', 'Ponlo a prueba'))
+    if guide['formula']:
+        points = (*points[:2], ('formulas', 'Fórmulas'), *points[2:])
+    navigation = ''.join(f'<a href="#{anchor}">{label}</a>' for anchor, label in points)
+    formulas = ''
+    if guide['formula']:
+        formulas = (
+            '<section id="formulas" class="vl-note">'
+            '<h2>Fórmulas del tema</h2>'
+            f'<p class="vl-guide-formula">{_e(guide["formula"])}</p>'
+            f'<p>{_e(guide["criterion"])}</p></section>'
+        )
+    cases = ''.join(
+        f'<details name="casos-laboratorio"><summary>{_e(label)}</summary><p>{_e(result)}</p></details>'
+        for label, result in guide['cases']
     )
-    conceptos = ''.join(
-        '    <div class="vl-study-note vl-study-concept" data-kind="idea">\n'
-        f'      <h3>{_e(concepto["titulo"])}</h3>\n'
-        f'      <p>{_e(concepto["texto"])}</p>\n'
-        '    </div>\n'
-        for concepto in t.get('conceptos', [])
-    )
-    jumps = [('pregunta', 'Pregunta inicial')] if apertura else []
-    jumps.extend((('conceptos', 'Teoría'), ('ejemplo', 'Ejemplo guiado'), ('practica', 'Práctica')))
-    navigation = ''.join(f'<a href="#{target}">{label}</a>' for target, label in jumps)
-    cierre = t.get('cierre') or (
-        'Esta guía es una primera aproximación al tema. '
-        'Intenta explicar el ejemplo con tus palabras y resolver una variante antes de continuar.'
-    )
-
-    return (
-        '<article class="vl-lesson vl-study-guide">\n'
-        f'  <a class="vl-back" href="index.html">← Ruta de {a["nombre"]}</a>\n'
-        '  <header class="vl-guide-hero">\n'
-        f'    <p class="vl-eyebrow">{a["bloques"][t["bloque"]]} / {_e(t["tipo"].upper())}</p>\n'
-        f'    <h1>{_e(t["titulo"])}</h1>\n'
-        f'    <p class="vl-intro">{_e(t["objetivo"])}</p>\n'
-        '  </header>\n'
-        f'  <nav class="vl-study-jump" aria-label="Secciones de la lección">{navigation}</nav>\n'
-        f'  <p class="vl-prerequisite">{prereq}</p>\n'
-        '\n'
-        f'{pregunta_inicial}'
-        '  <!-- Explicación principal -->\n'
-        '  <section id="conceptos">\n'
-        '    <p class="study-label">📖 Teoría</p>\n'
-        f'    <h2>{"Conceptos esenciales" if conceptos else "La idea principal"}</h2>\n'
-        f'    <p>{_e(t["teoria"])}</p>\n'
-        f'{conceptos}'
-        '  </section>\n'
-        '\n'
-        '  <!-- Ejemplo resuelto -->\n'
-        '  <section class="vl-example" id="ejemplo">\n'
-        '    <p class="study-label">💡 Ejemplo guiado</p>\n'
-        '    <h2>Un ejemplo para entenderlo</h2>\n'
-        f'    <p>{_e(t["ejemplo"])}</p>\n'
-        '  </section>\n'
-        + (f'\n{extra}\n' if extra else '')
-        + '\n'
-        f'{_quick_practice(t, anchored=True)}'
-        + (f'\n{practica}\n' if practica else '')
-        + (f'\n{notas}\n' if notas else '')
-        + f'  <aside class="vl-help">{_e(cierre)}</aside>\n'
-        f'{_ind(trail(t), 2)}\n'
-        '</article>'
+    choices = sorted([t['respuesta'], *guide['distractors']])
+    options = ''.join(f'<li>{_e(str(value).replace(".", ","))}</li>' for value in choices)
+    template = (ROOT / 'scripts/plantillas/guia-interactiva.html').read_text()
+    return template.format(
+        subject=_e(AREAS[t['area']]['nombre']), title=_e(t['titulo']), objective=_e(t['objetivo']),
+        cover=_subject_cover(t['area'], '../'), navigation=navigation,
+        opening=_e(guide['opening']), theory=_e(t['teoria']), example=_e(t['ejemplo']),
+        formulas=formulas, cases=cases, control=_e(guide['control']),
+        video=render_video(guide['video'], t['titulo']), advanced=resource_block(t['id']),
+        criterion=_e(guide['criterion']), error=_e(guide['error']), question=_e(t['pregunta']),
+        hint=_e(guide['hint']), options=options,
+        answer=_e(str(t['respuesta']).replace('.', ',')), explanation=_e(t['explicacion']),
+        trail=trail(t),
     )
 
 
@@ -974,14 +979,34 @@ def _number_lesson_body(t, template):
             'video_prompt': _e(video['pregunta']),
             'video_list': _ind('\n'.join(f'<li>{_e(point)}</li>' for point in video['repaso']), 10),
         }
+    laboratory_title, formula, tip = {
+        'operaciones': ('Calcula un presupuesto', 'Costo total = precio unitario × cantidad',
+                        'Compara el total con el presupuesto. Si el costo es menor, resta para saber cuánto dinero sobra.'),
+        'enteros': ('Mueve el ascensor', 'Piso final = piso inicial + desplazamiento',
+                    'Usa un desplazamiento positivo para subir y negativo para bajar. El cero indica el nivel de referencia.'),
+        'potencias': ('Cambia el lado del cuadrado', 'A = l² · l = √A',
+                      'El área se expresa en unidades cuadradas. Al recuperar el lado desde el área usa la raíz positiva.'),
+    }[t['plantilla']]
+    formula_block = (
+        '<section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2>'
+        f'<p class="vl-guide-formula">{_e(formula)}</p><p>{_e(tip)}</p></section>'
+    )
+    error_note = (
+        '<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2>'
+        f'<p>{_e(t["error_frecuente"])}</p></section>'
+    )
     return template.format(
         title=_e(t['titulo']), objective=_e(t['objetivo']),
         opening_title=_e(t['apertura']['titulo']), opening_text=_e(t['apertura']['texto']),
+        laboratory_title=laboratory_title, formula_block=formula_block, tip=tip, error_note=error_note,
+        point_items=''.join(f'<li>{_e(concept["titulo"])}</li>' for concept in t['conceptos'][:3]),
         example=_e(t['ejemplo']), theory=_e(t['teoria']),
         concept_cards=_ind(cards, 6), examples=_ind(examples, 6),
         video_id=_e(t['video']['id']), video_title=_e(t['video']['titulo']),
         quick_practice=_ind(_quick_practice(t).rstrip(), 4),
-        graded_practice=_ind(exercises(t), 4), notes=_ind(topic_notes(t), 2),
+        graded_practice=_ind(exercises(t), 4), notes=_ind(topic_notes({
+            'actividad': t.get('actividad'), 'actividad_solucion': t.get('actividad_solucion'),
+        }), 2),
         end=_e(t['cierre']), trail=_ind(trail(t), 2), **extras,
     )
 
@@ -1002,7 +1027,8 @@ def _number_lesson_page(t, template=None):
 def _topic_page(t):
     if t.get('plantilla') in {'operaciones', 'enteros', 'potencias'}:
         return _number_lesson_page(t)
-    return page(t['titulo'], _guide_body(t), '../', t['area'])
+    return page(t['titulo'], _guide_body(t), '../', t['area'],
+                styles=('portada', 'fisica-lab'), scripts=('fisica-video',))
 
 
 def build_applications(science=None):
@@ -1024,8 +1050,7 @@ def build(only=None):
     build_entry_pages()
     (ROOT / 'ciencias').mkdir(exist_ok=True)
     science = _science_data()
-    (ROOT / 'areas/matematicas').mkdir(parents=True, exist_ok=True)
-    write(ROOT / 'areas/matematicas/index.html', _math_area_page())
+    build_math_area()
     build_science_lessons(science)
     build_applications(science)
     build_noveno(write, page, only)
@@ -1046,7 +1071,14 @@ def build(only=None):
     # Lecciones de Física (plantillas interactivas y acompañamiento)
     if not only or only == 'fisica':
         from fisica import build_physics
-        build_physics(TEMAS, page, trail)
+        build_physics(TEMAS, page, trail, write)
+
+    for topic in TEMAS:
+        if topic['area'] == 'fisica' or 'origen' not in topic or (only and topic['area'] != only):
+            continue
+        path = ROOT / topic['ruta']
+        write(path, path.read_text(encoding='utf-8'))
+    build_laboratory_directory()
 
 
 if __name__ == '__main__':
@@ -1064,6 +1096,7 @@ if __name__ == '__main__':
     elif args.materia:
         build_science_lessons(subjects=(args.materia,))
         build_noveno(write, page, args.materia)
+        build_laboratory_directory()
     elif args.noveno:
         build_noveno(write, page)
         build_entry_pages()
@@ -1073,12 +1106,15 @@ if __name__ == '__main__':
         for subject in ('biologia', 'quimica'):
             write(ROOT / subject / 'index.html', _science_subject_page(subject, data=science))
         write(ROOT / 'Tareas por desarrollar.md', _science_backlog(science))
+        build_laboratory_directory()
     elif args.indices:
         build_entry_pages()
+        build_math_area()
         for area in AREAS:
             write(ROOT / area / 'index.html', _area_page(area))
         for subject in ('biologia', 'quimica'):
             write(ROOT / subject / 'index.html', _science_subject_page(subject))
+        build_laboratory_directory()
     else:
         build(args.area)
     print('Páginas generadas desde el catálogo.')

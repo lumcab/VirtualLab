@@ -18,7 +18,7 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -36,6 +36,7 @@
             <p class="science-course">Química · Sexto · Período 4</p>
             <h1>Clasificación de la materia</h1>
             <p>Aprende a identificar sustancias y mezclas. Escoge cómo separar componentes según el tamaño, la solubilidad o el cambio de estado.</p>
+            <ul class="vl-topic-points"><li>Elementos</li><li>Compuestos</li><li>Mezclas homogéneas</li></ul>
             <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
               <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
               <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
@@ -43,9 +44,7 @@
           </div>
           <figure><img src="../assets/ciencias/sexto-mezclas.webp" alt="Tres vasos de laboratorio con agua, una capa de aceite y arena sedimentada." fetchpriority="high"></figure>
         </header>
-        <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
-        </nav>
+        <nav class="science-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira la clase</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#practica">Ponlo en práctica</a></nav>
         <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
         <div>
           <p class="study-label">🔎 Pregunta inicial</p>
@@ -118,65 +117,56 @@
         <h2>Mezclas y separaciones</h2>
         <p class="ph-lead">Fíjate en qué propiedad aprovechan la filtración, la decantación y la evaporación.</p>
         <p class="ph-video-credit"><strong>EnFoco</strong></p>
-        <div class="ph-video-wrap" data-video-id="PRA9lQ3Vmfw" data-video-preview>
-          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=PRA9lQ3Vmfw" target="_blank" rel="noopener" aria-label="Reproducir: Mezclas y separaciones">
-            <img class="ph-video-thumb" src="https://img.youtube.com/vi/PRA9lQ3Vmfw/hqdefault.jpg" alt="" loading="lazy">
-            <span class="ph-video-overlay">
-              <span class="ph-video-play" aria-hidden="true">▶</span>
-            </span>
-            <span class="ph-video-bar">
-              <strong>Mezclas y separaciones</strong>
-              <small>Pulsa para reproducir</small>
-            </span>
-          </a>
-          <div class="ph-video-frame" hidden>
-            <iframe title="Mezclas y separaciones" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          </div>
+        <div class="ph-video-wrap" data-video-id="PRA9lQ3Vmfw">
+          <iframe title="Mezclas y separaciones" src="https://www.youtube-nocookie.com/embed/PRA9lQ3Vmfw?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
         <div class="ph-video-access">
           <a class="ph-btn" href="https://www.youtube.com/watch?v=PRA9lQ3Vmfw" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
-          <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+          <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
         </div>
         <div class="ph-video-closing">
           <p><strong>Después del video:</strong> Explica por qué el método elegido para arena y agua no serviría para recuperar sal disuelta.</p>
         </div></section>
-      <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+      <section class="vl-topic-support" id="proyecto-relacionado">
+        <h2>Aplicación del tema</h2>
+        <p><a href="../ciencias/aplicaciones/sal-y-temperatura.html">La sal que desaparece a la vista →</a></p>
+      </section>
+      <section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Identifica primero qué componentes hay y luego elige la propiedad que permite separarlos.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Una mezcla homogénea puede verse uniforme y aun así contener más de una sustancia.</p></section>
+<section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
         <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
-        <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="2"><legend>1. ¿Cómo se clasifica el agua pura?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="En el agua hay dos tipos de átomos."><span>Elemento.</span></label>
+        <div><form class="science-quiz" data-science-quiz><fieldset data-answer="2"><legend>1. ¿Cómo se clasifica el agua pura?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="En el agua hay dos tipos de átomos."><span>Elemento.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="El agua pura es una sustancia de composición definida."><span>Mezcla homogénea.</span></label>
-      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="Sus moléculas contienen hidrógeno y oxígeno unidos químicamente en una proporción definida."><span>Compuesto.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-1" value="2" required data-explanation="Sus moléculas contienen hidrógeno y oxígeno unidos químicamente en una proporción definida."><span>Compuesto.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Sus moléculas contienen hidrógeno y oxígeno unidos químicamente en una proporción definida.</li><li>Elige Compuesto.</li><li>Compara las demás opciones:<ul><li><strong>Elemento.</strong> En el agua hay dos tipos de átomos.</li><li><strong>Mezcla homogénea.</strong> El agua pura es una sustancia de composición definida.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>2. ¿Qué muestra es homogénea en las condiciones descritas?</legend><label><input type="radio" name="pregunta-2" value="0" required data-explanation="La composición es uniforme a escala de la muestra."><span>Agua con una cantidad pequeña de sal completamente disuelta.</span></label>
       <label><input type="radio" name="pregunta-2" value="1" required data-explanation="Las dos capas corresponden a fases distintas."><span>Agua con aceite en dos capas.</span></label>
-      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Se distingue la arena del líquido."><span>Agua con arena sedimentada.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-2" value="2" required data-explanation="Se distingue la arena del líquido."><span>Agua con arena sedimentada.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: La composición es uniforme a escala de la muestra.</li><li>Elige Agua con una cantidad pequeña de sal completamente disuelta.</li><li>Compara las demás opciones:<ul><li><strong>Agua con aceite en dos capas.</strong> Las dos capas corresponden a fases distintas.</li><li><strong>Agua con arena sedimentada.</strong> Se distingue la arena del líquido.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="1"><legend>3. ¿Qué separa el papel de filtro de una mezcla de arena, agua y sal disuelta?</legend><label><input type="radio" name="pregunta-3" value="0" required data-explanation="Al estar disuelta, la sal pasa con el agua."><span>La sal disuelta.</span></label>
       <label><input type="radio" name="pregunta-3" value="1" required data-explanation="Los granos se retienen, mientras el agua salada atraviesa el papel."><span>La arena.</span></label>
-      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El líquido atraviesa el filtro."><span>El agua líquida.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-3" value="2" required data-explanation="El líquido atraviesa el filtro."><span>El agua líquida.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Los granos se retienen, mientras el agua salada atraviesa el papel.</li><li>Elige La arena.</li><li>Compara las demás opciones:<ul><li><strong>La sal disuelta.</strong> Al estar disuelta, la sal pasa con el agua.</li><li><strong>El agua líquida.</strong> El líquido atraviesa el filtro.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="2"><legend>4. Si solo quieres recuperar sal de agua salada, ¿qué método usarías?</legend><label><input type="radio" name="pregunta-4" value="0" required data-explanation="La solución de sal no tiene dos capas en estas condiciones."><span>Decantación de dos capas.</span></label>
       <label><input type="radio" name="pregunta-4" value="1" required data-explanation="En esta solución no hay granos de sal para retener con un tamiz."><span>Tamizado.</span></label>
-      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Cuando el agua se evapora, la sal permanece y puede cristalizar."><span>Evaporación del agua.</span></label><p data-feedback role="status"></p></fieldset>
+      <label><input type="radio" name="pregunta-4" value="2" required data-explanation="Cuando el agua se evapora, la sal permanece y puede cristalizar."><span>Evaporación del agua.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: Cuando el agua se evapora, la sal permanece y puede cristalizar.</li><li>Elige Evaporación del agua.</li><li>Compara las demás opciones:<ul><li><strong>Decantación de dos capas.</strong> La solución de sal no tiene dos capas en estas condiciones.</li><li><strong>Tamizado.</strong> En esta solución no hay granos de sal para retener con un tamiz.</li></ul></li></ol></details></fieldset>
       <fieldset data-answer="0"><legend>5. ¿Cómo recuperarías también el agua de una solución salina?</legend><label><input type="radio" name="pregunta-5" value="0" required data-explanation="El agua se vaporiza y se recoge separadamente como líquido."><span>Destilación, recuperando el vapor al condensarlo.</span></label>
       <label><input type="radio" name="pregunta-5" value="1" required data-explanation="El papel no separa el agua de la sal ya disuelta."><span>Filtración con un papel grueso.</span></label>
-      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Así se recupera la sal, pero el agua se dispersa en el aire."><span>Evaporación sin recoger el vapor.</span></label><p data-feedback role="status"></p></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit">Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form><details data-solutions><summary>Respuestas y explicación</summary><ol><li><strong>Compuesto.</strong> Sus moléculas contienen hidrógeno y oxígeno unidos químicamente en una proporción definida.</li><li><strong>Agua con una cantidad pequeña de sal completamente disuelta.</strong> La composición es uniforme a escala de la muestra.</li><li><strong>La arena.</strong> Los granos se retienen, mientras el agua salada atraviesa el papel.</li><li><strong>Evaporación del agua.</strong> Cuando el agua se evapora, la sal permanece y puede cristalizar.</li><li><strong>Destilación, recuperando el vapor al condensarlo.</strong> El agua se vaporiza y se recoge separadamente como líquido.</li></ol></details></div>
+      <label><input type="radio" name="pregunta-5" value="2" required data-explanation="Así se recupera la sal, pero el agua se dispersa en el aire."><span>Evaporación sin recoger el vapor.</span></label><p data-feedback role="status"></p><details><summary>Ver una pista</summary><p>Identifica qué proceso, medida o evidencia describe el enunciado. Elimina las opciones que no se refieren a eso.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Relaciona lo que indica la pregunta con la explicación: El agua se vaporiza y se recoge separadamente como líquido.</li><li>Elige Destilación, recuperando el vapor al condensarlo.</li><li>Compara las demás opciones:<ul><li><strong>Filtración con un papel grueso.</strong> El papel no separa el agua de la sal ya disuelta.</li><li><strong>Evaporación sin recoger el vapor.</strong> Así se recupera la sal, pero el agua se dispersa en el aire.</li></ul></li></ol></details></fieldset><div class="science-quiz-actions"><button class="science-primary" type="submit" hidden>Comprobar respuestas</button><button class="science-primary" type="reset" hidden>Volver a intentar</button></div><p data-score role="status"></p></form></div>
         <div class="science-entry-case science-transfer">
           <div><h3>Diseña una separación en dos pasos</h3><p>Tienes agua con arena y sal disuelta. Dibuja recipientes separados para recuperar la arena y la sal; nombra el primer método y el segundo método y señala qué pasa con el agua.</p><details><summary>Qué debe mostrar tu respuesta</summary><p>El filtro separa primero la arena. Evaporar el agua permite recuperar la sal; para recuperar ambos, explica el papel de la condensación.</p></details></div>
-          <aside><h3>Aplicación relacionada</h3><a href="../ciencias/aplicaciones/sal-y-temperatura.html">La sal que desaparece a la vista →</a></aside>
         </div>
         <p class="science-references">Para ampliar: <a href="https://e1.portalacademico.cch.unam.mx/alumno/quimica1/unidad1/mezclas/caracteristicas">Características de las mezclas · CCH-UNAM</a> · <a href="https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter">Clasificación de la materia · OpenStax</a>.</p>
       </section>
 
         <nav class="vl-sequence" aria-label="Continuar aprendiendo">
+          <a href="estados-cambios.html"><small>← Tema anterior</small>Estados y cambios de la materia</a>
           <a href="index.html#clasificacion-materia">← Índice de Química</a>
-          <a href="index.html#sexto"><small>Siguiente tema →</small>Ver la ruta de Sexto</a>
+          <a href="soluciones.html"><small>Siguiente tema →</small>Soluciones</a>
         </nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

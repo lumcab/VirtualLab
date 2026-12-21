@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Cuarto período · Pitágoras y trigonometría</p>
             <h1>Razones trigonométricas</h1>
             <p class="n9-deck">Usa Pitágoras y seno, coseno o tangente para hallar alturas, distancias y ángulos en triángulos rectángulos.</p>
+            <ul class="vl-topic-points"><li>Identifica los lados</li><li>Las tres razones</li><li>Razones recíprocas</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>Los nombres opuesto y adyacente dependen del ángulo elegido.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-trigonometria">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿A qué distancia se mide una sombra para estimar la altura de un árbol?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Desde el pie del árbol hasta el extremo de su sombra, en terreno nivelado. Con el ángulo de elevación de ese extremo, la altura es distancia × tan θ.</p></details>
@@ -71,7 +72,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Estima una altura sin subir</h2><p>A 8 m del pie de un poste se observa su parte superior con 45° desde una marca a nivel del suelo. La diferencia vertical es 8·tan(45°) = 8 m.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">sen θ = opuesto/hipotenusa · cos θ = adyacente/hipotenusa · tan θ = opuesto/adyacente</p><p>Los nombres opuesto y adyacente dependen del ángulo θ en el triángulo rectángulo.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>Cambia el ángulo de observación</h2>
@@ -103,8 +105,38 @@
             </section>
           </div>
         </section>
-
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="n9-section n9-lab" id="simulador-trigonometria" data-vl-laboratory data-noveno-visual="trigonometria" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Cambia el ángulo de elevación</h2><p>Conserva el cateto adyacente en 4 m. Predice qué sucede con el cateto opuesto a medida que crece el ángulo.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-triangle-stage" aria-hidden="true"><i></i></div>
+            <div class="n9-control"><label for="visual-angulo">Ángulo en grados <output for="visual-angulo"></output></label><input id="visual-angulo" name="angulo" type="range" min="15" max="60" value="30"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>¿Qué son las razones trigonométricas?</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="7pUi5lvLf7c">
+    <iframe title="¿Qué son las razones trigonométricas?" src="https://www.youtube-nocookie.com/embed/7pUi5lvLf7c?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=7pUi5lvLf7c" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye dos triángulos rectángulos que tengan el mismo ángulo agudo y distinto tamaño. Confirma qué cocientes entre lados se conservan.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Estima la altura de un objeto</summary><p>¿Cómo calculas una altura sin medirla directamente desde el suelo hasta la cima?</p><p><strong>Materiales.</strong> Cinta métrica, transportador y papel. Elige un objeto estable en suelo plano.</p><ol><li>Mide la distancia horizontal al objeto y estima el ángulo de elevación hacia la parte superior. Registra la altura desde el suelo hasta el punto de observación.</li><li>Usa la tangente para estimar la altura por encima del punto de observación y suma la altura de ese punto.</li><li>Repite desde otra distancia. Compara los resultados y señala cómo afecta un error pequeño al medir el ángulo.</li></ol><p><strong>Entrega.</strong> Dos croquis, cálculos con unidades y una estimación razonada de la altura.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#geometria">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Etiqueta los lados con respecto al ángulo que se está usando.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>El cateto opuesto a un ángulo agudo es el adyacente al otro. La hipotenusa conserva su papel.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -177,18 +209,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../geometria/cuerpos-volumenes-y-unidades.html">← Cuerpos, volúmenes y unidades</a>
-          <a href="../noveno/index.html">Ruta de Noveno →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="cuerpos-volumenes-y-unidades.html"><small>← Tema anterior de Noveno</small>Cuerpos, volúmenes y unidades</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Geometría</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

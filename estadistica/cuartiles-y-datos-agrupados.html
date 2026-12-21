@@ -13,8 +13,10 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +34,7 @@
             <p class="n9-kicker">Noveno · Tablas, gráficos y dispersión</p>
             <h1>Cuartiles y datos agrupados</h1>
             <p class="n9-deck">Ordena datos, calcula cuartiles con un criterio declarado y explica qué se puede estimar desde una tabla agrupada.</p>
+            <ul class="vl-topic-points"><li>Orden y mediana</li><li>Cuartiles por mitades</li><li>Frecuencias agrupadas</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +46,7 @@
             <figcaption>El recorrido intercuartílico mide la amplitud de la mitad central.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Se puede recuperar la mediana exacta si solo conoces el número de datos en cada intervalo?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Puedes identificar el intervalo mediano. Los valores originales dentro de ese intervalo se pierden y una mediana numérica obtenida por interpolación es una estimación.</p></details>
@@ -75,7 +75,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Calcula cuartiles sin datos agrupados</h2><p>En 1, 2, 4, 6, 8, 9, 12, 14, Q₂ = (6 + 8)/2 = 7. Las mitades dan Q₁ = 3 y Q₃ = 10,5. El RIC es 7,5.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">RIC = Q₃ − Q₁</p><p>El rango intercuartílico representa la amplitud del tramo central de los datos. Usa el método de cuartiles indicado en el ejercicio.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>¿Qué te dice cada resumen?</h2>
@@ -108,7 +109,29 @@
           </div>
         </section>
 
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Cuartiles en datos agrupados y sin agrupar</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="V-hEZLu164c">
+    <iframe title="Cuartiles en datos agrupados y sin agrupar" src="https://www.youtube-nocookie.com/embed/V-hEZLu164c?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=V-hEZLu164c" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Agrupa los resultados por columna y acumula sus frecuencias de izquierda a derecha. Localiza aproximadamente dónde se alcanza la mitad de la muestra.</p><iframe class="vl-simulation-frame" title="Probabilidad Plinko · PhET" src="https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/plinko-probability" target="_blank" rel="noopener">Abrir Probabilidad Plinko · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Dos resúmenes de una misma medición</summary><p>¿Cuánto cambia el resumen al agrupar los datos por intervalos?</p><p><strong>Materiales.</strong> Veinte mediciones de longitudes u observaciones simuladas, una tabla y papel.</p><ol><li>Ordena los datos y calcula Q₁, Q₂ y Q₃ con el método señalado en la lección. Conserva el registro original.</li><li>Agrupa los datos en intervalos sin superposición y calcula las frecuencias acumuladas. Identifica el intervalo que contiene cada cuartil.</li><li>Compara la lectura agrupada con los valores exactos y explica por qué la agrupación pierde detalle.</li></ol><p><strong>Entrega.</strong> Datos ordenados, tabla agrupada y comparación de los tres cuartiles.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#estadistica">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Ubica la posición de cada cuartil usando el orden de los datos o la frecuencia acumulada.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>En datos agrupados la frecuencia de un intervalo cuenta los datos dentro de ese intervalo. La acumulada también incluye todos los anteriores.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -207,18 +230,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../estadistica/tablas-y-graficos.html">← Tablas y Gráficos</a>
-          <a href="../estadistica/dispersion-y-comparacion-de-datos.html">Dispersión y comparación de datos →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="tablas-y-graficos.html"><small>← Tema anterior de Noveno</small>Tablas y Gráficos</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Estadística</a><a href="dispersion-y-comparacion-de-datos.html"><small>Siguiente tema de Noveno →</small>Dispersión y comparación de datos</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

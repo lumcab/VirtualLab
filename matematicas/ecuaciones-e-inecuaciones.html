@@ -112,12 +112,15 @@
   </style>
   <link rel="stylesheet" href="../css/visual-refresh.css">
 <link rel="stylesheet" href="../css/rutas.css">
+<script src="../js/pistas-lecciones.js"></script>
+<link rel="stylesheet" href="../css/fisica-lab.css">
 </head>
-<body class="vl-migrated">
+<body id="arriba" class="vl-migrated">
 
 <div id="page-progress"></div>
 
-<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-2">Ver ruta de Matemáticas · Proporcionalidad y álgebra</a>
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header>
+<main id="contenido"><a class="vl-route-return" href="index.html#etapa-2">Ver ruta de Matemáticas · Proporcionalidad y álgebra</a>
 
 <!-- HERO -->
 <section class="v2-hero">
@@ -162,14 +165,7 @@
 
 <hr class="v2-hr">
 
-<nav class="vl-study-jump" aria-label="Secciones de la lección">
-  <a href="#pregunta-inicial">Pregunta inicial</a>
-  <a href="#sec-teoria">Comprende</a>
-  <a href="#ejemplo-guiado">Ejemplo guiado</a>
-  <a href="#sec-sim">Experimenta</a>
-  <a href="#sec-video">Mira la clase</a>
-  <a href="#sec-quiz">Ponlo en práctica</a>
-</nav>
+<nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#pregunta-inicial">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#ejemplo-guiado">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-juegos">Juegos</a><a href="#proyecto-relacionado">Proyecto</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 
 <section class="v2-wrap study-legacy-section" id="pregunta-inicial" aria-labelledby="pregunta-inicial-titulo">
   <div class="vl-study-note" data-kind="idea">
@@ -319,6 +315,7 @@
 </section>
 
 <!-- SIMULADOR BALANZA -->
+<section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Si a = b, entonces a + c = b + c · Si a &lt; b y c &lt; 0, entonces ac &gt; bc</p><p>Opera en ambos miembros. Al multiplicar o dividir una desigualdad por un número negativo, invierte el sentido del signo.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-sim">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Simulador Interactivo</div>
@@ -364,34 +361,15 @@
   <div class="mb-md">
     <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
     <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
-    <p class="v2-sec-desc">Toca el botón para ver el video directamente aquí.</p>
+    <p class="v2-sec-desc">Mira el video directamente dentro de esta lección.</p>
   </div>
-  <div class="yt-player-wrap" id="ytPlayerWrap">
-    <div class="yt-thumb-card" id="ytThumbCard" onclick="ytLoadEmbed('QZpLMOz6gGE')">
-      <img class="yt-thumb-img"
-           src="https://img.youtube.com/vi/QZpLMOz6gGE/hqdefault.jpg"
-           onerror="this.src='https://img.youtube.com/vi/QZpLMOz6gGE/mqdefault.jpg'"
-           alt="Ecuaciones e Inecuaciones">
-      <div class="yt-thumb-overlay">
-        <div class="yt-big-play">&#9654;</div>
-      </div>
-      <div class="yt-info-bar">
-        <div class="yt-title-bar">
-          Ecuaciones e Inecuaciones — Docente Luis Miguel Cabrera<br>
-          <span style="font-weight:400;opacity:.8;font-size:.78rem;">Igualdades, desigualdades y operaciones inversas</span>
-        </div>
-        <a class="yt-ext-btn"
-           href="https://youtu.be/QZpLMOz6gGE"
-           target="_blank" rel="noopener"
-           onclick="event.stopPropagation()">↗ Abrir en YouTube</a>
-      </div>
-    </div>
-    <div class="yt-embed-frame" id="ytEmbedFrame">
-      <iframe id="ytIframe" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="QZpLMOz6gGE">
+  <iframe title="Ecuaciones e Inecuaciones" src="https://www.youtube-nocookie.com/embed/QZpLMOz6gGE?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+<div class="ph-video-access">
+  <a class="ph-btn" href="https://www.youtube.com/watch?v=QZpLMOz6gGE" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+  <p>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+</div>
 </section>
 
 <!-- MINIJUEGOS -->
@@ -466,10 +444,13 @@
 </section>
 
 <!-- TIPS Y ERRORES -->
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Entradas con un límite de gasto</summary><p>¿Cómo representas todas las compras permitidas por un presupuesto?</p><p><strong>Materiales.</strong> Fichas o papel cuadriculado.</p><ol><li>Supón que cada entrada cuesta $3.000 y que se paga una reserva fija de $2.000. Fija un presupuesto de $20.000.</li><li>Escribe una expresión con x entradas y una desigualdad que represente el límite.</li><li>Comprueba la última cantidad permitida y la siguiente. Justifica por qué aquí x solo puede tomar valores enteros no negativos.</li></ol><p><strong>Entrega.</strong> La desigualdad, dos comprobaciones y una recomendación de compra.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
   <div class="grid-2" style="margin-bottom:2rem;">
     <div class="tip-card">
@@ -493,7 +474,9 @@
       <p>Primero elimina sumas o restas, luego multiplica o divide. Siempre un paso a la vez para evitar errores.</p>
     </div>
   </div>
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
     <div class="err-row"><div class="err-cell err-bad">Operar solo un lado: x + 3 = 7 → x = 7 + 3 = 10</div><div class="err-cell err-good">Restar 3 a ambos lados: x + 3 − 3 = 7 − 3 → x = 4</div></div>
@@ -504,6 +487,17 @@
 </section>
 
 <!-- QUIZ -->
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+</div>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise" id="ejercicio-sexto"><h3>Ejercicio con contexto · Sexto</h3><p>Con $17.000 puedes comprar lápices de $2.500. Además debes pagar $2.000 por una caja. ¿Cuál es el máximo de lápices que puedes llevar?</p><ol type="A"><li>5</li><li>6</li><li>7</li><li>8</li></ol><details><summary>Ver una pista</summary><p>Separa primero el costo fijo. El total puede ser igual al presupuesto.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Escribe 2.500x + 2.000 ≤ 17.000.</li><li>Resta 2.000: 2.500x ≤ 15.000. Divide por 2.500: x ≤ 6.</li><li>La respuesta es B. Seis lápices cuestan exactamente $17.000 con la caja.</li></ol></details></article>
+
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz</div>
@@ -531,29 +525,16 @@
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- Navegación inferior -->
-<div class="v2-wrap">
-  <hr class="v2-hr">
-  
-</div>
-
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="lenguaje-algebraico-y-polinomios.html"><small>← Tema anterior</small>Lenguaje algebraico y polinomios</a><a href="productos-notables-y-factorizacion.html"><small>Siguiente tema →</small>Productos notables y factorización</a></nav>
-<footer class="v2-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-avatar">LC</div>
-      <div>
-        <div class="footer-name">Docente Luis Miguel Cabrera</div>
-        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
-      </div>
-    </div>
-    <div class="footer-right">
-      <span class="footer-badge">➗ VirtualLab 2026</span>
-      <span class="footer-tag">lumcab</span>
-    </div>
-  </div>
-</footer>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="lenguaje-algebraico-y-polinomios.html"><small>← Tema anterior</small>Lenguaje algebraico y polinomios</a><a href="productos-notables-y-factorizacion.html"><small>Siguiente tema →</small>Productos notables y factorización</a><a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="mcm-y-mcd.html"><small>← Tema anterior de Sexto</small>MCM y MCD</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="fracciones.html"><small>Siguiente tema de Sexto →</small>Fracciones</a></nav>
+</main>
+<footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 /* ── VIDEO ── */
@@ -841,6 +822,7 @@ function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
     answered=false;
     const p=preguntas[current];
     $('qText').textContent=p.q;
+    window.actualizarAyudaDelEjercicio?.(p);
     $('quizCnt').textContent=`Pregunta ${current+1} de ${preguntas.length}`;
     $('quizFill').style.width=(current/preguntas.length*100)+'%';
     $('qFb').className='quiz-fb'; $('qFb').textContent='';

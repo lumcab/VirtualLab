@@ -13,8 +13,10 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +34,7 @@
             <p class="n9-kicker">Noveno · Ciencias · Química</p>
             <h1>Concentración de soluciones</h1>
             <p class="n9-deck">Interpreta g/L y porcentajes masa/masa o masa/volumen y distingue volumen de solución de masa de disolvente.</p>
+            <ul class="vl-topic-points"><li>Concentración en g/L</li><li>Porcentaje masa/masa</li><li>Porcentaje masa/volumen</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +46,7 @@
             <figcaption>Si m se mide en gramos y V en litros de solución, c se expresa en g/L.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿El frasco con más gramos de soluto siempre tiene una solución más concentrada?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>No. También importa la cantidad de solución. 10 g en 0,1 L son 100 g/L, mientras que 20 g en 1 L son 20 g/L.</p></details>
@@ -71,7 +71,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Decide cuál es más concentrada</h2><p>A tiene 6 g en 300 mL: 6/0,3 = 20 g/L. B tiene 9 g en 600 mL: 9/0,6 = 15 g/L. A tiene mayor concentración.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">% m/m = (masa de soluto/masa de solución) × 100</p><p>Expresa las dos masas en la misma unidad. La masa de solución incluye soluto y solvente.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>Compara cantidades y volúmenes</h2>
@@ -104,7 +105,22 @@
           </div>
         </section>
 
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Concentración porcentual de soluciones</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="e869TuquKko">
+    <iframe title="Concentración porcentual de soluciones" src="https://www.youtube-nocookie.com/embed/e869TuquKko?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=e869TuquKko" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Conserva el soluto y cambia el volumen. Compara lo que sucede si agregas agua con lo que sucede si agregas soluto.</p><iframe class="vl-simulation-frame" title="Concentración · PhET" src="https://phet.colorado.edu/sims/html/concentration/latest/concentration_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/concentration" target="_blank" rel="noopener">Abrir Concentración · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Lee el tipo de porcentaje antes de decidir qué magnitud va arriba y cuál abajo.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>En porcentaje en masa, el denominador es la masa total de la solución. Usar solo la del solvente da otro resultado.</p></section>
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -182,15 +198,12 @@
         <nav class="n9-section n9-next" aria-label="Continuar la ruta">
           <a href="../quimica/soluciones.html">← Soluciones</a>
           <a href="../quimica/acidos-y-bases.html">Ácidos y bases →</a>
-        </nav>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

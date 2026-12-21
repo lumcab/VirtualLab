@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno-periodo-2.js"></script>
-  </head>
-  <body class="vl-page matematicas">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page matematicas">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -50,15 +53,7 @@
             <figcaption>Las rectas y = x + 1 e y = −x + 3 se cruzan en P. El par (1; 2) satisface las dos ecuaciones.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a>
-          <a href="#formulas">Consulta las fórmulas</a>
-          <a href="#laboratorio">Experimenta</a>
-          <a href="#demostracion">Demostración</a>
-          <a href="#cierre">Reto en contexto</a>
-          <a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#formulas">Consulta las fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#demostracion">Demostración</a><a href="#cierre">Reto en contexto</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="n9-kicker">Una pregunta para empezar</p>
           <h2>¿Puede el mismo par cumplir dos condiciones?</h2>
@@ -170,7 +165,29 @@
           <p>En un caso hipotético se venden 12 entradas. La tarifa adulta es $4.000 y la juvenil, $2.500. El total es $39.000. Escribe el sistema y explica por qué la respuesta tiene sentido.</p>
           <details><summary>Consultar la solución</summary><p>Sea a la cantidad de entradas adultas y j la juvenil. a + j = 12 y 4.000a + 2.500j = 39.000. Con j = 12 − a, queda 1.500a = 9.000. Son 6 adultas y 6 juveniles, enteros no negativos que suman 12 y recaudan $39.000.</p></details>
         </section>
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Sistemas de ecuaciones por el método gráfico</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="E-ugflM8Vis">
+  <iframe title="Sistemas de ecuaciones por el método gráfico" src="https://www.youtube-nocookie.com/embed/E-ugflM8Vis?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=E-ugflM8Vis" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye un sistema con una solución y otro sin solución. Predice cómo se verá cada uno antes de graficar.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Compara dos planes para una salida</summary><p>¿Para cuántos estudiantes cuestan lo mismo dos opciones de transporte?</p><p><strong>Materiales.</strong> Precios hipotéticos, hoja cuadriculada y calculadora.</p><ol><li>Asigna a cada plan un cargo fijo y otro por estudiante. Escribe ambas ecuaciones con las mismas unidades.</li><li>Encuentra la intersección con una gráfica y resuélvela por sustitución. Valida el resultado en ambas ecuaciones.</li><li>Compara una cantidad de estudiantes menor y otra mayor. Si la intersección no es entera, explica qué cantidades sí son posibles.</li></ol><p><strong>Entrega.</strong> Ecuaciones, gráfica e indicación del plan más económico en cada intervalo.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Comprueba la solución sustituyendo las dos coordenadas en ambas ecuaciones.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>El punto que satisface una sola ecuación está en una recta. La solución del sistema debe estar en ambas.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
         <p class="n9-kicker">Banco de práctica</p><h2>Ejercicios propuestos</h2>
         <p>Resuelve en el cuaderno. Luego comprueba tu respuesta y compárala con la solución. Puedes usar fracciones equivalentes o decimales exactos.</p>
         <details class="n9-bank-group" open><summary>Lectura gráfica y número de soluciones · 6 problemas</summary>
@@ -441,18 +458,14 @@
         </form></article>
         </div></details>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar Matemáticas de Noveno">
-          <a href="funcion-lineal-y-pendiente.html">← Función lineal y pendiente</a>
-          <a href="index.html#noveno">Volver a Matemáticas de Noveno →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="funcion-lineal-y-pendiente.html"><small>← Tema anterior de Noveno</small>Función lineal y pendiente</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Matemáticas</a><a href="ecuaciones-y-funciones-cuadraticas.html"><small>Siguiente tema de Noveno →</small>Ecuaciones y funciones cuadráticas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-      </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

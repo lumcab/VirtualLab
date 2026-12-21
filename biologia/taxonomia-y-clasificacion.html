@@ -13,8 +13,10 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +34,7 @@
             <p class="n9-kicker">Noveno · Ciencias · Biología</p>
             <h1>Taxonomía y clasificación</h1>
             <p class="n9-deck">Usa criterios observables y evidencia de parentesco para interpretar claves, nombres y árboles.</p>
+            <ul class="vl-topic-points"><li>Taxonomía y sistemática</li><li>Jerarquía</li><li>Nomenclatura binomial</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +46,7 @@
             <figcaption>Una categoría más específica comparte un conjunto más estrecho de rasgos y relaciones.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#laboratorio">Experimenta</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>Si dos animales vuelan, ¿deben estar en el mismo grupo cercano?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>El vuelo puede aparecer en linajes diferentes. Para inferir parentesco se comparan rasgos homólogos, historia y evidencia molecular.</p></details>
@@ -104,7 +104,22 @@
           </div>
         </section>
 
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Clasificación de los seres vivos y taxonomía</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="4McSw_mUW9g">
+    <iframe title="Clasificación de los seres vivos y taxonomía" src="https://www.youtube-nocookie.com/embed/4McSw_mUW9g?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=4McSw_mUW9g" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Compara rasgos de lagartos de distintos hábitats. Observa cuándo una semejanza visible necesita otras evidencias para interpretar el parentesco.</p><iframe class="vl-simulation-frame" title="Lizard Evolution Virtual Lab · HHMI BioInteractive" src="https://media.hhmi.org/biointeractive/vlabs/lizard2/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://www.biointeractive.org/classroom-resources/lizard-evolution-virtual-lab" target="_blank" rel="noopener">Abrir Lizard Evolution Virtual Lab · HHMI BioInteractive en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Clasifica con rasgos observables y compara varias características.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Una apariencia parecida puede resultar de adaptaciones similares. Para inferir parentesco, compara otras evidencias.</p></section>
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -190,15 +205,12 @@
         <nav class="n9-section n9-next" aria-label="Continuar la ruta">
           <a href="../biologia/origen-y-evolucion-de-la-vida.html">← Origen y evolución de la vida</a>
           <a href="../biologia/distribucion-de-los-seres-vivos.html">Distribución de los seres vivos →</a>
-        </nav>
+        <a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

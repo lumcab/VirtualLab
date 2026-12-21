@@ -12,7 +12,7 @@
     <script defer src="../js/contar-comparar-y-operar.js"></script>
     <script defer src="../js/fisica-video.js"></script>
   </head>
-  <body class="vl-page matematicas">
+  <body id="arriba" class="vl-page matematicas">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -29,6 +29,7 @@
           <div class="nl-hero-copy">
             <h1>Contar, comparar y operar</h1>
             <p>Compara números naturales, elige la operación que responde a una pregunta y comprueba si el resultado tiene sentido.</p>
+            <ul class="vl-topic-points"><li>Comparar y ordenar</li><li>Elegir la operación</li><li>Interpretar lo que sobra</li></ul>
             <a class="nl-action" href="#laboratorio">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
           </div>
           <div class="nl-hero-art" role="img" aria-label="Tres grupos de cuatro fichas. En total hay doce fichas.">
@@ -41,38 +42,12 @@
           </div>
         </header>
 
-        <nav class="nl-jump" aria-label="Secciones de la lección">
-          <a href="#laboratorio">Explora</a>
-          <a href="#conceptos">Comprende</a>
-          <a href="#video">Mira el video</a>
-          <a href="#practica">Practica</a>
-        </nav>
+        <nav class="nl-jump" aria-label="Secciones de la lección"><a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#video">Mira el video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 
-        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
-          <div class="nl-lab-copy">
-            <h2 id="nl-lab-title">¿Alcanza para los cuadernos del grupo?</h2>
-            <p>El curso dispone de $20.000 y necesita cuatro cuadernos de $3.500. Antes de hacer la cuenta exacta, estima el gasto redondeando el precio de cada cuaderno a $4.000. ¿Qué operación te permite saber cuánto dinero quedará?</p>
-            <dl class="nl-price">
-              <div><dt>Presupuesto</dt><dd>$20.000</dd></div>
-              <div><dt>Por cuaderno</dt><dd>$3.500</dd></div>
-            </dl>
-            <details>
-              <summary>Ver el ejemplo con cuatro cuadernos</summary>
-              <p>Cuatro cuadernos a unos $4.000 cada uno cuestan cerca de $16.000. Como $3.500 es menor que $4.000, el gasto exacto será menor que esa estimación. Multiplica 4 × 3.500 = 14.000 y resta 20.000 − 14.000 = 6.000. Quedan $6.000.</p>
-            </details>
-          </div>
-          <div class="nl-console" data-budget="20000" data-price="3500" hidden>
-            <div class="nl-control">
-              <label for="nl-quantity">Cuadernos</label>
-              <output id="nl-count" for="nl-quantity">4</output>
-            </div>
-            <input id="nl-quantity" type="range" min="1" max="8" value="4" aria-describedby="nl-prediction">
-            <div class="nl-scale" aria-hidden="true"><span>1</span><span>8</span></div>
-            <div class="nl-books" aria-hidden="true"></div>
-            <p id="nl-prediction">Elige una cantidad. Antes de comprobar, estima si te alcanza el dinero.</p>
-            <button class="vl-button" type="button" id="nl-check">Comprobar presupuesto</button>
-            <div class="nl-result" id="nl-result" role="status" aria-atomic="true"></div>
-          </div>
+        <section class="vl-topic-support" id="pregunta">
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2>¿Alcanza para los cuadernos del grupo?</h2>
+          <p>El curso dispone de $20.000 y necesita cuatro cuadernos de $3.500. Antes de hacer la cuenta exacta, estima el gasto redondeando el precio de cada cuaderno a $4.000. ¿Qué operación te permite saber cuánto dinero quedará?</p>
         </section>
 
         <section class="nl-concepts" id="conceptos">
@@ -117,6 +92,34 @@
           </div>
         </section>
 
+      <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">Costo total = precio unitario × cantidad</p><p>Compara el total con el presupuesto. Si el costo es menor, resta para saber cuánto dinero sobra.</p></section>
+
+        <section class="nl-lab" id="laboratorio" aria-labelledby="nl-lab-title">
+          <div class="nl-lab-copy">
+            <h2 id="nl-lab-title">Calcula un presupuesto</h2>
+            <dl class="nl-price">
+              <div><dt>Presupuesto</dt><dd>$20.000</dd></div>
+              <div><dt>Por cuaderno</dt><dd>$3.500</dd></div>
+            </dl>
+            <details>
+              <summary>Ver el ejemplo con cuatro cuadernos</summary>
+              <p>Cuatro cuadernos a unos $4.000 cada uno cuestan cerca de $16.000. Como $3.500 es menor que $4.000, el gasto exacto será menor que esa estimación. Multiplica 4 × 3.500 = 14.000 y resta 20.000 − 14.000 = 6.000. Quedan $6.000.</p>
+            </details>
+          </div>
+          <div class="nl-console" data-budget="20000" data-price="3500" hidden>
+            <div class="nl-control">
+              <label for="nl-quantity">Cuadernos</label>
+              <output id="nl-count" for="nl-quantity">4</output>
+            </div>
+            <input id="nl-quantity" type="range" min="1" max="8" value="4" aria-describedby="nl-prediction">
+            <div class="nl-scale" aria-hidden="true"><span>1</span><span>8</span></div>
+            <div class="nl-books" aria-hidden="true"></div>
+            <p id="nl-prediction">Elige una cantidad. Antes de comprobar, estima si te alcanza el dinero.</p>
+            <button class="vl-button" type="button" id="nl-check">Comprobar presupuesto</button>
+            <div class="nl-result" id="nl-result" role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+
         <section class="nl-video" id="video">
           <div class="nl-video-copy">
             <h2>Las cuatro operaciones</h2>
@@ -136,15 +139,35 @@
           <div class="nl-video-art">
             <div class="nl-video-symbols" aria-hidden="true"><span>+</span><span>−</span><span>×</span><span>÷</span></div>
             <div class="nl-player" data-video-id="WBqXpj1_96g">
-              <button type="button" aria-label="Reproducir Operaciones básicas con números naturales" hidden>▶</button>
-              <div class="ph-video-frame" hidden>
-                <iframe title="Operaciones básicas con números naturales" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              </div>
-            </div>
+  <iframe title="Operaciones básicas con números naturales" src="https://www.youtube-nocookie.com/embed/WBqXpj1_96g?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
           </div>
         </section>
 
-        <div class="nl-practice" id="practica">
+        <section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye figuras con cuatro filas de seis unidades. Agrupa las casillas de otra forma y explica con qué operaciones verificaste el total.</p><iframe class="vl-simulation-frame" title="Constructor de Áreas · PhET" src="https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_es.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://phet.colorado.edu/es/simulations/area-builder" target="_blank" rel="noopener">Abrir Constructor de Áreas · PhET en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Un presupuesto para el salón</summary><p>¿Qué conjunto de materiales cabe en un presupuesto fijo?</p><p><strong>Materiales.</strong> Una hoja, lápiz y precios de ejemplo.</p><ol><li>Fija un presupuesto de $30.000 y escribe el precio de tres útiles.</li><li>Compara dos listas de compra con cantidades distintas. Calcula el costo de cada artículo y el total de cada lista.</li><li>Elige una lista que alcance. Comprueba cuánto sobra y explica qué cambiarías si sube un precio.</li></ol><p><strong>Entrega.</strong> Lista de compras, tabla de costos y una decisión justificada.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos">
+          <h2>Consejos para recordar</h2>
+          <p>Compara el total con el presupuesto. Si el costo es menor, resta para saber cuánto dinero sobra.</p>
+        </section>
+      <section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Al calcular 8 + 3 × 4, sumar primero da 44 porque cambia la expresión por (8 + 3) × 4. Sin paréntesis, el producto se calcula primero y el resultado es 20.</p></section>
+        <section class="vl-note">
+          <h2>Actividad contextualizada</h2>
+          <p>Prepara el presupuesto de una salida con 6 cajas de lápices a $3.200 y 4 cartulinas a $1.500. Antes de calcular, estima si alcanzan $30.000. Luego halla el gasto total y el vuelto. Explica por qué conviene usar dos multiplicaciones.</p>
+          <details>
+            <summary>Ver la solución razonada</summary>
+            <p>Cada tipo de material tiene su propio precio. Las cajas cuestan 6 × 3.200 = $19.200 y las cartulinas 4 × 1.500 = $6.000. Se gastan $25.200 y sobran $4.800. Una comprobación es sumar 25.200 + 4.800 = 30.000.</p>
+          </details>
+        </section>
+        <p class="nl-ending">Para comprobar tu estrategia, nombra qué representa cada resultado. En el presupuesto, cada producto es un subtotal, la suma es el gasto y la resta es el dinero que queda.</p>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise" id="ejercicio-sexto"><h3>Ejercicio con contexto · Sexto</h3><p>El curso tiene $25.000 y compra cuatro cuadernos de $4.500 y dos lápices de $1.800. ¿Cuánto dinero queda?</p><ol type="A"><li>$3.400</li><li>$5.200</li><li>$21.600</li><li>$7.000</li></ol><details><summary>Ver una pista</summary><p>Multiplica primero el precio de cada artículo por su cantidad.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>Los cuadernos cuestan 4 × 4.500 = 18.000 y los lápices 2 × 1.800 = 3.600.</li><li>El costo total es $21.600. Resta 25.000 − 21.600 = 3.400.</li><li>La respuesta es A. Los $21.600 corresponden al gasto, no a lo que sobra.</li></ol></details></article>
+<div class="nl-practice" id="practica">
             <!-- Práctica con comprobación -->
             <section class="vl-practice">
               <h2>Ahora prueba tú</h2>
@@ -243,32 +266,14 @@
           </section>
         </div>
 
-        <section class="vl-note">
-          <h2>Error frecuente</h2>
-          <p>Al calcular 8 + 3 × 4, sumar primero da 44 porque cambia la expresión por (8 + 3) × 4. Sin paréntesis, el producto se calcula primero y el resultado es 20.</p>
-        </section>
-        <section class="vl-note">
-          <h2>Actividad contextualizada</h2>
-          <p>Prepara el presupuesto de una salida con 6 cajas de lápices a $3.200 y 4 cartulinas a $1.500. Antes de calcular, estima si alcanzan $30.000. Luego halla el gasto total y el vuelto. Explica por qué conviene usar dos multiplicaciones.</p>
-          <details>
-            <summary>Ver la solución razonada</summary>
-            <p>Cada tipo de material tiene su propio precio. Las cajas cuestan 6 × 3.200 = $19.200 y las cartulinas 4 × 1.500 = $6.000. Se gastan $25.200 y sobran $4.800. Una comprobación es sumar 25.200 + 4.800 = 30.000.</p>
-          </details>
-        </section>
-        <p class="nl-ending">Para comprobar tu estrategia, nombra qué representa cada resultado. En el presupuesto, cada producto es un subtotal, la suma es el gasto y la resta es el dinero que queda.</p>
-        <nav class="vl-sequence" aria-label="Continuar aprendiendo">
-          <a href="index.html">← Ver la ruta completa</a>
-          <a href="sistemas-de-numeracion.html"><small>Siguiente tema →</small>Sistemas de Numeración</a>
-        </nav>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="sistemas-de-numeracion.html"><small>Siguiente tema de Sexto →</small>Sistemas de Numeración</a></nav>
       </article>
 
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-      </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

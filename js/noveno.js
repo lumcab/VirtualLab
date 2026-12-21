@@ -24,6 +24,74 @@
   );
   const integer = (value) => Number(value);
 
+  function showFlow(panel, value) {
+    panel.querySelector('.n9-flow-stage').textContent = value;
+  }
+
+  function showBars(panel, data, reference) {
+    panel.querySelectorAll('.n9-bars-stage span').forEach((bar, index) => {
+      bar.style.setProperty('--bar', data[index] / reference * 22);
+      bar.textContent = number.format(data[index]);
+    });
+  }
+
+  function inputOutput(panel, {x, regla}) {
+    const entry = Number(x);
+    const result = regla === 'cuadrada' ? entry ** 2 : 2 * entry + 1;
+    showFlow(panel, `${entry} → ${result}`);
+    return `Con entrada ${entry}, la regla elegida produce la salida ${result}.`;
+  }
+
+  function composition(panel, {x}) {
+    const entry = Number(x);
+    const first = entry ** 2 + 2;
+    const second = (entry + 2) ** 2;
+    showFlow(panel, `${first}  ←  ${entry}  →  ${second}`);
+    return `g(f(${entry})) = ${first}. f(g(${entry})) = ${second}.`;
+  }
+
+  function exponential(panel, {factor}) {
+    const base = 2 ** Number(factor);
+    const data = Array.from({length: 4}, (_, index) => base ** index);
+    showBars(panel, data, Math.max(...data));
+    return `Factor: ${number.format(base)}. Valores desde el paso 0: ${data.map(value => number.format(value)).join(' · ')}.`;
+  }
+
+  function sequence(panel, {a, d}) {
+    const data = Array.from({length: 4}, (_, index) => Number(a) + index * Number(d));
+    showBars(panel, data, 19);
+    return `Primeros cuatro términos: ${data.join(' · ')}. Diferencia común: ${d}.`;
+  }
+
+  function series(panel, {n}) {
+    const total = 2 * (1 - 0.5 ** Number(n));
+    panel.style.setProperty('--n9-share', `${50 * total}%`);
+    return `Suma de ${n} términos: ${total}. Faltan ${2 - total} para alcanzar 2.`;
+  }
+
+  function volume(panel, {h}) {
+    panel.style.setProperty('--n9-shape-height', `${16 * Number(h)}px`);
+    return `Base: 12 cm². Altura: ${h} cm. Volumen: ${12 * Number(h)} cm³.`;
+  }
+
+  function trigonometry(panel, {angulo}) {
+    const tangent = Math.tan(Number(angulo) * Math.PI / 180);
+    panel.style.setProperty('--n9-shape-height', `${100 * tangent}px`);
+    return `Ángulo: ${angulo}°. Tangente: ${number.format(tangent)}. Cateto opuesto: ${number.format(4 * tangent)} m.`;
+  }
+
+  function counting(panel, {n, k}) {
+    const size = Number(k);
+    let assignments = 1;
+    let orders = 1;
+    for (let i = 0; i < size; i++) {
+      assignments *= Number(n) - i;
+      orders *= i + 1;
+    }
+    showFlow(panel, `${assignments} con cargos · ${assignments / orders} sin cargos`);
+    return `Cada equipo sin cargos admite ${orders} distribuciones de cargos.`;
+  }
+
   function parabola(panel, values) {
     const [a, h, k] = [values.a, values.h, values.k].map(integer);
     const canvas = panel.querySelector('canvas');
@@ -139,7 +207,11 @@
     return `Casillas aa: ${recessive} de 4. Probabilidad esperada del fenotipo recesivo en este modelo: ${recessive * 25} %.`;
   }
 
-  const renderers = { parabola, circulo: circle, dispersion, ph, herencia: inheritance };
+  const renderers = {
+    entradas: inputOutput, composicion: composition, exponencial: exponential, sucesion: sequence,
+    serie: series, volumen: volume, trigonometria: trigonometry, conteo: counting,
+    parabola, circulo: circle, dispersion, ph, herencia: inheritance
+  };
   document.querySelectorAll('[data-noveno-visual]').forEach(lab => {
     const render = renderers[lab.dataset.novenoVisual];
     const result = lab.querySelector('[data-visual-result]');

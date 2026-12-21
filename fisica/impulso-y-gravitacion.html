@@ -173,8 +173,9 @@
 <link rel="stylesheet" href="../css/rutas.css">
 <link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
 <script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
-<script defer src="../js/fisica-practica.js"></script></head>
-<body class="vl-migrated ph-legacy">
+<script defer src="../js/fisica-practica.js"></script><script src="../js/pistas-lecciones.js"></script>
+</head>
+<body id="arriba" class="vl-migrated ph-legacy">
 <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
 
@@ -218,7 +219,7 @@
         <span class="h-tag">🪐 Gravitación Universal</span>
         <span class="h-tag">🌍 Leyes de Kepler</span>
       </div>
-      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#evaluacion">¿Entendiste el tema? ↓</a></nav>
     </div>
   </div>
 
@@ -239,7 +240,7 @@
      TEORÍA
 ══════════════════════════════════════ -->
 <!-- PHYSICS-ENTRY -->
-<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-phet">PhET</a><a href="#proyectos-aplicaciones">Proyectos</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 <section class="ph-entry" id="mision">
   <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
   <h2>¿Por qué doblamos las rodillas al caer de un pequeño salto?</h2>
@@ -467,21 +468,9 @@
   <h2>De billares a planetas, las reglas universales del movimiento</h2>
   <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
   <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
-  <div class="ph-video-wrap" data-video-id="B3Xs4XpR3vU" data-video-preview>
-    <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=B3Xs4XpR3vU" target="_blank" rel="noopener" aria-label="Reproducir: De billares a planetas, las reglas universales del movimiento">
-      <img class="ph-video-thumb" src="https://img.youtube.com/vi/B3Xs4XpR3vU/hqdefault.jpg" alt="" loading="lazy">
-      <span class="ph-video-overlay">
-        <span class="ph-video-play" aria-hidden="true">▶</span>
-      </span>
-      <span class="ph-video-bar">
-        <strong>De billares a planetas, las reglas universales del movimiento</strong>
-        <small>Pulsa para reproducir</small>
-      </span>
-    </a>
-    <div class="ph-video-frame" hidden>
-      <iframe title="De billares a planetas, las reglas universales del movimiento" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="B3Xs4XpR3vU">
+  <iframe title="De billares a planetas, las reglas universales del movimiento" src="https://www.youtube-nocookie.com/embed/B3Xs4XpR3vU?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
   <div class="ph-video-access">
     <a class="ph-btn" href="https://www.youtube.com/watch?v=B3Xs4XpR3vU" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
     <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
@@ -515,10 +504,24 @@
 <!-- ═══════════════════════════════════
      TIPS Y ERRORES COMUNES
 ══════════════════════════════════════ -->
+<!-- PHYSICS-PROJECT-LINKS -->
+<section class="ph-entry ph-project-links" id="proyectos-aplicaciones">
+  <h2>Proyectos e investigación</h2>
+  <p>Consulta el montaje, el paso a paso y lo que debe entregar tu equipo.</p>
+  <details class="ph-project-proposal">
+    <summary>Un choque para comparar</summary>
+    <p>¿Cómo se reparte el momento entre dos carritos al cambiar la masa de uno?</p>
+    <p><strong>Montaje.</strong> Simulador de choques de la lección y una tabla de registro.</p>
+    <ol><li>Fijen un sentido positivo y elijan un tipo de choque. Dejen un carrito en reposo y lancen el otro siempre con la misma velocidad.</li><li>Varíen la masa del carrito inicialmente quieto en tres pruebas. Registren masas y velocidades antes y después.</li><li>Calculen el momento total antes y después de cada choque. Comparen también qué cambió en el movimiento de cada carrito.</li></ol>
+    <p><strong>Entrega.</strong> Una tabla con momentos con signo, unidades y una conclusión sobre el sistema simulado.</p>
+  </details>
+  <a href="../ciencias/aplicaciones/index.html?materia=fisica#temas">Ver el catálogo de proyectos de Física →</a>
+</section>
+<!-- /PHYSICS-PROJECT-LINKS -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
 
   <div class="grid-2" style="margin-bottom:2rem;">
@@ -545,7 +548,9 @@
   </div>
 
   <!-- Tabla de errores comunes -->
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes en el ICFES</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row">
       <div class="err-cell err-head err-bad">❌ Error frecuente</div>
@@ -573,41 +578,6 @@
 <!-- ═══════════════════════════════════
      QUIZ ICFES
 ══════════════════════════════════════ -->
-<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
-  <div class="mb-md">
-    <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
-    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
-    <p class="v2-sec-desc">5 preguntas estilo ICFES. Léelas con calma, no hay tiempo límite. Al final verás tu puntaje.</p>
-  </div>
-
-  <div class="quiz-v2" id="quizBox">
-    <div class="quiz-top">
-      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
-      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
-    </div>
-
-    <div class="quiz-body" id="quizBody">
-      <div class="quiz-q" id="qText"></div>
-      <div class="quiz-opts" id="qOpts"></div>
-      <div class="quiz-fb" id="qFb"></div>
-    </div>
-
-    <div class="quiz-foot">
-      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
-    </div>
-
-    <div class="quiz-result-screen" id="quizResult">
-      <div class="score-ring" id="scoreRing">
-        <div class="score-big" id="scoreBig">0/5</div>
-        <div class="score-sub">respuestas correctas</div>
-      </div>
-      <div class="score-msg" id="scoreMsg"></div>
-      <div class="score-hint" id="scoreHint"></div>
-      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════════════════════════════
      NAVEGACIÓN INFERIOR
 ══════════════════════════════════════ -->
@@ -619,10 +589,13 @@
 <!-- ═══════════════════════════════════
      PIE DE PÁGINA — lumcab
 ══════════════════════════════════════ -->
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
 <!-- PHYSICS-PRACTICE -->
 <section class="ph-practice" id="reto-aplicacion">
-  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
-  <h2>Un cambio de velocidad</h2>
+  <h3>Un cambio de velocidad</h3>
   <p>Un carrito de 2 kg cambia su velocidad de +1 m/s a +4 m/s. ¿Cuál es el impulso neto en esa dirección?</p>
   <form data-ph-answer="6" data-ph-tolerance="0.001">
     <label for="ph-respuesta">Tu respuesta en N·s</label>
@@ -649,9 +622,7 @@
 <!-- /PHYSICS-PRACTICE -->
 <!-- PHYSICS-EXERCISES -->
 <section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
-  <p class="ph-kicker">PRACTICA A TU RITMO</p>
-  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
-  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
+  <h3 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h3>
   <div class="ph-ejercicios">
     <article class="ph-ejercicio" id="ph-ej-1001-P2-C2-Q7" data-ph-ejercicio data-tipo="numerica" data-respuesta="200" data-unidad="N" data-tolerancia="0.01">
       <p class="ph-ej-num">Ejercicio 1</p>
@@ -712,15 +683,50 @@
   </div>
 </section>
 <!-- /PHYSICS-EXERCISES -->
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="trabajo-y-energia.html"><small>← Tema anterior</small>Trabajo y Energía</a><a href="hidrostatica.html"><small>Siguiente tema →</small>Hidrostática</a></nav>
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
+  <div class="mb-md">
+    <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
+    <h2 class="v2-sec-title">¿Entendiste el tema?</h2>
+    <p class="v2-sec-desc">5 preguntas estilo ICFES. Léelas con calma, no hay tiempo límite. Al final verás tu puntaje.</p>
+  </div>
+
+  <div class="quiz-v2" id="quizBox">
+    <div class="quiz-top">
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+      <div class="quiz-cnt" id="quizCnt">Pregunta 1 de 5</div>
+    </div>
+
+    <div class="quiz-body" id="quizBody">
+      <div class="quiz-q" id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+    </div>
+
+    <div class="quiz-foot">
+      <button class="v2-btn v2-btn-primary" id="qNext" style="display:none">Siguiente →</button>
+    </div>
+
+    <div class="quiz-result-screen" id="quizResult">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-big" id="scoreBig">0/5</div>
+        <div class="score-sub">respuestas correctas</div>
+      </div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="score-hint" id="scoreHint"></div>
+      <button class="v2-btn v2-btn-primary" id="qRestart">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="trabajo-y-energia.html"><small>← Tema anterior</small>Trabajo y Energía</a><a href="hidrostatica.html"><small>Siguiente tema →</small>Hidrostática</a><a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
 </main>
 <footer class="vl-footer">
-  <div>
-    <strong>VirtualLab</strong>
-    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-  </div>
-  <a href="../index.html">Explorar las dos áreas ↑</a>
-</footer>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <!-- ═══════════════════════════════════
      SCRIPTS
@@ -993,6 +999,7 @@
     answered = false;
     const p = preguntas[current];
     qText.textContent = p.q;
+    window.actualizarAyudaDelEjercicio?.(p);
     quizCnt.textContent = `Pregunta ${current + 1} de ${preguntas.length}`;
     quizFill.style.width = (current / preguntas.length * 100) + '%';
     qFb.className = 'quiz-fb';

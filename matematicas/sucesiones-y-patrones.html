@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Cuarto período · Sucesiones y series</p>
             <h1>Sucesiones y patrones</h1>
             <p class="n9-deck">Describe una lista ordenada mediante su término general, estudia su crecimiento y comprueba cotas.</p>
+            <ul class="vl-topic-points"><li>Índice y términos</li><li>Aritmética y geométrica</li><li>Monotonía y cotas</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>El término inicial se escribe con n = 1.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-sucesion">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>Si las primeras figuras tienen 4, 7, 10 y 13 fichas, ¿cuántas tendrá la figura 20?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Cada figura añade 3 fichas. La regla es aₙ = 4 + 3(n − 1). Para n = 20 necesita 61 fichas.</p></details>
@@ -71,7 +72,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Término general de 6, 11, 16, 21…</h2><p>La diferencia es 5. aₙ = 6 + 5(n − 1) = 5n + 1. Con n = 12 obtienes 61.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">aₙ = a₁ + (n − 1)d · aₙ = a₁rⁿ⁻¹</p><p>Usa la primera expresión para una diferencia común d y la segunda para una razón común r.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>¿Qué patrón mantiene la lista?</h2>
@@ -103,8 +105,39 @@
             </section>
           </div>
         </section>
-
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="n9-section n9-lab" id="simulador-sucesion" data-vl-laboratory data-noveno-visual="sucesion" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Construye cuatro términos</h2><p>Fija el primer término y cambia solo la diferencia. Predice qué permanece igual y qué se separa.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-bars-stage" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="n9-control"><label for="visual-a">Primer término <output for="visual-a"></output></label><input id="visual-a" name="a" type="range" min="1" max="4" value="2"></div>
+            <div class="n9-control"><label for="visual-d">Diferencia <output for="visual-d"></output></label><input id="visual-d" name="d" type="range" min="1" max="5" value="2"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Introducción a las sucesiones</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="W83feEwqnPg">
+    <iframe title="Introducción a las sucesiones" src="https://www.youtube-nocookie.com/embed/W83feEwqnPg?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=W83feEwqnPg" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Grafica los primeros cinco puntos (n, 3n + 2) usando n entero. Decide qué puntos corresponden a la lista y por qué.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Planea la distribución de un auditorio</summary><p>¿Cuántas sillas se necesitan si cada fila tiene dos más que la anterior?</p><p><strong>Materiales.</strong> Cuadrícula, regla o fichas para simular las sillas.</p><ol><li>Modela una primera fila con 8 sillas y dibuja cuatro filas siguientes. Escribe una regla para el número de sillas en la fila n.</li><li>Con 14 filas, calcula cuántas sillas le corresponden a la última. Comprueba distinguiendo el número de fila del número de sillas.</li><li>Cambia la diferencia entre filas y compara cómo cambia la última fila y el espacio que ocuparía.</li></ol><p><strong>Entrega.</strong> Plano, sucesión, regla general y justificación del diseño.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#matematicas">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Usa la posición n como entrada y comprueba la regla con varios términos.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Una lista corta puede admitir más de una regla. Justifica la que usas mediante los datos o la condición del problema.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -179,18 +212,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../matematicas/funciones-exponenciales-y-logaritmos.html">← Funciones exponenciales y logaritmos</a>
-          <a href="../matematicas/sumas-y-series.html">Sumas y series →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="funciones-exponenciales-y-logaritmos.html"><small>← Tema anterior de Noveno</small>Funciones exponenciales y logaritmos</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Matemáticas</a><a href="sumas-y-series.html"><small>Siguiente tema de Noveno →</small>Sumas y series</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

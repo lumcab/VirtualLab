@@ -112,12 +112,16 @@
   </style>
   <link rel="stylesheet" href="../css/visual-refresh.css">
 <link rel="stylesheet" href="../css/rutas.css">
+<script src="../js/pistas-lecciones.js"></script>
+<script defer src="../js/practicas-sexto.js"></script>
+<link rel="stylesheet" href="../css/fisica-lab.css">
 </head>
-<body class="vl-migrated">
+<body id="arriba" class="vl-migrated">
 
 <div id="page-progress"></div>
 
-<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
+<header class="vl-header"><a class="vl-logo" href="../index.html"><span aria-hidden="true">✳</span> VirtualLab</a><nav aria-label="Áreas de aprendizaje"><a href="../areas/matematicas/index.html" aria-current="page">Matemáticas</a><a href="../ciencias/index.html">Ciencias</a></nav><div class="nav-right"></div></header>
+<main id="contenido"><a class="vl-route-return" href="index.html#etapa-1">Ver ruta de Geometría · Explorar las formas</a>
 
 <!-- HERO -->
 <section class="v2-hero">
@@ -161,14 +165,7 @@
 
 <hr class="v2-hr">
 
-<nav class="vl-study-jump" aria-label="Secciones de la lección">
-  <a href="#pregunta-inicial">Pregunta inicial</a>
-  <a href="#sec-teoria">Comprende</a>
-  <a href="#ejemplo-guiado">Ejemplo guiado</a>
-  <a href="#sec-sim">Experimenta</a>
-  <a href="#sec-video">Mira la clase</a>
-  <a href="#sec-quiz">Ponlo en práctica</a>
-</nav>
+<nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#pregunta-inicial">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#ejemplo-guiado">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#laboratorio-giro">Prueba otros giros</a><a href="#sec-video">Mira la clase</a><a href="#sec-juegos">Juegos</a><a href="#proyecto-relacionado">Proyecto</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 
 <section class="v2-wrap study-legacy-section" id="pregunta-inicial" aria-labelledby="pregunta-inicial-titulo">
   <div class="vl-study-note" data-kind="idea">
@@ -331,6 +328,7 @@
 </section>
 
 <!-- SIMULADORES -->
+<section class="vl-topic-support" id="formulas"><h2>Procedimiento con transportador</h2><p class="vl-guide-formula">Centro → vértice · Marca de 0° → lado inicial</p><p>Alinea el transportador con el lado inicial, elige la escala que empieza en cero por ese lado y marca el ángulo antes de trazar el segundo lado.</p></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-sim">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Simuladores interactivos</div>
@@ -391,22 +389,26 @@
 <hr class="v2-hr">
 
 <!-- VIDEO -->
+<section class="vl-topic-support vl-sexto-lab" id="laboratorio-giro" data-vl-laboratory data-sexto-model="giro">
+<h2>Construye y compara giros</h2><p>Deja un lado horizontal y mueve el otro. Intenta construir un ángulo agudo, uno recto y uno obtuso.</p>
+<div class="vl-sexto-layout" hidden><div class="vl-sexto-angle" aria-hidden="true"><i></i><i></i></div><div><label for="vl-sexto-grados">Abertura en grados <output for="vl-sexto-grados">40</output></label>
+<input id="vl-sexto-grados" name="grados" type="range" min="0" max="180" value="40">
+<p role="status" data-sexto-result></p></div></div>
+<noscript><p>Activa JavaScript para cambiar los valores de esta práctica.</p></noscript>
+</section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-video">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">🎬 Video explicativo</div>
     <h2 class="v2-sec-title">Mira, escucha y entiende</h2>
     <p class="v2-sec-desc">Video del docente sobre construcción de ángulos con transportador y compás.</p>
   </div>
-  <div class="yt-player-wrap" id="ytWrap" style="position:relative;cursor:pointer;" onclick="document.getElementById('ytWrap').innerHTML='<iframe width=\'100%\' style=\'aspect-ratio:16/9;border:none;display:block;\' src=\'https://www.youtube.com/embed/DL9kGtfWMIg?autoplay=1\' allow=\'autoplay;encrypted-media\' allowfullscreen></iframe>'">
-    <img src="https://i.ytimg.com/vi/DL9kGtfWMIg/hqdefault.jpg" alt="Video: Construcción de ángulos"
-         style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"
-         onerror="this.src='https://i.ytimg.com/vi/DL9kGtfWMIg/mqdefault.jpg'">
-    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
-      <div style="width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.65);border:3px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;">
-        <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="DL9kGtfWMIg">
+  <iframe title="Video: Construcción de ángulos" src="https://www.youtube-nocookie.com/embed/DL9kGtfWMIg?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+<div class="ph-video-access">
+  <a class="ph-btn" href="https://www.youtube.com/watch?v=DL9kGtfWMIg" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+  <p>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+</div>
 </section>
 
 <!-- MINI-JUEGOS -->
@@ -478,10 +480,13 @@
 </section>
 
 <!-- TIPS Y ERRORES -->
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Traza un plano de giros</summary><p>¿Pueden dos equipos reconstruir el mismo camino partiendo de las mismas medidas de giro?</p><p><strong>Materiales.</strong> Regla, papel y transportador.</p><ol><li>Dibuja un tramo inicial. Traza un giro de 60° y luego, desde un segundo punto, un giro de 110° respecto al tramo anterior.</li><li>Entrega solo las instrucciones a otro equipo. Compara los recorridos, la escala y el sentido del giro.</li><li>Vuelve a medir ambos giros. Registra un error frecuente al colocar el transportador y cómo lo corregiste.</li></ol><p><strong>Entrega.</strong> Ruta con dos giros medidos, instrucciones para repetirla y corrección de un error.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#geometria">Ver el catálogo de proyectos del área →</a></section>
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Lo que debes saber bien</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
   <div class="grid-2" style="margin-bottom:2rem;">
     <div class="tip-card">
@@ -505,7 +510,9 @@
       <p>Al sumar dos ángulos la suma puede ser mayor de 180° y llegar hasta 360°. Un ángulo de 130° + otro de 80° = 210°, que es un ángulo cóncavo. Siempre verifica el tipo de ángulo que resulta de la suma antes de dar la respuesta.</p>
     </div>
   </div>
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row"><div class="err-cell err-head err-bad">❌ Error frecuente</div><div class="err-cell err-head err-good">✅ Lo correcto</div></div>
     <div class="err-row">
@@ -528,6 +535,17 @@
 </section>
 
 <!-- QUIZ -->
+<!-- Navegación inferior -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+</div>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<article class="vl-noveno-exercise" id="ejercicio-sexto"><h3>Ejercicio con contexto · Sexto</h3><p>Un equipo quiere trazar 40°. Alinea el lado inicial con el cero de una escala, pero usa la otra para elegir la marca. ¿Qué debería corregir?</p><ol type="A"><li>Medir desde el extremo del lado inicial</li><li>Usar la escala que empieza en el cero del lado inicial</li><li>Tomar siempre la marca más alta</li><li>Colocar el centro en cualquier punto de la recta</li></ol><details><summary>Ver una pista</summary><p>Busca el punto donde comienza la abertura del ángulo.</p></details><details><summary>Ver la solución paso a paso</summary><ol><li>El centro del transportador se coloca sobre el vértice.</li><li>La lectura empieza en el cero que coincide con el lado inicial.</li><li>La respuesta es B. La otra escala empieza en el lado contrario.</li></ol></details></article>
+
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz</div>
@@ -555,29 +573,15 @@
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- Navegación inferior -->
-<div class="v2-wrap">
-  <hr class="v2-hr">
-  
-</div>
-
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="conceptos-y-clasificacion-de-angulos.html"><small>← Tema anterior</small>Conceptos y clasificación de ángulos</a><a href="plano-cartesiano.html"><small>Siguiente tema →</small>Plano Cartesiano</a></nav>
-<footer class="v2-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-avatar">LC</div>
-      <div>
-        <div class="footer-name">Docente Luis Miguel Cabrera</div>
-        <div class="footer-role">I.E. Paulo VI &nbsp;·&nbsp; Huila, Colombia &nbsp;·&nbsp; Física &amp; Matemáticas</div>
-      </div>
-    </div>
-    <div class="footer-right">
-      <span class="footer-badge">📐 VirtualLab 2026</span>
-      <span class="footer-tag">lumcab</span>
-    </div>
-  </div>
-</footer>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-sexto-route" aria-label="Continuar en Sexto"><a href="conceptos-y-clasificacion-de-angulos.html"><small>← Tema anterior de Sexto</small>Conceptos y clasificación de ángulos</a><a href="index.html#sexto"><small>↑ Temas de Sexto</small>Índice de la materia</a><a href="plano-cartesiano.html"><small>Siguiente tema de Sexto →</small>Plano Cartesiano</a></nav>
+</main>
+<footer class="vl-footer">
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <script>
 /* ── BARRA DE PROGRESO ── */
@@ -1072,6 +1076,7 @@ document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
     answered=false;
     const p=preguntas[current];
     $('qText').textContent=p.q;
+    window.actualizarAyudaDelEjercicio?.(p);
     $('quizCnt').textContent=`Pregunta ${current+1} de ${preguntas.length}`;
     $('quizFill').style.width=(current/preguntas.length*100)+'%';
     $('qFb').className='quiz-fb'; $('qFb').textContent='';

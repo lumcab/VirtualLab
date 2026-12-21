@@ -106,8 +106,9 @@
 <link rel="stylesheet" href="../css/rutas.css">
 <link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
 <script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
-<script defer src="../js/fisica-practica.js"></script></head>
-<body class="vl-migrated ph-legacy">
+<script defer src="../js/fisica-practica.js"></script><script src="../js/pistas-lecciones.js"></script>
+</head>
+<body id="arriba" class="vl-migrated ph-legacy">
 <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
 
@@ -146,7 +147,7 @@
         <span class="h-tag">📊 Escala Richter</span>
         <span class="h-tag">⚠️ Riesgo sísmico</span>
       </div>
-      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#ejercicios-propuestos">Ejercicios propuestos ↓</a></nav>
+      <nav class="ph-hero-actions" aria-label="Empezar el tema"><a class="ph-start-button" href="#sec-sim">Experimentar ↓</a><a class="ph-hero-practice" href="#evaluacion">¿Entendiste el tema? ↓</a></nav>
     </div>
   </div>
   <div class="hero-visual-wrap">
@@ -164,7 +165,7 @@
 
 <!-- ═══ TEORÍA ═══ -->
 <!-- PHYSICS-ENTRY -->
-<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-quiz">Ponlo en práctica</a><a href="#reto-aplicacion">Reto en contexto</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a></nav>
+<nav class="ph-jump" aria-label="Explora esta lección"><a href="#mision">Pregunta inicial</a><a href="#sec-teoria">Comprende</a><a href="#sec-formulas">Consulta las fórmulas</a><a href="#sec-sim">Experimenta</a><a href="#sec-video">Mira la clase</a><a href="#sec-phet">PhET</a><a href="#proyectos-aplicaciones">Proyectos</a><a href="#sec-tips">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
 <section class="ph-entry" id="mision">
   <p class="ph-kicker">UNA PREGUNTA PARA EMPEZAR</p>
   <h2>Un sismo produce señales que llegan en momentos distintos. ¿Por qué?</h2>
@@ -419,21 +420,9 @@
   <h2>Sismología Temblores del Huila</h2>
   <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
   <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
-  <div class="ph-video-wrap" data-video-id="5PKXzvkEQJg" data-video-preview>
-    <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=5PKXzvkEQJg" target="_blank" rel="noopener" aria-label="Reproducir: Sismología Temblores del Huila">
-      <img class="ph-video-thumb" src="https://img.youtube.com/vi/5PKXzvkEQJg/hqdefault.jpg" alt="" loading="lazy">
-      <span class="ph-video-overlay">
-        <span class="ph-video-play" aria-hidden="true">▶</span>
-      </span>
-      <span class="ph-video-bar">
-        <strong>Sismología Temblores del Huila</strong>
-        <small>Pulsa para reproducir</small>
-      </span>
-    </a>
-    <div class="ph-video-frame" hidden>
-      <iframe title="Sismología Temblores del Huila" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
-  </div>
+  <div class="ph-video-wrap" data-video-id="5PKXzvkEQJg">
+  <iframe title="Sismología Temblores del Huila" src="https://www.youtube-nocookie.com/embed/5PKXzvkEQJg?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
   <div class="ph-video-access">
     <a class="ph-btn" href="https://www.youtube.com/watch?v=5PKXzvkEQJg" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
     <p data-video-help>Si el reproductor no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
@@ -464,10 +453,24 @@
 </section>
 
 <!-- ═══ TIPS ═══ -->
+<!-- PHYSICS-PROJECT-LINKS -->
+<section class="ph-entry ph-project-links" id="proyectos-aplicaciones">
+  <h2>Proyectos e investigación</h2>
+  <p>Consulta el montaje, el paso a paso y lo que debe entregar tu equipo.</p>
+  <details class="ph-project-proposal">
+    <summary>Localiza un epicentro simulado</summary>
+    <p>¿Qué información aporta la diferencia de llegada entre ondas P y S?</p>
+    <p><strong>Montaje.</strong> Simulación de propagación de la lección, papel cuadriculado, regla y compás.</p>
+    <ol><li>Usen las velocidades del modelo. Para tres estaciones simuladas, registren la diferencia de llegada entre las ondas P y S.</li><li>Estimen la distancia a cada estación con el procedimiento de la lección. Marquen las estaciones en un plano y tracen un círculo por estación usando la misma escala.</li><li>Señalen la región común o expliquen por qué los círculos no coinciden exactamente. Discutan la suposición de velocidades constantes.</li></ol>
+    <p><strong>Entrega.</strong> Mapa con escala, cálculos en unidades coherentes y una interpretación de la zona probable.</p>
+  </details>
+  <a href="../ciencias/aplicaciones/index.html?materia=fisica#temas">Ver el catálogo de proyectos de Física →</a>
+</section>
+<!-- /PHYSICS-PROJECT-LINKS -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-tips">
   <div class="mb-md">
-    <div class="v2-sec-label text-accent">💡 Tips y errores</div>
-    <h2 class="v2-sec-title">Asegura tu puntaje ICFES</h2>
+    <div class="v2-sec-label text-accent">💡 Consejos</div>
+    <h2 class="v2-sec-title">Consejos para recordar</h2>
   </div>
 
   <div class="grid-2" style="margin-bottom:2rem;">
@@ -492,8 +495,9 @@
       <p>El <strong>hipocentro</strong> (o foco) es el punto dentro de la Tierra donde se origina el sismo. El <strong>epicentro</strong> es la proyección del hipocentro sobre la superficie terrestre, directamente encima. Los daños son mayores cerca del epicentro.</p>
     </div>
   </div>
-
-  <div class="v2-sec-label text-accent" style="margin-bottom:1rem;">❌ Errores frecuentes</div>
+</section>
+<section class="v2-section v2-wrap anim-scroll ph-common-errors" id="errores">
+  <h2 class="v2-sec-title">Errores comunes y mitos</h2>
   <div class="error-table-card">
     <div class="err-row">
       <div class="err-cell err-head err-bad">❌ Error frecuente</div>
@@ -515,6 +519,78 @@
 </section>
 
 <!-- ═══ QUIZ ═══ -->
+<!-- ═══ NAVEGACIÓN ═══ -->
+<div class="v2-wrap">
+  <hr class="v2-hr">
+  
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<!-- PHYSICS-PRACTICE -->
+<section class="ph-practice" id="reto-aplicacion">
+  <h3>Dos señales de un mismo sismo</h3>
+  <p>En un modelo uniforme, una estación está a 60 km del foco. Las ondas P viajan a 6 km/s y las S a 3 km/s. ¿Cuántos segundos después de las P llegan las S?</p>
+  <form data-ph-answer="10" data-ph-tolerance="0.001">
+    <label for="ph-respuesta">Tu respuesta en s</label>
+    <div class="ph-number-field">
+      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
+      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
+    </div>
+    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
+    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+  </form>
+  <details>
+    <summary>Necesito una pista</summary>
+    <p>Calcula cada tiempo con t = d/v y luego resta.</p>
+  </details>
+  <details>
+    <summary>Ver el procedimiento razonado</summary>
+    <ol>
+      <li>tP = 60/6 = 10 s.</li>
+      <li>tS = 60/3 = 20 s.</li>
+      <li>La diferencia de llegada es 20 − 10 = 10 s. La Tierra real requiere modelos más detallados.</li>
+    </ol>
+  </details>
+</section>
+<!-- /PHYSICS-PRACTICE -->
+<!-- PHYSICS-EXERCISES -->
+<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
+  <h3 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h3>
+  <div class="ph-ejercicios">
+    <article class="ph-ejercicio" id="ph-ej-1101-P1-C2-Q1" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
+      <p class="ph-ej-num">Ejercicio 1</p>
+      <p class="ph-ej-enunciado">Una onda mecánica, como una onda sísmica o el sonido, se caracteriza porque:</p>
+      <form class="ph-ej-form" novalidate>
+        <fieldset class="ph-ej-opciones">
+          <legend>Elige una opción</legend>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Puede propagarse en el vacío sin necesidad de partículas.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Necesita un medio material para propagarse y transporta energía sin transportar materia de forma neta.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Transporta materia a lo largo de toda su trayectoria.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Solo existe en medios gaseosos.</span></label>
+        </fieldset>
+        <div class="ph-ej-acciones">
+          <button type="submit" class="ph-btn">Comprobar respuesta</button>
+        </div>
+        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+      <details class="ph-ej-pista">
+        <summary>Ver una pista</summary>
+        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
+      </details>
+      <details class="ph-ej-solucion">
+        <summary>Ver la solución paso a paso</summary>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) Necesita un medio material para propagarse y transporta energía sin transportar materia de forma neta.</p>
+        <p>Las ondas mecánicas requieren un medio material (sólido, líquido o gas) para propagarse; transportan energía y momento lineal, pero no transportan materia de forma neta. Las ondas electromagnéticas sí pueden viajar en el vacío.</p>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- /PHYSICS-EXERCISES -->
+<!-- PHYSICS-ASSESSMENT-UI --><details class="ph-optional-review"><summary>Preguntas de repaso opcionales</summary><!-- /PHYSICS-ASSESSMENT-UI -->
 <section class="v2-section v2-wrap anim-scroll" id="sec-quiz">
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📝 Quiz ICFES</div>
@@ -546,86 +622,15 @@
     </div>
   </div>
 </section>
+<!-- PHYSICS-ASSESSMENT-UI --></details><!-- /PHYSICS-ASSESSMENT-UI -->
 
-<!-- ═══ NAVEGACIÓN ═══ -->
-<div class="v2-wrap">
-  <hr class="v2-hr">
-  
-</div>
-
-<!-- ═══ FOOTER ═══ -->
-<!-- PHYSICS-PRACTICE -->
-<section class="ph-practice" id="reto-aplicacion">
-  <p class="ph-kicker">AHORA USA LO QUE DESCUBRISTE</p>
-  <h2>Dos señales de un mismo sismo</h2>
-  <p>En un modelo uniforme, una estación está a 60 km del foco. Las ondas P viajan a 6 km/s y las S a 3 km/s. ¿Cuántos segundos después de las P llegan las S?</p>
-  <form data-ph-answer="10" data-ph-tolerance="0.001">
-    <label for="ph-respuesta">Tu respuesta en s</label>
-    <div class="ph-number-field">
-      <input id="ph-respuesta" name="valor" type="text" inputmode="decimal" required autocomplete="off" aria-describedby="ph-formato">
-      <button type="submit" class="ph-btn">Comprobar mi respuesta</button>
-    </div>
-    <p id="ph-formato" class="ph-input-help">Escribe el número sin separadores de miles. Puedes usar coma o punto decimal.</p>
-    <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
-  </form>
-  <details>
-    <summary>Necesito una pista</summary>
-    <p>Calcula cada tiempo con t = d/v y luego resta.</p>
-  </details>
-  <details>
-    <summary>Ver el procedimiento razonado</summary>
-    <ol>
-      <li>tP = 60/6 = 10 s.</li>
-      <li>tS = 60/3 = 20 s.</li>
-      <li>La diferencia de llegada es 20 − 10 = 10 s. La Tierra real requiere modelos más detallados.</li>
-    </ol>
-  </details>
-</section>
-<!-- /PHYSICS-PRACTICE -->
-<!-- PHYSICS-EXERCISES -->
-<section class="ph-practice ph-practice-list" id="ejercicios-propuestos" aria-labelledby="ejercicios-propuestos-titulo">
-  <p class="ph-kicker">PRACTICA A TU RITMO</p>
-  <h2 id="ejercicios-propuestos-titulo">Ejercicios propuestos</h2>
-  <p class="ph-lead">Resuelve cuando quieras y comprueba tu respuesta. Si la necesitas, abre una pista antes de mirar la solución paso a paso.</p>
-  <div class="ph-ejercicios">
-    <article class="ph-ejercicio" id="ph-ej-1101-P1-C2-Q1" data-ph-ejercicio data-tipo="opcion" data-respuesta="1">
-      <p class="ph-ej-num">Ejercicio 1</p>
-      <p class="ph-ej-enunciado">Una onda mecánica, como una onda sísmica o el sonido, se caracteriza porque:</p>
-      <form class="ph-ej-form" novalidate>
-        <fieldset class="ph-ej-opciones">
-          <legend>Elige una opción</legend>
-          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Puede propagarse en el vacío sin necesidad de partículas.</span></label>
-          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Necesita un medio material para propagarse y transporta energía sin transportar materia de forma neta.</span></label>
-          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Transporta materia a lo largo de toda su trayectoria.</span></label>
-          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1101-P1-C2-Q1-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Solo existe en medios gaseosos.</span></label>
-        </fieldset>
-        <div class="ph-ej-acciones">
-          <button type="submit" class="ph-btn">Comprobar respuesta</button>
-        </div>
-        <p class="ph-response" data-ph-feedback role="status" aria-live="polite" hidden></p>
-      </form>
-      <details class="ph-ej-pista">
-        <summary>Ver una pista</summary>
-        <p>Repasa la idea central del tema y descarta las opciones que confunden magnitudes, unidades o condiciones del proceso.</p>
-      </details>
-      <details class="ph-ej-solucion">
-        <summary>Ver la solución paso a paso</summary>
-        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) Necesita un medio material para propagarse y transporta energía sin transportar materia de forma neta.</p>
-        <p>Las ondas mecánicas requieren un medio material (sólido, líquido o gas) para propagarse; transportan energía y momento lineal, pero no transportan materia de forma neta. Las ondas electromagnéticas sí pueden viajar en el vacío.</p>
-      </details>
-    </article>
-  </div>
-</section>
-<!-- /PHYSICS-EXERCISES -->
-<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="ondas-y-sonido.html"><small>← Tema anterior</small>Ondas y Sonido</a><a href="naturaleza-de-la-luz.html"><small>Siguiente tema →</small>Naturaleza de la Luz</a></nav>
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence" aria-label="Continuar aprendiendo"><a href="ondas-y-sonido.html"><small>← Tema anterior</small>Ondas y Sonido</a><a href="naturaleza-de-la-luz.html"><small>Siguiente tema →</small>Naturaleza de la Luz</a><a href="index.html"><small>↑ Índice de la materia</small>Ver los temas</a></nav>
 </main>
 <footer class="vl-footer">
-  <div>
-    <strong>VirtualLab</strong>
-    <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
-  </div>
-  <a href="../index.html">Explorar las dos áreas ↑</a>
-</footer>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
 
 <!-- ═══ SCRIPTS ═══ -->
 <script>
@@ -995,6 +1000,7 @@
     quizFill.style.width = (qIndex / qData.length * 100) + '%';
     quizCnt.textContent  = `Pregunta ${qIndex + 1} de ${qData.length}`;
     qText.textContent    = d.q;
+    window.actualizarAyudaDelEjercicio?.(d);
     qOpts.innerHTML      = '';
     const ltrs = ['A','B','C','D'];
     d.opts.forEach((o, i) => {

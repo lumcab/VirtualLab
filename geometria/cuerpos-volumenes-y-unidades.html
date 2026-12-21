@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Tercer período · Sólidos y cuerpos redondos</p>
             <h1>Cuerpos, volúmenes y unidades</h1>
             <p class="n9-deck">Distingue área lateral, área total y volumen, y convierte capacidad y volumen con unidades consistentes.</p>
+            <ul class="vl-topic-points"><li>Prismas y cilindros</li><li>Pirámides y conos</li><li>Esfera</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>Cada litro ocupa 1000 cm³.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-volumen">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Dos envases con el mismo volumen necesitan la misma cantidad de material?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Pueden requerir áreas superficiales distintas. El volumen describe lo que cabe y el área describe la superficie.</p></details>
@@ -73,7 +74,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Estima la capacidad de una caja</h2><p>Una caja con medidas interiores de 4 dm por 3 dm por 2 dm contiene 24 dm³, equivalentes a 24 L.</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">V del prisma o cilindro = A de la base × altura</p><p>Usa unidades compatibles. Por ejemplo, cm² por cm da cm³.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>Misma altura, distintas bases</h2>
@@ -105,8 +107,38 @@
             </section>
           </div>
         </section>
-
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="n9-section n9-lab" id="simulador-volumen" data-vl-laboratory data-noveno-visual="volumen" hidden>
+          <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Aumenta la altura del prisma</h2><p>Conserva la base de 4 cm por 3 cm. Predice si la capacidad se duplica al duplicar solo la altura.</p></div>
+          <div class="n9-panel n9-visual-panel">
+            <div class="n9-volume-stage" aria-hidden="true"><i></i></div>
+            <div class="n9-control"><label for="visual-h">Altura en cm <output for="visual-h"></output></label><input id="visual-h" name="h" type="range" min="1" max="8" value="3"></div>
+            <div class="n9-visual-choices"></div>
+            <p class="n9-live" data-visual-result role="status"></p>
+          </div>
+        </section>
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Volumen de cuerpos geométricos</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="P_f2TtpgyTA">
+    <iframe title="Volumen de cuerpos geométricos" src="https://www.youtube-nocookie.com/embed/P_f2TtpgyTA?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=P_f2TtpgyTA" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Dibuja un prisma o cilindro, aumenta únicamente la altura y predice el factor de cambio de su volumen.</p><div class="vl-simulation-frame" data-geogebra-app="3d" role="region" aria-label="Graficadora 3D · GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/3d?lang=es" target="_blank" rel="noopener">Abrir Graficadora 3D · GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Dos envases para la misma capacidad</summary><p>¿Qué medidas deben tener una caja y un cilindro para contener cerca de un litro?</p><p><strong>Materiales.</strong> Cartulina, regla, papel y calculadora. Trabaja con dimensiones interiores de un modelo.</p><ol><li>Convierte un litro a centímetros cúbicos. Diseña una caja rectangular con esa capacidad.</li><li>Elige un radio para un cilindro y estima su altura. Comprueba el volumen con las medidas redondeadas.</li><li>Compara el error relativo frente al litro y explica qué cambia si se miden dimensiones exteriores en vez de interiores.</li></ol><p><strong>Entrega.</strong> Bocetos acotados, volúmenes con unidades y una propuesta de ajuste.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#geometria">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Comprueba que todas las medidas estén en la misma unidad antes de hallar el volumen.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Las unidades cuadradas miden superficie. Un volumen necesita unidades cúbicas.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -190,18 +222,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../geometria/circunferencia-y-circulo.html">← Circunferencia y círculo</a>
-          <a href="../geometria/razones-trigonometricas.html">Razones trigonométricas →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="circunferencia-y-circulo.html"><small>← Tema anterior de Noveno</small>Circunferencia y círculo</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Geometría</a><a href="razones-trigonometricas.html"><small>Siguiente tema de Noveno →</small>Razones trigonométricas</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

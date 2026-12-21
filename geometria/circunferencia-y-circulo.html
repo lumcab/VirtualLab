@@ -13,8 +13,11 @@
     <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/noveno-periodo-1.js"></script>
     <script defer src="../js/noveno.js"></script>
-  </head>
-  <body class="vl-page">
+  <link rel="stylesheet" href="../css/fisica-lab.css">
+<script defer src="../js/fisica-video.js"></script>
+<script defer src="../js/recursos-interactivos.js"></script>
+</head>
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -32,6 +35,7 @@
             <p class="n9-kicker">Noveno · Segundo período · Círculos y circunferencias</p>
             <h1>Circunferencia y círculo</h1>
             <p class="n9-deck">Distingue borde y región, interpreta cuerdas y tangentes y calcula longitudes o áreas circulares.</p>
+            <ul class="vl-topic-points"><li>Partes</li><li>Tangente y secante</li><li>Longitud y área</li></ul>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
               <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
               <a href="#laboratorio">Ir al laboratorio ↓</a>
@@ -43,10 +47,7 @@
             <figcaption>El diámetro es una cuerda que cruza por el centro.</figcaption>
           </figure>
         </header>
-        <nav class="n9-jump" aria-label="Secciones de la lección">
-          <a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a>
-          <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
-        </nav>
+        <nav class="n9-jump" aria-label="Secciones de la lección"><a href="#mision">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#formulas">Fórmulas</a><a href="#laboratorio">Experimenta</a><a href="#simulador-circulo">Simulador</a><a href="#video">Video</a><a href="#recurso-avanzado">Recurso avanzado</a><a href="#proyecto-relacionado">Proyecto</a><a href="#consejos">Consejos</a><a href="#errores">Errores comunes</a><a href="#evaluacion">¿Entendiste el tema?</a></nav>
         <section class="n9-section n9-card n9-entry" id="mision">
           <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Qué se duplica y qué se cuadruplica si el radio se duplica?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>La longitud de la circunferencia se duplica. El área del círculo se cuadruplica.</p></details>
@@ -75,7 +76,8 @@
           <p class="study-label">💡 Ejemplo guiado</p><h2>Sendero circular</h2><p>Un jardín de radio 5 m necesita borde y césped. Su borde mide 10π m. El césped cubre 25π m².</p>
           
         </section>
-        <section class="n9-section n9-lab" id="laboratorio">
+        <section class="vl-topic-support" id="formulas"><h2>Fórmulas del tema</h2><p class="vl-guide-formula">L = 2πr · A = πr²</p><p>r representa el radio. La longitud se expresa en unidades lineales y el área en unidades cuadradas.</p></section>
+<section class="n9-section n9-lab" id="laboratorio">
           <div class="n9-lab-copy">
             <p class="n9-kicker">Laboratorio de casos</p>
             <h2>Del círculo al sector</h2>
@@ -107,7 +109,7 @@
             </section>
           </div>
         </section>
-        <section class="n9-section n9-lab" data-noveno-visual="circulo" hidden>
+        <section class="n9-section n9-lab" id="simulador-circulo" data-vl-laboratory data-noveno-visual="circulo" hidden>
           <div class="n9-lab-copy"><p class="n9-kicker">Simulador</p><h2>Aumenta el radio</h2><p>Compara el borde y la superficie. ¿Qué pasa con ambos cuando se duplica el radio?</p></div>
           <div class="n9-panel n9-visual-panel">
             <div class="n9-disk-stage" aria-hidden="true"><div class="n9-disk"><span>r</span></div></div>
@@ -116,7 +118,29 @@
             <p class="n9-live" data-visual-result role="status"></p>
           </div>
         </section>
-        <section class="n9-section" id="ejercicios-propuestos">
+        <section class="ph-section ph-video-section" id="video">
+  <p class="ph-kicker">CLASE EN VIDEO</p>
+  <h2>Perímetro y área del círculo</h2>
+  <p class="ph-lead">Recurso externo para repasar el tema.</p>
+  <div class="ph-video-wrap" data-video-id="T1jY-02OFKI">
+    <iframe title="Perímetro y área del círculo" src="https://www.youtube-nocookie.com/embed/T1jY-02OFKI?rel=0&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="ph-video-access">
+    <a class="ph-btn" href="https://www.youtube.com/watch?v=T1jY-02OFKI" target="_blank" rel="noopener">Abrir video en YouTube ↗</a>
+    <p data-video-help>El reproductor está integrado en la lección. Si no carga, abre el video en YouTube. Necesitas conexión a internet.</p>
+  </div>
+</section>
+<section class="vl-topic-support" id="recurso-avanzado"><h2>Simulación avanzada</h2><p>Construye círculos de radios 2, 4 y 6. Compara la longitud del borde y el área. Comprueba cómo cambian al duplicar el radio.</p><div class="vl-simulation-frame" data-geogebra-app="graphing" role="region" aria-label="GeoGebra"><p role="status">La calculadora se carga al llegar a esta sección.</p></div><p><a href="https://www.geogebra.org/graphing?lang=es" target="_blank" rel="noopener">Abrir GeoGebra en otra pestaña ↗</a></p></section>
+<section class="vl-topic-support" id="proyecto-relacionado"><h2>Proyectos e investigación</h2>
+<details class="vl-noveno-project"><summary>Diseña un jardín circular</summary><p>¿Cuánta cerca y cuánta superficie cambian si duplicas el radio?</p><p><strong>Materiales.</strong> Compás, regla y papel cuadriculado.</p><ol><li>Dibuja dos diseños a la misma escala con radios de 2 y 4 m. Indica cuál magnitud corresponde al borde y cuál a la superficie.</li><li>Calcula la cerca necesaria y el área de cada diseño. Anota un valor exacto con π y una aproximación.</li><li>Con un límite de 20 m de cerca, estima el radio máximo y comprueba si cabe en un espacio cuadrado de 8 m de lado.</li></ol><p><strong>Entrega.</strong> Dos planos y una tabla de longitudes y áreas con una recomendación justificada.</p></details>
+<a href="../areas/matematicas/aplicaciones.html#geometria">Ver el catálogo de proyectos del área →</a></section>
+<section class="vl-topic-support" id="consejos"><h2>Consejos para recordar</h2><p>Distingue radio y diámetro antes de elegir la fórmula.</p></section>
+<section class="vl-topic-support" id="errores"><h2>Errores comunes</h2><p>Usar el diámetro como si fuera el radio duplica la longitud calculada y cuadruplica el área.</p></section>
+<!-- PHYSICS-ASSESSMENT-UI --><section class="ph-entry ph-assessment vl-topic-support" id="evaluacion" aria-labelledby="evaluacion-titulo">
+<h2 id="evaluacion-titulo">¿Entendiste el tema?</h2>
+<p>Intenta cada ejercicio. Abre una pista si la necesitas y luego compara tu razonamiento con la solución.</p>
+<!-- /PHYSICS-ASSESSMENT-UI -->
+<section class="n9-section" id="ejercicios-propuestos">
           <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
@@ -217,18 +241,14 @@
             </article>
           </div>
         </section>
-        <nav class="n9-section n9-next" aria-label="Continuar la ruta">
-          <a href="../geometria/semejanza-y-escala.html">← Semejanza y Escala</a>
-          <a href="../geometria/cuerpos-volumenes-y-unidades.html">Cuerpos, volúmenes y unidades →</a>
-        </nav>
+
+<!-- PHYSICS-ASSESSMENT-UI --></section><!-- /PHYSICS-ASSESSMENT-UI -->
+<nav class="vl-sequence vl-noveno-route" aria-label="Continuar en Noveno"><a href="semejanza-y-escala.html"><small>← Tema anterior de Noveno</small>Semejanza y Escala</a><a href="index.html#noveno"><small>↑ Temas de Noveno</small>Geometría</a><a href="cuerpos-volumenes-y-unidades.html"><small>Siguiente tema de Noveno →</small>Cuerpos, volúmenes y unidades</a></nav>
       </article>
     </main>
     <footer class="vl-footer">
-      <div>
-        <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
-      </div>
-      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
+      <div><strong>VirtualLab</strong><p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p></div>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

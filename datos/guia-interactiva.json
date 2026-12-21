@@ -1,0 +1,482 @@
+{
+  "proporcionalidad-directa-e-inversa": {
+    "opening": "¿El doble de estudiantes siempre necesita el doble de tiempo para terminar una tarea?",
+    "formula": "y = kx · y = k/x",
+    "criterion": "En la relación directa comprueba que y/x sea constante para x ≠ 0. En la inversa, comprueba que xy sea constante.",
+    "error": "Una relación creciente puede tener un valor inicial. Si el precio incluye envío fijo, duplicar la cantidad comprada no duplica necesariamente el total.",
+    "control": "Compara cuántos equipos trabajan en una tarea de 24 horas-equipo, suponiendo un rendimiento constante.",
+    "cases": [
+      [
+        "2 equipos",
+        "24 ÷ 2 = 12 horas"
+      ],
+      [
+        "3 equipos",
+        "24 ÷ 3 = 8 horas"
+      ],
+      [
+        "6 equipos",
+        "24 ÷ 6 = 4 horas"
+      ]
+    ],
+    "hint": "Calcula primero el costo de un lápiz y úsalo como razón constante.",
+    "video": {
+      "id": "iNRJ-ce2bZA",
+      "titulo": "Proporcionalidad directa e inversa",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      2000,
+      6000,
+      8000
+    ]
+  },
+  "lenguaje-algebraico-y-polinomios": {
+    "opening": "¿Cómo escribirías el costo de una salida antes de saber cuántas personas van?",
+    "formula": "a(b + c) = ab + ac",
+    "criterion": "Sustituye cada variable por el valor dado y conserva el orden de las operaciones. Al simplificar, combina coeficientes solo si coincide toda la parte literal.",
+    "error": "En 2(x + 3), el 2 multiplica ambos sumandos. El resultado es 2x + 6.",
+    "control": "Cambia el número de viajeros x. El transporte cuesta $4.000 por viajero y hay un cargo fijo de $3.000.",
+    "cases": [
+      [
+        "1 viajero",
+        "4.000 × 1 + 3.000 = $7.000"
+      ],
+      [
+        "3 viajeros",
+        "4.000 × 3 + 3.000 = $15.000"
+      ],
+      [
+        "6 viajeros",
+        "4.000 × 6 + 3.000 = $27.000"
+      ]
+    ],
+    "hint": "Reemplaza todas las apariciones de x por 5 antes de operar.",
+    "video": {
+      "id": "xZA33hasRRM",
+      "titulo": "Introducción a los polinomios",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      12,
+      20,
+      32
+    ]
+  },
+  "productos-notables-y-factorizacion": {
+    "opening": "Si el lado de un cuadrado crece 2 cm, ¿por qué su área aumenta en más de 4 cm²?",
+    "formula": "(a + b)² = a² + 2ab + b² · a² − b² = (a − b)(a + b)",
+    "criterion": "Elige la identidad según el patrón. Multiplica los factores para comprobar que recuperas la expresión original.",
+    "error": "Al desarrollar (a + b)² aparecen dos rectángulos de área ab. Omitirlos da una expresión distinta.",
+    "control": "Aumenta en 2 cm el lado a de un cuadrado. Compara el área agregada, que es 4a + 4.",
+    "cases": [
+      [
+        "a = 2 cm",
+        "Área nueva: 16 cm². Aumento: 12 cm²."
+      ],
+      [
+        "a = 4 cm",
+        "Área nueva: 36 cm². Aumento: 20 cm²."
+      ],
+      [
+        "a = 6 cm",
+        "Área nueva: 64 cm². Aumento: 28 cm²."
+      ]
+    ],
+    "hint": "Escribe 16 como un cuadrado y compáralo con la identidad de diferencia de cuadrados.",
+    "video": {
+      "id": "kUFTSEMkR9w",
+      "titulo": "Productos notables y diferencia de cuadrados",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      2,
+      8,
+      16
+    ]
+  },
+  "funciones-racionales-y-restricciones": {
+    "opening": "Si cancelas un factor en una fracción algebraica, ¿recuperas todos los valores de x?",
+    "formula": "f(x) = P(x)/Q(x), con Q(x) ≠ 0",
+    "criterion": "Encuentra los ceros del denominador original antes de cancelar factores.",
+    "error": "Simplificar (x² − 9)/(x − 3) a x + 3 permite calcular otros puntos. En x = 3 la expresión original sigue indefinida.",
+    "control": "Evalúa (x² − 9)/(x − 3) cerca de x = 3 y en ese punto.",
+    "cases": [
+      [
+        "x = 2,9",
+        "La expresión vale 5,9."
+      ],
+      [
+        "x = 3",
+        "El denominador es cero. Hay un hueco."
+      ],
+      [
+        "x = 3,1",
+        "La expresión vale 6,1."
+      ]
+    ],
+    "hint": "Iguala el denominador a cero y despeja x.",
+    "video": {
+      "id": "fY0uCGpQGEw",
+      "titulo": "Dominio, rango y gráfica de una función racional",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      -3,
+      0,
+      1
+    ]
+  },
+  "limites-y-continuidad": {
+    "opening": "¿Puede una gráfica tener un hueco y aun así mostrar a qué altura se acerca?",
+    "formula": "lim(x → a) f(x) = f(a), si f es continua en a",
+    "criterion": "Comprueba la aproximación por izquierda y derecha y compara con el valor en el punto.",
+    "error": "El valor en el punto y el límite pueden ser distintos. Para decidir continuidad hacen falta ambos.",
+    "control": "Para x ≠ 2 usa f(x) = 3x + 2. En x = 2 se definió f(2) = 1.",
+    "cases": [
+      [
+        "x = 1,99",
+        "f(x) = 7,97. La rama izquierda se acerca a 8."
+      ],
+      [
+        "x = 2",
+        "f(2) = 1."
+      ],
+      [
+        "x = 2,01",
+        "f(x) = 8,03. La rama derecha se acerca a 8."
+      ]
+    ],
+    "hint": "La función de la pregunta es un polinomio. Usa su continuidad en 2.",
+    "video": {
+      "id": "0E_0i3gQ960",
+      "titulo": "Límites y continuidad",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      2,
+      5,
+      6
+    ]
+  },
+  "derivadas-y-tasas-de-cambio": {
+    "opening": "¿Cómo estima un velocímetro lo rápido que vas en un instante?",
+    "formula": "Tasa media = Δy/Δx · Si f(x) = xⁿ, f′(x) = nxⁿ⁻¹",
+    "criterion": "Usa la tasa media entre dos puntos distintos. Si buscas la tasa instantánea, toma el límite cuando la separación tiende a cero.",
+    "error": "La altura de una gráfica expresa el valor de la función. La pendiente de la tangente expresa su tasa de cambio.",
+    "control": "Acerca el segundo punto a x = 4 en la gráfica de f(x) = x². Compara las pendientes de las secantes.",
+    "cases": [
+      [
+        "h = 1",
+        "(25 − 16) ÷ 1 = 9"
+      ],
+      [
+        "h = 0,5",
+        "(20,25 − 16) ÷ 0,5 = 8,5"
+      ],
+      [
+        "h = 0,1",
+        "(16,81 − 16) ÷ 0,1 = 8,1"
+      ]
+    ],
+    "hint": "Aplica la regla de la potencia a x² y luego sustituye x = 4.",
+    "video": {
+      "id": "n-RZqlkAkyc",
+      "titulo": "La derivada como razón de cambio",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      2,
+      4,
+      16
+    ]
+  },
+  "area-y-acumulacion-introduccion-a-la-integral": {
+    "opening": "Si conoces la rapidez durante cada tramo de un recorrido, ¿cómo reconstruyes la distancia total?",
+    "formula": "Área del rectángulo = base × altura · ∫ₐᵇ f(x) dx = F(b) − F(a), si F′ = f",
+    "criterion": "Suma cada aporte. Multiplicar segundos por metros por segundo produce metros.",
+    "error": "Con velocidad negativa, el área con signo representa desplazamiento. Para distancia recorrida usa la rapidez.",
+    "control": "El móvil recorre los primeros 2 s a 3 m/s y luego avanza a 5 m/s. Cambia el tiempo total de observación.",
+    "cases": [
+      [
+        "2 s",
+        "Distancia: 3 × 2 = 6 m."
+      ],
+      [
+        "4 s",
+        "Distancia: 6 + 5 × 2 = 16 m."
+      ],
+      [
+        "6 s",
+        "Distancia: 6 + 5 × 4 = 26 m."
+      ]
+    ],
+    "hint": "La gráfica de rapidez constante forma un rectángulo. Identifica su base y su altura.",
+    "video": {
+      "id": "TocqVkBzDrA",
+      "titulo": "Introducción a las integrales definidas",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      5,
+      6,
+      11
+    ]
+  },
+  "media-mediana-y-moda": {
+    "opening": "¿Un solo dato muy grande puede cambiar lo que llamamos un valor típico?",
+    "formula": "Media = suma de los datos ÷ número de datos",
+    "criterion": "Para hallar la mediana, ordena primero los datos. Para hallar la moda, cuenta sus frecuencias.",
+    "error": "El valor mayor de la lista es su máximo. Solo será moda si alcanza la mayor frecuencia.",
+    "control": "Conserva los cuatro primeros datos 1, 4, 5 y 8. Cambia el último y compara media y mediana.",
+    "cases": [
+      [
+        "Último dato: 8",
+        "Media: 5,2. Mediana: 5. Moda: 8."
+      ],
+      [
+        "Último dato: 12",
+        "Media: 6. Mediana: 5. Cada dato aparece una vez."
+      ],
+      [
+        "Último dato: 42",
+        "Media: 12. Mediana: 5. El extremo altera mucho la media."
+      ]
+    ],
+    "hint": "Con cinco datos ordenados hay dos a cada lado de la mediana.",
+    "video": {
+      "id": "dfxCsCZ1c3A",
+      "titulo": "Medidas de tendencia central",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      4,
+      6,
+      12
+    ]
+  },
+  "probabilidad-condicional-e-independencia": {
+    "opening": "¿Un dato nuevo puede cambiar la probabilidad de un resultado que ya ocurrió?",
+    "formula": "P(A | B) = P(A ∩ B)/P(B), si P(B) > 0",
+    "criterion": "Usa como denominador los casos que cumplen la información dada. Para comprobar independencia compara P(A | B) con P(A).",
+    "error": "Usar todos los resultados como denominador ignora la condición. Primero reduce el universo a los casos compatibles con la pista.",
+    "control": "Se elige al azar un número del 1 al 10. Cambia la condición y calcula la probabilidad de que sea mayor que 6.",
+    "cases": [
+      [
+        "Sin condición",
+        "4 de 10: 7, 8, 9 o 10."
+      ],
+      [
+        "Sabemos que es par",
+        "2 de 5: 8 o 10."
+      ],
+      [
+        "Sabemos que es múltiplo de 3",
+        "1 de 3: solo 9."
+      ]
+    ],
+    "hint": "Cuenta únicamente los números del 1 al 10 que cumplen la condición.",
+    "video": {
+      "id": "shhh00-VHYA",
+      "titulo": "Probabilidad condicional e independencia de sucesos",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      2,
+      6,
+      10
+    ]
+  },
+  "poblacion-muestra-y-sesgos": {
+    "opening": "¿Encuestar a cien personas puede representar peor al colegio que encuestar a cuarenta?",
+    "formula": "",
+    "criterion": "Define a quién quieres conocer, quién tuvo oportunidad de participar y cómo se hizo la pregunta.",
+    "error": "Una muestra numerosa puede dejar fuera a un grupo importante. Revisa cómo se eligió antes de generalizar.",
+    "control": "Quieres saber cómo llega el estudiantado al colegio. Elige un método de encuesta y compara su alcance.",
+    "cases": [
+      [
+        "Solo al llegar a pie",
+        "La muestra excluye a quienes llegan en bus, bicicleta u otro medio."
+      ],
+      [
+        "Sorteo en cada grado",
+        "Todos los grados pueden quedar representados. Conviene revisar también quién no respondió."
+      ],
+      [
+        "Formulario voluntario",
+        "Responden quienes ven el formulario y quieren participar. Puede haber sesgo de autoselección."
+      ]
+    ],
+    "hint": "Distingue a todas las personas de interés de las personas que sí respondieron.",
+    "video": {
+      "id": "MlR_GeB2i2k",
+      "titulo": "Población, muestra y técnicas de muestreo",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      160,
+      200,
+      240
+    ]
+  },
+  "perimetros-y-areas": {
+    "opening": "Dos corrales usan la misma cantidad de cerca. ¿Tienen el mismo espacio por dentro?",
+    "formula": "P del rectángulo = 2(b + h) · A del rectángulo = bh · A del triángulo = bh/2",
+    "criterion": "Identifica si necesitas medir el borde o cubrir la superficie. Para un triángulo, usa la altura perpendicular a la base.",
+    "error": "Un lado inclinado solo sirve como altura si es perpendicular a la base elegida.",
+    "control": "Mantén el perímetro en 20 m y cambia las dimensiones del corral rectangular.",
+    "cases": [
+      [
+        "2 m × 8 m",
+        "Área: 16 m²."
+      ],
+      [
+        "3 m × 7 m",
+        "Área: 21 m²."
+      ],
+      [
+        "5 m × 5 m",
+        "Área: 25 m²."
+      ]
+    ],
+    "hint": "Multiplica base por altura y compara el triángulo con un rectángulo de esas dimensiones.",
+    "video": {
+      "id": "Jpqi5xL05DU",
+      "titulo": "Áreas y perímetros de figuras planas",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      13,
+      26,
+      40
+    ]
+  },
+  "radianes-y-funciones-trigonometricas": {
+    "opening": "¿Qué información sobre una vuelta puedes leer en las coordenadas de un punto?",
+    "formula": "π rad = 180° · (x, y) = (cos θ, sen θ) en el círculo unitario",
+    "criterion": "Identifica primero si el ángulo está en grados o radianes. En radio 1, lee coseno en el eje horizontal y seno en el vertical.",
+    "error": "En π/2 el punto está arriba del centro, en (0, 1). Por tanto, cos(π/2) = 0 y sen(π/2) = 1.",
+    "control": "Desplaza el punto a otro ángulo del círculo unitario. Compara su altura y su posición horizontal.",
+    "cases": [
+      [
+        "0 rad",
+        "(1, 0)"
+      ],
+      [
+        "π/2 rad",
+        "(0, 1)"
+      ],
+      [
+        "π rad",
+        "(−1, 0)"
+      ]
+    ],
+    "hint": "Ubica el punto en el extremo derecho del círculo y lee su coordenada horizontal.",
+    "video": {
+      "id": "VYz2D0fQ_yc",
+      "titulo": "Círculo unitario en radianes",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      -1,
+      0,
+      2
+    ]
+  },
+  "leyes-del-seno-y-del-coseno": {
+    "opening": "Si conoces dos lados de un triángulo, ¿cuánto cambia el tercero al abrir el ángulo entre ellos?",
+    "formula": "a/sen A = b/sen B = c/sen C · c² = a² + b² − 2ab cos C",
+    "criterion": "Cada ángulo se empareja con su lado opuesto. Con dos lados y el ángulo comprendido, usa la ley del coseno.",
+    "error": "Para la ley del coseno con a y b, el ángulo C es el que forman esos dos lados y queda frente a c.",
+    "control": "Conserva a = 3 m y b = 4 m. Cambia el ángulo entre los lados y observa la longitud del tercero.",
+    "cases": [
+      [
+        "C = 60°",
+        "c = √13 m ≈ 3,61 m"
+      ],
+      [
+        "C = 90°",
+        "c = 5 m"
+      ],
+      [
+        "C = 120°",
+        "c = √37 m ≈ 6,08 m"
+      ]
+    ],
+    "hint": "En un triángulo plano, los ángulos interiores suman 180°.",
+    "video": {
+      "id": "XahSUsyTBhs",
+      "titulo": "Introducción a la ley de senos y cosenos",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      50,
+      60,
+      110
+    ]
+  },
+  "distancia-punto-medio-y-rectas": {
+    "opening": "¿El punto medio de dos lugares en un mapa se puede encontrar sin medir con una regla?",
+    "formula": "M = ((x₁ + x₂)/2, (y₁ + y₂)/2) · d = √((x₂ − x₁)² + (y₂ − y₁)²)",
+    "criterion": "Promedia las coordenadas para encontrar la ubicación intermedia. Usa las diferencias de coordenadas cuando quieras una distancia.",
+    "error": "Restar coordenadas describe un desplazamiento. Para ubicar el punto medio suma y divide entre dos en ambos ejes.",
+    "control": "Fija A en (2, 1). Cambia la ubicación de B y observa el punto medio.",
+    "cases": [
+      [
+        "B = (4, 1)",
+        "M = (3, 1)"
+      ],
+      [
+        "B = (8, 5)",
+        "M = (5, 3)"
+      ],
+      [
+        "B = (−2, 5)",
+        "M = (0, 3)"
+      ]
+    ],
+    "hint": "La coordenada x del punto medio solo usa las dos coordenadas x.",
+    "video": {
+      "id": "GTbjQ-9gScQ",
+      "titulo": "Distancia y punto medio en el plano cartesiano",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      3,
+      6,
+      10
+    ]
+  },
+  "secciones-conicas": {
+    "opening": "¿Qué figuras aparecen al cortar un cono en distintos ángulos?",
+    "formula": "(x − h)² + (y − k)² = r²",
+    "criterion": "En una circunferencia, (h, k) es el centro y r es la distancia positiva a cualquier punto de la curva.",
+    "error": "En la ecuación estándar aparece r². Para obtener el radio hay que sacar la raíz cuadrada positiva.",
+    "control": "Conserva el centro en el origen. Cambia el valor del lado derecho de la ecuación x² + y² = r².",
+    "cases": [
+      [
+        "r² = 4",
+        "Radio: 2 unidades."
+      ],
+      [
+        "r² = 25",
+        "Radio: 5 unidades."
+      ],
+      [
+        "r² = 49",
+        "Radio: 7 unidades."
+      ]
+    ],
+    "hint": "Busca el número positivo que, al elevarlo al cuadrado, produce 49.",
+    "video": {
+      "id": "PGoRkEw3A1k",
+      "titulo": "Las cuatro secciones cónicas",
+      "descripcion": "Recurso externo para repasar la explicación."
+    },
+    "distractors": [
+      14,
+      24.5,
+      49
+    ]
+  }
+}
