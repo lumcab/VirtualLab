@@ -15,6 +15,7 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/fisica-video.js"></script>
     <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
   <body class="vl-page">
@@ -28,22 +29,55 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-start science-lesson quimica">
+      <article class="vl-start science-lesson science-study-route quimica">
         <a class="index-back" href="index.html#clasificacion-materia">← Química · Sexto</a>
         <header class="science-hero">
           <div class="science-hero-copy">
             <p class="science-course">Química · Sexto · Período 4</p>
             <h1>Clasificación de la materia</h1>
             <p>Aprende a identificar sustancias y mezclas. Escoge cómo separar componentes según el tamaño, la solubilidad o el cambio de estado.</p>
-            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+            <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+              <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+              <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <figure><img src="../assets/ciencias/sexto-mezclas.webp" alt="Tres vasos de laboratorio con agua, una capa de aceite y arena sedimentada." fetchpriority="high"></figure>
         </header>
         <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
         </nav>
-        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2 id="pregunta-titulo">¿Cómo recuperamos la arena de un vaso y la sal de otro?</h2>
+          <p>Imagina un vaso con arena y agua y otro con sal completamente disuelta. Predice qué quedaría en el filtro y qué pasaría con el agua en los dos casos.</p>
+          <details><summary>Comprueba tu primera explicación</summary><p>Un filtro retiene granos de arena de tamaño adecuado al papel. La sal disuelta pasa junto con el agua. Si se evapora el agua, la sal puede quedar en forma de cristales.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Distinguir elementos, compuestos y mezclas, identificar fases y elegir procedimientos de separación según la evidencia.</p></aside>
+      </section>
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <p class="study-label">📖 Teoría</p>
+        <h2 id="conceptos-titulo">De qué está hecha una muestra</h2>
+        <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales"><button type="button" class="v2-tab active" data-tab="concepto-1">💡 Elementos</button>
+      <button type="button" class="v2-tab" data-tab="concepto-2">🔍 Compuestos</button>
+      <button type="button" class="v2-tab" data-tab="concepto-3">📌 Mezclas homogéneas</button>
+      <button type="button" class="v2-tab" data-tab="concepto-4">🧩 Mezclas heterogéneas</button>
+      <button type="button" class="v2-tab" data-tab="concepto-5">💡 Coloides</button>
+      <button type="button" class="v2-tab" data-tab="concepto-6">🔍 Métodos de separación</button>
+      <button type="button" class="v2-tab" data-tab="concepto-7">📌 Sustancias de uso cotidiano</button></div>
+        <div class="science-theory-panels"><section class="science-theory-card" id="concepto-1"><h3>💡 Elementos</h3><p>Un elemento está definido por un solo tipo de átomo. En el cobre metálico puro todos son átomos de cobre. O₂ también corresponde a un elemento, porque sus dos átomos son del mismo tipo.</p></section>
+      <section class="science-theory-card" id="concepto-2"><h3>🔍 Compuestos</h3><p>Un compuesto tiene elementos unidos químicamente en proporciones definidas. En el agua pura, H₂O, por cada átomo de oxígeno hay dos de hidrógeno.</p></section>
+      <section class="science-theory-card" id="concepto-3"><h3>📌 Mezclas homogéneas</h3><p>Tienen composición uniforme en la escala que se considera. Cuando una porción pequeña de sal se disuelve por completo en agua, se obtiene una solución.</p></section>
+      <section class="science-theory-card" id="concepto-4"><h3>🧩 Mezclas heterogéneas</h3><p>Presentan regiones de composición diferente. Agua y aceite pueden formar dos capas; arena en agua puede sedimentar, dejando granos en el fondo.</p></section>
+      <section class="science-theory-card" id="concepto-5"><h3>💡 Coloides</h3><p>Contienen partículas dispersas que pueden permanecer suspendidas y dispersar la luz. La leche es un ejemplo de emulsión, un tipo de coloide que puede verse uniforme a simple vista.</p></section>
+      <section class="science-theory-card" id="concepto-6"><h3>🔍 Métodos de separación</h3><p>La filtración y el tamizado aprovechan tamaños distintos. La decantación usa la separación en capas o el sedimento. Evaporación y destilación aprovechan diferencias de volatilidad; la destilación recupera un líquido al condensar su vapor.</p></section>
+      <section class="science-theory-card" id="concepto-7"><h3>📌 Sustancias de uso cotidiano</h3><p>La composición ayuda a decidir qué se puede hacer con una muestra. Conserva el rótulo de productos domésticos, sigue las instrucciones de uso y evita mezclar productos de limpieza.</p></section></div>
+      </section>
+      <section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+        <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">Agua con arena y sal disuelta</h2><p>Primero la filtración retiene la arena y deja pasar el agua salada. Después, si se busca recuperar la sal, se puede evaporar el agua. Para recuperar también el agua habría que recoger el vapor y condensarlo en una separación por destilación.</p></div>
+        <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>Antes de elegir un método, decide qué componente quieres recuperar y qué diferencia física permite separarlo.</p></aside>
+      </section>
+      <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
         <script type="application/json" data-lab-config>{"kind": "guided", "title": "Recupera el componente pedido", "intro": "Cada misión cambia qué quieres recuperar. Selecciona una técnica y comprueba qué fracción obtienes en cada paso.", "fallback": "Filtra la arena para separarla del agua. Si hay sal disuelta, la filtración no la retiene. Puedes dejar evaporar el agua para recuperar la sal o recoger el vapor condensado para recuperar también el agua.", "selector": "Mezcla y producto que quieres recuperar", "cases": [{"name": "Agua y arena · recuperar arena", "symbol": "A", "clue": "Los granos de arena se ven y son más grandes que los poros del papel.", "ending": "Misión completada. Tienes arena retenida y un filtrado separado.", "steps": [{"prompt": "¿Qué método separa los granos del líquido?", "correct": 2, "record": "La arena queda retenida", "choices": [["Evaporación", "El agua se iría, pero para retener granos con el papel existe una técnica más directa."], ["Destilación", "Podrías recuperar el líquido, pero esta misión pide separar arena con un filtro."], ["Filtración", "La arena queda en el papel y el agua atraviesa el filtro."]]}, {"prompt": "¿El filtrado es necesariamente potable?", "correct": 0, "record": "Filtrado separado: potabilidad sin comprobar", "choices": [["No; puede contener sustancias disueltas", "Separar un sólido visible no basta para saber si el agua es potable."], ["Sí; si se ve claro siempre es potable", "La claridad no permite detectar todas las sustancias o contaminantes."]]}], "visuals": ["sand", "filter", "sand-separated"]}, {"name": "Agua con sal · recuperar los dos", "symbol": "B", "clue": "La sal está disuelta. La mezcla se ve uniforme y se quieren conservar tanto la sal como el agua.", "ending": "Misión completada. Un recipiente conserva la sal y otro recibe el agua condensada.", "steps": [{"prompt": "¿Qué técnica aprovecha que el agua pasa a vapor antes que la sal?", "correct": 1, "record": "El agua se separa como vapor", "choices": [["Filtración", "La sal disuelta atraviesa el filtro junto al agua."], ["Destilación", "El agua se evapora y después puede recuperarse al condensar su vapor."], ["Separación magnética", "Los componentes del caso no se separan con un imán."]]}, {"prompt": "¿Qué debes hacer con el vapor para recuperar agua líquida?", "correct": 1, "record": "Se recoge agua condensada", "choices": [["Dejar que se disperse", "Así solo recuperarías la sal."], ["Condensarlo y recogerlo en otro recipiente", "El enfriamiento convierte el vapor en líquido mientras la sal queda en el recipiente inicial."]]}], "visuals": ["saltwater", "vapor", "salt-separated"]}, {"name": "Arena, agua y sal · recuperar sólidos", "symbol": "C", "clue": "Hay granos de arena y sal disuelta en el agua. Quieres recuperar la arena y la sal por separado.", "ending": "Misión completada. Primero recuperaste arena; después, sal.", "steps": [{"prompt": "¿Cuál es el primer paso?", "correct": 0, "record": "Se retiran los granos de arena", "choices": [["Filtrar", "La arena queda en el filtro y la sal sigue en el filtrado."], ["Evaporar toda el agua", "Si secas primero la mezcla, la sal quedará junto a la arena."], ["Usar un imán", "Un imán no separa los componentes descritos."]]}, {"prompt": "¿Qué haces con el filtrado para obtener la sal?", "correct": 1, "record": "La sal queda al evaporarse el agua", "choices": [["Filtrar otra vez con el mismo papel", "La sal disuelta seguiría pasando por el filtro."], ["Dejar evaporar el agua", "El agua sale como vapor y pueden quedar cristales de sal."]]}], "visuals": ["sand", "filter", "salt-separated"]}]}</script>
         <div class="lab-live-heading">
           <h2 id="lab-live-title">Recupera el componente pedido</h2>
@@ -59,29 +93,8 @@
         <noscript><p>Filtra la arena para separarla del agua. Si hay sal disuelta, la filtración no la retiene. Puedes dejar evaporar el agua para recuperar la sal o recoger el vapor condensado para recuperar también el agua.</p></noscript>
       </section>
 
-        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
-        <div>
-          <h2 id="pregunta-titulo">¿Cómo recuperamos la arena de un vaso y la sal de otro?</h2>
-          <p>Imagina un vaso con arena y agua y otro con sal completamente disuelta. Predice qué quedaría en el filtro y qué pasaría con el agua en los dos casos.</p>
-          <details><summary>Comprueba tu primera explicación</summary><p>Un filtro retiene granos de arena de tamaño adecuado al papel. La sal disuelta pasa junto con el agua. Si se evapora el agua, la sal puede quedar en forma de cristales.</p></details>
-        </div>
-        <aside><h3>Tu meta</h3><p>Distinguir elementos, compuestos y mezclas, identificar fases y elegir procedimientos de separación según la evidencia.</p></aside>
-      </section>
-      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
-        <h2 id="conceptos-titulo">De qué está hecha una muestra</h2>
-        <div class="science-grid science-concept-grid"><article><h3>Elementos</h3><p>Un elemento está definido por un solo tipo de átomo. En el cobre metálico puro todos son átomos de cobre. O₂ también corresponde a un elemento, porque sus dos átomos son del mismo tipo.</p></article>
-      <article><h3>Compuestos</h3><p>Un compuesto tiene elementos unidos químicamente en proporciones definidas. En el agua pura, H₂O, por cada átomo de oxígeno hay dos de hidrógeno.</p></article>
-      <article><h3>Mezclas homogéneas</h3><p>Tienen composición uniforme en la escala que se considera. Cuando una porción pequeña de sal se disuelve por completo en agua, se obtiene una solución.</p></article>
-      <article><h3>Mezclas heterogéneas</h3><p>Presentan regiones de composición diferente. Agua y aceite pueden formar dos capas; arena en agua puede sedimentar, dejando granos en el fondo.</p></article>
-      <article><h3>Coloides</h3><p>Contienen partículas dispersas que pueden permanecer suspendidas y dispersar la luz. La leche es un ejemplo de emulsión, un tipo de coloide que puede verse uniforme a simple vista.</p></article>
-      <article><h3>Métodos de separación</h3><p>La filtración y el tamizado aprovechan tamaños distintos. La decantación usa la separación en capas o el sedimento. Evaporación y destilación aprovechan diferencias de volatilidad; la destilación recupera un líquido al condensar su vapor.</p></article>
-      <article><h3>Sustancias de uso cotidiano</h3><p>La composición ayuda a decidir qué se puede hacer con una muestra. Conserva el rótulo de productos domésticos, sigue las instrucciones de uso y evita mezclar productos de limpieza.</p></article></div>
-        <section class="science-worked" aria-labelledby="ejemplo-titulo">
-          <div><h3 id="ejemplo-titulo">Agua con arena y sal disuelta</h3><p>Primero la filtración retiene la arena y deja pasar el agua salada. Después, si se busca recuperar la sal, se puede evaporar el agua. Para recuperar también el agua habría que recoger el vapor y condensarlo en una separación por destilación.</p></div>
-          <div><h3>Una idea para recordar</h3><p>Antes de elegir un método, decide qué componente quieres recuperar y qué diferencia física permite separarlo.</p></div>
-        </section>
-      </section>
       <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+        <p class="study-label">🧪 Experimenta</p>
         <h2 id="lab-unidad-titulo">Elige cómo separar cada mezcla</h2>
         <p>Selecciona una mezcla. Intenta elegir el método antes de abrir el caso y explica qué propiedad permite recuperar un componente.</p>
         <div class="science-explorer" data-science-explorer>
@@ -105,8 +118,8 @@
         <h2>Mezclas y separaciones</h2>
         <p class="ph-lead">Fíjate en qué propiedad aprovechan la filtración, la decantación y la evaporación.</p>
         <p class="ph-video-credit"><strong>EnFoco</strong></p>
-        <div class="ph-video-wrap" data-video-id="PRA9lQ3Vmfw">
-          <button type="button" class="ph-video-card" aria-label="Reproducir: Mezclas y separaciones" hidden>
+        <div class="ph-video-wrap" data-video-id="PRA9lQ3Vmfw" data-video-preview>
+          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=PRA9lQ3Vmfw" target="_blank" rel="noopener" aria-label="Reproducir: Mezclas y separaciones">
             <img class="ph-video-thumb" src="https://img.youtube.com/vi/PRA9lQ3Vmfw/hqdefault.jpg" alt="" loading="lazy">
             <span class="ph-video-overlay">
               <span class="ph-video-play" aria-hidden="true">▶</span>
@@ -115,7 +128,7 @@
               <strong>Mezclas y separaciones</strong>
               <small>Pulsa para reproducir</small>
             </span>
-          </button>
+          </a>
           <div class="ph-video-frame" hidden>
             <iframe title="Mezclas y separaciones" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </div>
@@ -128,6 +141,7 @@
           <p><strong>Después del video:</strong> Explica por qué el método elegido para arena y agua no serviría para recuperar sal disuelta.</p>
         </div></section>
       <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
         <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="2"><legend>1. ¿Cómo se clasifica el agua pura?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="En el agua hay dos tipos de átomos."><span>Elemento.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="El agua pura es una sustancia de composición definida."><span>Mezcla homogénea.</span></label>
@@ -160,9 +174,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

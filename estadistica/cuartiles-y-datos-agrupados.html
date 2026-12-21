@@ -33,8 +33,8 @@
             <h1>Cuartiles y datos agrupados</h1>
             <p class="n9-deck">Ordena datos, calcula cuartiles con un criterio declarado y explica qué se puede estimar desde una tabla agrupada.</p>
             <nav class="n9-hero-actions" aria-label="Empezar el tema">
-              <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
-              <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+              <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
+              <a href="#laboratorio">Ir al laboratorio ↓</a>
             </nav>
           </div>
           <figure class="n9-hero-figure n9-year-figure">
@@ -48,10 +48,11 @@
           <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
         </nav>
         <section class="n9-section n9-card n9-entry" id="mision">
-          <p class="n9-kicker">Una pregunta para empezar</p>
+          <p class="study-label">🔎 Pregunta inicial</p>
           <h2>¿Se puede recuperar la mediana exacta si solo conoces el número de datos en cada intervalo?</h2><details><summary>Piensa antes de abrir la explicación</summary><p>Puedes identificar el intervalo mediano. Los valores originales dentro de ese intervalo se pierden y una mediana numérica obtenida por interpolación es una estimación.</p></details>
         </section>
         <section class="n9-section" id="conceptos">
+          <p class="study-label">📖 Teoría</p>
           <h2>Conceptos esenciales</h2>
           <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
             <button type="button" class="v2-tab active" data-tab="idea-1">Orden y mediana</button>
@@ -62,16 +63,16 @@
             <button type="button" class="v2-tab" data-tab="idea-6">Tabla de doble entrada</button>
           </div>
           <div class="n9-tab-panels">
-            <section class="n9-card" id="idea-1"><h3>Orden y mediana</h3><p>Ordena de menor a mayor. Para n impar toma el valor central. Para n par, promedia los dos centrales.</p></section>
-            <section class="n9-card" id="idea-2"><h3>Cuartiles por mitades</h3><p>Aquí se usa la mediana de cada mitad. Si n es impar, deja la mediana general fuera de las mitades. Otras convenciones producen resultados distintos; declara la que usas.</p></section>
-            <section class="n9-card" id="idea-3"><h3>Frecuencias agrupadas</h3><p>La frecuencia cuenta casos en el intervalo. La acumulada suma desde el primero. Usa intervalos sin coincidencia, como [0, 10) y [10, 20), para contar cada caso una sola vez.</p></section>
-            <section class="n9-card" id="idea-4"><h3>Caja y dispersión central</h3><p>Q₁ y Q₃ delimitan la caja. Q₂ es la mediana. Compara la amplitud Q₃ − Q₁ para determinar qué grupo tiene mayor dispersión central.</p></section>
-            <section class="n9-card" id="idea-5"><h3>Barras e histogramas</h3><p>Un gráfico de barras compara categorías, como actividades elegidas. Un histograma muestra intervalos consecutivos de una variable numérica, como tiempos. Con intervalos del mismo ancho, usa la frecuencia como altura. Si los anchos difieren, usa frecuencia dividida por ancho para que el área de cada rectángulo represente la frecuencia.</p></section>
-            <section class="n9-card" id="idea-6"><h3>Tabla de doble entrada</h3><p>Las filas y columnas representan dos características y cada celda cuenta sus coincidencias. Los totales de fila y columna son frecuencias marginales. Para comparar porcentajes entre grupos, divide por el total del grupo correspondiente. Por ejemplo, 6 de 12 y 7 de 20 dan 50 % y 35 %, aunque el segundo grupo tenga más casos.</p></section>
+            <section class="n9-card n9-theory-card" id="idea-1"><h3>Orden y mediana</h3><p>Ordena de menor a mayor. Para n impar toma el valor central. Para n par, promedia los dos centrales.</p></section>
+            <section class="n9-card n9-theory-card" id="idea-2"><h3>Cuartiles por mitades</h3><p>Aquí se usa la mediana de cada mitad. Si n es impar, deja la mediana general fuera de las mitades. Otras convenciones producen resultados distintos; declara la que usas.</p></section>
+            <section class="n9-card n9-theory-card" id="idea-3"><h3>Frecuencias agrupadas</h3><p>La frecuencia cuenta casos en el intervalo. La acumulada suma desde el primero. Usa intervalos sin coincidencia, como [0, 10) y [10, 20), para contar cada caso una sola vez.</p></section>
+            <section class="n9-card n9-theory-card" id="idea-4"><h3>Caja y dispersión central</h3><p>Q₁ y Q₃ delimitan la caja. Q₂ es la mediana. Compara la amplitud Q₃ − Q₁ para determinar qué grupo tiene mayor dispersión central.</p></section>
+            <section class="n9-card n9-theory-card" id="idea-5"><h3>Barras e histogramas</h3><p>Un gráfico de barras compara categorías, como actividades elegidas. Un histograma muestra intervalos consecutivos de una variable numérica, como tiempos. Con intervalos del mismo ancho, usa la frecuencia como altura. Si los anchos difieren, usa frecuencia dividida por ancho para que el área de cada rectángulo represente la frecuencia.</p></section>
+            <section class="n9-card n9-theory-card" id="idea-6"><h3>Tabla de doble entrada</h3><p>Las filas y columnas representan dos características y cada celda cuenta sus coincidencias. Los totales de fila y columna son frecuencias marginales. Para comparar porcentajes entre grupos, divide por el total del grupo correspondiente. Por ejemplo, 6 de 12 y 7 de 20 dan 50 % y 35 %, aunque el segundo grupo tenga más casos.</p></section>
           </div>
         </section>
         <section class="n9-section n9-card" id="ejemplo">
-          <p class="n9-kicker">Paso a paso</p><h2>Calcula cuartiles sin datos agrupados</h2><p>En 1, 2, 4, 6, 8, 9, 12, 14, Q₂ = (6 + 8)/2 = 7. Las mitades dan Q₁ = 3 y Q₃ = 10,5. El RIC es 7,5.</p>
+          <p class="study-label">💡 Ejemplo guiado</p><h2>Calcula cuartiles sin datos agrupados</h2><p>En 1, 2, 4, 6, 8, 9, 12, 14, Q₂ = (6 + 8)/2 = 7. Las mitades dan Q₁ = 3 y Q₃ = 10,5. El RIC es 7,5.</p>
           
         </section>
         <section class="n9-section n9-lab" id="laboratorio">
@@ -108,6 +109,7 @@
         </section>
 
         <section class="n9-section" id="ejercicios-propuestos">
+          <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ejercicios propuestos</h2>
           <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
           <div class="n9-grid">
@@ -214,9 +216,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

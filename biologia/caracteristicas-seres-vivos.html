@@ -15,6 +15,7 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/fisica-video.js"></script>
     <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
   <body class="vl-page">
@@ -28,22 +29,53 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-start science-lesson biologia">
+      <article class="vl-start science-lesson science-study-route biologia">
         <a class="index-back" href="index.html#caracteristicas-seres-vivos">← Biología · Sexto</a>
         <header class="science-hero">
           <div class="science-hero-copy">
             <p class="science-course">Biología · Sexto · Período 2</p>
             <h1>Características de los seres vivos</h1>
             <p>Sigue una semilla desde la primera raíz hasta la planta. Descubre qué hacen sus células para sostener la vida.</p>
-            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+            <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+              <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+              <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <figure><img src="../assets/ciencias/sexto-vida.webp" alt="Germinación de una semilla de fríjol en un recipiente transparente." fetchpriority="high"></figure>
         </header>
         <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
         </nav>
-        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="diffusion">
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2 id="pregunta-titulo">¿Qué está haciendo una planta que parece quieta?</h2>
+          <p>Imagina que observas una semilla de fríjol húmeda y una piedrita durante varios días. Anota dos indicios que buscarías para decidir si la semilla está creciendo.</p>
+          <details><summary>Comprueba tu primera explicación</summary><p>La semilla puede absorber agua, activar su metabolismo y formar una raíz nueva. La aparición de estructuras organizadas, junto con los procesos internos, aporta mejor evidencia que un cambio de tamaño aislado.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Relacionar el transporte, la respiración, el movimiento y la reproducción celular con el funcionamiento de un organismo.</p></aside>
+      </section>
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <p class="study-label">📖 Teoría</p>
+        <h2 id="conceptos-titulo">Lo que ocurre dentro de un ser vivo</h2>
+        <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales"><button type="button" class="v2-tab active" data-tab="concepto-1">💡 Intercambio por la membrana</button>
+      <button type="button" class="v2-tab" data-tab="concepto-2">🔍 Transporte activo</button>
+      <button type="button" class="v2-tab" data-tab="concepto-3">📌 Respiración celular</button>
+      <button type="button" class="v2-tab" data-tab="concepto-4">🧩 Movimiento y respuesta</button>
+      <button type="button" class="v2-tab" data-tab="concepto-5">💡 División celular</button>
+      <button type="button" class="v2-tab" data-tab="concepto-6">🔍 Niveles de organización</button></div>
+        <div class="science-theory-panels"><section class="science-theory-card" id="concepto-1"><h3>💡 Intercambio por la membrana</h3><p>En la difusión, ciertas partículas se desplazan en conjunto desde donde hay mayor concentración hacia donde hay menor. La ósmosis es el movimiento neto de agua a través de una membrana selectiva. Ambos son transportes pasivos.</p></section>
+      <section class="science-theory-card" id="concepto-2"><h3>🔍 Transporte activo</h3><p>Algunos transportadores pueden mover sustancias hacia donde están más concentradas. Para mantener esa diferencia, la célula usa energía. Las raíces emplean este tipo de transporte para incorporar ciertos iones minerales.</p></section>
+      <section class="science-theory-card" id="concepto-3"><h3>📌 Respiración celular</h3><p>Las células obtienen ATP, que pueden usar en sus procesos. La respiración aeróbica usa oxígeno. Algunos microorganismos realizan respiración anaeróbica con otros aceptores. La fermentación es otra vía que permite seguir obteniendo ATP sin respiración aeróbica.</p></section>
+      <section class="science-theory-card" id="concepto-4"><h3>🧩 Movimiento y respuesta</h3><p>Una raíz puede crecer hacia una zona más húmeda. Otros seres vivos se desplazan como organismo completo. Algunas células se mueven con cilios o flagelos, o cambiando de forma.</p></section>
+      <section class="science-theory-card" id="concepto-5"><h3>💡 División celular</h3><p>La fisión binaria es común en bacterias. En células eucariotas, la mitosis conserva el número de cromosomas y contribuye al crecimiento y la reparación. La meiosis lo reduce a la mitad y, en animales, produce las células sexuales.</p></section>
+      <section class="science-theory-card" id="concepto-6"><h3>🔍 Niveles de organización</h3><p>En un organismo multicelular, células especializadas forman tejidos. Los tejidos forman órganos, y varios órganos coordinados integran un sistema. Un organismo unicelular realiza sus funciones con una sola célula.</p></section></div>
+      </section>
+      <section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+        <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">De una célula a una raíz</h2><p>Células de la punta de la raíz se dividen y otras se alargan. Un tejido las protege y otros conducen sustancias. La raíz es un órgano que absorbe agua, fija la planta y forma parte del sistema radical.</p></div>
+        <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>Un ser vivo mantiene procesos coordinados. Estar inmóvil a simple vista no indica que esté inactivo.</p></aside>
+      </section>
+      <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="diffusion">
         <script type="application/json" data-lab-config>{"kind": "diffusion", "title": "Cambia la concentración y predice la difusión", "intro": "Reparte 12 partículas entre dos cámaras del mismo tamaño. Predice el primer movimiento neto, avanza paso a paso y observa qué sucede al llegar al equilibrio.", "fallback": "Si una cámara tiene 9 partículas y la otra 3, el movimiento neto va de la primera a la segunda. Al llegar a 6 y 6, ya no hay diferencia de concentración."}</script>
         <div class="lab-live-heading">
           <h2 id="lab-live-title">Cambia la concentración y predice la difusión</h2>
@@ -59,28 +91,8 @@
         <noscript><p>Si una cámara tiene 9 partículas y la otra 3, el movimiento neto va de la primera a la segunda. Al llegar a 6 y 6, ya no hay diferencia de concentración.</p></noscript>
       </section>
 
-        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
-        <div>
-          <h2 id="pregunta-titulo">¿Qué está haciendo una planta que parece quieta?</h2>
-          <p>Imagina que observas una semilla de fríjol húmeda y una piedrita durante varios días. Anota dos indicios que buscarías para decidir si la semilla está creciendo.</p>
-          <details><summary>Comprueba tu primera explicación</summary><p>La semilla puede absorber agua, activar su metabolismo y formar una raíz nueva. La aparición de estructuras organizadas, junto con los procesos internos, aporta mejor evidencia que un cambio de tamaño aislado.</p></details>
-        </div>
-        <aside><h3>Tu meta</h3><p>Relacionar el transporte, la respiración, el movimiento y la reproducción celular con el funcionamiento de un organismo.</p></aside>
-      </section>
-      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
-        <h2 id="conceptos-titulo">Lo que ocurre dentro de un ser vivo</h2>
-        <div class="science-grid science-concept-grid"><article><h3>Intercambio por la membrana</h3><p>En la difusión, ciertas partículas se desplazan en conjunto desde donde hay mayor concentración hacia donde hay menor. La ósmosis es el movimiento neto de agua a través de una membrana selectiva. Ambos son transportes pasivos.</p></article>
-      <article><h3>Transporte activo</h3><p>Algunos transportadores pueden mover sustancias hacia donde están más concentradas. Para mantener esa diferencia, la célula usa energía. Las raíces emplean este tipo de transporte para incorporar ciertos iones minerales.</p></article>
-      <article><h3>Respiración celular</h3><p>Las células obtienen ATP, que pueden usar en sus procesos. La respiración aeróbica usa oxígeno. Algunos microorganismos realizan respiración anaeróbica con otros aceptores. La fermentación es otra vía que permite seguir obteniendo ATP sin respiración aeróbica.</p></article>
-      <article><h3>Movimiento y respuesta</h3><p>Una raíz puede crecer hacia una zona más húmeda. Otros seres vivos se desplazan como organismo completo. Algunas células se mueven con cilios o flagelos, o cambiando de forma.</p></article>
-      <article><h3>División celular</h3><p>La fisión binaria es común en bacterias. En células eucariotas, la mitosis conserva el número de cromosomas y contribuye al crecimiento y la reparación. La meiosis lo reduce a la mitad y, en animales, produce las células sexuales.</p></article>
-      <article><h3>Niveles de organización</h3><p>En un organismo multicelular, células especializadas forman tejidos. Los tejidos forman órganos, y varios órganos coordinados integran un sistema. Un organismo unicelular realiza sus funciones con una sola célula.</p></article></div>
-        <section class="science-worked" aria-labelledby="ejemplo-titulo">
-          <div><h3 id="ejemplo-titulo">De una célula a una raíz</h3><p>Células de la punta de la raíz se dividen y otras se alargan. Un tejido las protege y otros conducen sustancias. La raíz es un órgano que absorbe agua, fija la planta y forma parte del sistema radical.</p></div>
-          <div><h3>Una idea para recordar</h3><p>Un ser vivo mantiene procesos coordinados. Estar inmóvil a simple vista no indica que esté inactivo.</p></div>
-        </section>
-      </section>
       <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+        <p class="study-label">🧪 Experimenta</p>
         <h2 id="lab-unidad-titulo">Sigue tres procesos de una semilla</h2>
         <p>Elige un proceso y anticipa qué paso ocurre primero. Usa la secuencia para contrastar tu explicación.</p>
         <div class="science-explorer" data-science-explorer>
@@ -104,8 +116,8 @@
         <h2>Ósmosis</h2>
         <p class="ph-lead">Fíjate en qué sustancia atraviesa la membrana.</p>
         <p class="ph-video-credit"><strong>Khan Academy en Español</strong></p>
-        <div class="ph-video-wrap" data-video-id="QIeWF60yb5Y">
-          <button type="button" class="ph-video-card" aria-label="Reproducir: Ósmosis" hidden>
+        <div class="ph-video-wrap" data-video-id="QIeWF60yb5Y" data-video-preview>
+          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=QIeWF60yb5Y" target="_blank" rel="noopener" aria-label="Reproducir: Ósmosis">
             <img class="ph-video-thumb" src="https://img.youtube.com/vi/QIeWF60yb5Y/hqdefault.jpg" alt="" loading="lazy">
             <span class="ph-video-overlay">
               <span class="ph-video-play" aria-hidden="true">▶</span>
@@ -114,7 +126,7 @@
               <strong>Ósmosis</strong>
               <small>Pulsa para reproducir</small>
             </span>
-          </button>
+          </a>
           <div class="ph-video-frame" hidden>
             <iframe title="Ósmosis" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </div>
@@ -127,6 +139,7 @@
           <p><strong>Después del video:</strong> Explica hacia qué lado tendería a moverse el agua si una solución tiene más soluto que la otra.</p>
         </div></section>
       <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
         <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="0"><legend>1. ¿Qué se desplaza en la ósmosis?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="La ósmosis describe el movimiento neto del agua."><span>El agua a través de una membrana selectiva.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="Los cromosomas se reparten durante la división celular."><span>Los cromosomas entre células.</span></label>
@@ -159,9 +172,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

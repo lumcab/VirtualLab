@@ -15,6 +15,7 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/fisica-video.js"></script>
     <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
   <body class="vl-page">
@@ -28,22 +29,55 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-start science-lesson biologia">
+      <article class="vl-start science-lesson science-study-route biologia">
         <a class="index-back" href="index.html#nutricion">← Biología · Sexto</a>
         <header class="science-hero">
           <div class="science-hero-copy">
             <p class="science-course">Biología · Sexto · Período 4</p>
             <h1>Nutrición en los seres vivos</h1>
             <p>Sigue el recorrido de la materia y la energía desde una hoja que capta luz hasta los nutrientes que llegan a las células.</p>
-            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+            <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+              <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+              <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <figure><img src="../assets/ciencias/sexto-nutricion.webp" alt="Hojas de una planta de fríjol y una merienda de arepa, guayaba y agua." fetchpriority="high"></figure>
         </header>
         <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
         </nav>
-        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2 id="pregunta-titulo">¿De dónde proviene la materia con la que crece un fríjol?</h2>
+          <p>Imagina que en una huerta el fríjol aumenta de tamaño. Escribe qué toma del aire, del suelo y de la luz y explica cómo los distingues.</p>
+          <details><summary>Comprueba tu primera explicación</summary><p>La planta incorpora dióxido de carbono del aire, agua e iones minerales. La luz aporta energía para formar compuestos orgánicos. Esa materia se usa para formar tejidos y sostener el metabolismo.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Comparar la nutrición autótrofa y heterótrofa y explicar cómo lo ingerido se transforma, se absorbe y llega a las células.</p></aside>
+      </section>
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <p class="study-label">📖 Teoría</p>
+        <h2 id="conceptos-titulo">Formar compuestos, obtener nutrientes y usarlos</h2>
+        <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales"><button type="button" class="v2-tab active" data-tab="concepto-1">💡 Nutrición autótrofa</button>
+      <button type="button" class="v2-tab" data-tab="concepto-2">🔍 Nutrición heterótrofa</button>
+      <button type="button" class="v2-tab" data-tab="concepto-3">📌 Ingestión y digestión</button>
+      <button type="button" class="v2-tab" data-tab="concepto-4">🧩 Absorción y transporte</button>
+      <button type="button" class="v2-tab" data-tab="concepto-5">💡 Alimentos y nutrientes</button>
+      <button type="button" class="v2-tab" data-tab="concepto-6">🔍 Metabolismo y equilibrio interno</button>
+      <button type="button" class="v2-tab" data-tab="concepto-7">📌 Decisiones cotidianas</button></div>
+        <div class="science-theory-panels"><section class="science-theory-card" id="concepto-1"><h3>💡 Nutrición autótrofa</h3><p>Las plantas usan energía de la luz para formar compuestos orgánicos a partir de agua y dióxido de carbono. Liberan oxígeno durante la fotosíntesis. Las plantas también respiran.</p></section>
+      <section class="science-theory-card" id="concepto-2"><h3>🔍 Nutrición heterótrofa</h3><p>Los animales y los hongos obtienen compuestos orgánicos de otros seres vivos o de su materia. Los animales ingieren, mientras los hongos absorben nutrientes después de descomponer materia en su entorno.</p></section>
+      <section class="science-theory-card" id="concepto-3"><h3>📌 Ingestión y digestión</h3><p>Ingerir es incorporar el alimento. La digestión lo fragmenta y transforma en moléculas que pueden absorberse: la masticación es mecánica y las enzimas participan en la parte química.</p></section>
+      <section class="science-theory-card" id="concepto-4"><h3>🧩 Absorción y transporte</h3><p>Gran parte de los nutrientes se absorbe en el intestino delgado. Algunos entran en la sangre y otros pasan primero por la linfa. Después se distribuyen a las células.</p></section>
+      <section class="science-theory-card" id="concepto-5"><h3>💡 Alimentos y nutrientes</h3><p>Un alimento aporta varios nutrientes. Carbohidratos y grasas pueden aportar energía; las proteínas aportan aminoácidos. Agua, vitaminas y minerales cumplen funciones de regulación y estructura.</p></section>
+      <section class="science-theory-card" id="concepto-6"><h3>🔍 Metabolismo y equilibrio interno</h3><p>El metabolismo reúne las reacciones que construyen moléculas y liberan energía. La homeostasis mantiene variables internas dentro de rangos compatibles con el funcionamiento del organismo.</p></section>
+      <section class="science-theory-card" id="concepto-7"><h3>📌 Decisiones cotidianas</h3><p>Una alimentación variada aporta distintos nutrientes. El alcohol, el tabaco y el uso de drogas pueden afectar procesos del cuerpo. Las bebidas con cafeína pueden interferir con el sueño; el agua es una opción de hidratación.</p></section></div>
+      </section>
+      <section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+        <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">De un bocado de arepa a una célula</h2><p>Al masticar se reduce el tamaño del bocado. En el aparato digestivo, enzimas descomponen parte del almidón hasta azúcares simples. Entre ellos, la glucosa puede pasar a la sangre y ser utilizada en la respiración celular.</p></div>
+        <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>La energía cambia de forma y la materia pasa de un lugar a otro. La digestión prepara nutrientes; las células los usan después.</p></aside>
+      </section>
+      <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
         <script type="application/json" data-lab-config>{"kind": "guided", "title": "Construye el recorrido de un nutriente", "intro": "Sigue la materia desde que entra al organismo hasta que sus células pueden usarla. Ordena el proceso una decisión a la vez.", "fallback": "En humanos, la ingestión va antes de la digestión y la absorción. En una hoja, la fotosíntesis usa luz, agua y dióxido de carbono para formar compuestos orgánicos.", "selector": "Recorrido de materia", "cases": [{"name": "Un bocado de arepa", "symbol": "A", "clue": "Sigue el almidón de la arepa desde que entra por la boca.", "ending": "Recorrido completado. La glucosa que llegó a la sangre puede ser transportada a las células.", "steps": [{"prompt": "¿Qué ocurre en la boca al masticar?", "correct": 0, "record": "Ingestión y fragmentación", "choices": [["El alimento se fragmenta", "La digestión mecánica reduce el tamaño de los trozos."], ["La glucosa entra ya en la sangre", "La absorción principal ocurre más adelante."]]}, {"prompt": "¿Qué permite que parte del almidón se vuelva glucosa?", "correct": 1, "record": "Digestión química", "choices": [["La circulación sin digestión", "La sangre transporta sustancias ya incorporadas al organismo."], ["La acción de enzimas", "La digestión química transforma moléculas grandes en otras más pequeñas."]]}, {"prompt": "¿Por dónde se absorbe gran parte de esa glucosa?", "correct": 0, "record": "Absorción intestinal", "choices": [["Por la pared del intestino delgado", "La glucosa se incorpora al medio interno y la sangre la distribuye."], ["Por los dientes", "Los dientes participan en la fragmentación, no en la absorción."]]}], "visuals": ["starch", "fragments", "sugars", "nutrients"]}, {"name": "Carbono en una hoja", "symbol": "B", "clue": "Rastrea el carbono que termina formando parte de los azúcares de una hoja.", "ending": "Recorrido completado. El carbono de los azúcares se incorporó desde el aire.", "steps": [{"prompt": "¿De dónde proviene ese carbono?", "correct": 1, "record": "Entra dióxido de carbono", "choices": [["De la luz", "La luz aporta energía; no aporta átomos de carbono."], ["Del dióxido de carbono", "El dióxido de carbono entra desde el aire a través de los estomas."]]}, {"prompt": "¿Qué proceso usa luz para formar compuestos orgánicos?", "correct": 0, "record": "Se forman azúcares por fotosíntesis", "choices": [["Fotosíntesis", "La hoja usa energía de la luz para formar compuestos orgánicos."], ["Masticación", "Masticar fragmenta un alimento; la hoja no realiza este proceso."]]}, {"prompt": "¿Qué puede hacer la planta con parte del azúcar?", "correct": 1, "record": "Se transporta, se almacena o se utiliza", "choices": [["Eliminarlo siempre", "La planta utiliza los azúcares para sostener su metabolismo."], ["Transportarlo o usarlo", "El azúcar puede ir a tejidos que crecen, almacenarse o usarse para obtener energía."]]}], "visuals": ["leaves", "leaf-air", "leaf-sugars", "nutrients"]}]}</script>
         <div class="lab-live-heading">
           <h2 id="lab-live-title">Construye el recorrido de un nutriente</h2>
@@ -59,29 +93,8 @@
         <noscript><p>En humanos, la ingestión va antes de la digestión y la absorción. En una hoja, la fotosíntesis usa luz, agua y dióxido de carbono para formar compuestos orgánicos.</p></noscript>
       </section>
 
-        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
-        <div>
-          <h2 id="pregunta-titulo">¿De dónde proviene la materia con la que crece un fríjol?</h2>
-          <p>Imagina que en una huerta el fríjol aumenta de tamaño. Escribe qué toma del aire, del suelo y de la luz y explica cómo los distingues.</p>
-          <details><summary>Comprueba tu primera explicación</summary><p>La planta incorpora dióxido de carbono del aire, agua e iones minerales. La luz aporta energía para formar compuestos orgánicos. Esa materia se usa para formar tejidos y sostener el metabolismo.</p></details>
-        </div>
-        <aside><h3>Tu meta</h3><p>Comparar la nutrición autótrofa y heterótrofa y explicar cómo lo ingerido se transforma, se absorbe y llega a las células.</p></aside>
-      </section>
-      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
-        <h2 id="conceptos-titulo">Formar compuestos, obtener nutrientes y usarlos</h2>
-        <div class="science-grid science-concept-grid"><article><h3>Nutrición autótrofa</h3><p>Las plantas usan energía de la luz para formar compuestos orgánicos a partir de agua y dióxido de carbono. Liberan oxígeno durante la fotosíntesis. Las plantas también respiran.</p></article>
-      <article><h3>Nutrición heterótrofa</h3><p>Los animales y los hongos obtienen compuestos orgánicos de otros seres vivos o de su materia. Los animales ingieren, mientras los hongos absorben nutrientes después de descomponer materia en su entorno.</p></article>
-      <article><h3>Ingestión y digestión</h3><p>Ingerir es incorporar el alimento. La digestión lo fragmenta y transforma en moléculas que pueden absorberse: la masticación es mecánica y las enzimas participan en la parte química.</p></article>
-      <article><h3>Absorción y transporte</h3><p>Gran parte de los nutrientes se absorbe en el intestino delgado. Algunos entran en la sangre y otros pasan primero por la linfa. Después se distribuyen a las células.</p></article>
-      <article><h3>Alimentos y nutrientes</h3><p>Un alimento aporta varios nutrientes. Carbohidratos y grasas pueden aportar energía; las proteínas aportan aminoácidos. Agua, vitaminas y minerales cumplen funciones de regulación y estructura.</p></article>
-      <article><h3>Metabolismo y equilibrio interno</h3><p>El metabolismo reúne las reacciones que construyen moléculas y liberan energía. La homeostasis mantiene variables internas dentro de rangos compatibles con el funcionamiento del organismo.</p></article>
-      <article><h3>Decisiones cotidianas</h3><p>Una alimentación variada aporta distintos nutrientes. El alcohol, el tabaco y el uso de drogas pueden afectar procesos del cuerpo. Las bebidas con cafeína pueden interferir con el sueño; el agua es una opción de hidratación.</p></article></div>
-        <section class="science-worked" aria-labelledby="ejemplo-titulo">
-          <div><h3 id="ejemplo-titulo">De un bocado de arepa a una célula</h3><p>Al masticar se reduce el tamaño del bocado. En el aparato digestivo, enzimas descomponen parte del almidón hasta azúcares simples. Entre ellos, la glucosa puede pasar a la sangre y ser utilizada en la respiración celular.</p></div>
-          <div><h3>Una idea para recordar</h3><p>La energía cambia de forma y la materia pasa de un lugar a otro. La digestión prepara nutrientes; las células los usan después.</p></div>
-        </section>
-      </section>
       <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+        <p class="study-label">🧪 Experimenta</p>
         <h2 id="lab-unidad-titulo">Sigue el viaje de la materia</h2>
         <p>Selecciona un recorrido. Identifica qué entra, qué transformación ocurre y qué sale o se transporta.</p>
         <div class="science-explorer" data-science-explorer>
@@ -105,8 +118,8 @@
         <h2>Fotosíntesis</h2>
         <p class="ph-lead">Sigue el papel de la luz, el agua y el dióxido de carbono.</p>
         <p class="ph-video-credit"><strong>Educatina</strong></p>
-        <div class="ph-video-wrap" data-video-id="jtzgLIXW0Ro">
-          <button type="button" class="ph-video-card" aria-label="Reproducir: Fotosíntesis" hidden>
+        <div class="ph-video-wrap" data-video-id="jtzgLIXW0Ro" data-video-preview>
+          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=jtzgLIXW0Ro" target="_blank" rel="noopener" aria-label="Reproducir: Fotosíntesis">
             <img class="ph-video-thumb" src="https://img.youtube.com/vi/jtzgLIXW0Ro/hqdefault.jpg" alt="" loading="lazy">
             <span class="ph-video-overlay">
               <span class="ph-video-play" aria-hidden="true">▶</span>
@@ -115,7 +128,7 @@
               <strong>Fotosíntesis</strong>
               <small>Pulsa para reproducir</small>
             </span>
-          </button>
+          </a>
           <div class="ph-video-frame" hidden>
             <iframe title="Fotosíntesis" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </div>
@@ -128,6 +141,7 @@
           <p><strong>Después del video:</strong> Describe de dónde proviene el carbono que usa la planta para formar azúcares.</p>
         </div></section>
       <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
         <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="1"><legend>1. ¿Qué aporta la luz a la hoja durante la fotosíntesis?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Una fuente de carbono es el dióxido de carbono del aire."><span>Átomos de carbono.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="La planta usa la energía lumínica para formar compuestos orgánicos."><span>Energía.</span></label>
@@ -160,9 +174,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

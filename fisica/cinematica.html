@@ -175,8 +175,9 @@
 <link rel="stylesheet" href="../css/rutas.css">
 <link rel="stylesheet" href="../css/fisica-lab.css?v=20261219">
 <script defer src="../js/fisica-retos.js"></script><script defer src="../js/fisica-video.js"></script>
-<script defer src="../js/fisica-practica.js"></script></head>
-<body class="vl-migrated ph-legacy">
+<script defer src="../js/fisica-practica.js"></script>
+<script defer src="../js/pestanas-leccion.js"></script></head>
+<body class="vl-migrated ph-legacy ph-cinematica">
 <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
 
@@ -261,19 +262,19 @@
   <div class="mb-md">
     <div class="v2-sec-label text-accent">📖 Teoría</div>
     <h2 class="v2-sec-title">Conceptos esenciales</h2>
-    <p class="v2-sec-desc">Haz clic en cada ficha para estudiar el tema. Puedes copiar el texto para tus apuntes.</p>
+    <p class="v2-sec-desc">Empieza con la velocidad constante. Luego estudia qué cambia cuando hay aceleración y cómo se combinan dos movimientos en un proyectil.</p>
   </div>
 
-  <div class="v2-tabs">
+  <div class="v2-tabs" data-lesson-tabs="Conceptos de Cinemática">
     <button class="v2-tab active" data-tab="t-mru">🚗 MRU</button>
     <button class="v2-tab" data-tab="t-mruv">🚀 MRUV</button>
     <button class="v2-tab" data-tab="t-libre">🌧️ Caída libre</button>
     <button class="v2-tab" data-tab="t-graficas">📈 Gráficas</button>
-    <button class="v2-tab" data-tab="t-proyectiles">Proyectiles</button>
-    <button class="v2-tab" data-tab="t-circular">Movimiento circular</button>
+    <button class="v2-tab" data-tab="t-proyectiles">🏀 Proyectiles</button>
+    <button class="v2-tab" data-tab="t-circular">🔄 Movimiento circular</button>
   </div>
 
-  <div class="v2-card">
+  <div class="v2-card ph-theory-card">
     <!-- Panel MRU -->
     <div id="t-mru" class="v2-tab-panel active">
       <button class="copy-teoria-btn" data-target="copy-mru">📋 Copiar para mis apuntes</button>
@@ -314,7 +315,7 @@
           <li><strong>Movimiento retardado:</strong> v₀ y a tienen signos opuestos. La rapidez disminuye hasta que la velocidad llega a cero. Si persiste esa aceleración, el objeto invierte el sentido y vuelve a ganar rapidez.</li>
         </ul>
         <h3>Ejemplo del contexto colombiano</h3>
-        <p>Un carro en el centro de Pitalito frena desde 60 km/h (16.7 m/s) hasta detenerse. Si tarda 5 segundos en frenar, su aceleración es: <strong>a = (0 − 16.7) / 5 = −3.34 m/s²</strong>. El signo negativo indica que la aceleración apunta en sentido contrario al avance del carro. En este caso, la rapidez disminuye.</p>
+        <div class="ph-theory-example"><p>Un carro que avanza en el sentido positivo frena desde 60 km/h, aproximadamente 16,7 m/s, hasta detenerse en 5 s.</p><p><strong>Aceleración media:</strong> (0 − 16,7 m/s) ÷ 5 s ≈ <strong>−3,34 m/s²</strong>. Si el frenado es uniforme, esa aceleración es constante. El signo indica que apunta en sentido contrario a la velocidad inicial.</p></div>
       </div>
     </div>
 
@@ -323,17 +324,17 @@
       <button class="copy-teoria-btn" data-target="copy-libre">📋 Copiar para mis apuntes</button>
       <div class="teoria-body" id="copy-libre">
         <h3>¿Qué es la Caída Libre?</h3>
-        <p>La caída libre es un caso especial del MRUV en el que la única fuerza que actúa es la <strong>gravedad</strong>. El objeto cae verticalmente, acelerándose hacia abajo.</p>
+        <p>La caída libre es un caso especial del MRUV en el que la única fuerza que actúa es la <strong>gravedad</strong>. El objeto se mueve verticalmente y la aceleración apunta hacia abajo, aunque haya sido lanzado hacia arriba.</p>
         <div class="key-box">💡 La aceleración de la gravedad en la superficie terrestre es: <strong>g = 9.8 m/s²</strong>. Usaremos ese valor aproximado cerca de la superficie. El enunciado puede indicar otro, como 10 m/s².</div>
         <h3>Características de la caída libre</h3>
         <ul>
-          <li>El objeto cae en <strong>línea recta vertical</strong>.</li>
+          <li>Si se mueve solo en el eje vertical, la trayectoria es una <strong>línea recta</strong>.</li>
           <li>Se <strong>desprecia la resistencia del aire</strong> (en el modelo teórico).</li>
           <li>En este modelo, la aceleración apunta hacia abajo y su magnitud es aproximadamente 9,8 m/s².</li>
           <li>Si el objeto se suelta del reposo: v₀ = 0.</li>
         </ul>
         <h3>Ejemplo práctico</h3>
-        <p>Desde el Salto del Ángel en el Putumayo (Colombia), si se dejara caer una piedra desde 50 metros de altura, tardaría en llegar al suelo: <strong>t = √(2h/g) = √(100/9.8) ≈ 3.19 s</strong>, con una velocidad final de <strong>v = g·t = 9.8 × 3.19 ≈ 31.3 m/s</strong>.</p>
+        <div class="ph-theory-example"><p>Se suelta una piedra desde 50 m, con el suelo como origen y el eje positivo hacia arriba. La posición es <strong>y = 50 m − ½gt²</strong>. Para saber cuándo llega al suelo, iguala y a cero.</p><p><strong>Tiempo:</strong> √(2 × 50 m ÷ 9,8 m/s²) ≈ 3,19 s. <strong>Velocidad:</strong> vᵧ = −gt ≈ <strong>−31,3 m/s</strong>, hacia abajo.</p></div>
       </div>
     </div>
 
@@ -351,7 +352,7 @@
         </ul>
         <h3>Gráfica Velocidad-Tiempo (v vs t)</h3>
         <ul>
-          <li><strong>Línea horizontal →</strong> MRU (a = 0).</li>
+          <li><strong>Línea horizontal →</strong> velocidad constante (a = 0). Si queda por debajo de cero, el objeto va en el sentido negativo del eje.</li>
           <li><strong>Línea inclinada ascendente →</strong> la aceleración es positiva.</li>
           <li><strong>Línea inclinada descendente →</strong> la aceleración es negativa. Hay frenado cuando velocidad y aceleración tienen signos opuestos.</li>
           <li>El <strong>área con signo</strong> en la gráfica v-t representa el <strong>desplazamiento</strong>. Para calcular la distancia, suma las magnitudes de las áreas a ambos lados del eje del tiempo.</li>
@@ -360,20 +361,54 @@
       </div>
     </div>
     <section id="t-proyectiles" class="v2-tab-panel">
-      <div class="teoria-body">
-        <h3>Un movimiento, dos componentes</h3>
-        <p>Sin resistencia del aire, la gravedad actúa hacia abajo. La velocidad horizontal permanece constante. La velocidad vertical cambia con aceleración <strong>−g</strong> si eliges hacia arriba como sentido positivo.</p>
-        <p>Separa la velocidad inicial en <strong>v₀ₓ = v₀ cos θ</strong> y <strong>v₀ᵧ = v₀ sen θ</strong>. Para un mismo tiempo <var>t</var>, usa <strong>x = x₀ + v₀ₓt</strong> y <strong>y = y₀ + v₀ᵧt − ½gt²</strong>. La trayectoria resulta de combinar ambos movimientos.</p>
-        <div class="key-box">Ejemplo del cuadernillo. Una pelota sale horizontalmente a 3 m/s y tarda 2 s en llegar al suelo. Su alcance es 3 × 2 = 6 m. La gravedad modifica su velocidad vertical durante el vuelo.</div>
-        <p><a href="#sec-phet">Comprueba tu predicción en el simulador de proyectiles →</a></p>
+      <button class="copy-teoria-btn" data-target="copy-proyectiles">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-proyectiles">
+        <h3>Una trayectoria, dos movimientos</h3>
+        <p>Una pelota lanzada desde el borde de una mesa avanza mientras cae. Si despreciamos el aire, podemos estudiar por separado lo que pasa en cada eje. Los dos movimientos empiezan juntos y comparten el mismo tiempo.</p>
+        <dl class="ph-theory-components">
+          <div><dt>Eje horizontal · x</dt><dd>La velocidad vₓ permanece constante porque aₓ = 0. Usa <strong>x = x₀ + vₓt</strong>.</dd></div>
+          <div><dt>Eje vertical · y</dt><dd>Si arriba es positivo, aᵧ = −g. Usa <strong>y = y₀ + v₀ᵧt − ½gt²</strong>.</dd></div>
+        </dl>
+        <p>Si la rapidez inicial es v₀ y el ángulo θ se mide desde la horizontal, las componentes iniciales son <strong>vₓ = v₀ cos θ</strong> y <strong>v₀ᵧ = v₀ sen θ</strong>. Un lanzamiento horizontal tiene θ = 0° y v₀ᵧ = 0.</p>
+        <div class="key-box">💡 <strong>Idea clave.</strong> En el punto más alto de un lanzamiento oblicuo, <strong>vᵧ = 0</strong> por un instante. La gravedad sigue actuando y, si hay avance horizontal, la pelota sigue moviéndose.</div>
+        <aside class="ph-theory-warning">
+          <h4>⚠️ Cuándo usar las fórmulas directas</h4>
+          <p>Sin resistencia del aire y si el proyectil vuelve a la misma altura, el tiempo de vuelo es <strong>2v₀ sen θ ÷ g</strong> y el alcance horizontal es <strong>v₀² sen(2θ) ÷ g</strong>. Si la altura final es distinta, primero calcula el tiempo con la ecuación vertical.</p>
+        </aside>
+        <h3>💡 Ejemplo del cuadernillo · Lanzamiento horizontal</h3>
+        <div class="ph-theory-example">
+          <p>Una pelota sale horizontalmente a <strong>6 m/s</strong> desde una altura de <strong>5 m</strong>. Usa g = 10 m/s², x₀ = 0 y y = 0 en el suelo.</p>
+          <ol>
+            <li><strong>Empieza por la caída.</strong> Como v₀ᵧ = 0, al tocar el suelo se cumple 0 = 5 − 5t². El tiempo físico es <strong>t = 1 s</strong>.</li>
+            <li><strong>Usa ese mismo tiempo para el avance.</strong> La pelota recorre 6 m/s × 1 s = <strong>6 m</strong> en horizontal.</li>
+          </ol>
+          <figure class="ph-flight">
+            <div class="ph-flight-plot" aria-hidden="true">
+              <span class="ph-flight-y">Altura (m)</span><span class="ph-flight-x">Avance (m)</span>
+              <span class="ph-flight-start">Salida · 5 m</span><span class="ph-flight-end">Suelo · 6 m</span>
+              <i style="--x:0%; --y:0%"></i><i style="--x:25%; --y:6.25%"></i><i style="--x:50%; --y:25%"></i><i style="--x:75%; --y:56.25%"></i><i style="--x:100%; --y:100%"></i>
+            </div>
+            <figcaption>Los puntos están separados por 0,25 s. La pelota avanza 1,5 m cada vez y cae más en cada intervalo.</figcaption>
+          </figure>
+        </div>
+        <details class="ph-theory-check">
+          <summary>Si duplicas la velocidad horizontal, ¿qué cambia al llegar al suelo?</summary>
+          <p>Si duplicas la velocidad horizontal a 12 m/s desde la misma altura, la caída sigue tardando <strong>1 s</strong>. El alcance se duplica a <strong>12 m</strong> porque la velocidad horizontal no interviene en la ecuación vertical.</p>
+        </details>
+        <p><a href="#sec-phet">Pon a prueba esta idea en el simulador de proyectiles →</a></p>
       </div>
     </section>
     <section id="t-circular" class="v2-tab-panel">
-      <div class="teoria-body">
-        <h3>Rapidez constante y aceleración hacia el centro</h3>
-        <p>En el movimiento circular uniforme, la velocidad es tangente a la trayectoria. Su dirección cambia a cada instante aunque su magnitud permanezca constante. La <strong>aceleración centrípeta</strong> apunta hacia el centro.</p>
-        <p>El período <var>T</var> mide el tiempo de una vuelta. La rapidez angular es <strong>ω = 2π/T</strong>, en rad/s. Para un radio <var>r</var> en metros, calcula la rapidez tangencial con <strong>v = ωr</strong> y la aceleración centrípeta con <strong>a<sub>c</sub> = v²/r = ω²r</strong>.</p>
-        <div class="key-box">En un rodillo de radio 0,4 m que gira a 5 rad/s, la rapidez tangencial es 2 m/s y la aceleración centrípeta es 10 m/s². Dibuja un punto del borde y marca la dirección de ambos vectores.</div>
+      <button class="copy-teoria-btn" data-target="copy-circular">📋 Copiar para mis apuntes</button>
+      <div class="teoria-body" id="copy-circular">
+        <h3>Movimiento circular uniforme</h3>
+        <p>Imagina un punto pintado en la rueda de una bicicleta que gira con rapidez constante. En cada instante, el punto se mueve en la dirección de la recta tangente a la circunferencia.</p>
+        <div class="key-box">📌 <strong>Antes de usar fórmulas.</strong> La rapidez permanece constante, pero la dirección de la velocidad cambia. La <strong>aceleración centrípeta</strong> apunta hacia el centro, perpendicular a la velocidad.</div>
+        <h3>De una vuelta a la rapidez</h3>
+        <p>El período <var>T</var> es el tiempo de una vuelta. La frecuencia <var>f</var> cuenta cuántas vueltas da por segundo: <strong>f = 1/T</strong>, en hercios (Hz). Como una vuelta recorre 2πr, la rapidez es <strong>v = 2πr/T = ωr</strong>. Aquí <var>r</var> se mide en metros y <var>ω</var>, la rapidez angular, en rad/s. La magnitud de la aceleración centrípeta es <strong>a<sub>c</sub> = v²/r = ω²r</strong>.</p>
+        <h3>💡 Ejemplo · Rodillo de un trapiche</h3>
+        <div class="ph-theory-example"><p>Con r = 0,4 m y ω = 5 rad/s, la rapidez tangencial es 5 × 0,4 = <strong>2 m/s</strong>. La aceleración centrípeta tiene magnitud 2² ÷ 0,4 = <strong>10 m/s²</strong>.</p></div>
+        <details class="ph-theory-check"><summary>Comprueba la dirección de los vectores</summary><p>Si el punto está arriba y gira en sentido horario, su velocidad apunta a la derecha y su aceleración hacia abajo, donde está el centro.</p></details>
       </div>
     </section>
   </div>
@@ -424,6 +459,7 @@
         <div class="f-var"><span class="f-sym">x₀</span><span class="f-desc">posición inicial</span><span class="f-unit">m</span></div>
         <div class="f-var"><span class="f-sym">v₀</span><span class="f-desc">velocidad inicial</span><span class="f-unit">m/s</span></div>
         <div class="f-var"><span class="f-sym">a</span><span class="f-desc">aceleración</span><span class="f-unit">m/s²</span></div>
+        <div class="f-var"><span class="f-sym">t</span><span class="f-desc">tiempo transcurrido</span><span class="f-unit">s</span></div>
       </div>
     </div>
 
@@ -434,29 +470,55 @@
       <div class="f-vars">
         <div class="f-var"><span class="f-sym">v²</span><span class="f-desc">velocidad final al cuadrado</span><span class="f-unit">m²/s²</span></div>
         <div class="f-var"><span class="f-sym">v₀²</span><span class="f-desc">velocidad inicial al cuadrado</span><span class="f-unit">m²/s²</span></div>
+        <div class="f-var"><span class="f-sym">a</span><span class="f-desc">aceleración</span><span class="f-unit">m/s²</span></div>
         <div class="f-var"><span class="f-sym">Δx</span><span class="f-desc">desplazamiento (x − x₀)</span><span class="f-unit">m</span></div>
       </div>
     </div>
 
     <div class="formula-card">
-      <div class="f-name">Caída libre — Posición</div>
-      <div class="f-eq">y = ½ g t²</div>
+      <div class="f-name">Caída desde el reposo · Arriba positivo</div>
+      <div class="f-eq">Δy = −½gt²</div>
       <div class="f-divider"></div>
       <div class="f-vars">
-        <div class="f-var"><span class="f-sym">y</span><span class="f-desc">altura caída</span><span class="f-unit">m</span></div>
-        <div class="f-var"><span class="f-sym">g</span><span class="f-desc">aceleración gravitacional</span><span class="f-unit">9.8 m/s²</span></div>
+        <div class="f-var"><span class="f-sym">Δy</span><span class="f-desc">desplazamiento vertical</span><span class="f-unit">m</span></div>
+        <div class="f-var"><span class="f-sym">g</span><span class="f-desc">magnitud de la gravedad (≈ 9,8)</span><span class="f-unit">m/s²</span></div>
         <div class="f-var"><span class="f-sym">t</span><span class="f-desc">tiempo de caída</span><span class="f-unit">s</span></div>
       </div>
     </div>
 
     <div class="formula-card">
-      <div class="f-name">Caída libre — Velocidad</div>
-      <div class="f-eq">v = g · t</div>
+      <div class="f-name">Caída desde el reposo · Velocidad vertical</div>
+      <div class="f-eq">vᵧ = −gt</div>
       <div class="f-divider"></div>
       <div class="f-vars">
-        <div class="f-var"><span class="f-sym">v</span><span class="f-desc">velocidad al llegar</span><span class="f-unit">m/s</span></div>
-        <div class="f-var"><span class="f-sym">g</span><span class="f-desc">9.8 m/s² (gravedad)</span><span class="f-unit">m/s²</span></div>
+        <div class="f-var"><span class="f-sym">vᵧ</span><span class="f-desc">velocidad vertical con signo</span><span class="f-unit">m/s</span></div>
+        <div class="f-var"><span class="f-sym">g</span><span class="f-desc">magnitud de la gravedad (≈ 9,8)</span><span class="f-unit">m/s²</span></div>
         <div class="f-var"><span class="f-sym">t</span><span class="f-desc">tiempo de caída</span><span class="f-unit">s</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Proyectiles · Posición por componentes</div>
+      <div class="f-eq" style="font-size:1.2rem;">x = x₀ + vₓt<br>y = y₀ + v₀ᵧt − ½gt²</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">x₀, y₀</span><span class="f-desc">posiciones iniciales</span><span class="f-unit">m</span></div>
+        <div class="f-var"><span class="f-sym">vₓ, v₀ᵧ</span><span class="f-desc">velocidad horizontal e inicial vertical</span><span class="f-unit">m/s</span></div>
+        <div class="f-var"><span class="f-sym">g</span><span class="f-desc">magnitud de la gravedad</span><span class="f-unit">m/s²</span></div>
+        <div class="f-var"><span class="f-sym">t</span><span class="f-desc">mismo tiempo para ambos ejes</span><span class="f-unit">s</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="f-name">Movimiento circular uniforme</div>
+      <div class="f-eq" style="font-size:1.2rem;">v = ωr = 2πr/T<br>a<sub>c</sub> = v²/r</div>
+      <div class="f-divider"></div>
+      <div class="f-vars">
+        <div class="f-var"><span class="f-sym">v</span><span class="f-desc">rapidez tangencial</span><span class="f-unit">m/s</span></div>
+        <div class="f-var"><span class="f-sym">ω</span><span class="f-desc">rapidez angular</span><span class="f-unit">rad/s</span></div>
+        <div class="f-var"><span class="f-sym">r</span><span class="f-desc">radio</span><span class="f-unit">m</span></div>
+        <div class="f-var"><span class="f-sym">T</span><span class="f-desc">tiempo de una vuelta</span><span class="f-unit">s</span></div>
+        <div class="f-var"><span class="f-sym">a<sub>c</sub></span><span class="f-desc">aceleración hacia el centro</span><span class="f-unit">m/s²</span></div>
       </div>
     </div>
 
@@ -470,7 +532,7 @@
   <div class="mb-md">
     <div class="v2-sec-label text-accent">⚡ Simulador</div>
     <h2 class="v2-sec-title">Experimenta el movimiento</h2>
-    <p class="v2-sec-desc">Cambia los parámetros y observa en tiempo real cómo se mueve el objeto y cómo cambian sus gráficas.</p>
+    <p class="v2-sec-desc">Antes de iniciar, predice cómo se verán las gráficas. Prueba primero el MRU y luego el MRUV con aceleración negativa. Observa qué sucede cuando la velocidad pasa por cero.</p>
   </div>
 
   <div class="v2-sim">
@@ -478,8 +540,8 @@
     <div class="sim-topbar">
       <div class="sim-tag"><div class="sim-dot"></div> Simulador MRU / MRUV</div>
       <div class="sim-ctrl-row">
-        <button class="s-btn on" id="btnPlay" title="Reproducir / Pausar">▶</button>
-        <button class="s-btn" id="btnReset" title="Reiniciar">↺</button>
+        <button class="s-btn" id="btnPlay" type="button" aria-label="Iniciar simulación">▶</button>
+        <button class="s-btn" id="btnReset" type="button" aria-label="Reiniciar simulación">↺</button>
       </div>
     </div>
 
@@ -488,8 +550,8 @@
       <!-- Panel de controles -->
       <div class="sim-sidebar">
         <div class="sim-mode-row">
-          <button class="sm-btn on" id="modeMRU">MRU</button>
-          <button class="sm-btn" id="modeMRUV">MRUV</button>
+          <button class="sm-btn on" id="modeMRU" aria-pressed="true">MRU</button>
+          <button class="sm-btn" id="modeMRUV" aria-pressed="false">MRUV</button>
         </div>
 
         <div class="s-label">Posición inicial (m)</div>
@@ -515,18 +577,18 @@
           </div>
           <div class="lv-box">
             <div class="lbl">📍 Posición</div>
-            <div class="val" id="liveX" style="color:#ffd166">0.0 m</div>
+            <div class="val" id="liveX" style="color:#ffd166">20,0 m</div>
           </div>
           <div class="lv-box">
             <div class="lbl">🚀 Velocidad</div>
-            <div class="val" id="liveV" style="color:#06d6a0">0.0 m/s</div>
+            <div class="val" id="liveV" style="color:#06d6a0">30,0 m/s</div>
           </div>
         </div>
 
         <!-- Canvas pista -->
-        <canvas id="trackCanvas" height="110" style="width:100%; margin-bottom:.8rem;"></canvas>
+        <canvas aria-hidden="true" id="trackCanvas" height="110" style="width:100%; margin-bottom:.8rem;"></canvas>
         <!-- Canvas gráficas -->
-        <canvas id="graphCanvas" height="160" style="width:100%;"></canvas>
+        <canvas role="img" aria-label="Gráficas de posición y velocidad respecto al tiempo. Los valores actuales se muestran encima." id="graphCanvas" height="160" style="width:100%;"></canvas>
       </div>
     </div>
   </div>
@@ -540,9 +602,9 @@
   <h2>Fundamentos del Movimiento</h2>
   <p class="ph-lead">Usa la clase en video para repasar las ideas y preparar la práctica.</p>
   <p class="ph-video-credit"><strong>Luis Miguel Cabrera</strong></p>
-  <div class="ph-video-wrap" data-video-id="yn8iJVmpu_E">
-    <button type="button" class="ph-video-card" aria-label="Reproducir: Fundamentos del Movimiento" hidden>
-      <img class="ph-video-thumb" src="https://img.youtube.com/vi/yn8iJVmpu_E/hqdefault.jpg" alt="" loading="lazy">
+  <div class="ph-video-wrap" data-video-id="yn8iJVmpu_E" data-video-preview>
+    <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=yn8iJVmpu_E" target="_blank" rel="noopener" aria-label="Reproducir: Fundamentos del Movimiento">
+      <img class="ph-video-thumb" src="https://img.youtube.com/vi/yn8iJVmpu_E/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
       <span class="ph-video-overlay">
         <span class="ph-video-play" aria-hidden="true">▶</span>
       </span>
@@ -550,7 +612,7 @@
         <strong>Fundamentos del Movimiento</strong>
         <small>Pulsa para reproducir</small>
       </span>
-    </button>
+    </a>
     <div class="ph-video-frame" hidden>
       <iframe title="Fundamentos del Movimiento" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </div>
@@ -581,7 +643,7 @@
     </iframe>
   </div>
   <p class="text-muted" style="margin-top:.8rem; font-size:.84rem;">
-    <strong>Actividad sugerida.</strong> Desactiva la resistencia del aire, fija la rapidez inicial y haz que la salida y la llegada estén a la misma altura. Compara los alcances con 30°, 45° y 60°. ¿Qué par de ángulos produce el mismo alcance en este modelo?
+    <strong>Prueba guiada.</strong> Empieza sin aire y desde 5 m de altura. Pon el ángulo en 0° y compara los alcances con 6 m/s y 12 m/s. ¿Cambia el tiempo de caída? Después fija la rapidez, pon salida y llegada a la misma altura y compara los ángulos de 30°, 45° y 60°.
   </p>
 </section>
 
@@ -634,7 +696,7 @@
     </div>
     <div class="err-row">
       <div class="err-cell err-bad"><span class="mark">✗</span>Olvidar que en caída libre, v₀ = 0 solo si se suelta desde el reposo.</div>
-      <div class="err-cell err-good"><span class="mark">✓</span>Si el objeto se lanza hacia abajo con velocidad inicial, v₀ ≠ 0. Si se lanza hacia arriba, v₀ es negativa (caída libre).</div>
+      <div class="err-cell err-good"><span class="mark">✓</span>Con el eje positivo hacia arriba, v₀ᵧ es positiva en un lanzamiento hacia arriba y negativa en uno hacia abajo. En ambos casos aᵧ = −g.</div>
     </div>
     <div class="err-row">
       <div class="err-cell err-bad"><span class="mark">✗</span>Confundir distancia recorrida con desplazamiento.</div>
@@ -816,7 +878,7 @@
         <fieldset class="ph-ej-opciones">
           <legend>Elige una opción</legend>
           <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C2-Q4-op" value="0"><span class="ph-ej-letra">A</span><span class="ph-ej-texto">Aumentar la velocidad angular del giro.</span></label>
-          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C2-Q4-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Modificar la dirección y sentido del vector velocidad tangencial hacia el centro del círculo.</span></label>
+          <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C2-Q4-op" value="1"><span class="ph-ej-letra">B</span><span class="ph-ej-texto">Cambiar la dirección de la velocidad, que sigue siendo tangencial, sin cambiar su magnitud.</span></label>
           <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C2-Q4-op" value="2"><span class="ph-ej-letra">C</span><span class="ph-ej-texto">Aumentar el periodo del movimiento.</span></label>
           <label class="ph-ej-opcion"><input type="radio" name="ph-ej-1001-P1-C2-Q4-op" value="3"><span class="ph-ej-letra">D</span><span class="ph-ej-texto">Disminuir el radio de giro.</span></label>
         </fieldset>
@@ -831,7 +893,7 @@
       </details>
       <details class="ph-ej-solucion">
         <summary>Ver la solución paso a paso</summary>
-        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) Modificar la dirección y sentido del vector velocidad tangencial hacia el centro del círculo.</p>
+        <p class="ph-sol-answer"><strong>Opción correcta:</strong> B) Cambiar la dirección de la velocidad, que sigue siendo tangencial, sin cambiar su magnitud.</p>
         <p>La aceleración centrípeta apunta radialmente hacia el centro y cambia la dirección de la velocidad tangencial, manteniendo la trayectoria circular con rapidez constante.</p>
       </details>
     </article>
@@ -1019,30 +1081,17 @@
 })();
 
 /* ==========================================
-   4. TABS DE TEORÍA
-========================================== */
-(function() {
-  document.querySelectorAll('.v2-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const group = btn.closest('section') || btn.parentElement.parentElement;
-      group.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
-      group.querySelectorAll('.v2-tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const panel = group.querySelector('#' + btn.dataset.tab);
-      if (panel) panel.classList.add('active');
-    });
-  });
-})();
-
-/* ==========================================
    5. COPIAR TEORÍA AL PORTAPAPELES
 ========================================== */
 document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = document.getElementById(btn.dataset.target);
     if (!target) return;
-    const text = target.innerText;
-    navigator.clipboard.writeText(text).then(() => {
+    if (!navigator.clipboard?.writeText) {
+      btn.textContent = 'Selecciona el texto para copiarlo';
+      return;
+    }
+    navigator.clipboard.writeText(target.innerText).then(() => {
       btn.textContent = '✅ ¡Copiado!';
       btn.classList.add('done');
       setTimeout(() => {
@@ -1079,44 +1128,79 @@ document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
   const liveV = document.getElementById('liveV');
   const labelA = document.getElementById('labelA');
 
-  let mode = 'MRU';
-  let running = true;
-  let t = 0, x = 0, v = 0, a = 0, x0 = 20, v0 = 30;
-  let history = [];  // { t, x, v }
-  const DT = 0.033; // ~30fps
-  let raf;
-  const SCALE = 400; // px por "mundo"
   const MAX_T = 12;
+  const TRACK_H = 110;
+  const compactWidth = 520;
+  const number = new Intl.NumberFormat('es-CO', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  let mode = 'MRU';
+  let running = false;
+  let lastFrame;
+  let raf;
+  let t = 0, x = 0, v = 0, a = 0, x0 = 20, v0 = 30;
+  let positionScale, velocityScale, graphHeight;
 
-  function resize() {
-    const dpr = window.devicePixelRatio || 1;
-    trackCanvas.width  = trackCanvas.offsetWidth * dpr;
-    graphCanvas.width  = graphCanvas.offsetWidth * dpr;
-    trackCanvas.height = 110 * dpr;
-    graphCanvas.height = 160 * dpr;
-    tc.setTransform(1, 0, 0, 1, 0, 0); tc.scale(dpr, dpr);
-    gc.setTransform(1, 0, 0, 1, 0, 0); gc.scale(dpr, dpr);
-    if (!running && typeof history !== 'undefined') { drawTrack(); drawGraphs(); }
+  const positionAt = seconds => x0 + v0 * seconds + 0.5 * a * seconds ** 2;
+  const velocityAt = seconds => v0 + a * seconds;
+
+  function scaleFor(values, size) {
+    return [
+      Math.floor((Math.min(0, ...values) - size / 2) / size) * size,
+      Math.ceil((Math.max(0, ...values) + size / 2) / size) * size
+    ];
   }
 
-  function readParams() {
-    x0 = +slX0.value;
-    v0 = +slV0.value;
-    a  = (mode === 'MRUV') ? +slA.value : 0;
-    valX0.textContent = `x₀ = ${x0} m`;
-    valV0.textContent = `v₀ = ${v0} m/s`;
-    valA.textContent  = `a = ${a} m/s²`;
+  function updateScales() {
+    const turningTime = a ? -v0 / a : 0;
+    const positions = [x0, positionAt(MAX_T)];
+    if (turningTime > 0 && turningTime < MAX_T) positions.push(positionAt(turningTime));
+    positionScale = scaleFor(positions, 10);
+    velocityScale = scaleFor([v0, velocityAt(MAX_T)], 5);
+  }
+
+  function resizeCanvas(canvas, context, height) {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.style.height = height + 'px';
+    canvas.width = Math.round(canvas.offsetWidth * dpr);
+    canvas.height = Math.round(height * dpr);
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function resize() {
+    if (!trackCanvas.offsetWidth || !graphCanvas.offsetWidth) return;
+    graphHeight = graphCanvas.offsetWidth < compactWidth ? 300 : 176;
+    resizeCanvas(trackCanvas, tc, TRACK_H);
+    resizeCanvas(graphCanvas, gc, graphHeight);
+    drawTrack();
+    drawGraphs();
+  }
+
+  function render() {
+    x = positionAt(t);
+    v = velocityAt(t);
+    liveT.textContent = number.format(t) + ' s';
+    liveX.textContent = number.format(x) + ' m';
+    liveV.textContent = number.format(v) + ' m/s';
+    if (graphHeight) {
+      drawTrack();
+      drawGraphs();
+    }
   }
 
   function reset() {
-    readParams();
-    t = 0; x = x0; v = v0;
-    history = [];
-    if (!running) { running = true; btnPlay.textContent = '⏸'; btnPlay.classList.add('on'); }
+    x0 = Number(slX0.value);
+    v0 = Number(slV0.value);
+    a = mode === 'MRUV' ? Number(slA.value) : 0;
+    valX0.textContent = `x₀ = ${x0} m`;
+    valV0.textContent = `v₀ = ${v0} m/s`;
+    valA.textContent = `a = ${a} m/s²`;
+    t = 0;
+    lastFrame = undefined;
+    updateScales();
+    render();
   }
 
   function drawTrack() {
-    const W = trackCanvas.offsetWidth, H = 110;
+    const W = trackCanvas.offsetWidth, H = TRACK_H;
     tc.clearRect(0, 0, W, H);
 
     // Fondo pista
@@ -1130,20 +1214,22 @@ document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
     tc.beginPath(); tc.moveTo(0, roadY); tc.lineTo(W, roadY); tc.stroke();
 
     // Marcas de posición
-    const worldMax = 400;
-    for (let m = 0; m <= worldMax; m += 50) {
-      const px = (m / worldMax) * (W - 40) + 20;
-      tc.fillStyle = 'rgba(255,255,255,.2)';
+    const [min, max] = positionScale;
+    const margin = Math.min(47, W / 5);
+    const toPixel = m => margin + (m - min) / (max - min) * (W - 2 * margin);
+    const divisions = W < 430 ? 3 : 5;
+    for (let i = 0; i <= divisions; i++) {
+      const meters = Math.round(min + (max - min) * i / divisions);
+      const px = toPixel(meters);
+      tc.fillStyle = 'rgba(255,255,255,.34)';
       tc.fillRect(px, roadY - 6, 1, 12);
-      tc.fillStyle = 'rgba(255,255,255,.4)';
-      tc.font = '10px Segoe UI';
+      tc.fillStyle = '#c8d8ea';
+      tc.font = '11px Segoe UI';
       tc.textAlign = 'center';
-      tc.fillText(m + 'm', px, roadY + 22);
+      tc.fillText(meters + ' m', px, roadY + 22);
     }
 
-    // Objeto (carro)
-    const clamp = Math.max(0, Math.min(worldMax, x));
-    const carX = (clamp / worldMax) * (W - 40) + 20;
+    const carX = toPixel(x);
     const carY = roadY - 22;
 
     // Ruedas
@@ -1187,147 +1273,129 @@ document.querySelectorAll('.copy-teoria-btn').forEach(btn => {
     tc.fillStyle = '#ffd166';
     tc.font = 'bold 11px Segoe UI';
     tc.textAlign = 'center';
-    tc.fillText(`v = ${v.toFixed(1)} m/s`, carX, carY - 30);
+    tc.fillText(`v = ${number.format(v)} m/s`, Math.max(48, Math.min(W - 48, carX)), carY - 30);
   }
 
   function drawGraphs() {
-    const W = graphCanvas.offsetWidth, H = 160;
-    gc.clearRect(0, 0, W, H);
-    gc.fillStyle = 'rgba(0,0,0,.3)';
-    gc.beginPath(); gc.roundRect(0, 0, W, H, 10); gc.fill();
+    const width = graphCanvas.offsetWidth;
+    const stacked = width < compactWidth;
+    const gap = 12;
+    const panelWidth = stacked ? width : (width - gap) / 2;
+    const panelHeight = stacked ? (graphHeight - gap) / 2 : graphHeight;
+    gc.clearRect(0, 0, width, graphHeight);
 
-    if (history.length < 2) return;
+    function plot(left, top, title, valueAt, scale, color) {
+      const [min, max] = scale;
+      const x0 = left + 41;
+      const y0 = top + panelHeight - 25;
+      const plotWidth = panelWidth - 55;
+      const plotHeight = panelHeight - 52;
+      const toX = seconds => x0 + plotWidth * seconds / MAX_T;
+      const toY = value => y0 - plotHeight * (value - min) / (max - min);
+      gc.fillStyle = '#111c30';
+      gc.beginPath();
+      gc.roundRect(left, top, panelWidth, panelHeight, 10);
+      gc.fill();
 
-    const halfW = W / 2 - 4;
-    const pad = { top: 24, bot: 22, left: 36, right: 8 };
-    const gH = H - pad.top - pad.bot;
-
-    // Helper: dibujar una gráfica
-    function drawGraph(offsetX, data, label, yKey, color, yMin, yMax) {
-      const gW = halfW - pad.left - pad.right;
-      // Ejes
-      gc.strokeStyle = 'rgba(255,255,255,.15)';
+      gc.strokeStyle = '#7691ac';
       gc.lineWidth = 1;
-      // Eje Y
       gc.beginPath();
-      gc.moveTo(offsetX + pad.left, pad.top);
-      gc.lineTo(offsetX + pad.left, pad.top + gH);
+      gc.moveTo(x0, top + 27);
+      gc.lineTo(x0, y0);
+      gc.lineTo(x0 + plotWidth, y0);
       gc.stroke();
-      // Eje X
-      gc.beginPath();
-      gc.moveTo(offsetX + pad.left, pad.top + gH);
-      gc.lineTo(offsetX + pad.left + gW, pad.top + gH);
-      gc.stroke();
+      if (min < 0 && max > 0) {
+        gc.save();
+        gc.setLineDash([3, 4]);
+        gc.beginPath();
+        gc.moveTo(x0, toY(0));
+        gc.lineTo(x0 + plotWidth, toY(0));
+        gc.stroke();
+        gc.restore();
+      }
 
-      // Etiquetas
-      gc.fillStyle = 'rgba(255,255,255,.5)';
-      gc.font = '9px Segoe UI';
+      gc.fillStyle = '#d4e2f3';
+      gc.font = '12px Segoe UI';
       gc.textAlign = 'center';
-      gc.fillText(label, offsetX + halfW / 2, pad.top - 8);
-      gc.textAlign = 'left';
-      gc.fillText(yMax.toFixed(0), offsetX + 2, pad.top + 6);
-      gc.fillText(yMin.toFixed(0), offsetX + 2, pad.top + gH);
-      gc.fillText('0', offsetX + pad.left + 2, pad.top + gH + 14);
-      gc.fillText(MAX_T + 's', offsetX + pad.left + gW - 16, pad.top + gH + 14);
+      gc.fillText(title, left + panelWidth / 2, top + 17);
+      gc.fillText('Tiempo (s)', left + panelWidth / 2, y0 + 19);
+      gc.font = '10px Segoe UI';
+      gc.textAlign = 'right';
+      gc.fillText(max, x0 - 5, top + 31);
+      gc.fillText(min, x0 - 5, y0);
+      gc.textAlign = 'center';
+      gc.fillText('0', x0, y0 + 16);
+      gc.fillText(String(MAX_T), x0 + plotWidth, y0 + 16);
 
-      // Curva
       gc.strokeStyle = color;
       gc.lineWidth = 2;
-      gc.shadowColor = color;
-      gc.shadowBlur = 6;
       gc.beginPath();
-      let started = false;
-      history.forEach(pt => {
-        const px = offsetX + pad.left + (pt.t / MAX_T) * gW;
-        const rawY = pt[yKey];
-        const norm = 1 - (rawY - yMin) / (yMax - yMin);
-        const py = pad.top + Math.max(0, Math.min(1, norm)) * gH;
-        if (!started) { gc.moveTo(px, py); started = true; }
-        else gc.lineTo(px, py);
-      });
+      gc.moveTo(x0, toY(valueAt(0)));
+      for (let seconds = .08; seconds < t; seconds += .08) {
+        gc.lineTo(toX(seconds), toY(valueAt(seconds)));
+      }
+      gc.lineTo(toX(t), toY(valueAt(t)));
       gc.stroke();
-      gc.shadowBlur = 0;
 
-      // Punto actual
-      const lastPt = history[history.length - 1];
-      const px = offsetX + pad.left + (lastPt.t / MAX_T) * gW;
-      const norm = 1 - (lastPt[yKey] - yMin) / (yMax - yMin);
-      const py = pad.top + Math.max(0, Math.min(1, norm)) * gH;
       gc.fillStyle = color;
-      gc.beginPath(); gc.arc(px, py, 4, 0, Math.PI * 2); gc.fill();
+      gc.beginPath();
+      gc.arc(toX(t), toY(valueAt(t)), 4, 0, Math.PI * 2);
+      gc.fill();
     }
 
-    drawGraph(0,       history, 'x vs t (m / s)', 'x', '#ffd166', 0, 400);
-    drawGraph(halfW+8, history, 'v vs t (m/s / s)', 'v', '#06d6a0',
-      Math.min(-5, Math.min(...history.map(h => h.v)) - 5),
-      Math.max(70, Math.max(...history.map(h => h.v)) + 5));
+    plot(0, 0, 'Posición (m)', positionAt, positionScale, '#ffd166');
+    plot(stacked ? 0 : panelWidth + gap, stacked ? panelHeight + gap : 0,
+      'Velocidad (m/s)', velocityAt, velocityScale, '#8ae4c3');
   }
 
-  function step() {
-    if (!running) return;
-    t += DT;
-    v = v0 + a * t;
-    x = x0 + v0 * t + 0.5 * a * t * t;
-
-    // Guardar historial (cada 3 frames para no llenar demasiado)
-    if (Math.round(t / DT) % 3 === 0) {
-      history.push({ t: Math.min(t, MAX_T), x: Math.max(0, x), v });
-    }
-
-    liveT.textContent = t.toFixed(1) + ' s';
-    liveX.textContent = x.toFixed(1) + ' m';
-    liveV.textContent = v.toFixed(1) + ' m/s';
-
-    drawTrack();
-    drawGraphs();
-
-    if (t >= MAX_T || x > 450 || x < -50) { running = false; btnPlay.textContent = '▶'; btnPlay.classList.remove('on'); return; }
-    raf = requestAnimationFrame(step);
-  }
-
-  function startLoop() {
+  function setRunning(value) {
+    running = value;
+    btnPlay.textContent = running ? '⏸' : '▶';
+    btnPlay.classList.toggle('on', running);
+    btnPlay.setAttribute('aria-label', running ? 'Pausar simulación' : 'Iniciar simulación');
+    lastFrame = undefined;
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(step);
+    if (running) raf = requestAnimationFrame(step);
+  }
+
+  function step(now) {
+    if (!running) return;
+    if (lastFrame !== undefined) t = Math.min(MAX_T, t + Math.min(.1, (now - lastFrame) / 1000));
+    lastFrame = now;
+    render();
+    if (t < MAX_T) raf = requestAnimationFrame(step);
+    else setRunning(false);
   }
 
   btnPlay.addEventListener('click', () => {
-    if (t >= MAX_T || x > 450) { reset(); startLoop(); return; }
-    running = !running;
-    if (running) { btnPlay.textContent = '⏸'; btnPlay.classList.add('on'); startLoop(); }
-    else { btnPlay.textContent = '▶'; btnPlay.classList.remove('on'); }
+    if (!running && t >= MAX_T) reset();
+    setRunning(!running);
   });
 
-  btnReset.addEventListener('click', () => { cancelAnimationFrame(raf); reset(); drawTrack(); drawGraphs(); startLoop(); });
+  function stopAndReset() {
+    setRunning(false);
+    reset();
+  }
 
-  function setMode(m) {
-    mode = m;
+  btnReset.addEventListener('click', stopAndReset);
+  function setMode(value) {
+    mode = value;
     const isMRUV = mode === 'MRUV';
     modeMRU.classList.toggle('on', !isMRUV);
     modeMRUV.classList.toggle('on', isMRUV);
+    modeMRU.setAttribute('aria-pressed', String(!isMRUV));
+    modeMRUV.setAttribute('aria-pressed', String(isMRUV));
     slA.disabled = !isMRUV;
-    slA.style.opacity = isMRUV ? '1' : '.35';
-    labelA.style.opacity = isMRUV ? '1' : '.35';
-    valA.style.opacity = isMRUV ? '1' : '.35';
-    if (!isMRUV) { slA.value = 0; }
-    cancelAnimationFrame(raf); reset(); startLoop();
+    for (const control of [slA, labelA, valA]) control.style.opacity = isMRUV ? '1' : '.35';
+    stopAndReset();
   }
 
   modeMRU.addEventListener('click', () => setMode('MRU'));
   modeMRUV.addEventListener('click', () => setMode('MRUV'));
-
-  [slX0, slV0, slA].forEach(s => s.addEventListener('input', () => {
-    cancelAnimationFrame(raf); reset(); startLoop();
-  }));
-
+  for (const slider of [slX0, slV0, slA]) slider.addEventListener('input', stopAndReset);
   window.addEventListener('resize', resize);
-  function initSim() {
-    if (trackCanvas.offsetWidth > 0) {
-      resize(); reset(); drawTrack(); drawGraphs(); startLoop();
-    } else {
-      requestAnimationFrame(initSim);
-    }
-  }
-  requestAnimationFrame(initSim);
+  reset();
+  requestAnimationFrame(resize);
 })();
 
 /* ==========================================

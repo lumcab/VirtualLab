@@ -20,28 +20,33 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-lesson">
+      <article class="vl-lesson vl-study-guide">
         <a class="vl-back" href="index.html">← Ruta de Geometría</a>
-        <p class="vl-eyebrow">Relacionar figuras / GUÍA INICIAL</p>
-        <h1>Radianes y funciones trigonométricas</h1>
-        <p class="vl-intro">Extender seno y coseno usando la circunferencia unitaria.</p>
+        <header class="vl-guide-hero">
+          <p class="vl-eyebrow">Relacionar figuras / GUÍA INICIAL</p>
+          <h1>Radianes y funciones trigonométricas</h1>
+          <p class="vl-intro">Extender seno y coseno usando la circunferencia unitaria.</p>
+        </header>
+        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
         <p class="vl-prerequisite">Antes de empezar, repasa <a href="razones-trigonometricas.html">Razones trigonométricas</a>.</p>
 
         <!-- Explicación principal -->
-        <section>
+        <section id="conceptos">
+          <p class="study-label">📖 Teoría</p>
           <h2>La idea principal</h2>
           <p>Una vuelta completa equivale a 360° o 2π radianes. En la circunferencia de radio 1, el punto asociado al ángulo θ tiene coordenadas (cos θ, sen θ). Seno y coseno son periódicos, con período 2π. Su identidad fundamental es sen²θ + cos²θ = 1.</p>
         </section>
 
         <!-- Ejemplo resuelto -->
-        <section class="vl-example">
-          <p class="vl-eyebrow">PASO A PASO</p>
+        <section class="vl-example" id="ejemplo">
+          <p class="study-label">💡 Ejemplo guiado</p>
           <h2>Un ejemplo para entenderlo</h2>
           <p>180° equivalen a π radianes y 90° a π/2. En θ = 0, el punto es (1, 0).</p>
         </section>
 
         <!-- Práctica con comprobación -->
-        <section class="vl-practice">
+        <section class="vl-practice" id="practica">
+          <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ahora prueba tú</h2>
           <form data-answer="1" data-explanation="En cero radianes el punto de la circunferencia unitaria es (1, 0).">
             <label for="respuesta">¿Cuánto vale cos(0)?</label>
@@ -66,9 +71,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

@@ -15,6 +15,7 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/fisica-video.js"></script>
     <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
   <body class="vl-page">
@@ -28,22 +29,55 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-start science-lesson quimica">
+      <article class="vl-start science-lesson science-study-route quimica">
         <a class="index-back" href="index.html#estados-cambios">← Química · Sexto</a>
         <header class="science-hero">
           <div class="science-hero-copy">
             <p class="science-course">Química · Sexto · Período 3</p>
             <h1>Estados y cambios de la materia</h1>
             <p>Mira el hielo, las gotas y el vapor desde el modelo de partículas. Sigue lo que cambia al ganar o perder energía.</p>
-            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+            <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+              <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+              <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <figure><img src="../assets/ciencias/sexto-estados.webp" alt="Vaso con agua y cubos de hielo cubierto de gotas de condensación." fetchpriority="high"></figure>
         </header>
         <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
         </nav>
-        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="heating">
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2 id="pregunta-titulo">¿De dónde salen las gotas en el exterior del vaso frío?</h2>
+          <p>Mira un vaso con hielo y un vaso con agua a temperatura ambiente. Antes de compararlos, predice en cuál aparecerán gotas por fuera y explica de dónde vendría esa agua.</p>
+          <details><summary>Comprueba tu primera explicación</summary><p>El aire cercano al vaso frío se enfría y parte de su vapor de agua se condensa en el exterior. Esas gotas pueden aparecer incluso cuando el vaso está seco por fuera al inicio.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Explicar los estados con el modelo de partículas, leer los cambios de estado y distinguir una transformación física de una reacción.</p></aside>
+      </section>
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <p class="study-label">📖 Teoría</p>
+        <h2 id="conceptos-titulo">Una misma sustancia puede adoptar estados distintos</h2>
+        <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales"><button type="button" class="v2-tab active" data-tab="concepto-1">💡 Sólido</button>
+      <button type="button" class="v2-tab" data-tab="concepto-2">🔍 Líquido</button>
+      <button type="button" class="v2-tab" data-tab="concepto-3">📌 Gas</button>
+      <button type="button" class="v2-tab" data-tab="concepto-4">🧩 Plasma</button>
+      <button type="button" class="v2-tab" data-tab="concepto-5">💡 Cambios de estado</button>
+      <button type="button" class="v2-tab" data-tab="concepto-6">🔍 Evaporar y hervir</button>
+      <button type="button" class="v2-tab" data-tab="concepto-7">📌 Cambios físicos y químicos</button></div>
+        <div class="science-theory-panels"><section class="science-theory-card" id="concepto-1"><h3>💡 Sólido</h3><p>Las partículas permanecen próximas y vibran alrededor de posiciones relativamente fijas. Un sólido suele conservar forma y volumen.</p></section>
+      <section class="science-theory-card" id="concepto-2"><h3>🔍 Líquido</h3><p>Las partículas siguen próximas y pueden cambiar de posición entre sí. El líquido toma la forma del recipiente y conserva aproximadamente su volumen.</p></section>
+      <section class="science-theory-card" id="concepto-3"><h3>📌 Gas</h3><p>Las partículas están mucho más separadas. Un gas se expande y ocupa el espacio disponible.</p></section>
+      <section class="science-theory-card" id="concepto-4"><h3>🧩 Plasma</h3><p>Contiene partículas con carga libre, como iones y electrones. El Sol y otras estrellas contienen materia en estado de plasma.</p></section>
+      <section class="science-theory-card" id="concepto-5"><h3>💡 Cambios de estado</h3><p>Sólido a líquido: fusión; líquido a sólido: solidificación; líquido a gas: vaporización; gas a líquido: condensación; sólido a gas: sublimación; gas a sólido: deposición.</p></section>
+      <section class="science-theory-card" id="concepto-6"><h3>🔍 Evaporar y hervir</h3><p>La evaporación ocurre desde la superficie. Durante la ebullición se forman burbujas de vapor en el líquido. La temperatura de ebullición cambia si cambia la presión.</p></section>
+      <section class="science-theory-card" id="concepto-7"><h3>📌 Cambios físicos y químicos</h3><p>En una fusión o condensación se conserva la composición de la sustancia. En una reacción se forman sustancias distintas, como ocurre cuando un clavo produce herrumbre.</p></section></div>
+      </section>
+      <section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+        <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">Leer una gráfica de calentamiento</h2><p>En un esquema ideal, el hielo más frío que 0 °C sube de temperatura. Cerca de 0 °C, a presión atmosférica normal, coexisten hielo y agua. Mientras se funde hielo puro, la energía que entra se emplea en el cambio de estado y la temperatura se mantiene aproximadamente constante.</p></div>
+        <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>Si un sólido se funde o un líquido se vaporiza, absorbe energía. Los cambios inversos liberan energía al entorno.</p></aside>
+      </section>
+      <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="heating">
         <script type="application/json" data-lab-config>{"kind": "heating", "title": "Reconstruye la curva de calentamiento", "intro": "Mueve el control de energía, predice la temperatura y revela el punto. Compara los pasos 1, 2 y 3, y después 5, 6 y 7.", "fallback": "Al calentar agua pura a 1 atm, la curva ideal se mantiene cerca de 0 °C mientras se funde el hielo y cerca de 100 °C durante la ebullición."}</script>
         <div class="lab-live-heading">
           <h2 id="lab-live-title">Reconstruye la curva de calentamiento</h2>
@@ -59,29 +93,8 @@
         <noscript><p>Al calentar agua pura a 1 atm, la curva ideal se mantiene cerca de 0 °C mientras se funde el hielo y cerca de 100 °C durante la ebullición.</p></noscript>
       </section>
 
-        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
-        <div>
-          <h2 id="pregunta-titulo">¿De dónde salen las gotas en el exterior del vaso frío?</h2>
-          <p>Mira un vaso con hielo y un vaso con agua a temperatura ambiente. Antes de compararlos, predice en cuál aparecerán gotas por fuera y explica de dónde vendría esa agua.</p>
-          <details><summary>Comprueba tu primera explicación</summary><p>El aire cercano al vaso frío se enfría y parte de su vapor de agua se condensa en el exterior. Esas gotas pueden aparecer incluso cuando el vaso está seco por fuera al inicio.</p></details>
-        </div>
-        <aside><h3>Tu meta</h3><p>Explicar los estados con el modelo de partículas, leer los cambios de estado y distinguir una transformación física de una reacción.</p></aside>
-      </section>
-      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
-        <h2 id="conceptos-titulo">Una misma sustancia puede adoptar estados distintos</h2>
-        <div class="science-grid science-concept-grid"><article><h3>Sólido</h3><p>Las partículas permanecen próximas y vibran alrededor de posiciones relativamente fijas. Un sólido suele conservar forma y volumen.</p></article>
-      <article><h3>Líquido</h3><p>Las partículas siguen próximas y pueden cambiar de posición entre sí. El líquido toma la forma del recipiente y conserva aproximadamente su volumen.</p></article>
-      <article><h3>Gas</h3><p>Las partículas están mucho más separadas. Un gas se expande y ocupa el espacio disponible.</p></article>
-      <article><h3>Plasma</h3><p>Contiene partículas con carga libre, como iones y electrones. El Sol y otras estrellas contienen materia en estado de plasma.</p></article>
-      <article><h3>Cambios de estado</h3><p>Sólido a líquido: fusión; líquido a sólido: solidificación; líquido a gas: vaporización; gas a líquido: condensación; sólido a gas: sublimación; gas a sólido: deposición.</p></article>
-      <article><h3>Evaporar y hervir</h3><p>La evaporación ocurre desde la superficie. Durante la ebullición se forman burbujas de vapor en el líquido. La temperatura de ebullición cambia si cambia la presión.</p></article>
-      <article><h3>Cambios físicos y químicos</h3><p>En una fusión o condensación se conserva la composición de la sustancia. En una reacción se forman sustancias distintas, como ocurre cuando un clavo produce herrumbre.</p></article></div>
-        <section class="science-worked" aria-labelledby="ejemplo-titulo">
-          <div><h3 id="ejemplo-titulo">Leer una gráfica de calentamiento</h3><p>En un esquema ideal, el hielo más frío que 0 °C sube de temperatura. Cerca de 0 °C, a presión atmosférica normal, coexisten hielo y agua. Mientras se funde hielo puro, la energía que entra se emplea en el cambio de estado y la temperatura se mantiene aproximadamente constante.</p></div>
-          <div><h3>Una idea para recordar</h3><p>Si un sólido se funde o un líquido se vaporiza, absorbe energía. Los cambios inversos liberan energía al entorno.</p></div>
-        </section>
-      </section>
       <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+        <p class="study-label">🧪 Experimenta</p>
         <h2 id="lab-unidad-titulo">Recorre tres cambios de estado</h2>
         <p>Elige una situación. Predice el estado final y luego sigue la secuencia de estados y energía.</p>
         <div class="science-explorer" data-science-explorer>
@@ -105,8 +118,8 @@
         <h2>Los estados de la materia y sus cambios</h2>
         <p class="ph-lead">Busca un ejemplo de sólido, líquido y gas.</p>
         <p class="ph-video-credit"><strong>Happy Learning</strong></p>
-        <div class="ph-video-wrap" data-video-id="huVPSc9X61E">
-          <button type="button" class="ph-video-card" aria-label="Reproducir: Los estados de la materia y sus cambios" hidden>
+        <div class="ph-video-wrap" data-video-id="huVPSc9X61E" data-video-preview>
+          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=huVPSc9X61E" target="_blank" rel="noopener" aria-label="Reproducir: Los estados de la materia y sus cambios">
             <img class="ph-video-thumb" src="https://img.youtube.com/vi/huVPSc9X61E/hqdefault.jpg" alt="" loading="lazy">
             <span class="ph-video-overlay">
               <span class="ph-video-play" aria-hidden="true">▶</span>
@@ -115,7 +128,7 @@
               <strong>Los estados de la materia y sus cambios</strong>
               <small>Pulsa para reproducir</small>
             </span>
-          </button>
+          </a>
           <div class="ph-video-frame" hidden>
             <iframe title="Los estados de la materia y sus cambios" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </div>
@@ -128,6 +141,7 @@
           <p><strong>Después del video:</strong> Dibuja un cambio que necesite recibir energía y otro que la libere.</p>
         </div></section>
       <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
         <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="0"><legend>1. ¿Cómo se llama el paso de vapor de agua a agua líquida?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Es el cambio de gas a líquido."><span>Condensación.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="La fusión es el paso de sólido a líquido."><span>Fusión.</span></label>
@@ -160,9 +174,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

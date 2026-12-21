@@ -5,8 +5,8 @@
   --fi-ink: #eef5ff;
   --fi-muted: #a8bdd4;
   --fi-line: rgba(126, 190, 255, .22);
-  --fi-cyan: #6fe6e0;
-  --fi-amber: #ffbe6b;
+  --fi-violet: var(--subject-bright);
+  --fi-amber: var(--subject-warm);
   --fi-card: #111d30;
   --fi-card-hover: #16253d;
   max-width: 1160px;
@@ -27,9 +27,9 @@
   border-radius: 26px;
   color: var(--fi-ink);
   background:
-    radial-gradient(circle at 84% 18%, rgba(111, 230, 224, .18), transparent 44%),
+    radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--subject-glow) 48%, transparent), transparent 44%),
     radial-gradient(circle at 12% 92%, rgba(255, 190, 107, .12), transparent 42%),
-    linear-gradient(145deg, #081526 0%, #0d2138 55%, #12304a 100%);
+    linear-gradient(145deg, var(--subject-deep) 0%, #0d2138 55%, var(--subject-edge) 100%);
 }
 .vl-start.start-fisica .fi-hero::before {
   content: "";
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 9px;
   margin: 0 0 14px;
-  color: var(--fi-cyan);
+  color: var(--fi-violet);
   font-size: .78rem;
   font-weight: 800;
   letter-spacing: .14em;
@@ -87,13 +87,13 @@
   transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
 .vl-start.start-fisica .fi-hero .start-science-nav a:hover {
-  border-color: var(--fi-cyan);
+  border-color: var(--fi-violet);
   background: #12304a;
   transform: translateY(-1px);
 }
 .vl-start.start-fisica .fi-hero .start-science-nav .index-primary {
-  border-color: #ffbe6b;
-  background: #ffbe6b;
+  border-color: var(--fi-amber);
+  background: var(--fi-amber);
   color: #1b1305;
   box-shadow: 0 8px 22px rgba(255, 190, 107, .24);
 }
@@ -160,16 +160,12 @@
   transition: border-color .18s ease, background .18s ease, transform .18s ease;
 }
 .vl-start.start-fisica .fi-stages a:hover {
-  border-color: var(--fi-cyan);
+  border-color: var(--fi-violet);
   background: #152c45;
   transform: translateY(-2px);
 }
-.vl-start.start-fisica .fi-stages a span { color: var(--fi-cyan); }
-.vl-start.start-fisica .fi-stages li:nth-child(2) a { border-top: 2px solid #ffbe6b; }
-.vl-start.start-fisica .fi-stages li:nth-child(3) a { border-top: 2px solid #6fe6e0; }
-.vl-start.start-fisica .fi-stages li:nth-child(4) a { border-top: 2px solid #7fe3b0; }
-.vl-start.start-fisica .fi-stages li:nth-child(5) a { border-top: 2px solid #ff9d7a; }
-.vl-start.start-fisica .fi-stages li:nth-child(6) a { border-top: 2px solid #c6a4ff; }
+.vl-start.start-fisica .fi-stages a span { color: var(--fi-violet); }
+.vl-start.start-fisica .fi-stages li a { border-top: 2px solid var(--fi-violet); }
 
 /* ── Buscador y temas ────────────────────────────────────────────────── */
 .vl-start.start-fisica .fi-topics { padding-top: clamp(26px, 4vw, 46px); }
@@ -220,9 +216,9 @@
 }
 .vl-start.start-fisica .fi-topics .vl-search p { color: var(--vl-muted); margin-bottom: 0; }
 
-/* Colores para distinguir los grados. */
+/* El acento de Física se mantiene al cambiar de grado. */
 .vl-start.start-fisica .fi-topics .vl-block {
-  --fi-g: #7cc4ff;
+  --fi-g: var(--subject-bright);
   margin-top: 20px;
   padding: 20px;
   border: 1px solid var(--vl-line);
@@ -231,12 +227,6 @@
   background: var(--vl-surface, #fff);
   scroll-margin-top: 18px;
 }
-.vl-start.start-fisica .fi-topics #sexto { --fi-g: #ffbe6b; }
-.vl-start.start-fisica .fi-topics #septimo { --fi-g: #7cc4ff; }
-.vl-start.start-fisica .fi-topics #octavo { --fi-g: #7de8c2; }
-.vl-start.start-fisica .fi-topics #noveno { --fi-g: #ff9d7a; }
-.vl-start.start-fisica .fi-topics #decimo { --fi-g: #c6a4ff; }
-.vl-start.start-fisica .fi-topics #undecimo { --fi-g: #ffd166; }
 .vl-start.start-fisica .fi-topics .vl-block[hidden] { display: none; }
 .vl-start.start-fisica .fi-topics .vl-block-title {
   display: flex;
@@ -308,6 +298,7 @@
   font-size: .9rem;
   line-height: 1.5;
 }
+html[data-theme="light"] .vl-start.start-fisica .fi-topics .vl-block { --fi-g: var(--tone); }
 .vl-start.start-fisica .fi-topics .vl-topic p:empty { display: none; }
 .vl-start.start-fisica .fi-topics .vl-topic .science-topic-action {
   justify-self: start;
@@ -322,7 +313,7 @@
 html:not([data-theme="light"]) .vl-start.start-fisica .fi-topics-head h2,
 html:not([data-theme="light"]) .vl-start.start-fisica .fi-topics .vl-topic h3,
 html:not([data-theme="light"]) .vl-start.start-fisica .fi-topics .vl-topic .science-topic-action { color: #eef5ff; }
-html:not([data-theme="light"]) .vl-start.start-fisica .fi-topics .vl-block { background: #101d30; border-color: #273b55; }
+html:not([data-theme="light"]) .vl-start.start-fisica .fi-topics .vl-block { background: #101d30; border-color: #273b55; border-top-color: var(--fi-g); }
 html:not([data-theme="light"]) .vl-start.start-fisica .fi-topics .vl-topic { background: #142338; border-color: #2a405c; }
 html:not([data-theme="light"]) .vl-start.start-fisica .fi-topics .vl-topic:hover {
   background: #1a2d46;

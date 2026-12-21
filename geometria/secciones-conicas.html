@@ -20,28 +20,33 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-lesson">
+      <article class="vl-lesson vl-study-guide">
         <a class="vl-back" href="index.html">← Ruta de Geometría</a>
-        <p class="vl-eyebrow">Geometría analítica / GUÍA INICIAL</p>
-        <h1>Secciones cónicas</h1>
-        <p class="vl-intro">Reconocer circunferencias, parábolas, elipses e hipérbolas.</p>
+        <header class="vl-guide-hero">
+          <p class="vl-eyebrow">Geometría analítica / GUÍA INICIAL</p>
+          <h1>Secciones cónicas</h1>
+          <p class="vl-intro">Reconocer circunferencias, parábolas, elipses e hipérbolas.</p>
+        </header>
+        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
         <p class="vl-prerequisite">Antes de empezar, repasa <a href="distancia-punto-medio-y-rectas.html">Distancia, punto medio y rectas</a>.</p>
 
         <!-- Explicación principal -->
-        <section>
+        <section id="conceptos">
+          <p class="study-label">📖 Teoría</p>
           <h2>La idea principal</h2>
           <p>Las cónicas se obtienen al cortar un cono con un plano. Una circunferencia tiene ecuación (x−h)² + (y−k)² = r². Una elipse tiene suma de distancias a dos focos constante; una hipérbola tiene diferencia absoluta constante. Una parábola reúne puntos equidistantes de un foco y una directriz.</p>
         </section>
 
         <!-- Ejemplo resuelto -->
-        <section class="vl-example">
-          <p class="vl-eyebrow">PASO A PASO</p>
+        <section class="vl-example" id="ejemplo">
+          <p class="study-label">💡 Ejemplo guiado</p>
           <h2>Un ejemplo para entenderlo</h2>
           <p>x² + y² = 25 representa una circunferencia centrada en (0,0), de radio 5.</p>
         </section>
 
         <!-- Práctica con comprobación -->
-        <section class="vl-practice">
+        <section class="vl-practice" id="practica">
+          <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ahora prueba tú</h2>
           <form data-answer="7" data-explanation="r² = 49 y el radio es positivo, por tanto r = 7.">
             <label for="respuesta">¿Cuál es el radio de la circunferencia x² + y² = 49?</label>
@@ -66,9 +71,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

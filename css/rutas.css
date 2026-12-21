@@ -166,22 +166,6 @@
   transform: translateY(-4px);
   border-color: var(--tone)
 }
-.matematicas {
-  --tone: #9a501c;
-  --tint: #fff1e4
-}
-.estadistica {
-  --tone: #506a9b;
-  --tint: #edf2fd
-}
-.geometria {
-  --tone: #27715b;
-  --tint: #e8f5ee
-}
-.fisica {
-  --tone: #775292;
-  --tint: #f4edfc
-}
 .vl-area-icon {
   font-family: Georgia,serif;
   display: grid;
@@ -657,10 +641,6 @@ html:not([data-theme="light"]) {
   --vl-line: #364457;
   --vl-accent: #89e5d2;
 }
-html:not([data-theme="light"]) .matematicas { --tone: #ffc589; --tint: #322439; }
-html:not([data-theme="light"]) .estadistica { --tone: #bacdff; --tint: #232f4d; }
-html:not([data-theme="light"]) .geometria { --tone: #91ddbb; --tint: #203a3c; }
-html:not([data-theme="light"]) .fisica { --tone: #d9bcff; --tint: #2e2846; }
 
 html:not([data-theme="light"]) :is(.vl-area, .vl-topic, .vl-stages a, .vl-example, .vl-sequence a, .vl-skip, .vl-search input, .vl-answer input) {
   background: var(--vl-surface);
@@ -710,3 +690,515 @@ html:not([data-theme="light"]) .vl-topic:hover { background: var(--tint); border
     margin: 0;
   }
 }
+
+/* Identidad por materia. Un segundo acento guía a la acción o destaca un dato. */
+:where(.fisica, [data-subject^="fisica"],
+    .n9-year :is(.n9-section[id="fisica"], .n9-jump a[href="#fisica"])) {
+  --subject-ink: #67468b;
+  --subject-bright: #d2bbf5;
+  --subject-soft: #f3edfb;
+  --subject-panel: #29263d;
+  --subject-deep: #081526;
+  --subject-edge: #12304a;
+  --subject-glow: #8463ae;
+  --subject-warm: #ffbe6b;
+}
+:where(.matematicas, [data-subject="matematicas6"]:not([data-area]), [data-n9-subject="matematicas"],
+    .n9-year :is(.n9-section[id="matematicas"], .n9-jump a[href="#matematicas"])) {
+  --subject-ink: #245c90;
+  --subject-bright: #a6d7ff;
+  --subject-soft: #edf5fc;
+  --subject-panel: #203753;
+  --subject-deep: #102338;
+  --subject-edge: #234462;
+  --subject-glow: #375d83;
+  --subject-warm: #ffd58d;
+}
+:where(.geometria, [data-subject="geometria6"], [data-n9-subject="geometria"],
+    .n9-year :is(.n9-section[id="geometria"], .n9-jump a[href="#geometria"])) {
+  --subject-ink: #20636c;
+  --subject-bright: #a2e3ea;
+  --subject-soft: #eaf7f9;
+  --subject-panel: #203b45;
+  --subject-deep: #112a35;
+  --subject-edge: #244854;
+  --subject-glow: #367985;
+  --subject-warm: #ffbba3;
+}
+:where(.biologia, [data-n9-subject="biologia"], .start-science-card[id="biologia"],
+    .n9-year :is(.n9-section[id="biologia"], .n9-jump a[href="#biologia"])) {
+  --subject-ink: #256d4e;
+  --subject-bright: #a3ead0;
+  --subject-soft: #eaf7ef;
+  --subject-panel: #1b3933;
+  --subject-deep: #112b25;
+  --subject-edge: #23483c;
+  --subject-glow: #36775d;
+  --subject-warm: #e6df87;
+}
+:where(.quimica, [data-n9-subject="quimica"], .start-science-card[id="quimica"],
+    .n9-year :is(.n9-section[id="quimica"], .n9-jump a[href="#quimica"])) {
+  --subject-ink: #874a2e;
+  --subject-bright: #ffc39d;
+  --subject-soft: #fff3eb;
+  --subject-panel: #442f2b;
+  --subject-deep: #2d201d;
+  --subject-edge: #573829;
+  --subject-glow: #925b45;
+  --subject-warm: #ffe0a3;
+}
+:where(.estadistica, [data-area="estadistica"], [data-n9-subject="estadistica"],
+    .n9-year :is(.n9-section[id="estadistica"], .n9-jump a[href="#estadistica"])) {
+  --subject-ink: #66521c;
+  --subject-bright: #efe1a4;
+  --subject-soft: #fcf6e0;
+  --subject-panel: #3c3728;
+  --subject-deep: #252318;
+  --subject-edge: #494126;
+  --subject-glow: #79693b;
+  --subject-warm: #b9e5d4;
+}
+
+/* La misma paleta acompaña enlaces, tarjetas, índices y lecciones de cada materia. */
+:is(.fisica, .matematicas, .biologia, .quimica, .geometria, .estadistica,
+    html[data-subject], html[data-area="estadistica"], .n9[data-n9-subject],
+    .start-science-card:is([id="biologia"], [id="quimica"]), .n9-year :is(.n9-section, .n9-jump a)) {
+  --tone: var(--subject-ink);
+  --tint: var(--subject-soft);
+  --vl-accent: var(--tone);
+  --subject-border: color-mix(in srgb, var(--subject-bright) 34%, transparent);
+  --subject-hero:
+    radial-gradient(ellipse at 88% 16%, color-mix(in srgb, var(--subject-glow) 55%, var(--subject-edge)), transparent 54%),
+    linear-gradient(132deg, var(--subject-deep), var(--subject-edge));
+  --subject-shadow: 0 14px 36px #0b132840;
+}
+html:not([data-theme="light"]) :is(.fisica, .matematicas, .biologia, .quimica, .geometria, .estadistica,
+    .n9[data-n9-subject], .start-science-card:is([id="biologia"], [id="quimica"]), .n9-year :is(.n9-section, .n9-jump a)),
+html:not([data-theme="light"]):is([data-subject], [data-area="estadistica"]) {
+  --tone: var(--subject-bright);
+  --tint: var(--subject-panel);
+}
+
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-start :is(.start-hero, .start-science-summary, .index-stages) {
+  --start-mint: var(--subject-bright);
+  --start-border: var(--subject-border);
+  --welcome-accent: var(--subject-bright);
+}
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-start .start-hero {
+  border: 1px solid var(--subject-border);
+  background: var(--subject-hero);
+  box-shadow: var(--subject-shadow);
+}
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-start :is(.start-science-summary, .start-science-nav a) {
+  background: var(--subject-deep);
+}
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-start :is(.start-science-summary, .index-stages) a:hover {
+  background: var(--subject-edge);
+}
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-start .index-stages a {
+  background: var(--subject-panel);
+  border-color: var(--subject-border);
+}
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-start .start-science-nav a.index-primary {
+  background: var(--subject-warm);
+  border-color: var(--subject-warm);
+  color: var(--subject-deep);
+}
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-start .start-science-nav a.index-primary:hover {
+  background: color-mix(in srgb, var(--subject-warm) 78%, white);
+}
+
+.vl-start.science-lesson:is(.biologia, .quimica) {
+  --lesson-accent: var(--subject-bright);
+  --lesson-deep: var(--subject-deep);
+}
+.vl-start.science-lesson:is(.biologia, .quimica) .science-hero {
+  border-color: var(--subject-border);
+  background: var(--subject-hero);
+  box-shadow: var(--subject-shadow);
+}
+.vl-start.science-lesson:is(.biologia, .quimica) .science-hero .science-primary {
+  background: var(--subject-warm);
+  color: var(--subject-deep);
+}
+.vl-start.science-lesson:is(.biologia, .quimica) .science-hero .science-primary:hover {
+  background: color-mix(in srgb, var(--subject-warm) 78%, white);
+}
+.vl-start.science-lesson:is(.biologia, .quimica) .science-hero figure::after {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--subject-edge) 66%, transparent), transparent 28%);
+}
+@media (max-width: 700px) {
+  .vl-start.science-lesson:is(.biologia, .quimica) .science-hero figure::after {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--subject-edge) 56%, transparent), transparent 35%);
+  }
+}
+
+/* Guías iniciales y temas de Noveno. */
+.vl-guide-hero {
+  margin: 12px 0 18px;
+  padding: clamp(18px, 4.8vw, 42px);
+  border: 1px solid var(--subject-border);
+  border-radius: 21px;
+  background: var(--subject-hero);
+  color: #f4f7fc;
+  box-shadow: var(--subject-shadow);
+}
+.vl-guide-hero h1 {
+  margin: 6px 0 10px;
+  color: inherit;
+  font-size: clamp(1.85rem, 4.5vw, 3.2rem);
+  line-height: 1.11;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.vl-guide-hero .vl-eyebrow { color: var(--subject-bright); }
+.vl-guide-hero .vl-intro { margin: 0; color: #e1e9f3; }
+:is(.matematicas, .geometria, .estadistica) .vl-lesson:not(.nl) .vl-example {
+  border-inline-start: 3px solid var(--tone);
+  box-shadow: 0 8px 24px #0c172018;
+}
+
+html body :is(.matematicas .n9, .n9[data-n9-subject]) {
+  --n9-accent: var(--tone);
+  --n9-glow: var(--tint);
+  --n9-marker-alt: var(--subject-warm);
+}
+html[data-theme="light"] body :is(.matematicas .n9, .n9[data-n9-subject]) {
+  --n9-panel: var(--subject-soft);
+  --n9-stage: color-mix(in srgb, var(--subject-soft) 92%, var(--subject-ink));
+  --n9-marker-alt: var(--subject-ink);
+}
+html body :is(.matematicas .n9, .n9[data-n9-subject]) .n9-hero {
+  --n9-text: #f4f7fc;
+  --n9-muted: #e1e9f3;
+  --n9-accent: var(--subject-bright);
+  --n9-panel: var(--subject-panel);
+  --n9-line: var(--subject-border);
+  --n9-button-ink: var(--subject-deep);
+  background: var(--subject-hero);
+  border-color: var(--subject-border);
+  color: var(--n9-text);
+  box-shadow: var(--subject-shadow);
+}
+html body :is(.matematicas .n9, .n9[data-n9-subject]) .n9-hero .n9-cta {
+  background: var(--subject-warm);
+  color: var(--subject-deep);
+}
+html body :is(.matematicas .n9, .n9[data-n9-subject]) .n9-hero .n9-cta:hover {
+  background: color-mix(in srgb, var(--subject-warm) 78%, white);
+}
+html body :is(.matematicas .n9, .n9[data-n9-subject]) .n9-hero-figure {
+  box-shadow: 0 10px 24px #08101b35;
+}
+
+/* Las plantillas anteriores siguen usando sus propios gráficos y controles. */
+html:is([data-subject], [data-area="estadistica"]),
+html:is([data-subject], [data-area="estadistica"]):not([data-theme="light"]) {
+  --accent-a: var(--subject-ink);
+  --accent-b: var(--subject-edge);
+  --accent-c: var(--tone);
+  --accent-grad: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+}
+html[data-subject="matematicas6"] body .nl, body.vl-page.matematicas .nl {
+  --nl-purple: var(--tone);
+  --nl-mint: var(--subject-bright);
+}
+:is(html[data-subject="matematicas6"], body.vl-page.matematicas) .nl .nl-hero,
+html:is([data-subject="matematicas6"], [data-subject="geometria6"], [data-area="estadistica"]) .v2-hero {
+  --accent-c: var(--subject-bright);
+  --bg2: var(--subject-panel);
+  background: var(--subject-hero);
+  color: #f4f7fc;
+}
+html:is([data-subject="matematicas6"], [data-subject="geometria6"], [data-area="estadistica"]) .v2-hero h1 {
+  color: #f4f7fc;
+  -webkit-text-fill-color: #f4f7fc;
+}
+html:is([data-subject="matematicas6"], [data-subject="geometria6"], [data-area="estadistica"]) .v2-hero .hero-sub {
+  color: #e1e9f3;
+}
+:is(html[data-subject="matematicas6"], body.vl-page.matematicas) .nl .nl-hero {
+  --nl-mint: var(--subject-warm);
+  border: 1px solid var(--subject-border);
+  box-shadow: var(--subject-shadow);
+}
+
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-button { background: var(--subject-ink); }
+body.vl-page:is(.matematicas, .biologia, .quimica, .geometria, .estadistica) .vl-button:hover {
+  background: color-mix(in srgb, var(--subject-ink) 87%, black);
+}
+
+/* En la ruta común de Noveno, cada entrada anticipa el color de su materia. */
+.n9.n9-year .n9-jump a {
+  border-color: color-mix(in srgb, var(--tone, var(--n9-accent)) 54%, var(--n9-line));
+  color: var(--tone, var(--n9-accent));
+}
+.n9.n9-year .n9-jump a:hover { background: var(--tint, var(--n9-panel)); }
+.n9.n9-year .n9-section > h2 {
+  border-inline-start: 4px solid var(--tone, var(--n9-accent));
+  padding-inline-start: .55em;
+}
+
+/* La portada de materia conserva el recorrido del índice de Física. */
+.vl-start.start-ciencias .subject-route-hero {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 54px);
+  min-height: 0;
+  padding: clamp(22px, 4vw, 52px);
+  border: 1px solid var(--subject-border);
+  border-radius: 26px;
+  background: var(--subject-hero);
+  box-shadow: var(--subject-shadow);
+}
+
+.vl-start.start-ciencias .subject-route-hero h1 { color: #f5f6fb; }
+.vl-start.start-ciencias .subject-route-hero h1 span { color: var(--subject-bright); }
+.vl-start.start-ciencias .subject-route-hero .index-primary {
+  color: var(--subject-deep);
+  background: var(--subject-warm);
+  border-color: var(--subject-warm);
+}
+.vl-start.start-ciencias .subject-route-hero .index-primary:hover {
+  background: color-mix(in srgb, var(--subject-warm) 78%, white);
+}
+
+.subject-cover { min-width: 0; margin: 0; }
+.subject-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid var(--subject-border);
+  border-radius: 17px;
+  box-shadow: 0 15px 30px #07142457;
+}
+.subject-cover figcaption {
+  margin: 9px 4px 0;
+  color: #d0deed;
+  font-size: .86rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.subject-cover-mosaic > div {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  aspect-ratio: 5 / 4;
+}
+.subject-cover-mosaic img { height: 100%; min-height: 0; aspect-ratio: auto; border-radius: 10px; }
+.subject-cover-mosaic img:first-child { grid-row: span 2; }
+
+.vl-start.start-ciencias .index-stages.subject-stages,
+.vl-start.start-ciencias .start-science-summary.subject-area-focus {
+  margin-top: 18px;
+  padding: clamp(15px, 2.5vw, 23px);
+  border: 1px solid var(--vl-line);
+  border-radius: 16px;
+  background: var(--vl-surface, #fff);
+  color: var(--vl-ink);
+}
+.vl-start.start-ciencias .index-stages.subject-stages ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.vl-start.start-ciencias .index-stages.subject-stages ul a {
+  background: var(--tint);
+  color: var(--vl-ink);
+  border: 1px solid var(--vl-line);
+  border-top: 2px solid var(--tone);
+  border-radius: 9px;
+}
+.vl-start.start-ciencias .index-stages.subject-stages ul a span { color: var(--tone); }
+.vl-start.start-ciencias .index-stages.subject-stages ul a:hover {
+  background: var(--vl-paper);
+  border-color: var(--tone);
+}
+.vl-start.start-ciencias .subject-area-focus :is(p, li span) { color: var(--vl-muted); }
+.vl-start.start-ciencias .subject-area-focus a:not(.index-primary) { color: var(--vl-accent); }
+.vl-start.start-ciencias .subject-area-focus .index-primary {
+  background: var(--subject-warm);
+  color: var(--subject-deep);
+  border-color: var(--subject-warm);
+}
+
+.vl-start.start-ciencias:has(.subject-stages) .index-route-topics .vl-block {
+  padding: clamp(13px, 2.1vw, 20px);
+  background: var(--vl-surface, #fff);
+  border: 1px solid var(--vl-line);
+  border-top: 3px solid var(--tone);
+  border-radius: 16px;
+}
+.vl-start.start-ciencias:has(.subject-stages) .index-route-topics .vl-topic {
+  background: var(--vl-paper);
+  border-inline-start-color: var(--tone);
+}
+.vl-start.start-ciencias:has(.subject-stages) .index-route-topics a.vl-topic:hover {
+  background: var(--tint);
+  border-color: var(--tone);
+}
+
+@media (max-width: 900px) {
+  .vl-start.start-ciencias .subject-route-hero { grid-template-columns: minmax(0, 1fr); }
+  .subject-cover { width: min(100%, 540px); margin-inline: auto; }
+  .vl-start.start-ciencias .index-stages.subject-stages ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .vl-start.start-ciencias .index-stages.subject-stages ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Fichas, ejemplos y práctica comparten las mismas señales en cualquier materia. */
+.vl-study-note,
+.vl-start.science-lesson .science-worked,
+.n9 .n9-section.n9-card#ejemplo,
+.vl-lesson:not(.nl) .vl-example {
+  padding: clamp(13px, 2.6vw, 22px);
+  border: 1px solid var(--vl-line);
+  border-inline-start: 4px solid var(--subject-warm, #ffbe6b);
+  border-radius: 12px;
+  background: var(--vl-surface, #fff);
+  color: var(--vl-ink);
+  box-shadow: 0 8px 24px #0c172019;
+}
+.vl-study-note[data-kind="idea"] { border-inline-start-color: var(--tone, var(--vl-accent)); }
+.vl-study-note[data-kind="condicion"] { border-inline-start-color: #e09070; }
+.vl-study-note[data-kind="comprobacion"] { border-inline-start-color: var(--vl-accent); }
+.vl-study-note > :last-child { margin-bottom: 0; }
+
+.n9 .n9-tab-panels > .n9-card,
+.vl-start.science-lesson .science-concept-grid > article,
+.vl-start.science-lesson #conceptos .science-grid > * {
+  border-color: var(--vl-line);
+  border-top: 3px solid var(--tone, var(--vl-accent));
+  border-radius: 13px;
+  box-shadow: 0 7px 19px #0a152318;
+}
+.n9 .n9-tab-panels > .n9-card :is(h3, strong),
+.vl-start.science-lesson .science-concept-grid > article h3 { color: var(--vl-ink); }
+
+.n9 .n9-year-figure {
+  background:
+    linear-gradient(#a3bed520 1px, transparent 1px) center / 22px 22px,
+    linear-gradient(90deg, #a3bed520 1px, transparent 1px) center / 22px 22px,
+    var(--subject-panel);
+}
+.n9 .n9-year-figure .n9-hero-formula { color: var(--subject-warm); }
+
+.vl-migrated:not(.ph-cinematica) .teoria-body .key-box {
+  background: var(--tint, var(--vl-paper));
+  border-inline-start-color: var(--tone, var(--vl-accent));
+  color: var(--vl-ink);
+  border-radius: 0 10px 10px 0;
+}
+.vl-migrated:not(.ph-cinematica) .formula-grid .formula-card {
+  border-top: 3px solid var(--tone, var(--vl-accent));
+  background: radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--tone, var(--vl-accent)) 11%, transparent), transparent 65%),
+    var(--vl-surface, #fff);
+}
+.vl-migrated:not(.ph-cinematica) .formula-grid .formula-card:nth-child(2n) {
+  border-top-color: var(--subject-warm, #ffbe6b);
+}
+
+/* Etiquetas y navegación con el mismo significado en las distintas plantillas. */
+.study-label {
+  margin: 0 0 .45rem;
+  color: var(--tone, var(--vl-accent));
+  font-size: .86rem;
+  font-weight: 800;
+  letter-spacing: .015em;
+}
+:is(.vl-lesson, .science-study-route, .n9-year-lesson) .study-label {
+  color: var(--tone, var(--vl-accent));
+  font-size: .86rem;
+}
+.vl-study-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: min(100%, 1096px);
+  margin: 14px auto 20px;
+}
+.vl-migrated .vl-study-jump { padding-inline: clamp(14px, 3.5vw, 30px); }
+.vl-study-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 13px;
+  border: 1px solid var(--vl-line);
+  border-radius: 9px;
+  background: var(--vl-surface, #fff);
+  color: var(--vl-ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+.vl-study-jump a:hover {
+  border-color: var(--tone, var(--vl-accent));
+  background: var(--tint, var(--vl-paper));
+}
+.vl-study-jump a:focus-visible {
+  outline: 2px solid var(--tone, var(--vl-accent));
+  outline-offset: 2px;
+}
+.vl-lesson.vl-study-guide :is(#pregunta, #conceptos, #ejemplo, #practica) { scroll-margin-top: 20px; }
+.vl-study-guide .vl-study-concept { margin: 14px 0; }
+.vl-study-guide .vl-study-concept h3 { margin: 0 0 .4em; }
+.vl-study-guide .vl-study-concept p { margin: 0; }
+.vl-study-guide #practica {
+  padding: clamp(12px, 2.5vw, 22px);
+  border: 1px solid var(--vl-line);
+  border-top: 3px solid var(--tone);
+  border-radius: 12px;
+  background: var(--vl-surface, #fff);
+}
+.n9-year-lesson :is(#mision, #ejemplo, .n9-theory-card) {
+  border-inline-start: 4px solid var(--n9-accent);
+  box-shadow: 0 7px 21px #10213522;
+}
+.n9-year-lesson #ejemplo { border-inline-start-color: var(--subject-warm); }
+
+.vl-migrated .study-theory-section { scroll-margin-top: 18px; }
+.vl-migrated .study-theory-section > .v2-card {
+  border-top: 3px solid var(--tone, var(--vl-accent));
+  border-radius: 14px;
+  box-shadow: 0 10px 26px #101f3226;
+}
+.vl-migrated .study-theory-section .teoria-body { max-width: 78ch; }
+.vl-migrated .study-theory-section .v2-tab.active {
+  background: var(--tint, var(--vl-paper));
+  border-color: var(--tone, var(--vl-accent));
+  color: var(--vl-ink);
+}
+.vl-migrated .study-theory-section .teoria-body h3 {
+  margin-block-start: 1.15em;
+  line-height: 1.3;
+}
+.vl-lesson.vl-study-guide #conceptos {
+  padding: clamp(14px, 3vw, 26px);
+  border: 1px solid var(--vl-line);
+  border-top: 3px solid var(--tone, var(--vl-accent));
+  border-radius: 14px;
+  background: var(--vl-surface, #fff);
+  box-shadow: 0 8px 22px #0c172019;
+}
+:is(.n9, .nl) :is(.n9-tab-panels > .n9-card, .nl-concept) {
+  border-top: 3px solid var(--tone, var(--vl-accent));
+  box-shadow: 0 8px 22px #0c172019;
+}
+
+.vl-migrated .study-legacy-section {
+  margin-block: clamp(18px, 4vw, 32px);
+  scroll-margin-top: 18px;
+}
+.vl-migrated .study-legacy-section h2 {
+  margin: 0 0 .55em;
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  line-height: 1.25;
+}
+.vl-migrated .study-legacy-section .vl-study-note { max-width: 78ch; }

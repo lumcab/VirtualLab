@@ -11,8 +11,9 @@
     <link rel="stylesheet" href="css/indices.css">
     <link rel="stylesheet" href="css/entrada.css">
     <script defer src="js/rutas.js"></script>
+    <script defer src="js/calendario-academico.js"></script>
   </head>
-  <body class="vl-page">
+  <body id="arriba" class="vl-page">
     <a class="vl-skip" href="#contenido">Saltar al contenido</a>
 
     <header class="vl-header">
@@ -27,20 +28,21 @@
         <section class="start-hero welcome-hero" aria-labelledby="welcome-title">
           <div class="welcome-copy">
             <h1 id="welcome-title">Matemáticas y ciencias, <span>paso a paso.</span></h1>
-            <p class="start-intro">Estudia de sexto a undécimo con explicaciones, simuladores y ejercicios para clase.</p>
+            <p class="start-intro">Estudia de sexto a undécimo con explicaciones, simuladores y ejercicios.</p>
             <div class="vl-search">
               <label for="buscar">Busca un tema</label>
               <input type="search" id="buscar" placeholder="Fracciones, energía, funciones…" autocomplete="off">
               <p id="resultados" role="status" aria-live="polite"></p>
             </div>
-            <div class="welcome-actions">
-              <a href="#grados">Cuadernillos por grado <span aria-hidden="true">↓</span></a>
-              <a href="#areas">Ver materias <span aria-hidden="true">↘</span></a>
-            </div>
+            <nav class="welcome-actions" aria-label="Accesos de la portada">
+              <a href="#areas">Ver materias <span aria-hidden="true">↓</span></a>
+              <a href="laboratorios/index.html">Explorar laboratorios <span aria-hidden="true">→</span></a>
+              <a href="#calendario">Ver períodos <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <figure class="welcome-visual">
-            <img src="assets/ciencias/laboratorio-quimica.webp" width="1152" height="768" fetchpriority="high" alt="Una probeta y un vaso con hielo sobre la mesa de laboratorio">
-            <figcaption><a href="quimica/estados-cambios.html"><span>Laboratorio de Química</span><strong>Estados y cambios de la materia</strong><span aria-hidden="true">↗</span></a></figcaption>
+            <img src="assets/portada-virtuallab.webp" width="1448" height="1086" fetchpriority="high"
+                 alt="Cuaderno abierto con una construcción geométrica y una gráfica, junto a un prisma luminoso y una hoja.">
           </figure>
         </section>
 
@@ -479,27 +481,6 @@
         <p class="start-empty" id="sin-resultados" hidden>No apareció ningún tema. Prueba con otra palabra o elige una materia.</p>
         <noscript><p>Usa los enlaces del catálogo o elige un área para empezar.</p></noscript>
 
-        <section class="welcome-section" id="grados" aria-labelledby="welcome-grades">
-          <h2 id="welcome-grades">Cuadernillos por grado</h2>
-          <div class="welcome-grades">
-            <a href="noveno/index.html#cuadernillos">
-              <span class="welcome-grade-number" aria-hidden="true">9.º</span>
-              <span><strong>Noveno</strong><small>Matemáticas, Geometría y Estadística</small></span>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="fisica/index.html#cuadernillos-decimo-fisica">
-              <span class="welcome-grade-number" aria-hidden="true">10.º</span>
-              <span><strong>Décimo</strong><small>Física de los cuatro períodos</small></span>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="fisica/index.html#cuadernillos-undecimo-fisica">
-              <span class="welcome-grade-number" aria-hidden="true">11.º</span>
-              <span><strong>Undécimo</strong><small>Física de los cuatro períodos</small></span>
-              <span class="welcome-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </section>
-
         <section class="start-areas welcome-section" id="areas" aria-labelledby="start-areas-title">
           <h2 id="start-areas-title">Explora por área</h2>
           <div class="start-area-groups">
@@ -529,24 +510,62 @@
           </div>
         </section>
 
-        <section class="welcome-section" id="laboratorios" aria-labelledby="welcome-labs-title">
-          <h2 id="welcome-labs-title">Prueba un laboratorio</h2>
-          <div class="welcome-labs">
-            <a class="welcome-lab welcome-lab-numbers" href="matematicas/contar-comparar-y-operar.html#laboratorio">
-              <div class="welcome-numbers-art" aria-hidden="true"><span>5 + 8</span><span>13</span></div>
-              <div class="welcome-lab-copy"><span>Matemáticas</span><strong>Calcula un presupuesto</strong></div>
-              <span class="welcome-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="welcome-lab welcome-lab-physics" href="fisica/cinematica.html#sec-sim">
-              <div class="welcome-motion-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <div class="welcome-lab-copy"><span>Física</span><strong>Experimenta con el movimiento</strong></div>
-              <span class="welcome-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="welcome-lab welcome-lab-bio" href="biologia/index.html#laboratorio">
-              <img src="assets/ciencias/microscopio.webp" width="1152" height="768" loading="lazy" alt="">
-              <div class="welcome-lab-copy"><span>Biología</span><strong>Observa una célula</strong></div>
-              <span class="welcome-arrow" aria-hidden="true">↗</span>
-            </a>
+        <section class="welcome-section welcome-calendar" id="calendario" aria-labelledby="welcome-calendar-title">
+          <h2 id="welcome-calendar-title">Períodos académicos de 2026</h2>
+          <ol class="welcome-periods">
+            <li class="welcome-period" data-period-start="2026-01-26" data-period-end="2026-04-10">
+              <h3>Período 1</h3>
+              <p>Del <time datetime="2026-01-26">26 de enero</time> al <time datetime="2026-04-10">10 de abril</time></p>
+              <span class="welcome-period-status" data-period-status hidden></span>
+            </li>
+            <li class="welcome-period" data-period-start="2026-04-13" data-period-end="2026-06-19">
+              <h3>Período 2</h3>
+              <p>Del <time datetime="2026-04-13">13 de abril</time> al <time datetime="2026-06-19">19 de junio</time></p>
+              <span class="welcome-period-status" data-period-status hidden></span>
+            </li>
+            <li class="welcome-period" data-period-start="2026-07-06" data-period-end="2026-09-11">
+              <h3>Período 3</h3>
+              <p>Del <time datetime="2026-07-06">6 de julio</time> al <time datetime="2026-09-11">11 de septiembre</time></p>
+              <span class="welcome-period-status" data-period-status hidden></span>
+            </li>
+            <li class="welcome-period" data-period-start="2026-09-08" data-period-end="2026-11-27">
+              <h3>Período 4</h3>
+              <p>Del <time datetime="2026-09-08">8 de septiembre</time> al <time datetime="2026-11-27">27 de noviembre</time></p>
+              <span class="welcome-period-status" data-period-status hidden></span>
+            </li>
+          </ol>
+          <details class="welcome-calendar-regional">
+            <summary>Calendario departamental del Huila · 2027</summary>
+            <p>Las fechas de los cuatro períodos del Paulo VI para 2027 están pendientes de confirmación.</p>
+            <p>La <a href="https://35eb6bf2-0c7e-43c6-b96f-4ce3eac3bdbb.filesusr.com/ugd/a1a074_efd40bf939e4413e9605128350b216d1.pdf#page=6">Resolución 6103 de 2026</a> fija estos bloques de trabajo con estudiantes.</p>
+            <ul>
+              <li>Del <time datetime="2027-01-25">25 de enero</time> al <time datetime="2027-03-21">21 de marzo</time></li>
+              <li>Del <time datetime="2027-03-29">29 de marzo</time> al <time datetime="2027-06-20">20 de junio</time></li>
+              <li>Del <time datetime="2027-07-05">5 de julio</time> al <time datetime="2027-10-10">10 de octubre</time></li>
+              <li>Del <time datetime="2027-10-18">18 de octubre</time> al <time datetime="2027-11-28">28 de noviembre</time></li>
+            </ul>
+          </details>
+        </section>
+
+        <section class="welcome-section" id="grados" aria-labelledby="welcome-grades">
+          <h2 id="welcome-grades">Cuadernillos por grado</h2>
+          <div class="welcome-grades">
+            <section class="welcome-grade">
+              <h3>Noveno</h3>
+              <ul>
+                <li><a class="matematicas" href="matematicas/index.html#cuadernillos-noveno-matematicas">Matemáticas <span aria-hidden="true">→</span></a></li>
+                <li><a class="geometria" href="geometria/index.html#cuadernillos-noveno-geometria">Geometría <span aria-hidden="true">→</span></a></li>
+                <li><a class="estadistica" href="estadistica/index.html#cuadernillos-noveno-estadistica">Estadística <span aria-hidden="true">→</span></a></li>
+              </ul>
+            </section>
+            <section class="welcome-grade">
+              <h3>Décimo</h3>
+              <ul><li><a class="fisica" href="fisica/index.html#cuadernillos-decimo-fisica">Física <span aria-hidden="true">→</span></a></li></ul>
+            </section>
+            <section class="welcome-grade">
+              <h3>Undécimo</h3>
+              <ul><li><a class="fisica" href="fisica/index.html#cuadernillos-undecimo-fisica">Física <span aria-hidden="true">→</span></a></li></ul>
+            </section>
           </div>
         </section>
       </div>
@@ -555,9 +574,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="index.html">Explorar las dos áreas ↑</a>
+      <a href="#arriba">Volver arriba <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

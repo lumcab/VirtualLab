@@ -20,28 +20,33 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-lesson">
+      <article class="vl-lesson vl-study-guide">
         <a class="vl-back" href="index.html">← Ruta de Estadística</a>
-        <p class="vl-eyebrow">Interpretar e inferir / GUÍA INICIAL</p>
-        <h1>Población, muestra y sesgos</h1>
-        <p class="vl-intro">Valorar si una encuesta permite hablar de toda una población.</p>
+        <header class="vl-guide-hero">
+          <p class="vl-eyebrow">Interpretar e inferir / GUÍA INICIAL</p>
+          <h1>Población, muestra y sesgos</h1>
+          <p class="vl-intro">Valorar si una encuesta permite hablar de toda una población.</p>
+        </header>
+        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
         <p class="vl-prerequisite">Antes de empezar, repasa <a href="probabilidad-condicional-e-independencia.html">Probabilidad condicional e independencia</a>.</p>
 
         <!-- Explicación principal -->
-        <section>
+        <section id="conceptos">
+          <p class="study-label">📖 Teoría</p>
           <h2>La idea principal</h2>
           <p>La población reúne a quienes queremos estudiar; la muestra contiene a quienes observamos. Una selección aleatoria ayuda a reducir sesgos de selección, pero no elimina problemas como preguntas dirigidas o falta de respuesta. Una muestra grande puede seguir siendo sesgada. Identifica siempre población, método y alcance de una conclusión.</p>
         </section>
 
         <!-- Ejemplo resuelto -->
-        <section class="vl-example">
-          <p class="vl-eyebrow">PASO A PASO</p>
+        <section class="vl-example" id="ejemplo">
+          <p class="study-label">💡 Ejemplo guiado</p>
           <h2>Un ejemplo para entenderlo</h2>
           <p>Para conocer el transporte de todo el colegio, encuestar solo a quienes llegan en bicicleta excluye otros medios. Conviene seleccionar estudiantes de distintos grupos con un procedimiento definido.</p>
         </section>
 
         <!-- Práctica con comprobación -->
-        <section class="vl-practice">
+        <section class="vl-practice" id="practica">
+          <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ahora prueba tú</h2>
           <form data-answer="40" data-explanation="La muestra está formada por las 40 personas observadas; la población tiene 200.">
             <label for="respuesta">De 200 estudiantes se encuestan 40. ¿Cuál es el tamaño de la muestra?</label>
@@ -66,9 +71,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

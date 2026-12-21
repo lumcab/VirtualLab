@@ -20,28 +20,33 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-lesson">
+      <article class="vl-lesson vl-study-guide">
         <a class="vl-back" href="index.html">← Ruta de Estadística</a>
-        <p class="vl-eyebrow">Probabilidad / GUÍA INICIAL</p>
-        <h1>Probabilidad condicional e independencia</h1>
-        <p class="vl-intro">Actualizar una probabilidad cuando se conoce información.</p>
+        <header class="vl-guide-hero">
+          <p class="vl-eyebrow">Probabilidad / GUÍA INICIAL</p>
+          <h1>Probabilidad condicional e independencia</h1>
+          <p class="vl-intro">Actualizar una probabilidad cuando se conoce información.</p>
+        </header>
+        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
         <p class="vl-prerequisite">Antes de empezar, repasa <a href="conteo-y-combinatoria.html">Conteo y combinatoria</a>.</p>
 
         <!-- Explicación principal -->
-        <section>
+        <section id="conceptos">
+          <p class="study-label">📖 Teoría</p>
           <h2>La idea principal</h2>
           <p>P(A dado B) = P(A ∩ B)/P(B), si P(B) &gt; 0. El universo se restringe a B. Dos sucesos son independientes si P(A ∩ B) = P(A)P(B). Ser independientes no significa ser incompatibles: sucesos incompatibles no pueden ocurrir juntos.</p>
         </section>
 
         <!-- Ejemplo resuelto -->
-        <section class="vl-example">
-          <p class="vl-eyebrow">PASO A PASO</p>
+        <section class="vl-example" id="ejemplo">
+          <p class="study-label">💡 Ejemplo guiado</p>
           <h2>Un ejemplo para entenderlo</h2>
           <p>En un dado justo, si sabemos que salió par, las opciones son 2, 4 y 6. La probabilidad de que haya salido 6 es 1/3.</p>
         </section>
 
         <!-- Práctica con comprobación -->
-        <section class="vl-practice">
+        <section class="vl-practice" id="practica">
+          <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ahora prueba tú</h2>
           <form data-answer="5" data-explanation="Quedan 2, 4, 6, 8 y 10: cinco resultados.">
             <label for="respuesta">Entre los números del 1 al 10 sabemos que salió uno par. ¿Cuántos resultados posibles quedan?</label>
@@ -66,9 +71,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

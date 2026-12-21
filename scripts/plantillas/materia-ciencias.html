@@ -1,23 +1,24 @@
 <div class="vl-start start-ciencias{route_style}">
   <a class="index-back" href="{area_url}">← {area_name}</a>
-  <section class="start-hero index-route-hero">
+  <section class="start-hero index-route-hero subject-route-hero">
     <div class="start-copy">
       <h1>{title}</h1>
       <p class="start-intro">{intro}</p>
       <nav class="start-science-nav" aria-label="Navegación de la materia">
         <a class="index-primary" href="{action_target}">{action_label} <span aria-hidden="true">↓</span></a>
         <a href="#temas">Buscar un tema</a>
-{download_nav}      </nav>
+{experiment_nav}{download_nav}      </nav>
     </div>
-    <nav class="start-science-summary index-stages" aria-labelledby="index-stages-title">
-      <h2 id="index-stages-title">{stage_title}</h2>
-      <ul>
-{stages}
-      </ul>
-    </nav>
+{cover}
   </section>
-{laboratory}
-{opening}  <section class="start-areas index-route-topics" id="temas" aria-labelledby="subject-units">
+
+  <nav class="start-science-summary index-stages subject-stages" aria-labelledby="index-stages-title">
+    <h2 id="index-stages-title">{stage_title}</h2>
+    <ul>
+{stages}
+    </ul>
+  </nav>
+  <section class="start-areas index-route-topics" id="temas" aria-labelledby="subject-units">
     <h2 id="subject-units">{units_heading}</h2>
 {search}
 {blocks}

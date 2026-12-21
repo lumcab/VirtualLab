@@ -20,28 +20,33 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-lesson">
+      <article class="vl-lesson vl-study-guide">
         <a class="vl-back" href="index.html">← Ruta de Geometría</a>
-        <p class="vl-eyebrow">Relacionar figuras / GUÍA INICIAL</p>
-        <h1>Leyes del seno y del coseno</h1>
-        <p class="vl-intro">Resolver triángulos que no tienen un ángulo recto.</p>
+        <header class="vl-guide-hero">
+          <p class="vl-eyebrow">Relacionar figuras / GUÍA INICIAL</p>
+          <h1>Leyes del seno y del coseno</h1>
+          <p class="vl-intro">Resolver triángulos que no tienen un ángulo recto.</p>
+        </header>
+        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
         <p class="vl-prerequisite">Antes de empezar, repasa <a href="radianes-y-funciones-trigonometricas.html">Radianes y funciones trigonométricas</a>.</p>
 
         <!-- Explicación principal -->
-        <section>
+        <section id="conceptos">
+          <p class="study-label">📖 Teoría</p>
           <h2>La idea principal</h2>
           <p>Si a, b y c son opuestos a A, B y C, la ley del seno dice a/sen A = b/sen B = c/sen C. La ley del coseno establece c² = a² + b² − 2ab cos C. Con dos lados y el ángulo comprendido puedes usar la segunda. Algunos datos de lado-lado-ángulo pueden admitir más de un triángulo.</p>
         </section>
 
         <!-- Ejemplo resuelto -->
-        <section class="vl-example">
-          <p class="vl-eyebrow">PASO A PASO</p>
+        <section class="vl-example" id="ejemplo">
+          <p class="study-label">💡 Ejemplo guiado</p>
           <h2>Un ejemplo para entenderlo</h2>
           <p>Con lados 3 y 4 y ángulo comprendido de 90°, c² = 9 + 16 − 24 cos 90° = 25.</p>
         </section>
 
         <!-- Práctica con comprobación -->
-        <section class="vl-practice">
+        <section class="vl-practice" id="practica">
+          <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ahora prueba tú</h2>
           <form data-answer="70" data-explanation="Los ángulos interiores suman 180°: 180 − 50 − 60 = 70°.">
             <label for="respuesta">En un triángulo, A = 50° y B = 60°. ¿Cuánto vale C en grados?</label>
@@ -66,9 +71,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

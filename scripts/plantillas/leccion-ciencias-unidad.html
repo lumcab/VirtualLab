@@ -1,5 +1,6 @@
 <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
   <div>
+    <p class="study-label">🔎 Pregunta inicial</p>
     <h2 id="pregunta-titulo">{question}</h2>
     <p>{prediction}</p>
     <details><summary>Comprueba tu primera explicación</summary><p>{answer}</p></details>
@@ -7,14 +8,18 @@
   <aside><h3>Tu meta</h3><p>{goal}</p></aside>
 </section>
 <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+  <p class="study-label">📖 Teoría</p>
   <h2 id="conceptos-titulo">{concept_title}</h2>
-  <div class="science-grid science-concept-grid">{concepts}</div>
-  <section class="science-worked" aria-labelledby="ejemplo-titulo">
-    <div><h3 id="ejemplo-titulo">{example_title}</h3><p>{example}</p></div>
-    <div><h3>Una idea para recordar</h3><p>{key_idea}</p></div>
-  </section>
+  <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales">{concept_tabs}</div>
+  <div class="science-theory-panels">{concepts}</div>
 </section>
+<section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+  <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">{example_title}</h2><p>{example}</p></div>
+  <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>{key_idea}</p></aside>
+</section>
+{experiment}
 <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+  <p class="study-label">🧪 Experimenta</p>
   <h2 id="lab-unidad-titulo">{lab_title}</h2>
   <p>{lab_intro}</p>
   <div class="science-explorer" data-science-explorer>
@@ -25,6 +30,7 @@
 </section>
 {video}
 <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+  <p class="study-label">🧠 Comprueba lo aprendido</p>
   <h2 id="practica-titulo">Ponlo en práctica</h2>
   {quiz}
   <div class="science-entry-case science-transfer">

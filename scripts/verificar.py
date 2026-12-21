@@ -80,7 +80,7 @@ def main():
     projects = {f'ciencias/aplicaciones/{slug}.html' for slug in project_data()}
     expected = {
         'index.html', 'areas/matematicas/index.html', 'ciencias/index.html', 'ciencias/aplicaciones/index.html',
-        'biologia/index.html', 'quimica/index.html', 'noveno/index.html',
+        'biologia/index.html', 'quimica/index.html', 'noveno/index.html', 'laboratorios/index.html',
         *(f'{area}/index.html' for area in AREAS), *routes, *projects, *science_lessons,
     }
     pages = {}

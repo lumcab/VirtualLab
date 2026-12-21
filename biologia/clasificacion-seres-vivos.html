@@ -15,6 +15,7 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/fisica-video.js"></script>
     <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
   <body class="vl-page">
@@ -28,22 +29,53 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-start science-lesson biologia">
+      <article class="vl-start science-lesson science-study-route biologia">
         <a class="index-back" href="index.html#clasificacion-seres-vivos">← Biología · Sexto</a>
         <header class="science-hero">
           <div class="science-hero-copy">
             <p class="science-course">Biología · Sexto · Período 3</p>
             <h1>Clasificación de los seres vivos</h1>
             <p>Identifica semejanzas, encuentra diferencias y aprende qué información hace falta para ubicar un organismo en el árbol de la vida.</p>
-            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+            <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+              <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+              <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <figure><img src="../assets/ciencias/sexto-clasificacion.webp" alt="Mesa de observación con hojas de distintas formas, un hongo y una lupa." fetchpriority="high"></figure>
         </header>
         <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
         </nav>
-        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2 id="pregunta-titulo">¿Un hongo se puede clasificar como una planta porque no camina?</h2>
+          <p>Imagina que comparas un helecho y un hongo del patio. Describe qué rasgos ves y qué dato adicional buscarías para decidir a qué grupo pertenece cada uno.</p>
+          <details><summary>Comprueba tu primera explicación</summary><p>El helecho es una planta y realiza fotosíntesis. El hongo obtiene nutrientes por absorción. Sus células, su nutrición y la evidencia genética permiten distinguir los dos grupos.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Clasificar con criterios explícitos, distinguir dominio y reino y justificar por qué un rasgo aislado puede engañar.</p></aside>
+      </section>
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <p class="study-label">📖 Teoría</p>
+        <h2 id="conceptos-titulo">Clasificar es comparar evidencias</h2>
+        <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales"><button type="button" class="v2-tab active" data-tab="concepto-1">💡 Criterios visibles</button>
+      <button type="button" class="v2-tab" data-tab="concepto-2">🔍 Dominios</button>
+      <button type="button" class="v2-tab" data-tab="concepto-3">📌 Reinos eucariotas</button>
+      <button type="button" class="v2-tab" data-tab="concepto-4">🧩 Parentesco evolutivo</button>
+      <button type="button" class="v2-tab" data-tab="concepto-5">💡 Categorías taxonómicas</button>
+      <button type="button" class="v2-tab" data-tab="concepto-6">🔍 Nombre científico</button></div>
+        <div class="science-theory-panels"><section class="science-theory-card" id="concepto-1"><h3>💡 Criterios visibles</h3><p>La forma, la presencia de hojas o alas y la organización del cuerpo ayudan a describir muestras. Esas semejanzas se contrastan con otros rasgos porque pueden aparecer en grupos poco emparentados.</p></section>
+      <section class="science-theory-card" id="concepto-2"><h3>🔍 Dominios</h3><p>El esquema escolar de tres dominios distingue Bacteria, Archaea y Eukarya. Los dos primeros contienen organismos con células sin núcleo membranoso. En Eukarya se agrupan organismos con células eucariotas.</p></section>
+      <section class="science-theory-card" id="concepto-3"><h3>📌 Reinos eucariotas</h3><p>Animales, plantas y hongos son grupos eucariotas reconocibles. El nombre protistas reúne, en clasificaciones escolares, varios linajes eucariotas muy diversos.</p></section>
+      <section class="science-theory-card" id="concepto-4"><h3>🧩 Parentesco evolutivo</h3><p>Los científicos comparan estructuras y secuencias de ADN o ARN. Al aparecer evidencia nueva, pueden cambiar la forma de agrupar los organismos.</p></section>
+      <section class="science-theory-card" id="concepto-5"><h3>💡 Categorías taxonómicas</h3><p>De lo amplio a lo específico: dominio, reino, filo, clase, orden, familia, género y especie. Se usa división como término equivalente a filo en algunos grupos.</p></section>
+      <section class="science-theory-card" id="concepto-6"><h3>🔍 Nombre científico</h3><p>El nombre de una especie consta de género y epíteto específico. En Homo sapiens, Homo se escribe con mayúscula inicial y sapiens con minúscula. Ambos van en cursiva en textos impresos.</p></section></div>
+      </section>
+      <section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+        <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">Una ballena y un pez</h2><p>Ambos tienen forma adaptada al agua. Una ballena respira aire con pulmones y amamanta a sus crías, rasgos que apoyan su clasificación entre los mamíferos. El ambiente por sí solo no decide el parentesco.</p></div>
+        <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>Usa varios rasgos y compara evidencias. Una clave de identificación busca distinguir muestras; un árbol evolutivo representa hipótesis de parentesco.</p></aside>
+      </section>
+      <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="guided">
         <script type="application/json" data-lab-config>{"kind": "guided", "title": "Sigue una clave para identificar la muestra", "intro": "Aquí la forma no siempre te da la respuesta. Combina pistas y toma una decisión por vez.", "fallback": "Una muestra con núcleo pertenece a Eukarya. Dentro de ese dominio, compara su nutrición y su estructura antes de proponer un grupo.", "selector": "Muestra por identificar", "cases": [{"name": "Muestra verde", "symbol": "01", "clue": "Tiene células con núcleo, pared celular y tejidos con cloroplastos.", "ending": "Identificación propuesta: planta. Para identificar la especie aún necesitarías más rasgos.", "steps": [{"prompt": "¿Cuál es el dominio compatible con el núcleo?", "correct": 2, "record": "Dominio: Eukarya", "choices": [["Bacteria", "Las bacterias carecen de un núcleo delimitado."], ["Archaea", "Las arqueas carecen de un núcleo delimitado."], ["Eukarya", "La envoltura del núcleo es una pista de células eucariotas."]]}, {"prompt": "¿Qué grupo encaja con el conjunto de rasgos?", "correct": 0, "record": "Grupo: plantas", "choices": [["Plantas", "En esta muestra, los tejidos con cloroplastos y la pared apoyan la clasificación como planta."], ["Hongos", "Los hongos carecen de cloroplastos y se nutren por absorción."], ["Animales", "Los animales carecen de pared celular."]]}], "visuals": ["leaves", "leaves", "leaves"]}, {"name": "Muestra con hifas", "symbol": "02", "clue": "Tiene núcleo. Su cuerpo está formado por filamentos y obtiene nutrientes por absorción.", "ending": "Identificación propuesta: hongo. El modo de nutrición fue más informativo que su apariencia exterior.", "steps": [{"prompt": "¿Qué dato orienta el dominio?", "correct": 1, "record": "El núcleo indica Eukarya", "choices": [["La forma de filamento", "Una forma semejante puede aparecer en distintos grupos."], ["El núcleo delimitado", "Un núcleo delimitado apoya la clasificación en Eukarya."]]}, {"prompt": "¿Qué grupo explica mejor las pistas?", "correct": 1, "record": "Grupo: hongos", "choices": [["Plantas", "El conjunto descrito no incluye fotosíntesis ni estructuras típicas de plantas."], ["Hongos", "Las hifas y la absorción de nutrientes son pistas coherentes con hongos filamentosos."], ["Arqueas", "Las arqueas carecen de núcleo delimitado."]]}], "visuals": ["mushroom", "mushroom", "mushroom"]}, {"name": "Microorganismo sin núcleo", "symbol": "03", "clue": "La muestra tiene membrana y ADN sin envoltura nuclear. Aún no tienes datos genéticos.", "ending": "Clasificación provisional: procariota. Una conclusión bien justificada también puede señalar qué dato falta.", "steps": [{"prompt": "¿Qué dominios son candidatos?", "correct": 0, "record": "Candidatos: Bacteria y Archaea", "choices": [["Bacteria o Archaea", "Ambos dominios incluyen células sin núcleo delimitado."], ["Solo Bacteria", "La falta de núcleo también es compatible con Archaea."], ["Solo Eukarya", "En el esquema, el patrón descrito es procariota."]]}, {"prompt": "¿Qué pedirías para distinguir los candidatos?", "correct": 2, "record": "Comparar una secuencia genética", "choices": [["El lugar exacto del patio", "Los ambientes no separan de manera fiable los dos dominios."], ["Una fotografía más bonita", "Una imagen podría aportar forma, pero la forma no basta."], ["Una comparación de ADN o ARN", "Las secuencias permiten comparar parentesco con organismos de referencia."]]}], "visuals": ["microbe", "microbe", "microbe"]}]}</script>
         <div class="lab-live-heading">
           <h2 id="lab-live-title">Sigue una clave para identificar la muestra</h2>
@@ -59,28 +91,8 @@
         <noscript><p>Una muestra con núcleo pertenece a Eukarya. Dentro de ese dominio, compara su nutrición y su estructura antes de proponer un grupo.</p></noscript>
       </section>
 
-        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
-        <div>
-          <h2 id="pregunta-titulo">¿Un hongo se puede clasificar como una planta porque no camina?</h2>
-          <p>Imagina que comparas un helecho y un hongo del patio. Describe qué rasgos ves y qué dato adicional buscarías para decidir a qué grupo pertenece cada uno.</p>
-          <details><summary>Comprueba tu primera explicación</summary><p>El helecho es una planta y realiza fotosíntesis. El hongo obtiene nutrientes por absorción. Sus células, su nutrición y la evidencia genética permiten distinguir los dos grupos.</p></details>
-        </div>
-        <aside><h3>Tu meta</h3><p>Clasificar con criterios explícitos, distinguir dominio y reino y justificar por qué un rasgo aislado puede engañar.</p></aside>
-      </section>
-      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
-        <h2 id="conceptos-titulo">Clasificar es comparar evidencias</h2>
-        <div class="science-grid science-concept-grid"><article><h3>Criterios visibles</h3><p>La forma, la presencia de hojas o alas y la organización del cuerpo ayudan a describir muestras. Esas semejanzas se contrastan con otros rasgos porque pueden aparecer en grupos poco emparentados.</p></article>
-      <article><h3>Dominios</h3><p>El esquema escolar de tres dominios distingue Bacteria, Archaea y Eukarya. Los dos primeros contienen organismos con células sin núcleo membranoso. En Eukarya se agrupan organismos con células eucariotas.</p></article>
-      <article><h3>Reinos eucariotas</h3><p>Animales, plantas y hongos son grupos eucariotas reconocibles. El nombre protistas reúne, en clasificaciones escolares, varios linajes eucariotas muy diversos.</p></article>
-      <article><h3>Parentesco evolutivo</h3><p>Los científicos comparan estructuras y secuencias de ADN o ARN. Al aparecer evidencia nueva, pueden cambiar la forma de agrupar los organismos.</p></article>
-      <article><h3>Categorías taxonómicas</h3><p>De lo amplio a lo específico: dominio, reino, filo, clase, orden, familia, género y especie. Se usa división como término equivalente a filo en algunos grupos.</p></article>
-      <article><h3>Nombre científico</h3><p>El nombre de una especie consta de género y epíteto específico. En Homo sapiens, Homo se escribe con mayúscula inicial y sapiens con minúscula. Ambos van en cursiva en textos impresos.</p></article></div>
-        <section class="science-worked" aria-labelledby="ejemplo-titulo">
-          <div><h3 id="ejemplo-titulo">Una ballena y un pez</h3><p>Ambos tienen forma adaptada al agua. Una ballena respira aire con pulmones y amamanta a sus crías, rasgos que apoyan su clasificación entre los mamíferos. El ambiente por sí solo no decide el parentesco.</p></div>
-          <div><h3>Una idea para recordar</h3><p>Usa varios rasgos y compara evidencias. Una clave de identificación busca distinguir muestras; un árbol evolutivo representa hipótesis de parentesco.</p></div>
-        </section>
-      </section>
       <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+        <p class="study-label">🧪 Experimenta</p>
         <h2 id="lab-unidad-titulo">Clasifica las muestras con pistas</h2>
         <p>Elige una muestra. Lee la primera pista, propón un grupo y sigue las otras pistas para contrastarlo.</p>
         <div class="science-explorer" data-science-explorer>
@@ -104,8 +116,8 @@
         <h2>Los tres dominios de la naturaleza</h2>
         <p class="ph-lead">Compara Bacteria, Archaea y Eukarya. Identifica un rasgo que sirva para distinguir cada grupo.</p>
         <p class="ph-video-credit"><strong>Homo No Sapiens</strong></p>
-        <div class="ph-video-wrap" data-video-id="QkWft2SOwY0">
-          <button type="button" class="ph-video-card" aria-label="Reproducir: Los tres dominios de la naturaleza" hidden>
+        <div class="ph-video-wrap" data-video-id="QkWft2SOwY0" data-video-preview>
+          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=QkWft2SOwY0" target="_blank" rel="noopener" aria-label="Reproducir: Los tres dominios de la naturaleza">
             <img class="ph-video-thumb" src="https://img.youtube.com/vi/QkWft2SOwY0/hqdefault.jpg" alt="" loading="lazy">
             <span class="ph-video-overlay">
               <span class="ph-video-play" aria-hidden="true">▶</span>
@@ -114,7 +126,7 @@
               <strong>Los tres dominios de la naturaleza</strong>
               <small>Pulsa para reproducir</small>
             </span>
-          </button>
+          </a>
           <div class="ph-video-frame" hidden>
             <iframe title="Los tres dominios de la naturaleza" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </div>
@@ -127,6 +139,7 @@
           <p><strong>Después del video:</strong> Explica por qué Bacteria y Archaea se separan aunque ambos grupos carezcan de núcleo delimitado.</p>
         </div></section>
       <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
         <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="2"><legend>1. ¿Cuáles son los tres dominios del esquema estudiado?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Son grupos de organismos eucariotas."><span>Animalia, Plantae y Fungi.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="Son categorías taxonómicas, no dominios."><span>Género, familia y especie.</span></label>
@@ -159,9 +172,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

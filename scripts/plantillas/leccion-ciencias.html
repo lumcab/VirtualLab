@@ -1,19 +1,20 @@
-<article class="vl-start science-lesson {subject}">
+<article class="vl-start science-lesson science-study-route {subject}">
   <a class="index-back" href="index.html#{topic_id}">← {subject_name} · {grade}</a>
   <header class="science-hero">
     <div class="science-hero-copy">
       <p class="science-course">{subject_name} · {grade} · {period}</p>
       <h1>{title}</h1>
       <p>{intro}</p>
-      <a class="index-primary science-primary" href="{first_href}">{first_action} <span aria-hidden="true">↓</span></a>
+      <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+        <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+        <a href="{experiment_href}">Experimentar <span aria-hidden="true">↓</span></a>
+      </nav>
     </div>
     {cover}
   </header>
   <nav class="science-jump" aria-label="Secciones de la lección">
-    <a href="{experiment_href}">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
-    <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+    {sections}
   </nav>
-  {experiment}
   {content}
   <nav class="vl-sequence" aria-label="Continuar aprendiendo">
     <a href="index.html#{topic_id}">← Índice de {subject_name}</a>

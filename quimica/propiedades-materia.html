@@ -15,6 +15,7 @@
     <script defer src="../js/rutas.js"></script>
     <script defer src="../js/fisica-video.js"></script>
     <script defer src="../js/lecciones-ciencias.js"></script>
+    <script defer src="../js/pestanas-leccion.js"></script>
     <script defer src="../js/laboratorios-ciencias.js"></script>
   </head>
   <body class="vl-page">
@@ -28,22 +29,53 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-start science-lesson quimica">
+      <article class="vl-start science-lesson science-study-route quimica">
         <a class="index-back" href="index.html#propiedades-materia">← Química · Sexto</a>
         <header class="science-hero">
           <div class="science-hero-copy">
             <p class="science-course">Química · Sexto · Período 2</p>
             <h1>Propiedades de la materia</h1>
             <p>Compara materiales por lo que puedes observar y medir. Usa la masa y el volumen para explicar por qué dos muestras iguales de tamaño se comportan distinto.</p>
-            <a class="index-primary science-primary" href="#mesa-interactiva">Abrir el laboratorio <span aria-hidden="true">↓</span></a>
+            <nav class="start-science-nav study-hero-actions" aria-label="Empezar el tema">
+              <a class="index-primary science-primary" href="#pregunta">Empezar la lección <span aria-hidden="true">↓</span></a>
+              <a href="#mesa-interactiva">Experimentar <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <figure><img src="../assets/ciencias/sexto-propiedades.webp" alt="Balanza con una pieza metálica y probeta con agua, junto a una pieza de corcho." fetchpriority="high"></figure>
         </header>
         <nav class="science-jump" aria-label="Secciones de la lección">
-          <a href="#mesa-interactiva">Experimenta</a><a href="#pregunta">Pregunta inicial</a>
-          <a href="#conceptos">Comprende</a><a href="#laboratorio">Explora los ejemplos</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
+          <a href="#pregunta">Pregunta inicial</a><a href="#conceptos">Comprende</a><a href="#ejemplo">Ejemplo guiado</a><a href="#mesa-interactiva">Experimenta</a><a href="#video">Mira la clase</a><a href="#practica">Ponlo en práctica</a>
         </nav>
-        <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="density">
+        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
+        <div>
+          <p class="study-label">🔎 Pregunta inicial</p>
+          <h2 id="pregunta-titulo">¿Por qué una pieza de acero se hunde y un barco puede flotar?</h2>
+          <p>Imagina un bloque de metal y un casco del mismo metal. Dibuja cómo se acomodaría cada uno en el agua y piensa qué efecto tiene el aire dentro del casco.</p>
+          <details><summary>Comprueba tu primera explicación</summary><p>La densidad del acero es mayor que la del agua. Un casco con aire tiene menor densidad media que un bloque macizo. Cuando desplaza suficiente agua para equilibrar su peso, flota.</p></details>
+        </div>
+        <aside><h3>Tu meta</h3><p>Distinguir propiedades generales y específicas, elegir cómo observarlas y calcular densidad con unidades.</p></aside>
+      </section>
+      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
+        <p class="study-label">📖 Teoría</p>
+        <h2 id="conceptos-titulo">Lo que cambia con la cantidad y lo que caracteriza al material</h2>
+        <div class="science-theory-tabs" data-lesson-tabs="Conceptos esenciales"><button type="button" class="v2-tab active" data-tab="concepto-1">💡 Masa y volumen</button>
+      <button type="button" class="v2-tab" data-tab="concepto-2">🔍 Propiedades generales</button>
+      <button type="button" class="v2-tab" data-tab="concepto-3">📌 Propiedades físicas específicas</button>
+      <button type="button" class="v2-tab" data-tab="concepto-4">🧩 Propiedades químicas</button>
+      <button type="button" class="v2-tab" data-tab="concepto-5">💡 Propiedades sensoriales</button>
+      <button type="button" class="v2-tab" data-tab="concepto-6">🔍 Densidad</button></div>
+        <div class="science-theory-panels"><section class="science-theory-card" id="concepto-1"><h3>💡 Masa y volumen</h3><p>La masa se mide con balanza y se expresa, por ejemplo, en g. El volumen indica el espacio ocupado y se mide en mL o cm³. Para la misma porción, 1 mL equivale a 1 cm³.</p></section>
+      <section class="science-theory-card" id="concepto-2"><h3>🔍 Propiedades generales</h3><p>Todas las muestras de materia tienen masa y ocupan volumen. Ambas dependen de la cantidad de muestra, por lo que se llaman extensivas.</p></section>
+      <section class="science-theory-card" id="concepto-3"><h3>📌 Propiedades físicas específicas</h3><p>Densidad, solubilidad, dureza y puntos de fusión o ebullición pueden ayudar a distinguir materiales. Anota la temperatura y, cuando corresponda, la presión: las condiciones pueden influir en la comparación.</p></section>
+      <section class="science-theory-card" id="concepto-4"><h3>🧩 Propiedades químicas</h3><p>Describen la capacidad de transformarse en otras sustancias. Por ejemplo, la tendencia de cierto metal a oxidarse en determinadas condiciones.</p></section>
+      <section class="science-theory-card" id="concepto-5"><h3>💡 Propiedades sensoriales</h3><p>Color y brillo pueden orientar la observación. La textura se describe solo cuando el docente autoriza tocar la muestra. Para una muestra desconocida, usa observación visual y mediciones autorizadas.</p></section>
+      <section class="science-theory-card" id="concepto-6"><h3>🔍 Densidad</h3><p>La densidad indica cuánta masa corresponde a un volumen. Se calcula con ρ = m ÷ V. Usa unidades coherentes, como g/cm³ o g/mL.</p></section></div>
+      </section>
+      <section class="science-lesson-section science-worked" id="ejemplo" aria-labelledby="ejemplo-titulo">
+        <div><p class="study-label">💡 Ejemplo guiado</p><h2 id="ejemplo-titulo">Un cubo de 24 g que ocupa 8 cm³</h2><p>Divide la masa entre el volumen: ρ = 24 g ÷ 8 cm³ = 3 g/cm³. Si cortas el mismo material en dos porciones iguales, cada una tendrá 12 g y 4 cm³. El cociente sigue siendo 3 g/cm³.</p></div>
+        <aside class="vl-study-note" data-kind="idea"><h3>📌 Idea clave</h3><p>En un material homogéneo y bajo las mismas condiciones, duplicar el tamaño de la muestra duplica su masa y su volumen. La densidad se conserva.</p></aside>
+      </section>
+      <section class="science-lesson-section lab-live" id="mesa-interactiva" aria-labelledby="lab-live-title" data-live-lab="density">
         <script type="application/json" data-lab-config>{"kind": "density", "title": "Ajusta la masa y el volumen del bloque", "intro": "Cambia un deslizador, predice si el bloque flotará y ponlo en el agua. Luego ensaya con masas y volúmenes iguales, o cambia ambos en la misma proporción.", "fallback": "Un bloque de 30 g y 50 cm³ tiene densidad 0,6 g/cm³ y flotaría en este modelo ideal. Con 50 g y 50 cm³ su densidad sería igual a la del agua."}</script>
         <div class="lab-live-heading">
           <h2 id="lab-live-title">Ajusta la masa y el volumen del bloque</h2>
@@ -59,28 +91,8 @@
         <noscript><p>Un bloque de 30 g y 50 cm³ tiene densidad 0,6 g/cm³ y flotaría en este modelo ideal. Con 50 g y 50 cm³ su densidad sería igual a la del agua.</p></noscript>
       </section>
 
-        <section class="science-lesson-section science-entry-case" id="pregunta" aria-labelledby="pregunta-titulo">
-        <div>
-          <h2 id="pregunta-titulo">¿Por qué una pieza de acero se hunde y un barco puede flotar?</h2>
-          <p>Imagina un bloque de metal y un casco del mismo metal. Dibuja cómo se acomodaría cada uno en el agua y piensa qué efecto tiene el aire dentro del casco.</p>
-          <details><summary>Comprueba tu primera explicación</summary><p>La densidad del acero es mayor que la del agua. Un casco con aire tiene menor densidad media que un bloque macizo. Cuando desplaza suficiente agua para equilibrar su peso, flota.</p></details>
-        </div>
-        <aside><h3>Tu meta</h3><p>Distinguir propiedades generales y específicas, elegir cómo observarlas y calcular densidad con unidades.</p></aside>
-      </section>
-      <section class="science-lesson-section" id="conceptos" aria-labelledby="conceptos-titulo">
-        <h2 id="conceptos-titulo">Lo que cambia con la cantidad y lo que caracteriza al material</h2>
-        <div class="science-grid science-concept-grid"><article><h3>Masa y volumen</h3><p>La masa se mide con balanza y se expresa, por ejemplo, en g. El volumen indica el espacio ocupado y se mide en mL o cm³. Para la misma porción, 1 mL equivale a 1 cm³.</p></article>
-      <article><h3>Propiedades generales</h3><p>Todas las muestras de materia tienen masa y ocupan volumen. Ambas dependen de la cantidad de muestra, por lo que se llaman extensivas.</p></article>
-      <article><h3>Propiedades físicas específicas</h3><p>Densidad, solubilidad, dureza y puntos de fusión o ebullición pueden ayudar a distinguir materiales. Anota la temperatura y, cuando corresponda, la presión: las condiciones pueden influir en la comparación.</p></article>
-      <article><h3>Propiedades químicas</h3><p>Describen la capacidad de transformarse en otras sustancias. Por ejemplo, la tendencia de cierto metal a oxidarse en determinadas condiciones.</p></article>
-      <article><h3>Propiedades sensoriales</h3><p>Color y brillo pueden orientar la observación. La textura se describe solo cuando el docente autoriza tocar la muestra. Para una muestra desconocida, usa observación visual y mediciones autorizadas.</p></article>
-      <article><h3>Densidad</h3><p>La densidad indica cuánta masa corresponde a un volumen. Se calcula con ρ = m ÷ V. Usa unidades coherentes, como g/cm³ o g/mL.</p></article></div>
-        <section class="science-worked" aria-labelledby="ejemplo-titulo">
-          <div><h3 id="ejemplo-titulo">Un cubo de 24 g que ocupa 8 cm³</h3><p>Divide la masa entre el volumen: ρ = 24 g ÷ 8 cm³ = 3 g/cm³. Si cortas el mismo material en dos porciones iguales, cada una tendrá 12 g y 4 cm³. El cociente sigue siendo 3 g/cm³.</p></div>
-          <div><h3>Una idea para recordar</h3><p>En un material homogéneo y bajo las mismas condiciones, duplicar el tamaño de la muestra duplica su masa y su volumen. La densidad se conserva.</p></div>
-        </section>
-      </section>
       <section class="science-lesson-section" id="laboratorio" aria-labelledby="lab-unidad-titulo">
+        <p class="study-label">🧪 Experimenta</p>
         <h2 id="lab-unidad-titulo">Compara tres muestras por densidad</h2>
         <p>Elige una muestra. Predice si su densidad será mayor o menor que la del agua antes de seguir la cuenta. Los datos son ilustrativos.</p>
         <div class="science-explorer" data-science-explorer>
@@ -104,8 +116,8 @@
         <h2>Cómo calcular la densidad</h2>
         <p class="ph-lead">Sigue cómo se divide la masa entre el volumen y qué unidad se obtiene en cada ejemplo.</p>
         <p class="ph-video-credit"><strong>Jorge Cogollo</strong></p>
-        <div class="ph-video-wrap" data-video-id="83TZdXEAIM4">
-          <button type="button" class="ph-video-card" aria-label="Reproducir: Cómo calcular la densidad" hidden>
+        <div class="ph-video-wrap" data-video-id="83TZdXEAIM4" data-video-preview>
+          <a class="ph-video-card ph-video-preview" href="https://www.youtube.com/watch?v=83TZdXEAIM4" target="_blank" rel="noopener" aria-label="Reproducir: Cómo calcular la densidad">
             <img class="ph-video-thumb" src="https://img.youtube.com/vi/83TZdXEAIM4/hqdefault.jpg" alt="" loading="lazy">
             <span class="ph-video-overlay">
               <span class="ph-video-play" aria-hidden="true">▶</span>
@@ -114,7 +126,7 @@
               <strong>Cómo calcular la densidad</strong>
               <small>Pulsa para reproducir</small>
             </span>
-          </button>
+          </a>
           <div class="ph-video-frame" hidden>
             <iframe title="Cómo calcular la densidad" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </div>
@@ -127,6 +139,7 @@
           <p><strong>Después del video:</strong> Plantea cómo medirías el volumen de una pieza irregular.</p>
         </div></section>
       <section class="science-lesson-section" id="practica" aria-labelledby="practica-titulo">
+        <p class="study-label">🧠 Comprueba lo aprendido</p>
         <h2 id="practica-titulo">Ponlo en práctica</h2>
         <div><form class="science-quiz" data-science-quiz hidden><fieldset data-answer="1"><legend>1. Una muestra de 30 g ocupa 10 cm³. ¿Cuál es su densidad?</legend><label><input type="radio" name="pregunta-1" value="0" required data-explanation="Multiplicar las dos magnitudes no da densidad."><span>300 g/cm³.</span></label>
       <label><input type="radio" name="pregunta-1" value="1" required data-explanation="Divide 30 g entre 10 cm³."><span>3 g/cm³.</span></label>
@@ -159,9 +172,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

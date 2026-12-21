@@ -20,28 +20,33 @@
       </nav>
     </header>
     <main id="contenido">
-      <article class="vl-lesson">
+      <article class="vl-lesson vl-study-guide">
         <a class="vl-back" href="index.html">← Ruta de Estadística</a>
-        <p class="vl-eyebrow">Describir y comparar / GUÍA INICIAL</p>
-        <h1>Media, mediana y moda</h1>
-        <p class="vl-intro">Elegir una medida que describa el centro de los datos.</p>
+        <header class="vl-guide-hero">
+          <p class="vl-eyebrow">Describir y comparar / GUÍA INICIAL</p>
+          <h1>Media, mediana y moda</h1>
+          <p class="vl-intro">Elegir una medida que describa el centro de los datos.</p>
+        </header>
+        <nav class="vl-study-jump" aria-label="Secciones de la lección"><a href="#conceptos">Teoría</a><a href="#ejemplo">Ejemplo guiado</a><a href="#practica">Práctica</a></nav>
         <p class="vl-prerequisite">Antes de empezar, repasa <a href="tablas-y-graficos.html">Tablas y Gráficos</a>.</p>
 
         <!-- Explicación principal -->
-        <section>
+        <section id="conceptos">
+          <p class="study-label">📖 Teoría</p>
           <h2>La idea principal</h2>
           <p>La media suma los datos y divide por su cantidad. La mediana ocupa el centro de la lista ordenada; con cantidad par se promedian los dos valores centrales. La moda es el valor de mayor frecuencia; puede haber varias. Un valor extremo puede cambiar mucho la media.</p>
         </section>
 
         <!-- Ejemplo resuelto -->
-        <section class="vl-example">
-          <p class="vl-eyebrow">PASO A PASO</p>
+        <section class="vl-example" id="ejemplo">
+          <p class="study-label">💡 Ejemplo guiado</p>
           <h2>Un ejemplo para entenderlo</h2>
           <p>En 2, 3, 3, 4, 18 la media es 6, la mediana 3 y la moda 3. La mediana describe mejor el centro de este grupo con un valor extremo.</p>
         </section>
 
         <!-- Práctica con comprobación -->
-        <section class="vl-practice">
+        <section class="vl-practice" id="practica">
+          <p class="study-label">🧠 Comprueba lo aprendido</p>
           <h2>Ahora prueba tú</h2>
           <form data-answer="5" data-explanation="La lista está ordenada; el tercer dato es el central.">
             <label for="respuesta">¿Cuál es la mediana de 1, 4, 5, 8, 12?</label>
@@ -66,9 +71,9 @@
     <footer class="vl-footer">
       <div>
         <strong>VirtualLab</strong>
-        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Huila, Colombia</p>
+        <p>Docente Luis Miguel Cabrera · I. E. Paulo VI · Colombia, Huila</p>
       </div>
-      <a href="../index.html">Explorar las dos áreas ↑</a>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">↖</span></a>
     </footer>
   </body>
 </html>

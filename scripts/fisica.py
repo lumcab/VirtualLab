@@ -54,6 +54,27 @@ def art(kind):
     )
 
 
+def show_video_previews(source):
+    """Conserva la imagen y el acceso directo incluso al abrir el HTML local."""
+    card = re.compile(
+        r'(<div class="ph-video-wrap" data-video-id="(?P<video>[A-Za-z0-9_-]{11})")>'
+        r'(?P<spacing>\s*)<button type="button" class="ph-video-card" '
+        r'aria-label="(?P<label>[^"]*)" hidden>(?P<content>.*?)</button>',
+        re.DOTALL,
+    )
+
+    def preview(match):
+        video = match['video']
+        return (
+            f'{match[1]} data-video-preview>{match["spacing"]}'
+            '<a class="ph-video-card ph-video-preview" '
+            f'href="https://www.youtube.com/watch?v={video}" target="_blank" rel="noopener" '
+            f'aria-label="{match["label"]}">{match["content"]}</a>'
+        )
+
+    return card.sub(preview, source)
+
+
 def render_video(video, topic_title, *, anchor="video"):
     """Sección de video: miniatura clic-a-reproducir con acceso alternativo."""
     vid = video.get('id') if isinstance(video, dict) else None
@@ -86,7 +107,7 @@ def render_video(video, topic_title, *, anchor="video"):
     if not re.fullmatch(r'[A-Za-z0-9_-]{11}', str(vid)):
         raise ValueError('El video debe indicar un ID de YouTube válido de 11 caracteres.')
 
-    return (
+    return show_video_previews(
         f'<section class="ph-section ph-video-section" id="{_e(anchor)}">\n'
         '  <p class="ph-kicker">CLASE EN VIDEO</p>\n'
         f'  <h2>{vtitle}</h2>\n'
@@ -201,8 +222,8 @@ def render(topic, lesson, page, trail):
     jump = (
         '<nav class="ph-jump" aria-label="Explora esta lección">\n'
         '  <a href="#ideas">Comprende</a>\n'
+        '  <a href="#ejemplos">Ejemplo guiado</a>\n'
         '  <a href="#laboratorio">Experimenta</a>\n'
-        '  <a href="#ejemplos">Resuelve</a>\n'
         '  <a href="#prueba">Investiga</a>\n'
         '  <a href="#reto">Ponte a prueba</a>'
         f'{exercises_link}\n'
@@ -225,7 +246,8 @@ def render(topic, lesson, page, trail):
         f'      <p class="ph-hook">{_e(lesson["hook"])}</p>\n'
         f'      <p>{_e(lesson["mission"])}</p>\n'
         '      <div class="ph-hero-actions">'
-        '<a class="ph-start-button" href="#laboratorio">Abrir el laboratorio ↓</a>'
+        '<a class="ph-start-button" href="#ideas">Empezar la lección ↓</a>'
+        '<a href="#laboratorio">Ir al laboratorio ↓</a>'
         f'{practice_action}</div>\n'
         f'      <div class="ph-tags">{tags}</div>\n'
         '    </div>\n'
@@ -235,7 +257,7 @@ def render(topic, lesson, page, trail):
         '\n'
         '  <!-- 1. Comprende -->\n'
         '  <section class="ph-section" id="ideas">\n'
-        '    <p class="ph-kicker">NO HACE FALTA SABERLO TODO PARA EMPEZAR</p>\n'
+        '    <p class="study-label">📖 Teoría</p>\n'
         '    <h2>Las ideas que vas a conectar</h2>\n'
         '    <p class="ph-lead">Lee, busca una situación parecida en tu vida '
         'y luego compruébala en el laboratorio.</p>\n'
@@ -244,9 +266,23 @@ def render(topic, lesson, page, trail):
         '    </div>\n'
         '  </section>\n'
         '\n'
-        '  <!-- 2. Experimenta -->\n'
+        '  <!-- 2. Resuelve -->\n'
+        '  <section class="ph-section" id="ejemplos">\n'
+        '    <p class="study-label">💡 Ejemplo guiado</p>\n'
+        '    <h2>De la idea a la explicación</h2>\n'
+        '    <div class="ph-examples">\n'
+        f'{_ind(examples, 6)}\n'
+        '    </div>\n'
+        '    <aside class="ph-myth">\n'
+        '      <strong>Una idea para revisar</strong>\n'
+        f'      <p>«{_e(lesson["misconception"][0])}»</p>\n'
+        f'      <p>{_e(lesson["misconception"][1])}</p>\n'
+        '    </aside>\n'
+        '  </section>\n'
+        '\n'
+        '  <!-- 3. Experimenta -->\n'
         '  <section class="ph-section" id="laboratorio">\n'
-        '    <p class="ph-kicker">TÚ TIENES LOS CONTROLES</p>\n'
+        '    <p class="study-label">🧪 Experimenta</p>\n'
         '    <h2>¿Qué pasa si lo cambias?</h2>\n'
         '    <p class="ph-lead">Haz una predicción antes de mover los controles. '
         'Cambia una sola cosa y observa qué ocurre.</p>\n'
@@ -263,20 +299,6 @@ def render(topic, lesson, page, trail):
         f'        <p>{_e(lesson["challenge"][1])}</p>\n'
         '      </div>\n'
         '    </div>\n'
-        '  </section>\n'
-        '\n'
-        '  <!-- 3. Resuelve -->\n'
-        '  <section class="ph-section" id="ejemplos">\n'
-        '    <p class="ph-kicker">PASO A PASO</p>\n'
-        '    <h2>De la idea a la explicación</h2>\n'
-        '    <div class="ph-examples">\n'
-        f'{_ind(examples, 6)}\n'
-        '    </div>\n'
-        '    <aside class="ph-myth">\n'
-        '      <strong>Una idea para revisar</strong>\n'
-        f'      <p>«{_e(lesson["misconception"][0])}»</p>\n'
-        f'      <p>{_e(lesson["misconception"][1])}</p>\n'
-        '    </aside>\n'
         '  </section>\n'
         '\n'
         '  <!-- 4. Investiga -->\n'
@@ -296,7 +318,7 @@ def render(topic, lesson, page, trail):
         '\n'
         '  <!-- 5. Ponte a prueba -->\n'
         '  <section class="ph-section" id="reto">\n'
-        '    <p class="ph-kicker">EQUIVOCARSE TAMBIÉN ES APRENDER</p>\n'
+        '    <p class="study-label">🧠 Comprueba lo aprendido</p>\n'
         '    <h2>Tu reto de cinco preguntas</h2>\n'
         '    <p class="ph-lead">Cada respuesta tiene una explicación. '
         'Puedes repetir el reto las veces que quieras.</p>\n'
@@ -666,7 +688,7 @@ def enhance_existing(topic, *, source=None):
             r'href="proyecto-(?:calor-y-energia|ondas-y-campos)\.html"(?=[^>]*>(?:🛠️ )?(?:Proyectos e investigación|Investigar un proyecto))',
             f'href="{catalog_url}"', s
         )
-    return _legacy_cover(s, key, exercises)
+    return show_video_previews(_legacy_cover(s, key, exercises))
 
 
 def build_physics(topics, page, trail):

@@ -150,7 +150,7 @@ def _lesson(lesson, meta, links, page):
     area, order, previous, following = meta
     card = lesson['card']
     panels = '\n'.join(
-        f'<section class="n9-card" id="idea-{index}"><h3>{_escape(title)}</h3><p>{_escape(text)}</p></section>'
+        f'<section class="n9-card n9-theory-card" id="idea-{index}"><h3>{_escape(title)}</h3><p>{_escape(text)}</p></section>'
         for index, (title, text) in enumerate(lesson['concepts'], 1)
     )
     buttons = '\n'.join(
@@ -181,8 +181,8 @@ def _lesson(lesson, meta, links, page):
       <h1>{title}</h1>
       <p class="n9-deck">{_escape(lesson['goal'])}</p>
       <nav class="n9-hero-actions" aria-label="Empezar el tema">
-        <a class="n9-cta" href="#laboratorio">Experimentar ↓</a>
-        <a href="#ejercicios-propuestos">Ejercicios propuestos ↓</a>
+        <a class="n9-cta" href="#mision">Empezar la lección ↓</a>
+        <a href="#laboratorio">Ir al laboratorio ↓</a>
       </nav>
     </div>
     <figure class="n9-hero-figure n9-year-figure">
@@ -196,10 +196,11 @@ def _lesson(lesson, meta, links, page):
     <a href="#laboratorio">Experimenta</a><a href="#ejercicios-propuestos">Ejercicios propuestos</a>
   </nav>
   <section class="n9-section n9-card n9-entry" id="mision">
-    <p class="n9-kicker">Una pregunta para empezar</p>
+    <p class="study-label">🔎 Pregunta inicial</p>
     <h2>{prompt}</h2><details><summary>Piensa antes de abrir la explicación</summary><p>{answer}</p></details>
   </section>
   <section class="n9-section" id="conceptos">
+    <p class="study-label">📖 Teoría</p>
     <h2>Conceptos esenciales</h2>
     <div class="n9-tabs" data-lesson-tabs="Conceptos esenciales">
 {_indent(buttons, 6)}
@@ -209,12 +210,13 @@ def _lesson(lesson, meta, links, page):
     </div>
   </section>
   <section class="n9-section n9-card" id="ejemplo">
-    <p class="n9-kicker">Paso a paso</p><h2>{example}</h2><p>{explanation}</p>
+    <p class="study-label">💡 Ejemplo guiado</p><h2>{example}</h2><p>{explanation}</p>
     {related}
   </section>
 {_indent(_case_lab(lesson), 2)}
 {_indent(visual, 2)}
   <section class="n9-section" id="ejercicios-propuestos">
+    <p class="study-label">🧠 Comprueba lo aprendido</p>
     <h2>Ejercicios propuestos</h2>
     <p>Resuelve en tu cuaderno y luego comprueba. Cada tarjeta tiene pista y solución razonada.</p>
     <div class="n9-grid">
